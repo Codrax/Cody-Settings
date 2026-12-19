@@ -1,0 +1,67 @@
+package com.codrutsoft.codysettings
+
+import com.codrutsoft.codysettings.core.ui.NavRequest
+import com.codrutsoft.codysettings.core.ui.EXTRA_ROUTE
+import com.codrutsoft.codysettings.core.ui.AppNavigator
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.apps.AppRepository
+import com.codrutsoft.codysettings.core.preferences.AppPreferences
+import com.codrutsoft.codysettings.core.shizuku.ShizukuManager
+import com.codrutsoft.codysettings.core.ui.CodySettingsTheme
+import com.codrutsoft.codysettings.core.ui.isDark
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val prefs = AppPreferences.get(this)
+        if (savedInstanceState == null) openRoute(intent)
+        setContent {
+            val settings by prefs.settings.collectAsState()
+            val dark = settings.isDark()
+
+            // Status/nav bar icons follow the app's theme, not just the system's.
+            DisposableEffect(dark) {
+                val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT)
+                else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                onDispose {}
+            }
+
+            CodySettingsTheme(settings) {
+                Crossfade(settings.setupDone, label = "setup") { done ->
+                    if (done) MainScaffold() else SetupScreen(onFinish = { prefs.setSetupDone(true) })
+                }
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openRoute(intent)
+    }
+
+    /** A shortcut to one of the app's pages carries its route. */
+    private fun openRoute(intent: Intent?) {
+        val route = intent?.getStringExtra(EXTRA_ROUTE) ?: return
+        intent.removeExtra(EXTRA_ROUTE)
+        AppNavigator.go(NavRequest.Open(route))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Shizuku may have been started or stopped while we were away.
+        ShizukuManager.refresh()
+        // Apps may have been uninstalled or changed, or usage access granted.
+        AppRepository.refreshIfLoaded()
+    }
+}

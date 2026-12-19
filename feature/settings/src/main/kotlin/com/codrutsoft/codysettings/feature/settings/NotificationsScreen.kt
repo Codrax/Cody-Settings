@@ -1,0 +1,293 @@
+package com.codrutsoft.codysettings.feature.settings
+
+import android.provider.Settings
+import android.widget.Toast
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.BatteryStd
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.BubbleChart
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Event
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.NotificationsPaused
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.ViewAgenda
+import androidx.compose.material.icons.rounded.Circle
+import androidx.compose.material.icons.rounded.AccessTime
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
+import com.codrutsoft.codysettings.core.ui.NavigationRow
+import com.codrutsoft.codysettings.core.ui.ScreenScaffold
+import com.codrutsoft.codysettings.core.ui.SectionHeader
+import com.codrutsoft.codysettings.core.ui.SettingsGroup
+import com.codrutsoft.codysettings.core.ui.SwitchRow
+import com.codrutsoft.codysettings.feature.settings.shell.NotifMain
+import com.codrutsoft.codysettings.feature.settings.wifi.Hint
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+
+// All keys verified to exist on Android 17 (Settings.* constants on the emulator).
+private val HEADS_UP = SKey("global", "heads_up_notifications_enabled")
+private val SNOOZE = SKey("secure", "show_notification_snooze")
+private val COOLDOWN = SKey("system", "notification_cooldown_enabled")
+private val LS_SHOW = SKey("secure", "lock_screen_show_notifications")
+private val LS_PRIVATE = SKey("secure", "lock_screen_allow_private_notifications")
+private val LS_SILENT = SKey("secure", "lock_screen_show_silent_notifications")
+private val LS_UNSEEN = SKey("secure", "lock_screen_show_only_unseen_notifications")
+private val LS_COMPACT = SKey("secure", "lock_screen_notification_minimalism")
+private val BATTERY_PERCENT = SKey("system", "show_battery_percent")
+private val VIBRATE_ICON = SKey("secure", "status_bar_show_vibrate_icon")
+private val BUBBLES = SKey("secure", "notification_bubbles")
+private val DOTS = SKey("secure", "notification_badging")
+private val HISTORY = SKey("secure", "notification_history_enabled")
+private val ZEN_DURATION = SKey("global", "zen_duration")
+
+@Composable
+private fun LinkRow(title: String, summary: String, icon: ImageVector, actions: List<String>) {
+    val context = LocalContext.current
+    NavigationRow(
+        title = title, summary = summary, icon = icon,
+        trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
+        onClick = { openSystemPage(context, actions, title) },
+    )
+}
+
+@Composable
+internal fun NotificationsScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val (s, write) = rememberShellKeys(listOf(HEADS_UP, SNOOZE, COOLDOWN, LS_SHOW, LS_PRIVATE, LS_SILENT, LS_UNSEEN, LS_COMPACT, BATTERY_PERCENT, VIBRATE_ICON, BUBBLES, DOTS, HISTORY))
+    fun flip(k: SKey) = { v: Boolean -> write(k, if (v) "1" else "0") }
+    var assistant by remember { mutableStateOf<Pair<Boolean, Boolean>?>(null) } // on, available
+    suspend fun readAssistant(arg: String = "") {
+        val r = ShizukuShell.run(helperCommand(context, NotifMain::class.java) + " assistant $arg")
+        assistant = r.output.lines().lastOrNull { it.startsWith("{") }?.let { JSONObject(it) }?.let { it.getBoolean("on") to it.getBoolean("available") }
+        if (!r.ok && arg.isNotEmpty()) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+    }
+    LaunchedEffect(reloadKey()) { readAssistant() }
+
+    ScreenScaffold(title = "Notifications", onBack = onBack) { padding ->
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+            item {
+                SettingsGroup {
+                    LinkRow("App notifications", "Turn notifications on or off for each app", Icons.Rounded.Apps, listOf("android.settings.ALL_APPS_NOTIFICATION_SETTINGS", Settings.ACTION_SETTINGS))
+                }
+            }
+            if (!s.loaded) item { ShellLoading() }
+            if (s.loaded && s.values == null) item { Hint("Needs Shizuku (or root) for the settings below") }
+            if (s.values != null) {
+                item {
+                    SectionHeader("Pop-ups and alerts")
+                    SettingsGroup {
+                        SwitchRow("Pop-up notifications", s.on(HEADS_UP, true), flip(HEADS_UP), summary = "Show new notifications at the top of the screen", icon = Icons.Rounded.NotificationsActive, adb = s.adb(HEADS_UP))
+                        SwitchRow("Snooze", s.on(SNOOZE, false), flip(SNOOZE), summary = "Show a snooze button on notifications", icon = Icons.Rounded.NotificationsPaused, adb = s.adb(SNOOZE))
+                        SwitchRow("Notification cooldown", s.on(COOLDOWN, false), flip(COOLDOWN), summary = "Quieter when many notifications come at once", icon = Icons.Rounded.Vibration, adb = s.adb(COOLDOWN))
+                    }
+                }
+                item {
+                    SectionHeader("Lock screen")
+                    SettingsGroup {
+                        val show = s.on(LS_SHOW, true)
+                        SwitchRow("Show on lock screen", show, flip(LS_SHOW), icon = Icons.Rounded.Lock, adb = s.adb(LS_SHOW))
+                        SwitchRow("Hide content while locked", !s.on(LS_PRIVATE, true), { v -> write(LS_PRIVATE, if (v) "0" else "1") },
+                            summary = "Only say which app sent it", icon = Icons.Rounded.VisibilityOff, enabled = show, adb = s.adb(LS_PRIVATE))
+                        SwitchRow("Show silent notifications", s.on(LS_SILENT, true), flip(LS_SILENT), icon = Icons.Rounded.Visibility, enabled = show, adb = s.adb(LS_SILENT))
+                        SwitchRow("Only new notifications", s.on(LS_UNSEEN, false), flip(LS_UNSEEN), summary = "Hide ones you've already seen", icon = Icons.Rounded.Circle, enabled = show, adb = s.adb(LS_UNSEEN))
+                        SwitchRow("Compact", s.on(LS_COMPACT, false), flip(LS_COMPACT), summary = "Show only app icons, not the whole list", icon = Icons.Rounded.ViewAgenda, enabled = show, adb = s.adb(LS_COMPACT))
+                    }
+                }
+                item {
+                    SectionHeader("Status bar")
+                    SettingsGroup {
+                        SwitchRow("Battery percentage", s.on(BATTERY_PERCENT, false), flip(BATTERY_PERCENT), summary = "Next to the battery icon", icon = Icons.Rounded.BatteryStd, adb = s.adb(BATTERY_PERCENT))
+                        SwitchRow("Vibrate icon", s.on(VIBRATE_ICON, false), flip(VIBRATE_ICON), summary = "Show an icon when the phone is on vibrate", icon = Icons.Rounded.Vibration, adb = s.adb(VIBRATE_ICON))
+                    }
+                }
+                item {
+                    SectionHeader("Conversations and suggestions")
+                    SettingsGroup {
+                        LinkRow("Conversations", "Priority and other conversations", Icons.AutoMirrored.Rounded.Chat, listOf("android.settings.CONVERSATION_SETTINGS", Settings.ACTION_SETTINGS))
+                        SwitchRow("Bubbles", s.on(BUBBLES, true), flip(BUBBLES), summary = "Conversations can float as bubbles", icon = Icons.Rounded.BubbleChart, adb = s.adb(BUBBLES))
+                        assistant?.let { (on, available) ->
+                            if (available) SwitchRow(
+                                "Suggested actions and replies", on, { v -> scope.launch { readAssistant(if (v) "on" else "off") } },
+                                summary = "Enhanced notifications: smart replies, actions and sorting", icon = Icons.Rounded.AutoAwesome,
+                            )
+                        }
+                        SwitchRow("Notification dots", s.on(DOTS, true), flip(DOTS), summary = "On app icons with notifications", icon = Icons.Rounded.Circle, adb = s.adb(DOTS))
+                    }
+                }
+                item {
+                    SectionHeader("History")
+                    SettingsGroup {
+                        SwitchRow("Notification history", s.on(HISTORY, false), flip(HISTORY), summary = "Keep notifications from the last 24 hours", icon = Icons.Rounded.History, adb = s.adb(HISTORY))
+                        LinkRow("Open notification history", "See and reopen recent notifications", Icons.Rounded.History, listOf("android.settings.NOTIFICATION_HISTORY", Settings.ACTION_SETTINGS))
+                    }
+                }
+            }
+            item {
+                Hint("Pop-up style, notification style, app icons in notifications and sorting are Samsung features: Vendor › Samsung › Notifications.")
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Do not disturb
+
+/** Settings.Global zen_mode: 0 off, 1 priority only, 2 total silence, 3 alarms only. */
+@Composable
+private fun rememberZenMode(): Int {
+    val context = LocalContext.current
+    var mode by remember { mutableStateOf(Settings.Global.getInt(context.contentResolver, "zen_mode", 0)) }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        val cr = context.contentResolver
+        val o = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { mode = Settings.Global.getInt(cr, "zen_mode", 0) }
+        }
+        cr.registerContentObserver(Settings.Global.getUriFor("zen_mode"), false, o)
+        onDispose { cr.unregisterContentObserver(o) }
+    }
+    return mode
+}
+
+/** NotificationManager.Policy, as numbers. */
+private data class DndPolicy(val categories: Int, val calls: Int, val messages: Int, val effects: Int, val conversations: Int)
+
+// Policy.PRIORITY_CATEGORY_* and SUPPRESSED_EFFECT_* (public API).
+private const val C_REMINDERS = 1; private const val C_EVENTS = 2; private const val C_MESSAGES = 4; private const val C_CALLS = 8
+private const val C_REPEAT = 16; private const val C_ALARMS = 32; private const val C_MEDIA = 64; private const val C_SYSTEM = 128; private const val C_CONV = 256
+private const val HIDE_SOME = 4 or 8 or 16 or 128           // full screen, lights, pop-ups, always-on display
+private const val HIDE_ALL = HIDE_SOME or 32 or 64 or 256   // + status bar icons, dots, notification list
+
+@Composable
+internal fun DoNotDisturbScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val zen = rememberZenMode()
+    val (s, write) = rememberShellKeys(listOf(ZEN_DURATION))
+    var policy by remember { mutableStateOf<DndPolicy?>(null) }
+    var loaded by remember { mutableStateOf(false) }
+    val helper = helperCommand(context, NotifMain::class.java)
+    suspend fun read() {
+        // The shell needs DND access to read and change what can interrupt.
+        val r = ShizukuShell.run("cmd notification allow_dnd com.android.shell >/dev/null 2>&1; $helper get")
+        policy = r.output.lines().lastOrNull { it.startsWith("{") }?.let { JSONObject(it) }?.let {
+            DndPolicy(it.getInt("categories"), it.getInt("calls"), it.getInt("messages"), it.getInt("effects"), it.getInt("conversations"))
+        }
+        loaded = true
+    }
+    LaunchedEffect(reloadKey()) { read() }
+    fun apply(p: DndPolicy) {
+        policy = p
+        scope.launch {
+            val r = ShizukuShell.run("$helper set ${p.categories} ${p.calls} ${p.messages} ${p.effects} ${p.conversations}")
+            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            read()
+        }
+    }
+
+    ScreenScaffold(title = "Do not disturb", onBack = onBack) { padding ->
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+            item {
+                SettingsGroup {
+                    SwitchRow(
+                        "Do not disturb", zen != 0,
+                        { v -> scope.launch { runToggle(context, "Do not disturb", "cmd notification set_dnd ${if (v) "priority" else "off"}") } },
+                        summary = when (zen) { 1 -> "On · only what's allowed below"; 2 -> "On · total silence"; 3 -> "On · alarms only"; else -> "Off" },
+                        icon = Icons.Rounded.DoNotDisturbOn,
+                    )
+                }
+            }
+            if (s.values != null) item {
+                SettingsGroup {
+                    val d = s.int(ZEN_DURATION) ?: 0
+                    val opts = listOf(0 to "Until you turn it off", -1 to "Ask every time", 60 to "1 hour", 120 to "2 hours", 240 to "4 hours", 480 to "8 hours")
+                    ChoiceRow(
+                        title = "Duration from Quick Settings", options = (opts + listOfNotNull((d to "$d minutes").takeIf { o -> opts.none { it.first == d } })),
+                        selected = d, icon = Icons.Rounded.AccessTime, onSelect = { write(ZEN_DURATION, it.toString()) }, adb = s.adb(ZEN_DURATION))
+                }
+            }
+            if (!loaded) item { ShellLoading() }
+            if (loaded && policy == null) item { Hint("Needs Shizuku (or root) for what can interrupt") }
+            policy?.let { p ->
+                fun has(c: Int) = p.categories and c != 0
+                fun with(c: Int, on: Boolean) = p.copy(categories = if (on) p.categories or c else p.categories and c.inv())
+                val senders = listOf(0 to "Anyone", 1 to "Contacts", 2 to "Starred contacts", -1 to "No one")
+                item {
+                    SectionHeader("People")
+                    SettingsGroup {
+                        ChoiceRow("Calls", senders, if (has(C_CALLS)) p.calls else -1, { v ->
+                            apply(if (v == -1) with(C_CALLS, false) else with(C_CALLS, true).copy(calls = v))
+                        }, icon = Icons.Rounded.Call)
+                        ChoiceRow("Messages", senders, if (has(C_MESSAGES)) p.messages else -1, { v ->
+                            apply(if (v == -1) with(C_MESSAGES, false) else with(C_MESSAGES, true).copy(messages = v))
+                        }, icon = Icons.AutoMirrored.Rounded.Chat)
+                        ChoiceRow("Conversations", listOf(1 to "All conversations", 2 to "Priority conversations", 3 to "None"),
+                            if (has(C_CONV)) p.conversations else 3, { v ->
+                                apply(if (v == 3) with(C_CONV, false).copy(conversations = 3) else with(C_CONV, true).copy(conversations = v))
+                            }, icon = Icons.AutoMirrored.Rounded.Chat)
+                        SwitchRow("Repeat callers", has(C_REPEAT), { apply(with(C_REPEAT, it)) }, summary = "Someone who calls twice within 15 minutes", icon = Icons.Rounded.Repeat)
+                    }
+                }
+                item {
+                    SectionHeader("Sounds that can interrupt")
+                    SettingsGroup {
+                        SwitchRow("Alarms", has(C_ALARMS), { apply(with(C_ALARMS, it)) }, icon = Icons.Rounded.Alarm)
+                        SwitchRow("Media", has(C_MEDIA), { apply(with(C_MEDIA, it)) }, summary = "Videos, games and music", icon = Icons.Rounded.MusicNote)
+                        SwitchRow("Touch sounds", has(C_SYSTEM), { apply(with(C_SYSTEM, it)) }, icon = Icons.Rounded.TouchApp)
+                        SwitchRow("Reminders", has(C_REMINDERS), { apply(with(C_REMINDERS, it)) }, icon = Icons.Rounded.Schedule)
+                        SwitchRow("Calendar events", has(C_EVENTS), { apply(with(C_EVENTS, it)) }, icon = Icons.Rounded.Event)
+                    }
+                }
+                item {
+                    SectionHeader("Display")
+                    SettingsGroup {
+                        val now = when { p.effects and HIDE_ALL == HIDE_ALL -> 2; p.effects and HIDE_SOME == HIDE_SOME -> 1; else -> 0 }
+                        ChoiceRow(
+                            "Silenced notifications", listOf(0 to "Show them, without sound", 1 to "Hide pop-ups, keep in the list", 2 to "Hide them completely"), now,
+                            { v -> apply(p.copy(effects = (p.effects and (HIDE_ALL or 3).inv()) or when (v) { 1 -> HIDE_SOME; 2 -> HIDE_ALL; else -> 0 })) },
+                            icon = Icons.Rounded.VisibilityOff,
+                        )
+                    }
+                }
+            }
+            item {
+                Spacer(Modifier.size(12.dp))
+                SettingsGroup {
+                    LinkRow("Schedules and modes", "Bedtime, driving, custom schedules", Icons.Rounded.Bedtime, listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS))
+                    LinkRow("Apps that can interrupt", "In Android's Do not disturb settings", Icons.Rounded.Apps, listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS))
+                }
+            }
+        }
+    }
+}

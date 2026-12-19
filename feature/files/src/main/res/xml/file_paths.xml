@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copies of files being edited in another app (see FileEditor.kt). -->
+<paths>
+    <cache-path name="edit" path="edit/" />
+</paths>

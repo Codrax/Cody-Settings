@@ -1,0 +1,5 @@
+uad_lists.json comes from Universal Android Debloater Next Generation
+https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation
+File: resources/assets/uad_lists.json, commit 31e3dea4546c (2026-11-05).
+Trimmed to the fields Cody Settings uses (list, description, removal, dependencies, neededBy).
+Licensed under the GNU General Public License v3.0; see LICENSE in this folder.

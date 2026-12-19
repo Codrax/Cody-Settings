@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Needed to receive WIFI_AP_STATE_CHANGED (hotspot on/off) and read Wi-Fi state. -->
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- VPN page: whether a VPN is connected. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Mobile data page: network type (5G, LTE…). Granted through Shizuku when the page opens. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Sounds page: vibration tests, and setting ringtones (WRITE_SETTINGS is granted through Shizuku). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Bluetooth page: nearby devices (discovery) and their names. Granted through Shizuku when the page opens. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Android 11 and older. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <application>
+        <!-- Quick Settings tiles; off until turned on in Other › Quick Settings tiles. -->
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.WifiTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_wifi"
+            android:label="Wi-Fi"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.BluetoothTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_bluetooth"
+            android:label="Bluetooth"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.NfcTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_nfc"
+            android:label="NFC"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.HotspotTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_hotspot"
+            android:label="Hotspot"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.FlightModeTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_flight"
+            android:label="Flight mode"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.MobileDataTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_data"
+            android:label="Mobile data"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.FilesTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_files"
+            android:label="Files"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.AppsTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_apps"
+            android:label="Apps"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+        </service>
+    </application>
+</manifest>
