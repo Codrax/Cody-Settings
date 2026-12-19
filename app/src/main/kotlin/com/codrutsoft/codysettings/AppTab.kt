@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Home
@@ -19,9 +21,9 @@ enum class AppTab(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
 ) {
-    Home("Home", Icons.Rounded.Home, Icons.Outlined.Home),
-    Settings("Settings", Icons.Rounded.Settings, Icons.Outlined.Settings),
-    Apps("Apps", Icons.Rounded.Apps, Icons.Outlined.Apps),
-    Device("Vendor", Icons.Rounded.Smartphone, Icons.Outlined.Smartphone),
-    Other("Other", Icons.Rounded.Widgets, Icons.Outlined.Widgets),
+    Home(tr("Home"), Icons.Rounded.Home, Icons.Outlined.Home),
+    Settings(tr("Settings"), Icons.Rounded.Settings, Icons.Outlined.Settings),
+    Apps(tr("Apps"), Icons.Rounded.Apps, Icons.Outlined.Apps),
+    Device(tr("Vendor"), Icons.Rounded.Smartphone, Icons.Outlined.Smartphone),
+    Other(tr("Other"), Icons.Rounded.Widgets, Icons.Outlined.Widgets),
 }

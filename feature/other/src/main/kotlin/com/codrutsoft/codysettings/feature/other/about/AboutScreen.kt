@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.other.about
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -68,12 +70,12 @@ private data class AboutLink(
 )
 
 private val LINKS = listOf(
-    AboutLink("Codrut Software", "www.codrutsoft.com", Icons.Rounded.Language, IconTone.Primary, url = "https://www.codrutsoft.com"),
-    AboutLink("Codrut", "codrut.net", Icons.Rounded.Public, IconTone.Secondary, url = "https://codrut.net"),
-    AboutLink("Email", "codrut@codrutsoft.com", Icons.Rounded.Email, IconTone.Primary, url = "mailto:codrut@codrutsoft.com"),
-    AboutLink("Instagram", "@_codrutx", Icons.Rounded.PhotoCamera, IconTone.Secondary, url = "https://www.instagram.com/_codrutx"),
-    AboutLink("Matrix", "@codrut:codrutsoft.com", Icons.Rounded.AlternateEmail, IconTone.Tertiary, url = "https://matrix.to/#/@codrut:codrutsoft.com"),
-    AboutLink("Discord", "@codrutx · tap to copy", Icons.Rounded.Forum, IconTone.Tertiary, copyText = "codrutx"),
+    AboutLink(tr("Codrut Software"), "www.codrutsoft.com", Icons.Rounded.Language, IconTone.Primary, url = "https://www.codrutsoft.com"),
+    AboutLink(tr("Codrut"), "codrut.net", Icons.Rounded.Public, IconTone.Secondary, url = "https://codrut.net"),
+    AboutLink(tr("Email"), "codrut@codrutsoft.com", Icons.Rounded.Email, IconTone.Primary, url = "mailto:codrut@codrutsoft.com"),
+    AboutLink(tr("Instagram"), "@_codrutx", Icons.Rounded.PhotoCamera, IconTone.Secondary, url = "https://www.instagram.com/_codrutx"),
+    AboutLink(tr("Matrix"), "@codrut:codrutsoft.com", Icons.Rounded.AlternateEmail, IconTone.Tertiary, url = "https://matrix.to/#/@codrut:codrutsoft.com"),
+    AboutLink(tr("Discord"), tr("@codrutx · tap to copy"), Icons.Rounded.Forum, IconTone.Tertiary, copyText = "codrutx"),
 )
 
 internal data class AppVersion(val name: String, val code: Long, val debug: Boolean)
@@ -93,7 +95,7 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
     val shizuku by ShizukuManager.state.collectAsState()
 
-    ScreenScaffold(title = "About", onBack = onBack, modifier = modifier) { padding ->
+    ScreenScaffold(title = tr("About"), onBack = onBack, modifier = modifier) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item {
                 Column(
@@ -102,24 +104,24 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Image(appIcon, contentDescription = null, modifier = Modifier.size(96.dp))
-                    Text("Cody Settings", style = MaterialTheme.typography.headlineSmall)
+                    Text(tr("Cody Settings"), style = MaterialTheme.typography.headlineSmall)
                     Text(
-                        "A cleaner, more powerful Settings app",
+                        tr("A cleaner, more powerful Settings app"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
 
-            item { SectionHeader("App") }
+            item { SectionHeader(tr("App")) }
             item {
                 SettingsGroup {
                     NavigationRow(
-                        title = "Version",
-                        summary = "${version.name} (${version.code})" + if (version.debug) " · debug" else "",
+                        title = tr("Version"),
+                        summary = "${version.name} (${version.code})" + if (version.debug) tr(" · debug") else "",
                         icon = Icons.Rounded.NewReleases,
                     )
                     NavigationRow(
-                        title = "Copyright",
+                        title = tr("Copyright"),
                         summary = COPYRIGHT,
                         icon = Icons.Rounded.Copyright,
                         iconTone = IconTone.Secondary,
@@ -127,7 +129,7 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            item { SectionHeader("Links") }
+            item { SectionHeader(tr("Links")) }
             item {
                 SettingsGroup {
                     LINKS.forEach { link ->
@@ -148,12 +150,12 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            item { SectionHeader("Credits") }
+            item { SectionHeader(tr("Credits")) }
             item {
                 SettingsGroup {
                     NavigationRow(
-                        title = "Universal Android Debloater",
-                        summary = "App removal ratings and descriptions · GPL-3.0",
+                        title = tr("Universal Android Debloater"),
+                        summary = tr("App removal ratings and descriptions · GPL-3.0"),
                         icon = Icons.Rounded.Shield,
                         iconTone = IconTone.Secondary,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
@@ -162,8 +164,8 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         },
                     )
                     NavigationRow(
-                        title = "Shizuku",
-                        summary = "ADB-level access without root · Apache-2.0",
+                        title = tr("Shizuku"),
+                        summary = tr("ADB-level access without root · Apache-2.0"),
                         icon = Icons.Rounded.Bolt,
                         iconTone = IconTone.Tertiary,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
@@ -174,16 +176,16 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            item { SectionHeader("Device") }
+            item { SectionHeader(tr("Device")) }
             item {
                 SettingsGroup {
                     NavigationRow(
                         title = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}",
-                        summary = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.DEVICE}",
+                        summary = tr("Android %1\$s (API %2\$s) · %3\$s", Build.VERSION.RELEASE, Build.VERSION.SDK_INT, Build.DEVICE),
                         icon = Icons.Rounded.Smartphone,
                     )
                     NavigationRow(
-                        title = "Shizuku",
+                        title = tr("Shizuku"),
                         summary = shizuku.summary(),
                         icon = Icons.Rounded.Bolt,
                         iconTone = IconTone.Tertiary,
@@ -200,7 +202,7 @@ private fun openLink(context: Context, link: AboutLink) {
             val uri = Uri.parse(link.url)
             val intent = if (uri.scheme == "mailto") Intent(Intent.ACTION_SENDTO, uri) else Intent(Intent.ACTION_VIEW, uri)
             runCatching { context.startActivity(intent) }.onFailure {
-                Toast.makeText(context, "No app can open ${link.summary}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, tr("No app can open %1\$s", link.summary), Toast.LENGTH_SHORT).show()
             }
         }
         link.copyText != null -> {
@@ -208,7 +210,7 @@ private fun openLink(context: Context, link: AboutLink) {
             clipboard.setPrimaryClip(ClipData.newPlainText(link.title, link.copyText))
             // Android 13+ shows its own "copied" confirmation.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                Toast.makeText(context, "Copied ${link.copyText}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, tr("Copied %1\$s", link.copyText), Toast.LENGTH_SHORT).show()
             }
         }
     }

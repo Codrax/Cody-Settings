@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.app.usage.NetworkStatsManager
 import android.content.Context
 import android.net.ConnectivityManager
@@ -60,7 +62,7 @@ private val MODES = listOf(
     Triple("5g", "5G / 4G / 3G / 2G", G5 + G4 + G3 + G2),
     Triple("4g", "4G / 3G / 2G", G4 + G3 + G2),
     Triple("3g", "3G / 2G", G3 + G2),
-    Triple("2g", "2G only", G2),
+    Triple("2g", tr("2G only"), G2),
 )
 
 private data class MobileState(
@@ -73,8 +75,8 @@ private data class MobileState(
 
 private fun networkTypeName(t: Int) = when (t) {
     20 -> "5G"
-    13, 19 -> "4G (LTE)"
-    18 -> "Wi-Fi calling (IWLAN)"
+    13, 19 -> tr("4G (LTE)")
+    18 -> tr("Wi-Fi calling (IWLAN)")
     3, 8, 9, 10, 15, 17, 5, 6, 12, 14 -> "3G"
     1, 2, 4, 7, 16, 11 -> "2G"
     else -> null
@@ -121,11 +123,11 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
         withContext(Dispatchers.IO) {
             val lines = buildList {
                 tm.simOperatorName?.takeIf { it.isNotBlank() }?.let { add("SIM" to it) }
-                tm.networkOperatorName?.takeIf { it.isNotBlank() }?.let { add("Network" to it + if (tm.isNetworkRoaming) " · roaming" else "") }
-                runCatching { @Suppress("MissingPermission") tm.dataNetworkType }.getOrNull()?.let(::networkTypeName)?.let { add("Connected over" to it) }
+                tm.networkOperatorName?.takeIf { it.isNotBlank() }?.let { add(tr("Network") to it + if (tm.isNetworkRoaming) tr(" · roaming") else "") }
+                runCatching { @Suppress("MissingPermission") tm.dataNetworkType }.getOrNull()?.let(::networkTypeName)?.let { add(tr("Connected over") to it) }
                 if (Build.VERSION.SDK_INT >= 28) tm.signalStrength?.let { s ->
                     val dbm = s.cellSignalStrengths.firstOrNull()?.dbm?.takeIf { it != Int.MAX_VALUE }
-                    add("Signal" to listOf("None", "Poor", "Moderate", "Good", "Great")[s.level.coerceIn(0, 4)] + (dbm?.let { " ($it dBm)" } ?: ""))
+                    add(tr("Signal") to listOf(tr("None"), tr("Poor"), tr("Moderate"), tr("Good"), tr("Great"))[s.level.coerceIn(0, 4)] + (dbm?.let { tr(" (%1\$s dBm)", it) } ?: ""))
                 }
             }
             info = lines
@@ -150,67 +152,67 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
         }
     }
 
-    ScreenScaffold(title = "Mobile data", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Mobile data"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
-            item { SettingsGroup { ToggleRow(QuickToggle.MobileData, on, "Enabled") } }
+            item { SettingsGroup { ToggleRow(QuickToggle.MobileData, on, tr("Enabled")) } }
             if (info.isNotEmpty()) item {
-                SectionHeader("Now")
+                SectionHeader(tr("Now"))
                 SettingsGroup {
                     info.forEach { (t, v) ->
                         NavigationRow(
                             title = t, summary = v, showChevron = false,
-                            icon = when (t) { "SIM" -> Icons.Rounded.SimCard; "Signal" -> Icons.Rounded.SignalCellularAlt; else -> Icons.Rounded.NetworkCell },
+                            icon = when (t) { tr("SIM") -> Icons.Rounded.SimCard; tr("Signal") -> Icons.Rounded.SignalCellularAlt; else -> Icons.Rounded.NetworkCell },
                         )
                     }
                 }
             }
             val (month, today) = usage
             if (month != null) item {
-                SectionHeader("Data used")
+                SectionHeader(tr("Data used"))
                 SettingsGroup {
-                    NavigationRow(title = "This month", summary = Formatter.formatFileSize(context, month), icon = Icons.Rounded.DataUsage, showChevron = false)
-                    today?.let { NavigationRow(title = "Today", summary = Formatter.formatFileSize(context, it), icon = Icons.Rounded.DataUsage, showChevron = false) }
+                    NavigationRow(title = tr("This month"), summary = Formatter.formatFileSize(context, month), icon = Icons.Rounded.DataUsage, showChevron = false)
+                    today?.let { NavigationRow(title = tr("Today"), summary = Formatter.formatFileSize(context, it), icon = Icons.Rounded.DataUsage, showChevron = false) }
                 }
             }
             val s = state
             if (!loaded) item { ShellLoading() }
-            if (loaded && s == null) item { Hint("Needs Shizuku (or root) for the settings below") }
+            if (loaded && s == null) item { Hint(tr("Needs Shizuku (or root) for the settings below")) }
             if (s != null) item {
-                SectionHeader("Settings")
+                SectionHeader(tr("Settings"))
                 SettingsGroup {
                     s.roaming?.let { r ->
                         SwitchRow(
-                            title = "Data roaming", summary = "Use mobile data in other countries' networks (charges may apply)", icon = Icons.Rounded.Public,
-                            checked = r, onCheckedChange = { v -> run("Data roaming", helperCommand(context, WifiMain::class.java) + " roam $subId ${if (v) "on" else "off"}") },
+                            title = tr("Data roaming"), summary = tr("Use mobile data in other countries' networks (charges may apply)"), icon = Icons.Rounded.Public,
+                            checked = r, onCheckedChange = { v -> run(tr("Data roaming"), helperCommand(context, WifiMain::class.java) + " roam $subId ${if (v) "on" else "off"}") },
                         )
                     }
                     if (s.allowed.isNotEmpty()) {
                         val current = when {
                             "NR" in s.allowed -> "5g"
                             "LTE" in s.allowed -> "4g"
-                            s.allowed.any { it in listOf("UMTS", "HSPA", "HSPA+", "HSDPA") } -> "3g"
+                            s.allowed.any { it in listOf("UMTS", "HSPA", tr("HSPA+"), "HSDPA") } -> "3g"
                             else -> "2g"
                         }
                         ChoiceRow(
-                            title = "Preferred network type",
+                            title = tr("Preferred network type"),
                             options = MODES.map { it.first to it.second },
                             selected = current,
                             icon = Icons.Rounded.SwapVert,
                             onSelect = { id ->
                                 val types = MODES.first { it.first == id }.third
-                                run("Network type", "cmd phone set-allowed-network-types-for-users -s $slot ${java.lang.Long.toBinaryString(mask(types))}")
+                                run(tr("Network type"), "cmd phone set-allowed-network-types-for-users -s $slot ${java.lang.Long.toBinaryString(mask(types))}")
                             },
                         )
                     }
                     SwitchRow(
-                        title = "Data saver", summary = "Apps can't use data in the background, on any network", icon = Icons.Rounded.DataSaverOn,
-                        checked = s.dataSaver, onCheckedChange = { v -> run("Data saver", "cmd netpolicy set restrict-background $v") },
+                        title = tr("Data saver"), summary = tr("Apps can't use data in the background, on any network"), icon = Icons.Rounded.DataSaverOn,
+                        checked = s.dataSaver, onCheckedChange = { v -> run(tr("Data saver"), "cmd netpolicy set restrict-background $v") },
                     )
                     s.alwaysOn?.let { a ->
                         SwitchRow(
-                            title = "Mobile data always active", summary = "Keep mobile data ready while on Wi-Fi, for faster switching (uses more battery)",
+                            title = tr("Mobile data always active"), summary = tr("Keep mobile data ready while on Wi-Fi, for faster switching (uses more battery)"),
                             icon = Icons.Rounded.NetworkCell,
-                            checked = a, onCheckedChange = { v -> run("Mobile data always active", "settings put global mobile_data_always_on ${if (v) 1 else 0}") },
+                            checked = a, onCheckedChange = { v -> run(tr("Mobile data always active"), "settings put global mobile_data_always_on ${if (v) 1 else 0}") },
                         )
                     }
                 }
@@ -219,7 +221,7 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's mobile network settings", summary = "APNs, carrier, data limits",
+                        title = tr("Android's mobile network settings"), summary = tr("APNs, carrier, data limits"),
                         icon = Icons.Rounded.SignalCellularAlt,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_NETWORK_OPERATOR_SETTINGS, Settings.ACTION_DATA_ROAMING_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS), "Mobile network") },

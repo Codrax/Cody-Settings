@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.other
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.NavRequest
 import com.codrutsoft.codysettings.core.ui.AppNavigator
 import androidx.compose.runtime.collectAsState
@@ -47,7 +49,7 @@ fun OtherScreen(modifier: Modifier = Modifier) {
             OtherPage.Menu -> OtherMenu(onOpen = open)
             OtherPage.Advanced -> com.codrutsoft.codysettings.feature.other.advanced.AdvancedScreen(onBack = back)
             OtherPage.Files -> FileManagerScreen(
-                title = "Files",
+                title = tr("Files"),
                 rootPath = "/",
                 homePath = "/storage/emulated/${android.os.Process.myUid() / 100_000}",
                 onBack = back,

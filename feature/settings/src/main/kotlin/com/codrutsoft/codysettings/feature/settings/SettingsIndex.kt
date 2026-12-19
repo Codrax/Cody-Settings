@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 /**
  * Every setting the app's pages offer, for Home › Search: its own name, where it is, and the page that has it.
  * [keywords] are other words people might type.
@@ -12,87 +14,87 @@ private fun group(path: String, route: String, vararg items: Pair<String, String
 // A page listed both as a page and inside its own group appears once (a repeat crashed search).
 val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     // The pages themselves.
-    SettingsCategory.entries.forEach { add(IndexedSetting(it.title, "Settings", "settings/${it.name}", it.summary)) }
-    addAll(group("Internet", "settings/Internet/wifi", "Wi-Fi" to "wifi wlan network", "Saved" to "saved networks forget wifi"))
-    addAll(group("Internet › Wi-Fi › Wi-Fi settings", "settings/wifi:settings",
-        "Restart Wi-Fi" to "wifi reset", "Hotspot 2.0" to "passpoint", "Allow WEP networks" to "",
-        "Turn on Wi-Fi automatically" to "", "Notify about public networks" to "open", "Wi-Fi scanning" to "location",
-        "Wi-Fi Direct with Wi-Fi off" to "", "Mobile data always active" to "", "Tethering hardware acceleration" to "offload",
-        "Wi-Fi verbose logging" to "", "Wi-Fi scan throttling" to "", "Wi-Fi non-persistent MAC randomization" to "mac",
-        "Wireless display certification" to "miracast"))
-    addAll(group("Internet › Mobile data", "settings/Internet/mobile",
-        "Mobile data" to "cellular 4g 5g", "Data roaming" to "roaming abroad", "Preferred network type" to "5g 4g lte 3g 2g",
-        "Data saver" to "background data", "Mobile data always active" to "", "Data used" to "usage"))
-    addAll(group("Internet › Cable", "settings/Internet/cable",
-        "Ethernet" to "cable lan ip static dhcp", "USB tethering" to "share internet usb", "Ethernet tethering" to ""))
-    addAll(group("Internet › VPN", "settings/Internet/vpn", "VPN" to "", "Always-on VPN" to "lockdown", "Add VPN" to "ikev2 ipsec"))
-    addAll(group("Internet › Private DNS", "settings/Internet/dns", "Private DNS" to "dns over tls adguard cloudflare google"))
-    addAll(group("Bluetooth", "settings/Bluetooth", "Bluetooth" to "pair devices", "Bluetooth tethering" to "share internet pan"))
-    addAll(group("NFC", "settings/Nfc", "NFC" to "", "Contactless payments" to "wallet pay tap default", "Other NFC services" to ""))
-    addAll(group("Hotspot", "settings/Hotspot",
-        "Hotspot name" to "ssid", "Password" to "hotspot password", "Band" to "hotspot 2.4 5 6 ghz", "Security" to "hotspot wpa3 wpa2",
-        "Hide hotspot name" to "", "Turn off automatically" to "hotspot", "Maximum connected devices" to ""))
-    addAll(group("Flight mode", "settings/FlightMode", "Flight mode" to "airplane aeroplane", "Flight mode turns off" to "radios", "Remember Wi-Fi and Bluetooth" to ""))
-    addAll(group("Sounds and vibration", "settings/Sounds",
-        "Sound mode" to "mute vibrate silent", "Ringtone" to "ring sim", "Notification sound" to "", "Alarm sound" to "",
-        "Volume" to "media ring alarm call", "Touch sounds" to "", "Dial pad tones" to "dtmf", "Screen lock sound" to "", "Charging sound" to "",
-        "Vibration and haptics" to "", "Vibrate for calls" to "", "Vibrate first, then ring" to "ramping", "Vibration intensity" to "strength"))
-    addAll(group("Sounds and vibration › Notification vibration", "settings/Sounds/notifvib", "Notification vibration" to ""))
-    addAll(group("Sounds and vibration › System vibration", "settings/Sounds/sysvib",
-        "Touch feedback" to "haptic", "Keyboard vibration" to "", "Charging vibration" to ""))
-    addAll(group("Notifications", "settings/Notifications",
-        "Pop-up notifications" to "heads up", "Snooze" to "", "Notification cooldown" to "", "Show on lock screen" to "",
-        "Hide content while locked" to "private sensitive", "Show silent notifications" to "lock screen", "Battery percentage" to "status bar",
-        "Vibrate icon" to "status bar", "Conversations" to "", "Bubbles" to "", "Suggested actions and replies" to "smart reply enhanced",
-        "Notification dots" to "badge", "Notification history" to ""))
-    addAll(group("Do not disturb", "settings/DoNotDisturb",
-        "Do not disturb" to "dnd zen", "Calls" to "do not disturb dnd", "Messages" to "do not disturb dnd", "Repeat callers" to "",
-        "Alarms" to "do not disturb dnd", "Duration from Quick Settings" to "do not disturb dnd"))
-    addAll(group("Display", "settings/Display",
-        "Dark theme" to "night mode light", "Dark theme schedule" to "sunset", "Brightness" to "adaptive", "Refresh rate" to "hz 120 90 60 smooth",
-        "Screen zoom" to "display size density", "Font size and style" to "text", "Screen timeout" to "sleep", "Navigation" to "gestures buttons",
-        "Eye comfort shield" to "night light blue light", "Screen mode" to "color vivid natural"))
-    addAll(group("Personalization", "settings/Personalization",
-        "Wallpaper" to "background", "Colors" to "material you accent theme", "Color style" to "", "System font" to ""))
-    addAll(group("Printing", "settings/Printing", "Print services" to "printer"))
-    addAll(group("Developer", "settings/Developer",
-        "USB debugging" to "adb", "Wireless debugging" to "adb wifi", "Static ADB port" to "5555 tcpip", "Keep ADB authorizations" to "",
-        "Developer options" to "", "Stay awake" to "screen on charging", "Pointer location" to "", "Don't keep activities" to ""))
-    addAll(group("Lock screen", "settings/LockScreen",
-        "Screen lock type" to "pin pattern password", "Lock after screen turns off" to "timeout", "Always On Display" to "aod ambient",
-        "Wake for notifications" to "", "Tap to check phone" to "", "Double-tap to check phone" to "", "Open camera with power button" to "",
-        "Wallet" to "pay", "Device controls" to "smart home", "QR code scanner" to "", "Screen saver" to "dream"))
-    addAll(group("Security", "settings/Security",
-        "Security update" to "patch", "Encryption" to "", "Verified boot" to "bootloader", "SELinux" to "", "Fingerprint and face" to "biometrics",
-        "Show passwords" to "", "Clipboard access alerts" to "", "Permission manager" to "", "Privacy dashboard" to "", "Install unknown apps" to "sideload"))
-    addAll(group("Accounts and backup", "settings/Accounts",
-        "Accounts" to "google samsung", "Add account" to "", "Auto sync data" to "sync", "Backup" to "bmgr", "Back up now" to "", "Backup service" to "transport"))
-    addAll(group("Advanced", "settings/Advanced",
-        "Touch and hold delay" to "long press"))
-    addAll(group("General", "settings/General",
-        "Languages" to "language locale", "Set time automatically" to "date", "Date" to "day", "Time" to "clock", "Time zone" to "timezone gmt", "Time format" to "24-hour 12-hour",
-        "Keyboard" to "ime input", "Spell checker" to "", "Pointer speed" to "mouse touchpad", "Autofill and passwords" to "", "Reset options" to "factory"))
-    addAll(group("Developer", "settings/Developer",
-        "Automatic system updates" to "ota", "WebView implementation" to "chrome",
-        "Logger buffer size" to "logcat", "Show key presses" to "", "Show touchpad input" to "", "Show layout bounds" to "",
-        "Force right-to-left layout" to "rtl", "Show surface updates" to "", "Simulate secondary display" to "overlay",
-        "Smallest width" to "minimum width dpi density", "Simulate display cutout" to "notch", "Transparent navigation bar" to "",
-        "Force dark mode" to "", "Force 4x MSAA" to "antialiasing", "Disable HW overlays" to "", "Simulate color space" to "daltonizer",
-        "Strict mode" to "", "Background process limit" to "", "Always show crash dialog" to "", "Force allow apps on external" to "sd card"))
-    addAll(group("Display", "settings/Display", "Stay awake while charging" to "screen on", "Show taps" to "touches"))
-    addAll(group("Accessibility", "settings/Accessibility",
-        "Remove animations" to "animation speed", "Window animation scale" to "animations", "Transition animation scale" to "animations", "Animator duration scale" to "animations"))
-    addAll(group("Advanced", "settings/Advanced",
-        "Force activities to be resizable" to "", "Multi-window for all apps" to "split screen", "Freeform windows" to "desktop"))
-    addAll(group("Default apps", "settings/DefaultApps",
-        "Browser" to "web", "Phone" to "dialer calls", "SMS" to "messages", "Home screen" to "launcher",
-        "Digital assistant" to "assist", "Caller ID and spam" to "call screening", "Wallet" to "payments nfc",
-        "Emergency app" to "", "Notes" to ""))
-    addAll(group("Opening links", "settings/Links", "Open supported links" to "app links domains verified", "By app" to "links", "By link" to "links domain"))
-    addAll(group("USB", "settings/Usb", "Use USB for" to "file transfer mtp ptp midi tethering", "Default USB configuration" to "usb mode",
-        "USB debugging" to "adb", "Disable USB audio routing" to "dac headphones"))
-    addAll(group("Performance", "settings/Performance", "Memory" to "ram usage", "Using the most memory" to "ram apps", "Running services" to "processes"))
-    addAll(group("About", "settings/About",
-        "Device name" to "rename", "Model" to "", "Android version" to "", "Build number" to "", "Kernel" to "", "Baseband" to "",
-        "Processor" to "soc cpu", "Memory" to "ram", "Storage" to "", "Serial number" to "", "Up time" to "uptime"))
+    SettingsCategory.entries.forEach { add(IndexedSetting(it.title, tr("Settings"), "settings/${it.name}", it.summary)) }
+    addAll(group(tr("Internet"), "settings/Internet/wifi", tr("Wi-Fi") to "wifi wlan network", tr("Saved") to "saved networks forget wifi"))
+    addAll(group(tr("Internet › Wi-Fi › Wi-Fi settings"), "settings/wifi:settings",
+        tr("Restart Wi-Fi") to "wifi reset", tr("Hotspot 2.0") to "passpoint", tr("Allow WEP networks") to "",
+        tr("Turn on Wi-Fi automatically") to "", tr("Notify about public networks") to "open", tr("Wi-Fi scanning") to "location",
+        tr("Wi-Fi Direct with Wi-Fi off") to "", tr("Mobile data always active") to "", tr("Tethering hardware acceleration") to "offload",
+        tr("Wi-Fi verbose logging") to "", tr("Wi-Fi scan throttling") to "", tr("Wi-Fi non-persistent MAC randomization") to "mac",
+        tr("Wireless display certification") to "miracast"))
+    addAll(group(tr("Internet › Mobile data"), "settings/Internet/mobile",
+        tr("Mobile data") to "cellular 4g 5g", tr("Data roaming") to "roaming abroad", tr("Preferred network type") to "5g 4g lte 3g 2g",
+        tr("Data saver") to "background data", tr("Mobile data always active") to "", tr("Data used") to "usage"))
+    addAll(group(tr("Internet › Cable"), "settings/Internet/cable",
+        tr("Ethernet") to "cable lan ip static dhcp", tr("USB tethering") to "share internet usb", tr("Ethernet tethering") to ""))
+    addAll(group(tr("Internet › VPN"), "settings/Internet/vpn", "VPN" to "", tr("Always-on VPN") to "lockdown", tr("Add VPN") to "ikev2 ipsec"))
+    addAll(group(tr("Internet › Private DNS"), "settings/Internet/dns", tr("Private DNS") to "dns over tls adguard cloudflare google"))
+    addAll(group(tr("Bluetooth"), "settings/Bluetooth", tr("Bluetooth") to "pair devices", tr("Bluetooth tethering") to "share internet pan"))
+    addAll(group("NFC", "settings/Nfc", "NFC" to "", tr("Contactless payments") to "wallet pay tap default", tr("Other NFC services") to ""))
+    addAll(group(tr("Hotspot"), "settings/Hotspot",
+        tr("Hotspot name") to "ssid", tr("Password") to "hotspot password", tr("Band") to "hotspot 2.4 5 6 ghz", tr("Security") to "hotspot wpa3 wpa2",
+        tr("Hide hotspot name") to "", tr("Turn off automatically") to "hotspot", tr("Maximum connected devices") to ""))
+    addAll(group(tr("Flight mode"), "settings/FlightMode", tr("Flight mode") to "airplane aeroplane", tr("Flight mode turns off") to "radios", tr("Remember Wi-Fi and Bluetooth") to ""))
+    addAll(group(tr("Sounds and vibration"), "settings/Sounds",
+        tr("Sound mode") to "mute vibrate silent", tr("Ringtone") to "ring sim", tr("Notification sound") to "", tr("Alarm sound") to "",
+        tr("Volume") to "media ring alarm call", tr("Touch sounds") to "", tr("Dial pad tones") to "dtmf", tr("Screen lock sound") to "", tr("Charging sound") to "",
+        tr("Vibration and haptics") to "", tr("Vibrate for calls") to "", tr("Vibrate first, then ring") to "ramping", tr("Vibration intensity") to "strength"))
+    addAll(group(tr("Sounds and vibration › Notification vibration"), "settings/Sounds/notifvib", tr("Notification vibration") to ""))
+    addAll(group(tr("Sounds and vibration › System vibration"), "settings/Sounds/sysvib",
+        tr("Touch feedback") to "haptic", tr("Keyboard vibration") to "", tr("Charging vibration") to ""))
+    addAll(group(tr("Notifications"), "settings/Notifications",
+        tr("Pop-up notifications") to "heads up", tr("Snooze") to "", tr("Notification cooldown") to "", tr("Show on lock screen") to "",
+        tr("Hide content while locked") to "private sensitive", tr("Show silent notifications") to "lock screen", tr("Battery percentage") to "status bar",
+        tr("Vibrate icon") to "status bar", tr("Conversations") to "", tr("Bubbles") to "", tr("Suggested actions and replies") to "smart reply enhanced",
+        tr("Notification dots") to "badge", tr("Notification history") to ""))
+    addAll(group(tr("Do not disturb"), "settings/DoNotDisturb",
+        tr("Do not disturb") to "dnd zen", tr("Calls") to "do not disturb dnd", tr("Messages") to "do not disturb dnd", tr("Repeat callers") to "",
+        tr("Alarms") to "do not disturb dnd", tr("Duration from Quick Settings") to "do not disturb dnd"))
+    addAll(group(tr("Display"), "settings/Display",
+        tr("Dark theme") to "night mode light", tr("Dark theme schedule") to "sunset", tr("Brightness") to "adaptive", tr("Refresh rate") to "hz 120 90 60 smooth",
+        tr("Screen zoom") to "display size density", tr("Font size and style") to "text", tr("Screen timeout") to "sleep", tr("Navigation") to "gestures buttons",
+        tr("Eye comfort shield") to "night light blue light", tr("Screen mode") to "color vivid natural"))
+    addAll(group(tr("Personalization"), "settings/Personalization",
+        tr("Wallpaper") to "background", tr("Colors") to "material you accent theme", tr("Color style") to "", tr("System font") to ""))
+    addAll(group(tr("Printing"), "settings/Printing", tr("Print services") to "printer"))
+    addAll(group(tr("Developer"), "settings/Developer",
+        tr("USB debugging") to "adb", tr("Wireless debugging") to "adb wifi", tr("Static ADB port") to "5555 tcpip", tr("Keep ADB authorizations") to "",
+        tr("Developer options") to "", tr("Stay awake") to "screen on charging", tr("Pointer location") to "", tr("Don't keep activities") to ""))
+    addAll(group(tr("Lock screen"), "settings/LockScreen",
+        tr("Screen lock type") to "pin pattern password", tr("Lock after screen turns off") to "timeout", tr("Always On Display") to "aod ambient",
+        tr("Wake for notifications") to "", tr("Tap to check phone") to "", tr("Double-tap to check phone") to "", tr("Open camera with power button") to "",
+        tr("Wallet") to "pay", tr("Device controls") to "smart home", tr("QR code scanner") to "", tr("Screen saver") to "dream"))
+    addAll(group(tr("Security"), "settings/Security",
+        tr("Security update") to "patch", tr("Encryption") to "", tr("Verified boot") to "bootloader", tr("SELinux") to "", tr("Fingerprint and face") to "biometrics",
+        tr("Show passwords") to "", tr("Clipboard access alerts") to "", tr("Permission manager") to "", tr("Privacy dashboard") to "", tr("Install unknown apps") to "sideload"))
+    addAll(group(tr("Accounts and backup"), "settings/Accounts",
+        tr("Accounts") to "google samsung", tr("Add account") to "", tr("Auto sync data") to "sync", tr("Backup") to "bmgr", tr("Back up now") to "", tr("Backup service") to "transport"))
+    addAll(group(tr("Advanced"), "settings/Advanced",
+        tr("Touch and hold delay") to "long press"))
+    addAll(group(tr("General"), "settings/General",
+        tr("Languages") to "language locale", tr("Set time automatically") to "date", tr("Date") to "day", tr("Time") to "clock", tr("Time zone") to "timezone gmt", tr("Time format") to "24-hour 12-hour",
+        tr("Keyboard") to "ime input", tr("Spell checker") to "", tr("Pointer speed") to "mouse touchpad", tr("Autofill and passwords") to "", tr("Reset options") to "factory"))
+    addAll(group(tr("Developer"), "settings/Developer",
+        tr("Automatic system updates") to "ota", tr("WebView implementation") to "chrome",
+        tr("Logger buffer size") to "logcat", tr("Show key presses") to "", tr("Show touchpad input") to "", tr("Show layout bounds") to "",
+        tr("Force right-to-left layout") to "rtl", tr("Show surface updates") to "", tr("Simulate secondary display") to "overlay",
+        tr("Smallest width") to "minimum width dpi density", tr("Simulate display cutout") to "notch", tr("Transparent navigation bar") to "",
+        tr("Force dark mode") to "", tr("Force 4x MSAA") to "antialiasing", tr("Disable HW overlays") to "", tr("Simulate color space") to "daltonizer",
+        tr("Strict mode") to "", tr("Background process limit") to "", tr("Always show crash dialog") to "", tr("Force allow apps on external") to "sd card"))
+    addAll(group(tr("Display"), "settings/Display", tr("Stay awake while charging") to "screen on", tr("Show taps") to "touches"))
+    addAll(group(tr("Accessibility"), "settings/Accessibility",
+        tr("Remove animations") to "animation speed", tr("Window animation scale") to "animations", tr("Transition animation scale") to "animations", tr("Animator duration scale") to "animations"))
+    addAll(group(tr("Advanced"), "settings/Advanced",
+        tr("Force activities to be resizable") to "", tr("Multi-window for all apps") to "split screen", tr("Freeform windows") to "desktop"))
+    addAll(group(tr("Default apps"), "settings/DefaultApps",
+        tr("Browser") to "web", tr("Phone") to "dialer calls", "SMS" to "messages", tr("Home screen") to "launcher",
+        tr("Digital assistant") to "assist", tr("Caller ID and spam") to "call screening", tr("Wallet") to "payments nfc",
+        tr("Emergency app") to "", tr("Notes") to ""))
+    addAll(group(tr("Opening links"), "settings/Links", tr("Open supported links") to "app links domains verified", tr("By app") to "links", tr("By link") to "links domain"))
+    addAll(group("USB", "settings/Usb", tr("Use USB for") to "file transfer mtp ptp midi tethering", tr("Default USB configuration") to "usb mode",
+        tr("USB debugging") to "adb", tr("Disable USB audio routing") to "dac headphones"))
+    addAll(group(tr("Performance"), "settings/Performance", tr("Memory") to "ram usage", tr("Using the most memory") to "ram apps", tr("Running services") to "processes"))
+    addAll(group(tr("About"), "settings/About",
+        tr("Device name") to "rename", tr("Model") to "", tr("Android version") to "", tr("Build number") to "", tr("Kernel") to "", tr("Baseband") to "",
+        tr("Processor") to "soc cpu", tr("Memory") to "ram", tr("Storage") to "", tr("Serial number") to "", tr("Up time") to "uptime"))
 }.distinctBy { it.route + "\u0000" + it.title }

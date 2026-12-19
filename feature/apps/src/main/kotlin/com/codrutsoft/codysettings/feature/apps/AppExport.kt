@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -40,7 +42,7 @@ internal suspend fun exportApks(context: Context, storage: AppStorage?, uri: Uri
             }
         }.onFailure { AppLog.e("Apps", "APK export failed", it) }.isSuccess
     }
-    Toast.makeText(context, if (ok) "APK saved" else "Couldn't save the APK", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, if (ok) tr("APK saved") else tr("Couldn't save the APK"), Toast.LENGTH_SHORT).show()
 }
 
 /** Grants Cody Settings usage access through Shizuku, or opens the settings page without it. */

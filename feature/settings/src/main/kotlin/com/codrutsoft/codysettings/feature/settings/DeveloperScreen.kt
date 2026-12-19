@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
@@ -84,37 +86,37 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
     val runDev = rememberRun { readDev(); more.read() }
     var editingWidth by remember { mutableStateOf(false) }
     if (editingWidth) MinWidthDialog(dev, onDismiss = { editingWidth = false }, run = runDev)
-    ScreenScaffold(title = "Developer", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Developer"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val m = v
             if (!loaded) item { ShellLoading() }
-            if (loaded && m == null) item { Hint("Needs Shizuku (or root)") }
+            if (loaded && m == null) item { Hint(tr("Needs Shizuku (or root)")) }
             if (m != null) {
                 item {
                     SectionHeader("ADB")
                     SettingsGroup {
                         SwitchRow(
-                            title = "USB debugging", summary = "ADB over a USB cable", icon = Icons.Rounded.Usb,
+                            title = tr("USB debugging"), summary = tr("ADB over a USB cable"), icon = Icons.Rounded.Usb,
                             checked = m["usb"] == "1",
-                            onCheckedChange = { on -> if (on) run("USB debugging", "settings put global adb_enabled 1") else confirmUsbOff = true },
+                            onCheckedChange = { on -> if (on) run(tr("USB debugging"), "settings put global adb_enabled 1") else confirmUsbOff = true },
                             optimistic = false,
                         )
                         val tls = m["tls"]?.toIntOrNull()?.takeIf { it > 0 }
                         val ip = m["ip"].orEmpty()
                         SwitchRow(
-                            title = "Wireless debugging",
-                            summary = if (m["wifi"] == "1" && tls != null && ip.isNotBlank()) "On · pair or connect to $ip:$tls" else "ADB over Wi-Fi (pairing code)",
+                            title = tr("Wireless debugging"),
+                            summary = if (m["wifi"] == "1" && tls != null && ip.isNotBlank()) tr("On · pair or connect to %1\$s:%2\$s", ip, tls) else tr("ADB over Wi-Fi (pairing code)"),
                             icon = Icons.Rounded.Wifi,
                             checked = m["wifi"] == "1",
-                            onCheckedChange = { on -> run("Wireless debugging", "settings put global adb_wifi_enabled ${if (on) 1 else 0}") },
+                            onCheckedChange = { on -> run(tr("Wireless debugging"), "settings put global adb_wifi_enabled ${if (on) 1 else 0}") },
                         )
                         // The port changes each time Wireless debugging starts; tap to copy the connect command.
                         if (m["wifi"] == "1") NavigationRow(
-                            title = "Current ADB port",
+                            title = tr("Current ADB port"),
                             summary = when {
-                                tls == null -> "Not listening yet"
+                                tls == null -> tr("Not listening yet")
                                 ip.isNotBlank() -> "$ip:$tls · tap to copy adb connect"
-                                else -> "Port $tls"
+                                else -> tr("Port %1\$s", tls)
                             },
                             icon = Icons.Rounded.Lan,
                             showChevron = false,
@@ -123,35 +125,35 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                                     val cmd = "adb connect $ip:$tls"
                                     context.getSystemService(android.content.ClipboardManager::class.java)
                                         .setPrimaryClip(android.content.ClipData.newPlainText("ADB", cmd))
-                                    android.widget.Toast.makeText(context, "Copied $cmd", android.widget.Toast.LENGTH_SHORT).show()
+                                    android.widget.Toast.makeText(context, tr("Copied %1\$s", cmd), android.widget.Toast.LENGTH_SHORT).show()
                                 }
                             },
                         )
                         val tcp = m["tcp"]?.toIntOrNull()?.takeIf { it > 0 }
                         NavigationRow(
-                            title = "Static ADB port",
+                            title = tr("Static ADB port"),
                             summary = (if (tcp != null) "Listening on ${if (ip.isNotBlank()) "$ip:" else "port "}$tcp" else "Off · e.g. 5555, like adb tcpip") +
-                                if (ShizukuShell.usesSu) "" else " · needs root",
+                                if (ShizukuShell.usesSu) "" else tr(" · needs root"),
                             icon = Icons.Rounded.Lan,
                             showChevron = false,
                             enabled = ShizukuShell.usesSu,
                             onClick = { editingPort = true },
                         )
                         SwitchRow(
-                            title = "Keep ADB authorizations",
-                            summary = "Don't forget computers after 7 days without connecting",
+                            title = tr("Keep ADB authorizations"),
+                            summary = tr("Don't forget computers after 7 days without connecting"),
                             icon = Icons.Rounded.Timer,
                             checked = m["timeout"] == "0",
                             onCheckedChange = { on ->
-                                run("Authorization timeout", if (on) "settings put global adb_allowed_connection_time 0" else "settings put global adb_allowed_connection_time $WEEK_MS")
+                                run(tr("Authorization timeout"), if (on) "settings put global adb_allowed_connection_time 0" else "settings put global adb_allowed_connection_time $WEEK_MS")
                             },
                         )
                         SwitchRow(
-                            title = "Verify apps over USB",
-                            summary = "Check apps installed through ADB for harmful behavior",
+                            title = tr("Verify apps over USB"),
+                            summary = tr("Check apps installed through ADB for harmful behavior"),
                             icon = Icons.Rounded.VerifiedUser,
                             checked = m["verify"] != "0",
-                            onCheckedChange = { on -> run("Verify apps over USB", "settings put global verifier_verify_adb_installs ${if (on) 1 else 0}") },
+                            onCheckedChange = { on -> run(tr("Verify apps over USB"), "settings put global verifier_verify_adb_installs ${if (on) 1 else 0}") },
                         )
                     }
                     if (!ShizukuShell.usesSu) Hint("Without root, set a static port from a computer: adb tcpip 5555 (lasts until reboot).")
@@ -163,8 +165,8 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's developer options",
-                        summary = "Everything else",
+                        title = tr("Android's developer options"),
+                        summary = tr("Everything else"),
                         icon = Icons.Rounded.Code,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), "Developer options") },
@@ -176,10 +178,10 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
 
     if (confirmUsbOff) AlertDialog(
         onDismissRequest = { confirmUsbOff = false },
-        title = { Text("Turn off USB debugging?") },
-        text = { Text("If Shizuku was started through ADB, it stops too, and this app loses access until you start it again.") },
-        confirmButton = { TextButton(onClick = { confirmUsbOff = false; run("USB debugging", "settings put global adb_enabled 0") }) { Text("Turn off") } },
-        dismissButton = { TextButton(onClick = { confirmUsbOff = false }) { Text("Cancel") } },
+        title = { Text(tr("Turn off USB debugging?")) },
+        text = { Text(tr("If Shizuku was started through ADB, it stops too, and this app loses access until you start it again.")) },
+        confirmButton = { TextButton(onClick = { confirmUsbOff = false; run(tr("USB debugging"), "settings put global adb_enabled 0") }) { Text(tr("Turn off")) } },
+        dismissButton = { TextButton(onClick = { confirmUsbOff = false }) { Text(tr("Cancel")) } },
     )
 
     if (editingPort) {
@@ -188,12 +190,12 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
         val valid = text.isEmpty() || (port != null && port in 1024..65535)
         AlertDialog(
             onDismissRequest = { editingPort = false },
-            title = { Text("Static ADB port") },
+            title = { Text(tr("Static ADB port")) },
             text = {
                 OutlinedTextField(
                     text, { text = it.filter(Char::isDigit).take(5) }, singleLine = true, isError = !valid,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    supportingText = { Text("1024–65535; empty turns it off. ADB restarts.") },
+                    supportingText = { Text(tr("1024–65535; empty turns it off. ADB restarts.")) },
                 )
             },
             confirmButton = {
@@ -201,10 +203,10 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                     editingPort = false
                     val p = port ?: -1
                     // adbd reads the port when it starts; the persist copy keeps it after a reboot.
-                    run("ADB port", "setprop service.adb.tcp.port $p; setprop persist.adb.tcp.port $p; stop adbd; start adbd", if (p > 0) "ADB listens on port $p" else "Static port off")
-                }) { Text("Save") }
+                    run(tr("ADB port"), "setprop service.adb.tcp.port $p; setprop persist.adb.tcp.port $p; stop adbd; start adbd", if (p > 0) tr("ADB listens on port %1\$s", p) else tr("Static port off"))
+                }) { Text(tr("Save")) }
             },
-            dismissButton = { TextButton(onClick = { editingPort = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { editingPort = false }) { Text(tr("Cancel")) } },
         )
     }
 }

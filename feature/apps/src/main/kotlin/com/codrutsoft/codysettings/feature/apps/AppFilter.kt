@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import com.codrutsoft.codysettings.core.apps.AppEntry
@@ -10,11 +12,11 @@ import com.codrutsoft.codysettings.core.preferences.AppsSort
  * AND its state (Enabled/Disabled/Uninstalled) is selected.
  */
 internal enum class AppFilter(val label: String) {
-    User("User"),
-    System("System"),
-    Enabled("Enabled"),
-    Disabled("Disabled"),
-    Uninstalled("Uninstalled"),
+    User(tr("User")),
+    System(tr("System")),
+    Enabled(tr("Enabled")),
+    Disabled(tr("Disabled")),
+    Uninstalled(tr("Uninstalled")),
 }
 
 internal val DefaultFilters = setOf(AppFilter.User, AppFilter.System, AppFilter.Enabled, AppFilter.Disabled)

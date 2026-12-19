@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
@@ -112,7 +114,7 @@ private fun RowScope.Pill(icon: ImageVector, label: String, on: Boolean, busy: B
     Box(
         Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(50)).background(bg)
             .combinedClickable(onClickLabel = label, onClick = onClick, onLongClick = onLongClick)
-            .semantics { contentDescription = label; stateDescription = if (on) "On" else "Off" },
+            .semantics { contentDescription = label; stateDescription = if (on) tr("On") else tr("Off") },
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = fg)
@@ -146,7 +148,7 @@ internal fun BrightnessRow() {
         scope.launch {
             val ok = if (Settings.System.canWrite(context)) runCatching { Settings.System.putInt(cr, key, value) }.getOrDefault(false)
             else ShizukuShell.run("settings put system $key $value").ok
-            if (!ok) Toast.makeText(context, "Changing brightness needs Shizuku", Toast.LENGTH_SHORT).show()
+            if (!ok) Toast.makeText(context, tr("Changing brightness needs Shizuku"), Toast.LENGTH_SHORT).show()
         }
     }
     val gamma = 2.2
@@ -154,7 +156,7 @@ internal fun BrightnessRow() {
         Icon(Icons.Rounded.BrightnessMedium, null, tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(18.dp))
         Column(Modifier.weight(1f)) {
-            Text("Brightness", style = MaterialTheme.typography.titleMedium)
+            Text(tr("Brightness"), style = MaterialTheme.typography.titleMedium)
             Slider(
                 value = dragging ?: (level / 255.0).pow(1 / gamma).toFloat(),
                 onValueChange = { dragging = it },
@@ -166,7 +168,7 @@ internal fun BrightnessRow() {
         }
         IconButton(onClick = { auto = !auto; write(Settings.System.SCREEN_BRIGHTNESS_MODE, if (auto) 1 else 0) }) {
             Icon(
-                Icons.Rounded.BrightnessAuto, contentDescription = "Adaptive brightness",
+                Icons.Rounded.BrightnessAuto, contentDescription = tr("Adaptive brightness"),
                 tint = if (auto) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
             )
         }

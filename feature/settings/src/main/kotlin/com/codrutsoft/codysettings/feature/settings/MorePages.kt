@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import androidx.compose.material.icons.rounded.Event
@@ -182,7 +184,7 @@ private fun PageList(title: String, onBack: () -> Unit, content: LazyListScope.(
 
 private fun LazyListScope.needsShell(s: ShellKeys) {
     if (!s.loaded) item { ShellLoading() }
-    if (s.loaded && s.values == null) item { Hint("Needs Shizuku (or root) for the settings here") }
+    if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings here")) }
 }
 
 /* ---------------- Lock screen ---------------- */
@@ -193,50 +195,50 @@ internal fun LockScreenScreen(onBack: () -> Unit, onOpenNotifications: () -> Uni
     val (s, write) = rememberShellKeys(listOf(LOCK_AFTER, AOD, WAKE_NOTIF, TAP_CHECK, DOUBLE_TAP_CHECK, LS_WALLET, LS_CONTROLS, LS_TRIVIAL, LS_QR, SCREENSAVER, CAMERA_POWER_OFF))
     fun flip(k: SKey) = { v: Boolean -> write(k, if (v) "1" else "0") }
     val secure = remember(reloadKey()) { context.getSystemService(KeyguardManager::class.java).isDeviceSecure }
-    PageList("Lock screen", onBack) {
+    PageList(tr("Lock screen"), onBack) {
         item {
             SettingsGroup {
                 SystemLink("Screen lock type", if (secure) "PIN, pattern or password is set" else "None or swipe", Icons.Rounded.Lock,
                     "android.app.action.SET_NEW_PASSWORD", Settings.ACTION_SECURITY_SETTINGS)
-                NavigationRow("Notifications on lock screen", summary = "What notifications show while locked", icon = Icons.Rounded.Notifications, onClick = onOpenNotifications)
+                NavigationRow(tr("Notifications on lock screen"), summary = tr("What notifications show while locked"), icon = Icons.Rounded.Notifications, onClick = onOpenNotifications)
             }
         }
         needsShell(s)
         if (s.values != null) {
             item {
-                SectionHeader("Locking")
+                SectionHeader(tr("Locking"))
                 SettingsGroup {
-                    val options = listOf(0 to "Immediately", 5_000 to "5 seconds", 15_000 to "15 seconds", 30_000 to "30 seconds", 60_000 to "1 minute",
+                    val options = listOf(0 to tr("Immediately"), 5_000 to "5 seconds", 15_000 to "15 seconds", 30_000 to "30 seconds", 60_000 to "1 minute",
                         120_000 to "2 minutes", 300_000 to "5 minutes", 600_000 to "10 minutes", 1_800_000 to "30 minutes")
-                    ChoiceRow("Lock after screen turns off", options, s.int(LOCK_AFTER) ?: 5_000, { write(LOCK_AFTER, it.toString()) },
-                        summary = if (secure) null else "Only with a PIN, pattern or password", icon = Icons.Rounded.LockClock, enabled = secure, adb = s.adb(LOCK_AFTER))
+                    ChoiceRow(tr("Lock after screen turns off"), options, s.int(LOCK_AFTER) ?: 5_000, { write(LOCK_AFTER, it.toString()) },
+                        summary = if (secure) null else tr("Only with a PIN, pattern or password"), icon = Icons.Rounded.LockClock, enabled = secure, adb = s.adb(LOCK_AFTER))
                 }
             }
             item {
-                SectionHeader("Always On Display and wake")
+                SectionHeader(tr("Always On Display and wake"))
                 SettingsGroup {
-                    SwitchRow("Always On Display", s.on(AOD, false), flip(AOD), summary = "Time and notifications while the screen is off", icon = Icons.Rounded.SmartDisplay, adb = s.adb(AOD))
-                    SwitchRow("Wake for notifications", s.on(WAKE_NOTIF, true), flip(WAKE_NOTIF), summary = "Light up the screen when a notification arrives", icon = Icons.Rounded.Notifications, adb = s.adb(WAKE_NOTIF))
-                    SwitchRow("Tap to check phone", s.on(TAP_CHECK, false), flip(TAP_CHECK), icon = Icons.Rounded.TouchApp, adb = s.adb(TAP_CHECK))
-                    SwitchRow("Double-tap to check phone", s.on(DOUBLE_TAP_CHECK, false), flip(DOUBLE_TAP_CHECK), icon = Icons.Rounded.Gesture, adb = s.adb(DOUBLE_TAP_CHECK))
-                    SwitchRow("Open camera with power button", !s.on(CAMERA_POWER_OFF, false), { v -> write(CAMERA_POWER_OFF, if (v) "0" else "1") },
-                        summary = "Press the power button twice", icon = Icons.Rounded.CameraAlt, adb = s.adb(CAMERA_POWER_OFF))
+                    SwitchRow(tr("Always On Display"), s.on(AOD, false), flip(AOD), summary = tr("Time and notifications while the screen is off"), icon = Icons.Rounded.SmartDisplay, adb = s.adb(AOD))
+                    SwitchRow(tr("Wake for notifications"), s.on(WAKE_NOTIF, true), flip(WAKE_NOTIF), summary = tr("Light up the screen when a notification arrives"), icon = Icons.Rounded.Notifications, adb = s.adb(WAKE_NOTIF))
+                    SwitchRow(tr("Tap to check phone"), s.on(TAP_CHECK, false), flip(TAP_CHECK), icon = Icons.Rounded.TouchApp, adb = s.adb(TAP_CHECK))
+                    SwitchRow(tr("Double-tap to check phone"), s.on(DOUBLE_TAP_CHECK, false), flip(DOUBLE_TAP_CHECK), icon = Icons.Rounded.Gesture, adb = s.adb(DOUBLE_TAP_CHECK))
+                    SwitchRow(tr("Open camera with power button"), !s.on(CAMERA_POWER_OFF, false), { v -> write(CAMERA_POWER_OFF, if (v) "0" else "1") },
+                        summary = tr("Press the power button twice"), icon = Icons.Rounded.CameraAlt, adb = s.adb(CAMERA_POWER_OFF))
                 }
             }
             item {
-                SectionHeader("Shortcuts on the lock screen")
+                SectionHeader(tr("Shortcuts on the lock screen"))
                 SettingsGroup {
-                    SwitchRow("Wallet", s.on(LS_WALLET, true), flip(LS_WALLET), icon = Icons.Rounded.Wallet, adb = s.adb(LS_WALLET))
-                    SwitchRow("Device controls", s.on(LS_CONTROLS, false), flip(LS_CONTROLS), summary = "Smart home controls", icon = Icons.Rounded.DevicesOther, adb = s.adb(LS_CONTROLS))
-                    SwitchRow("Use device controls without unlocking", s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false))
-                    SwitchRow("QR code scanner", s.on(LS_QR, false), flip(LS_QR), icon = Icons.Rounded.QrCodeScanner, adb = s.adb(LS_QR))
+                    SwitchRow(tr("Wallet"), s.on(LS_WALLET, true), flip(LS_WALLET), icon = Icons.Rounded.Wallet, adb = s.adb(LS_WALLET))
+                    SwitchRow(tr("Device controls"), s.on(LS_CONTROLS, false), flip(LS_CONTROLS), summary = tr("Smart home controls"), icon = Icons.Rounded.DevicesOther, adb = s.adb(LS_CONTROLS))
+                    SwitchRow(tr("Use device controls without unlocking"), s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false))
+                    SwitchRow(tr("QR code scanner"), s.on(LS_QR, false), flip(LS_QR), icon = Icons.Rounded.QrCodeScanner, adb = s.adb(LS_QR))
                 }
-                Hint("These are Android's own (Pixel-style) lock screen settings; some phones, like Samsung, use their own instead.")
+                Hint(tr("These are Android's own (Pixel-style) lock screen settings; some phones, like Samsung, use their own instead."))
             }
             item {
-                SectionHeader("Screen saver")
+                SectionHeader(tr("Screen saver"))
                 SettingsGroup {
-                    SwitchRow("Screen saver", s.on(SCREENSAVER, false), flip(SCREENSAVER), summary = "While charging or docked", icon = Icons.Rounded.Nightlight, adb = s.adb(SCREENSAVER))
+                    SwitchRow(tr("Screen saver"), s.on(SCREENSAVER, false), flip(SCREENSAVER), summary = tr("While charging or docked"), icon = Icons.Rounded.Nightlight, adb = s.adb(SCREENSAVER))
                     SystemLink("Screen saver options", "Which screen saver, and when it starts", Icons.Rounded.Tune, Settings.ACTION_DREAM_SETTINGS)
                 }
             }
@@ -255,23 +257,23 @@ internal fun SecurityScreen(onBack: () -> Unit) {
         val r = ShizukuShell.run("echo \"crypto=$(getprop ro.crypto.state)\"; echo \"boot=$(getprop ro.boot.verifiedbootstate)\"; echo \"selinux=$(getenforce 2>/dev/null)\"")
         if (r.ok) status = r.output.lines().filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=').trim() }
     }
-    PageList("Security", onBack) {
+    PageList(tr("Security"), onBack) {
         item {
-            SectionHeader("Status")
+            SectionHeader(tr("Status"))
             SettingsGroup {
-                NavigationRow("Security update", summary = Build.VERSION.SECURITY_PATCH.ifBlank { "Unknown" }, icon = Icons.Rounded.Update)
+                NavigationRow(tr("Security update"), summary = Build.VERSION.SECURITY_PATCH.ifBlank { tr("Unknown") }, icon = Icons.Rounded.Update)
                 status?.let { m ->
-                    NavigationRow("Encryption", summary = when (m["crypto"]) { "encrypted" -> "Encrypted"; "unencrypted" -> "Not encrypted"; else -> "Unknown" }, icon = Icons.Rounded.EnhancedEncryption)
-                    NavigationRow("Verified boot", summary = when (m["boot"]) {
-                        "green" -> "Green · locked bootloader, official software"; "yellow" -> "Yellow · custom signing key"
-                        "orange" -> "Orange · bootloader unlocked"; "red" -> "Red · failed verification"; else -> "Unknown"
+                    NavigationRow(tr("Encryption"), summary = when (m["crypto"]) { "encrypted" -> tr("Encrypted"); "unencrypted" -> tr("Not encrypted"); else -> tr("Unknown") }, icon = Icons.Rounded.EnhancedEncryption)
+                    NavigationRow(tr("Verified boot"), summary = when (m["boot"]) {
+                        "green" -> tr("Green · locked bootloader, official software"); "yellow" -> tr("Yellow · custom signing key")
+                        "orange" -> tr("Orange · bootloader unlocked"); "red" -> tr("Red · failed verification"); else -> tr("Unknown")
                     }, icon = Icons.Rounded.Shield)
-                    NavigationRow("SELinux", summary = m["selinux"]?.ifBlank { null } ?: "Unknown", icon = Icons.Rounded.Policy)
+                    NavigationRow(tr("SELinux"), summary = m["selinux"]?.ifBlank { null } ?: tr("Unknown"), icon = Icons.Rounded.Policy)
                 }
             }
         }
         item {
-            SectionHeader("Unlocking")
+            SectionHeader(tr("Unlocking"))
             SettingsGroup {
                 SystemLink("Screen lock", "PIN, pattern or password", Icons.Rounded.Lock, "android.app.action.SET_NEW_PASSWORD", Settings.ACTION_SECURITY_SETTINGS)
                 SystemLink("Fingerprint and face", "Add or remove biometrics", Icons.Rounded.Fingerprint, Settings.ACTION_BIOMETRIC_ENROLL, Settings.ACTION_SECURITY_SETTINGS)
@@ -279,14 +281,14 @@ internal fun SecurityScreen(onBack: () -> Unit) {
         }
         needsShell(s)
         if (s.values != null) item {
-            SectionHeader("Privacy")
+            SectionHeader(tr("Privacy"))
             SettingsGroup {
-                SwitchRow("Show passwords", s.on(SHOW_PASSWORD, true), flip(SHOW_PASSWORD), summary = "Show each character briefly as you type", icon = Icons.Rounded.Password, adb = s.adb(SHOW_PASSWORD))
-                SwitchRow("Clipboard access alerts", s.on(CLIPBOARD_ALERTS, true), flip(CLIPBOARD_ALERTS), summary = "A message when an app reads what you copied", icon = Icons.Rounded.ContentPaste, adb = s.adb(CLIPBOARD_ALERTS))
+                SwitchRow(tr("Show passwords"), s.on(SHOW_PASSWORD, true), flip(SHOW_PASSWORD), summary = tr("Show each character briefly as you type"), icon = Icons.Rounded.Password, adb = s.adb(SHOW_PASSWORD))
+                SwitchRow(tr("Clipboard access alerts"), s.on(CLIPBOARD_ALERTS, true), flip(CLIPBOARD_ALERTS), summary = tr("A message when an app reads what you copied"), icon = Icons.Rounded.ContentPaste, adb = s.adb(CLIPBOARD_ALERTS))
             }
         }
         item {
-            SectionHeader("Apps")
+            SectionHeader(tr("Apps"))
             SettingsGroup {
                 SystemLink("Permission manager", "Which apps can use the camera, location…", Icons.Rounded.AdminPanelSettings, "android.intent.action.MANAGE_PERMISSIONS", Settings.ACTION_PRIVACY_SETTINGS)
                 SystemLink("Privacy dashboard", "Which apps used permissions recently", Icons.Rounded.Policy, "android.intent.action.REVIEW_PERMISSION_USAGE", Settings.ACTION_PRIVACY_SETTINGS)
@@ -319,34 +321,34 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
     }
     LaunchedEffect(reloadKey()) { read() }
     val run = rememberRun { read() }
-    PageList("Accounts and backup", onBack) {
+    PageList(tr("Accounts and backup"), onBack) {
         item {
-            SectionHeader("Accounts")
+            SectionHeader(tr("Accounts"))
             SettingsGroup {
                 accounts?.forEach { (name, type) ->
                     NavigationRow(name, summary = accountTypeLabel(type), icon = Icons.Rounded.AccountCircle, appIcon = accountApp(context, type), onClick = { onOpenAccount("$type:$name") })
                 }
-                if (accounts?.isEmpty() == true) NavigationRow("No accounts", icon = Icons.Rounded.AccountCircle)
+                if (accounts?.isEmpty() == true) NavigationRow(tr("No accounts"), icon = Icons.Rounded.AccountCircle)
                 SystemLink("Add account", "Google, email, work…", Icons.Rounded.PersonAdd, Settings.ACTION_ADD_ACCOUNT)
-                SwitchRow("Auto sync data", autoSync, { v ->
+                SwitchRow(tr("Auto sync data"), autoSync, { v ->
                     runCatching { ContentResolver.setMasterSyncAutomatically(v); autoSync = v }
-                        .onFailure { Toast.makeText(context, "Couldn't change it: ${it.message}", Toast.LENGTH_LONG).show() }
-                }, summary = "Apps update their data in the background", icon = Icons.Rounded.Sync)
+                        .onFailure { Toast.makeText(context, tr("Couldn't change it: %1\$s", it.message), Toast.LENGTH_LONG).show() }
+                }, summary = tr("Apps update their data in the background"), icon = Icons.Rounded.Sync)
             }
             if (!accountsRead) ShellLoading()
-            else if (accounts == null) Hint("Needs Shizuku (or root) to list accounts")
+            else if (accounts == null) Hint(tr("Needs Shizuku (or root) to list accounts"))
         }
         backup?.let { (enabled, transports) ->
             item {
-                SectionHeader("Backup")
+                SectionHeader(tr("Backup"))
                 SettingsGroup {
-                    SwitchRow("Backup", enabled, { v -> run("bmgr enable $v") }, summary = "Android's app and settings backup", icon = Icons.Rounded.Backup)
+                    SwitchRow(tr("Backup"), enabled, { v -> run("bmgr enable $v") }, summary = tr("Android's app and settings backup"), icon = Icons.Rounded.Backup)
                     if (transports.size > 1) ChoiceRow(
-                        "Backup service", transports.map { it.first to transportLabel(it.first) }, transports.firstOrNull { it.second }?.first ?: "",
+                        tr("Backup service"), transports.map { it.first to transportLabel(it.first) }, transports.firstOrNull { it.second }?.first ?: "",
                         { run("bmgr transport $it") }, icon = Icons.Rounded.CloudUpload, enabled = enabled,
                     )
-                    NavigationRow("Back up now", summary = "All apps; can take a few minutes", icon = Icons.Rounded.CloudUpload, enabled = enabled, showChevron = false, onClick = {
-                        Toast.makeText(context, "Backing up…", Toast.LENGTH_SHORT).show()
+                    NavigationRow(tr("Back up now"), summary = tr("All apps; can take a few minutes"), icon = Icons.Rounded.CloudUpload, enabled = enabled, showChevron = false, onClick = {
+                        Toast.makeText(context, tr("Backing up…"), Toast.LENGTH_SHORT).show()
                         run("bmgr backupnow --all >/dev/null 2>&1 &")
                     })
                     SystemLink("Backup settings", "What's backed up, and restore", Icons.Rounded.Backup,
@@ -358,38 +360,38 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
 }
 
 private fun accountTypeLabel(type: String) = when (type) {
-    "com.google" -> "Google"
-    "com.osp.app.signin" -> "Samsung account"
-    "com.microsoft.workaccount", "com.microsoft.office" -> "Microsoft"
-    "com.whatsapp" -> "WhatsApp"
+    "com.google" -> tr("Google")
+    "com.osp.app.signin" -> tr("Samsung account")
+    "com.microsoft.workaccount", "com.microsoft.office" -> tr("Microsoft")
+    "com.whatsapp" -> tr("WhatsApp")
     else -> type
 }
 
 private fun transportLabel(t: String) = when {
-    "gms" in t && "BackupTransportService" in t -> "Google"
-    "D2dTransport" in t -> "Google (phone to phone)"
-    "LocalTransport" in t -> "On this phone (testing)"
-    "restore" in t -> "Google restore"
-    "samsung" in t -> "Samsung Cloud"
+    "gms" in t && "BackupTransportService" in t -> tr("Google")
+    "D2dTransport" in t -> tr("Google (phone to phone)")
+    "LocalTransport" in t -> tr("On this phone (testing)")
+    "restore" in t -> tr("Google restore")
+    "samsung" in t -> tr("Samsung Cloud")
     else -> t.substringAfterLast('.')
 }
 
 /* ---------------- Advanced ---------------- */
 
-private val SCALES = listOf(0f to "Off", 0.5f to "0.5×", 1f to "1× (normal)", 1.5f to "1.5×", 2f to "2×", 5f to "5×", 10f to "10×")
+private val SCALES = listOf(0f to tr("Off"), 0.5f to "0.5×", 1f to "1× (normal)", 1.5f to "1.5×", 2f to "2×", 5f to "5×", 10f to "10×")
 
 @Composable
 internal fun AdvancedSettingsScreen(onBack: () -> Unit) {
     val (s, write) = rememberShellKeys(listOf(LONG_PRESS))
     val (mw, writeMw) = rememberShellKeys(MULTI_WINDOW_KEYS)
-    PageList("Advanced", onBack) {
+    PageList(tr("Advanced"), onBack) {
         needsShell(s)
         multiWindowItems(mw, writeMw)
         if (s.values != null) {
             item {
-                SectionHeader("Touch")
+                SectionHeader(tr("Touch"))
                 SettingsGroup {
-                    ChoiceRow("Touch and hold delay", listOf(400 to "Short", 1000 to "Medium", 1500 to "Long"), s.int(LONG_PRESS) ?: 400,
+                    ChoiceRow(tr("Touch and hold delay"), listOf(400 to tr("Short"), 1000 to tr("Medium"), 1500 to tr("Long")), s.int(LONG_PRESS) ?: 400,
                         { write(LONG_PRESS, it.toString()) }, icon = Icons.Rounded.Timer, adb = s.adb(LONG_PRESS))
                 }
             }
@@ -436,9 +438,9 @@ internal fun GeneralScreen(onBack: () -> Unit) {
             setClock("cmd alarm set-timezone $id")
         }
     }
-    PageList("General", onBack) {
+    PageList(tr("General"), onBack) {
         item {
-            SectionHeader("Language")
+            SectionHeader(tr("Language"))
             SettingsGroup {
                 SystemLink("Languages", Locale.getDefault().getDisplayName(Locale.getDefault()), Icons.Rounded.Language, Settings.ACTION_LOCALE_SETTINGS)
             }
@@ -446,52 +448,52 @@ internal fun GeneralScreen(onBack: () -> Unit) {
         needsShell(s)
         if (s.values != null) {
             item {
-                SectionHeader("Date and time")
+                SectionHeader(tr("Date and time"))
                 SettingsGroup {
-                    SwitchRow("Set time automatically", s.on(AUTO_TIME, true), flip(AUTO_TIME), summary = "From the network", icon = Icons.Rounded.AccessTime, adb = s.adb(AUTO_TIME))
-                    SwitchRow("Set time zone automatically", s.on(AUTO_ZONE, true), flip(AUTO_ZONE), summary = TimeZone.getDefault().getDisplayName(Locale.getDefault()), icon = Icons.Rounded.Public, adb = s.adb(AUTO_ZONE))
-                    ChoiceRow("Time format", listOf("" to "Use language default", "12" to "12-hour (1:00 PM)", "24" to "24-hour (13:00)"), s.values?.get(TIME_FORMAT) ?: "",
+                    SwitchRow(tr("Set time automatically"), s.on(AUTO_TIME, true), flip(AUTO_TIME), summary = tr("From the network"), icon = Icons.Rounded.AccessTime, adb = s.adb(AUTO_TIME))
+                    SwitchRow(tr("Set time zone automatically"), s.on(AUTO_ZONE, true), flip(AUTO_ZONE), summary = TimeZone.getDefault().getDisplayName(Locale.getDefault()), icon = Icons.Rounded.Public, adb = s.adb(AUTO_ZONE))
+                    ChoiceRow(tr("Time format"), listOf("" to tr("Use language default"), "12" to tr("12-hour (1:00 PM)"), "24" to "24-hour (13:00)"), s.values?.get(TIME_FORMAT) ?: "",
                         { v -> if (v.isEmpty()) run("settings delete system time_12_24") else write(TIME_FORMAT, v) }, icon = Icons.Rounded.Schedule, adb = s.adb(TIME_FORMAT))
                     // Set by hand through the shell (cmd alarm), as Android's own page does; only while automatic is off.
                     val manualTime = !s.on(AUTO_TIME, true)
                     val manualZone = !s.on(AUTO_ZONE, true)
-                    NavigationRow("Date", summary = clock.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG)) +
-                        if (manualTime) "" else " · turn off automatic time to change", icon = Icons.Rounded.Event, showChevron = false, enabled = manualTime, onClick = { picking = "date" })
-                    NavigationRow("Time", summary = clock.format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)) +
-                        if (manualTime) "" else " · turn off automatic time to change", icon = Icons.Rounded.AccessTime, showChevron = false, enabled = manualTime, onClick = { picking = "time" })
-                    NavigationRow("Time zone", summary = zoneLabel(java.util.TimeZone.getDefault().id) +
-                        if (manualZone) "" else " · turn off automatic time zone to change", icon = Icons.Rounded.Public, showChevron = false, enabled = manualZone, onClick = { picking = "zone" })
+                    NavigationRow(tr("Date"), summary = clock.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG)) +
+                        if (manualTime) "" else tr(" · turn off automatic time to change"), icon = Icons.Rounded.Event, showChevron = false, enabled = manualTime, onClick = { picking = "date" })
+                    NavigationRow(tr("Time"), summary = clock.format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)) +
+                        if (manualTime) "" else tr(" · turn off automatic time to change"), icon = Icons.Rounded.AccessTime, showChevron = false, enabled = manualTime, onClick = { picking = "time" })
+                    NavigationRow(tr("Time zone"), summary = zoneLabel(java.util.TimeZone.getDefault().id) +
+                        if (manualZone) "" else tr(" · turn off automatic time zone to change"), icon = Icons.Rounded.Public, showChevron = false, enabled = manualZone, onClick = { picking = "zone" })
                 }
             }
             item {
-                SectionHeader("Keyboard and input")
+                SectionHeader(tr("Keyboard and input"))
                 SettingsGroup {
                     val current = s.values?.get(IME).orEmpty()
-                    if (imes.isNotEmpty()) ChoiceRow("Keyboard", imes.map { it to imeLabel(context, it) }, current, { run("ime set $it") }, icon = Icons.Rounded.Keyboard, optionApp = { it.substringBefore('/') })
+                    if (imes.isNotEmpty()) ChoiceRow(tr("Keyboard"), imes.map { it to imeLabel(context, it) }, current, { run("ime set $it") }, icon = Icons.Rounded.Keyboard, optionApp = { it.substringBefore('/') })
                     // Turn each installed keyboard on or off (ime enable/disable); the last one on can't be turned off.
                     allImes.forEach { id ->
                         val on = id in imes
                         SwitchRow(imeLabel(context, id), on, { v -> run("ime ${if (v) "enable" else "disable"} $id") },
-                            summary = if (id == current) "In use" else if (on) "Turned on" else "Turned off",
+                            summary = if (id == current) tr("In use") else if (on) tr("Turned on") else tr("Turned off"),
                             icon = Icons.Rounded.Keyboard, appIcon = id.substringBefore('/'), enabled = !(on && imes.size == 1))
                     }
-                    SwitchRow("On-screen keyboard with a physical one", s.on(IME_HARD, false), flip(IME_HARD), icon = Icons.Rounded.Keyboard, adb = s.adb(IME_HARD))
-                    SwitchRow("Spell checker", s.on(SPELL, true), flip(SPELL), icon = Icons.Rounded.Spellcheck, adb = s.adb(SPELL))
+                    SwitchRow(tr("On-screen keyboard with a physical one"), s.on(IME_HARD, false), flip(IME_HARD), icon = Icons.Rounded.Keyboard, adb = s.adb(IME_HARD))
+                    SwitchRow(tr("Spell checker"), s.on(SPELL, true), flip(SPELL), icon = Icons.Rounded.Spellcheck, adb = s.adb(SPELL))
                     SystemLink("Keyboard options", "Each keyboard's own settings", Icons.Rounded.Keyboard, Settings.ACTION_INPUT_METHOD_SETTINGS)
                 }
             }
             item {
-                SectionHeader("Mouse and touchpad")
+                SectionHeader(tr("Mouse and touchpad"))
                 SettingsGroup {
                     var speed by remember(s.values) { mutableFloatStateOf((s.int(POINTER_SPEED) ?: 0).toFloat()) }
-                    NavigationRow("Pointer speed", summary = speed.toInt().let { if (it == 0) "Default" else if (it > 0) "+$it" else "$it" }, icon = Icons.Rounded.Mouse)
+                    NavigationRow(tr("Pointer speed"), summary = speed.toInt().let { if (it == 0) tr("Default") else if (it > 0) "+$it" else "$it" }, icon = Icons.Rounded.Mouse)
                     Slider(speed, { speed = it }, Modifier.fillMaxWidth().padding(horizontal = 20.dp), valueRange = -7f..7f, steps = 13,
                         onValueChangeFinished = { write(POINTER_SPEED, speed.toInt().toString()) })
                 }
             }
         }
         item {
-            SectionHeader("More")
+            SectionHeader(tr("More"))
             SettingsGroup {
                 SystemLink("Autofill and passwords", "Which app fills in passwords", Icons.Rounded.Password, Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
                 SystemLink("Reset options", "Reset Wi-Fi and Bluetooth, app preferences, or the phone", Icons.Rounded.RestartAlt, Settings.ACTION_SETTINGS)
@@ -529,39 +531,39 @@ internal fun AboutPhoneScreen(onBack: () -> Unit) {
     @Composable fun InfoRow(title: String, value: String, icon: ImageVector) =
         NavigationRow(title, summary = value, icon = icon, showChevron = false, onClick = copyable(title, value))
 
-    PageList("About", onBack) {
+    PageList(tr("About"), onBack) {
         item {
             SettingsGroup {
                 val name = s.values?.get(DEVICE_NAME) ?: Settings.Global.getString(context.contentResolver, "device_name") ?: Build.MODEL
-                NavigationRow("Device name", summary = name, icon = Icons.Rounded.Edit, showChevron = false, enabled = s.values != null, onClick = { renaming = true })
-                InfoRow("Model", "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}", Icons.Rounded.Smartphone)
+                NavigationRow(tr("Device name"), summary = name, icon = Icons.Rounded.Edit, showChevron = false, enabled = s.values != null, onClick = { renaming = true })
+                InfoRow(tr("Model"), "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}", Icons.Rounded.Smartphone)
             }
-            Hint("Tap a row to copy it.")
+            Hint(tr("Tap a row to copy it."))
         }
         item {
-            SectionHeader("Software")
+            SectionHeader(tr("Software"))
             SettingsGroup {
-                InfoRow("Android version", "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})", Icons.Rounded.Info)
-                InfoRow("Security update", Build.VERSION.SECURITY_PATCH, Icons.Rounded.Update)
-                InfoRow("Build number", Build.DISPLAY, Icons.Rounded.Code)
-                InfoRow("Kernel", System.getProperty("os.version").orEmpty(), Icons.Rounded.DeveloperBoard)
-                props["baseband"]?.takeIf { it.isNotBlank() }?.let { InfoRow("Baseband", it, Icons.Rounded.Smartphone) }
-                InfoRow("Bootloader", Build.BOOTLOADER, Icons.Rounded.DeveloperBoard)
+                InfoRow(tr("Android version"), tr("%1\$s (API %2\$s)", Build.VERSION.RELEASE, Build.VERSION.SDK_INT), Icons.Rounded.Info)
+                InfoRow(tr("Security update"), Build.VERSION.SECURITY_PATCH, Icons.Rounded.Update)
+                InfoRow(tr("Build number"), Build.DISPLAY, Icons.Rounded.Code)
+                InfoRow(tr("Kernel"), System.getProperty("os.version").orEmpty(), Icons.Rounded.DeveloperBoard)
+                props["baseband"]?.takeIf { it.isNotBlank() }?.let { InfoRow(tr("Baseband"), it, Icons.Rounded.Smartphone) }
+                InfoRow(tr("Bootloader"), Build.BOOTLOADER, Icons.Rounded.DeveloperBoard)
             }
         }
         item {
-            SectionHeader("Hardware")
+            SectionHeader(tr("Hardware"))
             SettingsGroup {
-                if (Build.VERSION.SDK_INT >= 31) InfoRow("Processor", "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}".trim(), Icons.Rounded.Memory)
-                InfoRow("Memory", Formatter.formatShortFileSize(context, mem.totalMem) + " RAM", Icons.Rounded.Memory)
-                InfoRow("Storage", "${Formatter.formatShortFileSize(context, storage.availableBytes)} free of ${Formatter.formatShortFileSize(context, storage.totalBytes)}", Icons.Rounded.Storage)
-                props["serial"]?.takeIf { it.isNotBlank() }?.let { InfoRow("Serial number", it, Icons.Rounded.Info) }
+                if (Build.VERSION.SDK_INT >= 31) InfoRow(tr("Processor"), "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}".trim(), Icons.Rounded.Memory)
+                InfoRow(tr("Memory"), Formatter.formatShortFileSize(context, mem.totalMem) + tr(" RAM"), Icons.Rounded.Memory)
+                InfoRow(tr("Storage"), "${Formatter.formatShortFileSize(context, storage.availableBytes)} free of ${Formatter.formatShortFileSize(context, storage.totalBytes)}", Icons.Rounded.Storage)
+                props["serial"]?.takeIf { it.isNotBlank() }?.let { InfoRow(tr("Serial number"), it, Icons.Rounded.Info) }
                 val up = remember(tick) { SystemClock.elapsedRealtime() / 60_000 }
-                InfoRow("Up time", "${up / 1440}d ${up / 60 % 24}h ${up % 60}m", Icons.Rounded.BatteryChargingFull)
+                InfoRow(tr("Up time"), "${up / 1440}d ${up / 60 % 24}h ${up % 60}m", Icons.Rounded.BatteryChargingFull)
             }
         }
         item {
-            SectionHeader("More")
+            SectionHeader(tr("More"))
             SettingsGroup {
                 SystemLink("Phone status and legal", "IMEI, phone number, IP address, licences", Icons.Rounded.Info, Settings.ACTION_DEVICE_INFO_SETTINGS)
             }
@@ -572,16 +574,16 @@ internal fun AboutPhoneScreen(onBack: () -> Unit) {
         var text by remember { mutableStateOf(s.values?.get(DEVICE_NAME) ?: Build.MODEL) }
         AlertDialog(
             onDismissRequest = { renaming = false },
-            title = { Text("Device name") },
+            title = { Text(tr("Device name")) },
             text = {
                 Column {
                     OutlinedTextField(text, { text = it.take(60) }, singleLine = true)
-                    Text("Seen by other devices, e.g. on Wi-Fi Direct or hotspot. Bluetooth has its own name.", style = MaterialTheme.typography.bodySmall,
+                    Text(tr("Seen by other devices, e.g. on Wi-Fi Direct or hotspot. Bluetooth has its own name."), style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 8.dp))
                 }
             },
             confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { renaming = false; write(DEVICE_NAME, text.trim().replace("'", "")) }) { Text("Save") } },
-            dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { renaming = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -593,19 +595,19 @@ internal fun LazyListScope.developerExtras(s: ShellKeys, write: (SKey, String) -
     if (s.values == null) return
     fun flip(k: SKey) = { v: Boolean -> write(k, if (v) "1" else "0") }
     item {
-        SectionHeader("Developer options")
+        SectionHeader(tr("Developer options"))
         SettingsGroup {
-            SwitchRow("Developer options", s.on(DEV_ON, false), flip(DEV_ON), summary = "Android's developer menu in Settings", icon = Icons.Rounded.Code, adb = s.adb(DEV_ON))
+            SwitchRow(tr("Developer options"), s.on(DEV_ON, false), flip(DEV_ON), summary = tr("Android's developer menu in Settings"), icon = Icons.Rounded.Code, adb = s.adb(DEV_ON))
             // 7 = AC + USB + wireless, as Android's own switch sets it.
-            SwitchRow("Stay awake", (s.int(STAY_AWAKE) ?: 0) != 0, { v -> write(STAY_AWAKE, if (v) "7" else "0") }, summary = "Screen stays on while charging", icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE))
+            SwitchRow(tr("Stay awake"), (s.int(STAY_AWAKE) ?: 0) != 0, { v -> write(STAY_AWAKE, if (v) "7" else "0") }, summary = tr("Screen stays on while charging"), icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE))
         }
     }
     item {
-        SectionHeader("Debugging")
+        SectionHeader(tr("Debugging"))
         SettingsGroup {
-            SwitchRow("Show taps", s.on(SHOW_TOUCHES, false), flip(SHOW_TOUCHES), summary = "A dot where you touch", icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES))
-            SwitchRow("Pointer location", s.on(POINTER_LOCATION, false), flip(POINTER_LOCATION), summary = "Touch coordinates at the top", icon = Icons.Rounded.Gesture, adb = s.adb(POINTER_LOCATION))
-            SwitchRow("Don't keep activities", s.on(NO_KEEP_ACTIVITIES, false), flip(NO_KEEP_ACTIVITIES), summary = "Close every screen as soon as you leave it", icon = Icons.Rounded.DeleteSweep, adb = s.adb(NO_KEEP_ACTIVITIES))
+            SwitchRow(tr("Show taps"), s.on(SHOW_TOUCHES, false), flip(SHOW_TOUCHES), summary = tr("A dot where you touch"), icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES))
+            SwitchRow(tr("Pointer location"), s.on(POINTER_LOCATION, false), flip(POINTER_LOCATION), summary = tr("Touch coordinates at the top"), icon = Icons.Rounded.Gesture, adb = s.adb(POINTER_LOCATION))
+            SwitchRow(tr("Don't keep activities"), s.on(NO_KEEP_ACTIVITIES, false), flip(NO_KEEP_ACTIVITIES), summary = tr("Close every screen as soon as you leave it"), icon = Icons.Rounded.DeleteSweep, adb = s.adb(NO_KEEP_ACTIVITIES))
         }
     }
 }
@@ -631,9 +633,9 @@ private fun DateDialog(initial: java.time.LocalDate, onDismiss: () -> Unit, onPi
         confirmButton = {
             TextButton(onClick = {
                 state.selectedDateMillis?.let { onPick(java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneOffset.UTC).toLocalDate()) } ?: onDismiss()
-            }) { Text("Set") }
+            }) { Text(tr("Set")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     ) { androidx.compose.material3.DatePicker(state) }
 }
 
@@ -644,10 +646,10 @@ private fun ClockDialog(initial: java.time.LocalTime, onDismiss: () -> Unit, onP
     val state = androidx.compose.material3.rememberTimePickerState(initial.hour, initial.minute, android.text.format.DateFormat.is24HourFormat(context))
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Time") },
+        title = { Text(tr("Time")) },
         text = { androidx.compose.material3.TimePicker(state) },
-        confirmButton = { TextButton(onClick = { onPick(java.time.LocalTime.of(state.hour, state.minute)) }) { Text("Set") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = { onPick(java.time.LocalTime.of(state.hour, state.minute)) }) { Text(tr("Set")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 
@@ -663,10 +665,10 @@ private fun ZoneDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
     val shown = all.filter { (id, label) -> query.isBlank() || id.searchHas(query.trim()) || label.searchHas(query.trim()) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Time zone") },
+        title = { Text(tr("Time zone")) },
         text = {
             Column {
-                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), placeholder = { Text("City, region or GMT+2") }, singleLine = true)
+                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), placeholder = { Text(tr("City, region or GMT+2")) }, singleLine = true)
                 androidx.compose.foundation.lazy.LazyColumn(Modifier.padding(top = 8.dp).fillMaxWidth().height(380.dp)) {
                     items(shown.size) { i ->
                         val (id, label) = shown[i]
@@ -681,7 +683,7 @@ private fun ZoneDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 

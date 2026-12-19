@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.util.Base64
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
@@ -70,7 +72,7 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
         val ports = json?.let { JSONObject(it).getJSONArray("ports") }
         val mine = ports?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.firstOrNull { it.getString("name") == name } }
         if (mine == null) {
-            error = if (json == null) r.message.removePrefix("error: ").ifBlank { "Couldn't read the settings" } else "Android doesn't manage this port, so its IP settings can't be changed"
+            error = if (json == null) r.message.removePrefix("error: ").ifBlank { "Couldn't read the settings" } else tr("Android doesn't manage this port, so its IP settings can't be changed")
             return
         }
         config = mine
@@ -98,8 +100,8 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
         bottomBar = {
             if (config != null) FloatingActionBar(
                 listOf(
-                    BarAction("Cancel", Icons.Rounded.Close) { onBack() },
-                    BarAction("Save", Icons.Rounded.Save, enabled = valid) {
+                    BarAction(tr("Cancel"), Icons.Rounded.Close) { onBack() },
+                    BarAction(tr("Save"), Icons.Rounded.Save, enabled = valid) {
                         val ip = JSONObject().put("mode", if (ipStatic) "STATIC" else "DHCP")
                         if (ipStatic) ip.put("address", "$address/$prefix").put("gateway", gateway)
                             .put("dns", JSONArray(listOf(dns1, dns2).filter { it.isNotBlank() }))
@@ -109,7 +111,7 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
                         val b64 = Base64.encodeToString(JSONObject().put("ip", ip).put("proxy", proxy).toString().toByteArray(), Base64.NO_WRAP)
                         scope.launch {
                             val r = ShizukuShell.run(helperCommand(context, WifiMain::class.java) + " ethset '$name' $b64")
-                            Toast.makeText(context, if (r.ok) "Saved" else "Couldn't save: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, if (r.ok) tr("Saved") else "Couldn't save: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
                             load()
                         }
                     },
@@ -119,42 +121,42 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp)) {
             item {
-                SectionHeader("Info")
+                SectionHeader(tr("Info"))
                 SettingsGroup {
                     // Some phones hide the link state from the shell: an address means a working link.
                     val up = info["state"] == "up" || (info["state"].orEmpty() in listOf("", "unknown") && !info["ip"].isNullOrBlank())
-                    InfoRow("Status", if (up) "Connected" else "No cable")
-                    info["ip"]?.takeIf { it.isNotBlank() }?.let { InfoRow("IP address", it) }
-                    info["gw"]?.takeIf { it.isNotBlank() }?.let { InfoRow("Gateway", it) }
-                    info["speed"]?.toIntOrNull()?.takeIf { it > 0 }?.let { InfoRow("Link speed", if (it >= 1000) "${it / 1000} Gbps" else "$it Mbps") }
-                    info["mac"]?.takeIf { it.isNotBlank() }?.let { InfoRow("MAC address", it) }
+                    InfoRow(tr("Status"), if (up) tr("Connected") else tr("No cable"))
+                    info["ip"]?.takeIf { it.isNotBlank() }?.let { InfoRow(tr("IP address"), it) }
+                    info["gw"]?.takeIf { it.isNotBlank() }?.let { InfoRow(tr("Gateway"), it) }
+                    info["speed"]?.toIntOrNull()?.takeIf { it > 0 }?.let { InfoRow(tr("Link speed"), if (it >= 1000) tr("%1\$s Gbps", it / 1000) else tr("%1\$s Mbps", it)) }
+                    info["mac"]?.takeIf { it.isNotBlank() }?.let { InfoRow(tr("MAC address"), it) }
                 }
             }
             error?.let { item { Hint(it) } }
             if (config != null) {
                 item {
-                    SectionHeader("IP settings")
+                    SectionHeader(tr("IP settings"))
                     SettingsGroup {
-                        Choice(listOf("DHCP", "Static"), if (ipStatic) 1 else 0) { ipStatic = it == 1 }
+                        Choice(listOf("DHCP", tr("Static")), if (ipStatic) 1 else 0) { ipStatic = it == 1 }
                         FieldColumn {
-                            Field("IP address", address, ipStatic, KeyboardType.Decimal, error = ipStatic && !isIp(address)) { address = it }
-                            Field("Prefix length", prefix, ipStatic, KeyboardType.Number, error = ipStatic && prefix.toIntOrNull() !in 0..32) { prefix = it }
-                            Field("Gateway", gateway, ipStatic, KeyboardType.Decimal, error = ipStatic && gateway.isNotBlank() && !isIp(gateway)) { gateway = it }
-                            Field("DNS 1", dns1, ipStatic, KeyboardType.Decimal, error = ipStatic && dns1.isNotBlank() && !isIp(dns1)) { dns1 = it }
-                            Field("DNS 2", dns2, ipStatic, KeyboardType.Decimal, error = ipStatic && dns2.isNotBlank() && !isIp(dns2)) { dns2 = it }
+                            Field(tr("IP address"), address, ipStatic, KeyboardType.Decimal, error = ipStatic && !isIp(address)) { address = it }
+                            Field(tr("Prefix length"), prefix, ipStatic, KeyboardType.Number, error = ipStatic && prefix.toIntOrNull() !in 0..32) { prefix = it }
+                            Field(tr("Gateway"), gateway, ipStatic, KeyboardType.Decimal, error = ipStatic && gateway.isNotBlank() && !isIp(gateway)) { gateway = it }
+                            Field(tr("DNS 1"), dns1, ipStatic, KeyboardType.Decimal, error = ipStatic && dns1.isNotBlank() && !isIp(dns1)) { dns1 = it }
+                            Field(tr("DNS 2"), dns2, ipStatic, KeyboardType.Decimal, error = ipStatic && dns2.isNotBlank() && !isIp(dns2)) { dns2 = it }
                         }
                     }
                 }
                 item {
-                    SectionHeader("Proxy")
+                    SectionHeader(tr("Proxy"))
                     SettingsGroup {
                         Choice(ProxyMode.entries.map { it.label }, proxyMode.ordinal) { proxyMode = ProxyMode.entries[it] }
                         FieldColumn {
                             val manual = proxyMode == ProxyMode.Manual
-                            Field("Host", host, manual, KeyboardType.Uri) { host = it }
-                            Field("Port", port, manual, KeyboardType.Number) { port = it }
-                            Field("Bypass for (comma separated)", exclusion, manual, KeyboardType.Uri) { exclusion = it }
-                            Field("PAC URL", pac, proxyMode == ProxyMode.Pac, KeyboardType.Uri) { pac = it }
+                            Field(tr("Host"), host, manual, KeyboardType.Uri) { host = it }
+                            Field(tr("Port"), port, manual, KeyboardType.Number) { port = it }
+                            Field(tr("Bypass for (comma separated)"), exclusion, manual, KeyboardType.Uri) { exclusion = it }
+                            Field(tr("PAC URL"), pac, proxyMode == ProxyMode.Pac, KeyboardType.Uri) { pac = it }
                         }
                     }
                 }

@@ -23,6 +23,15 @@ import com.codrutsoft.codysettings.core.ui.isDark
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Texts are read once in many places: when the app's language changed, start over in the new one.
+        val started = com.codrutsoft.codysettings.core.logging.Tr.startLocale
+        val now = resources.configuration.locales[0]
+        if (started != null && started != now && !intent.hasExtra(RESTARTED)) {
+            startActivity(android.content.Intent.makeRestartActivityTask(componentName).putExtra(RESTARTED, true))
+            Runtime.getRuntime().exit(0)
+            return
+        }
+        com.codrutsoft.codysettings.core.logging.Tr.update(resources)
         val prefs = AppPreferences.get(this)
         if (savedInstanceState == null) openRoute(intent)
         setContent {
@@ -63,5 +72,10 @@ class MainActivity : ComponentActivity() {
         ShizukuManager.refresh()
         // Apps may have been uninstalled or changed, or usage access granted.
         AppRepository.refreshIfLoaded()
+    }
+
+    private companion object {
+        /** Set on the restart after a language change, so it can never loop. */
+        const val RESTARTED = "com.codrutsoft.codysettings.LANGUAGE_RESTART"
     }
 }

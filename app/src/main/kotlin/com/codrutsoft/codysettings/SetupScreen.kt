@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.material.icons.rounded.SkipNext
@@ -72,14 +74,13 @@ internal fun SetupScreen(onFinish: () -> Unit) {
     LaunchedEffect(Unit) { AppRepository.checkUsageAccess() }
 
     val allDone = shizuku is ShizukuState.Granted && usage
-    ScreenScaffold(title = "Welcome") { padding ->
+    ScreenScaffold(title = tr("Welcome")) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             // Room at the bottom so the floating button never covers the last step.
             LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 112.dp)) {
                 item {
                     Text(
-                        "Cody Settings reaches hidden settings through Shizuku (no root needed) or root. " +
-                            "Set up what you want now; you can run this again from Other › Settings.",
+                        tr("Cody Settings reaches hidden settings through Shizuku (no root needed) or root. Set up what you want now; you can run this again from Other › Settings."),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 24.dp),
@@ -89,11 +90,11 @@ internal fun SetupScreen(onFinish: () -> Unit) {
                 item {
                     SetupStep(
                         icon = Icons.Rounded.QueryStats,
-                        title = "Usage access",
-                        body = "Shows when each app was last used, its storage and its data usage.",
-                        status = if (usage) "Allowed" else "Not allowed",
+                        title = tr("Usage access"),
+                        body = tr("Shows when each app was last used, its storage and its data usage."),
+                        status = if (usage) tr("Allowed") else tr("Not allowed"),
                         done = usage,
-                        actionLabel = if (usage) null else "Allow",
+                        actionLabel = if (usage) null else tr("Allow"),
                         onAction = {
                             // With Shizuku the permission can be granted directly; otherwise the user flips it.
                             if (ShizukuShell.isAvailable) {
@@ -117,7 +118,7 @@ internal fun SetupScreen(onFinish: () -> Unit) {
                 containerColor = if (allDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = if (allDone) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
                 icon = { Icon(if (allDone) Icons.AutoMirrored.Rounded.ArrowForward else Icons.Rounded.SkipNext, null) },
-                text = { Text(if (allDone) "Get started" else "Skip for now", style = MaterialTheme.typography.titleMedium) },
+                text = { Text(if (allDone) tr("Get started") else tr("Skip for now"), style = MaterialTheme.typography.titleMedium) },
             )
         }
     }
@@ -180,12 +181,12 @@ private fun AccessStep(shizuku: ShizukuState) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Icon(if (done) Icons.Rounded.CheckCircle else Icons.Rounded.Bolt, contentDescription = null, Modifier.size(28.dp), tint = if (done) MaterialTheme.colorScheme.primary else LocalContentColor.current)
                 Column(Modifier.weight(1f)) {
-                    Text("Shell access", style = MaterialTheme.typography.titleMedium)
+                    Text(tr("Shell access"), style = MaterialTheme.typography.titleMedium)
                     Text(
                         if (root) when (rootStatus) {
-                            RootStatus.Off, RootStatus.Checking -> "Asking for root…"
-                            RootStatus.Works -> "Root granted"
-                            RootStatus.Failed -> "Root not granted"
+                            RootStatus.Off, RootStatus.Checking -> tr("Asking for root…")
+                            RootStatus.Works -> tr("Root granted")
+                            RootStatus.Failed -> tr("Root not granted")
                         } else shizuku.summary(),
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -197,28 +198,26 @@ private fun AccessStep(shizuku: ShizukuState) {
                     onClick = { prefs.setUseRoot(false) },
                     shape = SegmentedButtonDefaults.itemShape(0, 2),
                     icon = { SegmentedButtonDefaults.Icon(!root) { Icon(Icons.Rounded.Bolt, null, Modifier.size(18.dp)) } },
-                ) { Text("Shizuku") }
+                ) { Text(tr("Shizuku")) }
                 SegmentedButton(
                     selected = root,
                     onClick = { prefs.setUseRoot(true) },
                     shape = SegmentedButtonDefaults.itemShape(1, 2),
                     icon = { SegmentedButtonDefaults.Icon(root) { Icon(Icons.Rounded.Tag, null, Modifier.size(18.dp)) } },
-                ) { Text("Root") }
+                ) { Text(tr("Root")) }
             }
             Text(
-                if (root) "For rooted phones. Cody Settings runs its commands through su, so nothing has to be " +
-                    "started after a reboot. Your root manager (Magisk, KernelSU…) asks once."
-                else "No root needed. Needed to change hidden settings, uninstall system apps, toggle permissions " +
-                    "and more. Shizuku has to be started again after every reboot.",
+                if (root) tr("For rooted phones. Cody Settings runs its commands through su, so nothing has to be started after a reboot. Your root manager (Magisk, KernelSU…) asks once.")
+                else tr("No root needed. Needed to change hidden settings, uninstall system apps, toggle permissions and more. Shizuku has to be started again after every reboot."),
                 style = MaterialTheme.typography.bodyMedium,
             )
             val action: Pair<String, () -> Unit>? = if (root) {
-                if (rootStatus == RootStatus.Failed) "Try again" to { ShizukuManager.retryRoot() } else null
+                if (rootStatus == RootStatus.Failed) tr("Try again") to { ShizukuManager.retryRoot() } else null
             } else when (shizuku) {
-                ShizukuState.NotInstalled -> "Get Shizuku" to { ShizukuManager.openShizukuApp(context) }
-                ShizukuState.PermissionNeeded -> "Allow" to { ShizukuManager.requestPermission() }
+                ShizukuState.NotInstalled -> tr("Get Shizuku") to { ShizukuManager.openShizukuApp(context) }
+                ShizukuState.PermissionNeeded -> tr("Allow") to { ShizukuManager.requestPermission() }
                 is ShizukuState.Granted -> null
-                else -> "Open Shizuku" to { ShizukuManager.openShizukuApp(context) }
+                else -> tr("Open Shizuku") to { ShizukuManager.openShizukuApp(context) }
             }
             if (action != null) FilledTonalButton(onClick = action.second) { Text(action.first) }
         }

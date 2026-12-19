@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.provider.Settings
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -56,29 +58,29 @@ internal fun HotspotScreen(onBack: () -> Unit) {
     fun save(changes: JSONObject) {
         scope.launch {
             val r = WifiRepository.setHotspotConfig(context, changes)
-            Toast.makeText(context, if (r.ok) "Saved" else "Couldn't save: ${r.message.removePrefix("error: ")}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, if (r.ok) tr("Saved") else "Couldn't save: ${r.message.removePrefix("error: ")}", Toast.LENGTH_SHORT).show()
             config = WifiRepository.hotspotConfig(context)
         }
     }
-    ScreenScaffold(title = "Hotspot", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Hotspot"), onBack = onBack) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
-            item { SettingsGroup { ToggleRow(QuickToggle.Hotspot, toggles[QuickToggle.Hotspot] == true, "Enabled") } }
+            item { SettingsGroup { ToggleRow(QuickToggle.Hotspot, toggles[QuickToggle.Hotspot] == true, tr("Enabled")) } }
             val c = config
             if (!loaded) item { ShellLoading() }
-            if (loaded && c == null) item { Hint("Needs Shizuku (or root) to change the hotspot here") }
+            if (loaded && c == null) item { Hint(tr("Needs Shizuku (or root) to change the hotspot here")) }
             if (c != null) {
                 val security = c.optInt("security", 1)
                 item {
-                    SectionHeader("Network")
+                    SectionHeader(tr("Network"))
                     SettingsGroup {
-                        NavigationRow(title = "Hotspot name", summary = c.optString("ssid"), icon = Icons.Rounded.Badge, showChevron = false, onClick = { editing = "ssid" })
+                        NavigationRow(title = tr("Hotspot name"), summary = c.optString("ssid"), icon = Icons.Rounded.Badge, showChevron = false, onClick = { editing = "ssid" })
                         ChoiceRow(
-                            title = "Security",
+                            title = tr("Security"),
                             icon = Icons.Rounded.Lock,
-                            options = listOf(0 to "Open (no password)", 1 to "WPA2", 2 to "WPA2/WPA3", 3 to "WPA3"),
+                            options = listOf(0 to tr("Open (no password)"), 1 to "WPA2", 2 to "WPA2/WPA3", 3 to "WPA3"),
                             selected = security,
                             onSelect = { v ->
                                 // A secured hotspot needs a password: open the editor when there's none yet.
@@ -87,13 +89,13 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                             },
                         )
                         if (security != 0) {
-                            NavigationRow(title = "Password", summary = c.optString("password"), icon = Icons.Rounded.Key, showChevron = false, onClick = { editing = "password:$security" })
+                            NavigationRow(title = tr("Password"), summary = c.optString("password"), icon = Icons.Rounded.Key, showChevron = false, onClick = { editing = "password:$security" })
                         }
                         ChoiceRow(
-                            title = "Band",
+                            title = tr("Band"),
                             icon = Icons.Rounded.Router,
                             options = buildList {
-                                add(1 to "2.4 GHz")
+                                add(1 to tr("2.4 GHz"))
                                 if (c.optBoolean("supported5")) { add(2 to "5 GHz"); add(3 to "2.4 or 5 GHz") }
                                 if (c.optBoolean("supported6")) add(4 to "6 GHz")
                             },
@@ -103,25 +105,25 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                     }
                 }
                 item {
-                    SectionHeader("Advanced")
+                    SectionHeader(tr("Advanced"))
                     SettingsGroup {
                         SwitchRow(
-                            title = "Hide hotspot name", summary = "Devices must type the name to connect", icon = Icons.Rounded.VisibilityOff,
+                            title = tr("Hide hotspot name"), summary = tr("Devices must type the name to connect"), icon = Icons.Rounded.VisibilityOff,
                             checked = c.optBoolean("hidden"), onCheckedChange = { v -> save(JSONObject().put("hidden", v)) },
                         )
                         SwitchRow(
-                            title = "Turn off automatically", summary = "When no devices are connected for a while", icon = Icons.Rounded.TimerOff,
+                            title = tr("Turn off automatically"), summary = tr("When no devices are connected for a while"), icon = Icons.Rounded.TimerOff,
                             checked = c.optBoolean("autoShutdown"), onCheckedChange = { v -> save(JSONObject().put("autoShutdown", v)) },
                         )
                         ChoiceRow(
-                            title = "Maximum connected devices", icon = Icons.Rounded.Group,
-                            options = listOf(0 to "No limit") + (1..10).map { it to "$it" },
+                            title = tr("Maximum connected devices"), icon = Icons.Rounded.Group,
+                            options = listOf(0 to tr("No limit")) + (1..10).map { it to "$it" },
                             selected = c.optInt("maxClients"),
                             onSelect = { v -> save(JSONObject().put("maxClients", v)) },
                         )
                         if (c.has("macRandom")) ChoiceRow(
-                            title = "Hotspot MAC address", icon = Icons.Rounded.Shuffle,
-                            options = listOf(0 to "Device MAC", 1 to "Randomized (stays the same)", 2 to "Randomized each time"),
+                            title = tr("Hotspot MAC address"), icon = Icons.Rounded.Shuffle,
+                            options = listOf(0 to tr("Device MAC"), 1 to tr("Randomized (stays the same)"), 2 to tr("Randomized each time")),
                             selected = c.optInt("macRandom"),
                             onSelect = { v -> save(JSONObject().put("macRandom", v)) },
                         )
@@ -132,8 +134,8 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's hotspot settings",
-                        summary = "USB, Bluetooth and Ethernet tethering",
+                        title = tr("Android's hotspot settings"),
+                        summary = tr("USB, Bluetooth and Ethernet tethering"),
                         icon = Icons.Rounded.WifiTethering,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf("android.settings.TETHER_SETTINGS", Settings.ACTION_WIRELESS_SETTINGS), "Hotspot") },
@@ -150,11 +152,11 @@ internal fun HotspotScreen(onBack: () -> Unit) {
         val valid = if (isName) text.isNotBlank() && text.toByteArray().size <= 32 else text.length in 8..63
         AlertDialog(
             onDismissRequest = { editing = null },
-            title = { Text(if (isName) "Hotspot name" else "Password") },
+            title = { Text(if (isName) tr("Hotspot name") else tr("Password")) },
             text = {
                 OutlinedTextField(
                     text, { text = it }, singleLine = true, isError = !valid,
-                    supportingText = { Text(if (isName) "Up to 32 characters" else "8 to 63 characters") },
+                    supportingText = { Text(if (isName) tr("Up to 32 characters") else "8 to 63 characters") },
                 )
             },
             confirmButton = {
@@ -164,9 +166,9 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                         if (isName) JSONObject().put("ssid", text)
                         else JSONObject().put("security", what.substringAfter(':').toInt()).put("password", text),
                     )
-                }) { Text("Save") }
+                }) { Text(tr("Save")) }
             },
-            dismissButton = { TextButton(onClick = { editing = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text(tr("Cancel")) } },
         )
     }
 }

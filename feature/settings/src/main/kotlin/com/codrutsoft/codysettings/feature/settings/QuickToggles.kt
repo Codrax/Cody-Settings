@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.runtime.collectAsState
 import com.codrutsoft.codysettings.feature.settings.shell.TetherMain
 import androidx.compose.runtime.LaunchedEffect
@@ -44,13 +46,13 @@ internal enum class QuickToggle(
     val feature: String? = null,
     val experimental: Boolean = false,
 ) {
-    Wifi("Wi-Fi", Settings.Global.WIFI_ON, "cmd wifi set-wifi-enabled enabled", "cmd wifi set-wifi-enabled disabled", PackageManager.FEATURE_WIFI),
-    MobileData("Mobile data", "mobile_data", "svc data enable", "svc data disable", PackageManager.FEATURE_TELEPHONY_DATA),
-    Bluetooth("Bluetooth", Settings.Global.BLUETOOTH_ON, "cmd bluetooth_manager enable", "cmd bluetooth_manager disable", PackageManager.FEATURE_BLUETOOTH),
+    Wifi(tr("Wi-Fi"), Settings.Global.WIFI_ON, "cmd wifi set-wifi-enabled enabled", "cmd wifi set-wifi-enabled disabled", PackageManager.FEATURE_WIFI),
+    MobileData(tr("Mobile data"), "mobile_data", "svc data enable", "svc data disable", PackageManager.FEATURE_TELEPHONY_DATA),
+    Bluetooth(tr("Bluetooth"), Settings.Global.BLUETOOTH_ON, "cmd bluetooth_manager enable", "cmd bluetooth_manager disable", PackageManager.FEATURE_BLUETOOTH),
     // Straight to the NFC service: `svc nfc` gets killed (exit 137) on some phones.
     Nfc("NFC", null, "\$NFC enable", "\$NFC disable", PackageManager.FEATURE_NFC, experimental = true),
-    FlightMode("Flight mode", Settings.Global.AIRPLANE_MODE_ON, "cmd connectivity airplane-mode enable", "cmd connectivity airplane-mode disable"),
-    Hotspot("Hotspot", null, "\$TETHER start", "\$TETHER stop", PackageManager.FEATURE_WIFI),
+    FlightMode(tr("Flight mode"), Settings.Global.AIRPLANE_MODE_ON, "cmd connectivity airplane-mode enable", "cmd connectivity airplane-mode disable"),
+    Hotspot(tr("Hotspot"), null, "\$TETHER start", "\$TETHER stop", PackageManager.FEATURE_WIFI),
     ;
 
     /** The shell command for turning this on or off. */
@@ -70,9 +72,9 @@ internal enum class QuickToggle(
 
 /** Ringer modes, in the order the Sounds button cycles through them. Values match Settings.Global.MODE_RINGER. */
 internal enum class RingerMode(val label: String, val value: Int, val command: String) {
-    Sound("Sound", 2, "NORMAL"),
-    Vibrate("Vibrate", 1, "VIBRATE"),
-    Mute("Mute", 0, "SILENT"),
+    Sound(tr("Sound"), 2, "NORMAL"),
+    Vibrate(tr("Vibrate"), 1, "VIBRATE"),
+    Mute(tr("Mute"), 0, "SILENT"),
     ;
 
     companion object {
@@ -196,7 +198,7 @@ internal val commandsDone = mutableIntStateOf(0)
 
 internal suspend fun runToggle(context: Context, label: String, command: String, afterwards: suspend () -> Unit = {}) {
     if (!ShizukuShell.isAvailable) {
-        Toast.makeText(context, "$label: needs Shizuku (or root)", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, tr("%1\$s: needs Shizuku (or root)", label), Toast.LENGTH_SHORT).show()
         commandsDone.intValue++
         return
     }

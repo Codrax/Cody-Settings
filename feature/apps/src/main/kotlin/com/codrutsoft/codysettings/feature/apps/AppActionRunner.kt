@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -150,7 +152,7 @@ internal fun AppActionDialogs(runner: AppActionRunner) {
                             )
                         }
                     }
-                    if (failed.size > 10) Text("…and ${failed.size - 10} more. Details are in Other › Logs.")
+                    if (failed.size > 10) Text(tr("…and %1\$s more. Details are in Other › Logs.", failed.size - 10))
                 }
             },
             confirmButton = { TextButton(onClick = runner::dismiss) { Text("OK") } },
@@ -160,15 +162,15 @@ internal fun AppActionDialogs(runner: AppActionRunner) {
     if (runner.needsShizuku) {
         AlertDialog(
             onDismissRequest = runner::dismiss,
-            title = { Text("Needs Shizuku") },
-            text = { Text("This action runs with ADB rights through Shizuku. Start Shizuku and allow Cody Settings, then try again.") },
+            title = { Text(tr("Needs Shizuku")) },
+            text = { Text(tr("This action runs with ADB rights through Shizuku. Start Shizuku and allow Cody Settings, then try again.")) },
             confirmButton = {
                 TextButton(onClick = {
                     runner.dismiss()
                     ShizukuManager.openShizukuApp(context)
-                }) { Text("Open Shizuku") }
+                }) { Text(tr("Open Shizuku")) }
             },
-            dismissButton = { TextButton(onClick = runner::dismiss) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = runner::dismiss) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -178,17 +180,17 @@ private fun ConfirmDialog(action: AppAction, apps: List<AppEntry>, onConfirm: ()
     val risky = apps.count { it.safety == RemovalSafety.Unsafe || it.safety == RemovalSafety.Expert }
     val explanation = when (action) {
         AppAction.Uninstall -> buildString {
-            if (apps.any { !it.isSystem }) append("User apps are removed with their data. ")
-            if (apps.any { it.isSystem }) append("System apps are removed for your user only; bring them back with Install.")
+            if (apps.any { !it.isSystem }) append(tr("User apps are removed with their data. "))
+            if (apps.any { it.isSystem }) append(tr("System apps are removed for your user only; bring them back with Install."))
         }.trim()
-        AppAction.Disable -> "Disabled apps stop running and disappear from the launcher until you enable them."
-        AppAction.Archive -> "The app is removed but its data and icon stay. Reinstalling it restores everything."
-        AppAction.UninstallUpdates -> "Goes back to the version that came with the phone."
+        AppAction.Disable -> tr("Disabled apps stop running and disappear from the launcher until you enable them.")
+        AppAction.Archive -> tr("The app is removed but its data and icon stay. Reinstalling it restores everything.")
+        AppAction.UninstallUpdates -> tr("Goes back to the version that came with the phone.")
         else -> ""
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (apps.size == 1) "${action.label} ${apps[0].label}?" else "${action.label} ${apps.size} apps?") },
+        title = { Text(if (apps.size == 1) "${action.label} ${apps[0].label}?" else tr("%1\$s %2\$s apps?", action.label, apps.size)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (apps.size > 1) {
@@ -202,8 +204,8 @@ private fun ConfirmDialog(action: AppAction, apps: List<AppEntry>, onConfirm: ()
                 if (explanation.isNotEmpty()) Text(explanation, style = MaterialTheme.typography.bodyMedium)
                 if (risky > 0) {
                     Text(
-                        if (apps.size == 1) "UAD rates this app ${apps[0].safety?.name}: removing it can break your phone."
-                        else "$risky of these are rated Expert or Unsafe by UAD: removing them can break your phone.",
+                        if (apps.size == 1) tr("UAD rates this app %1\$s: removing it can break your phone.", apps[0].safety?.name)
+                        else tr("%1\$s of these are rated Expert or Unsafe by UAD: removing them can break your phone.", risky),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(top = 2.dp),
@@ -219,6 +221,6 @@ private fun ConfirmDialog(action: AppAction, apps: List<AppEntry>, onConfirm: ()
                 } else ButtonDefaults.textButtonColors(),
             ) { Text(action.label) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }

@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.other.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material.icons.rounded.Warning
@@ -47,17 +49,17 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val rootStatus by ShizukuManager.rootStatus.collectAsState()
     val dark = settings.isDark()
 
-    ScreenScaffold(title = "Settings", onBack = onBack, modifier = modifier) { padding ->
+    ScreenScaffold(title = tr("Settings"), onBack = onBack, modifier = modifier) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
-            item { SectionHeader("Theme") }
+            item { SectionHeader(tr("Theme")) }
             item {
                 SettingsGroup {
                     ThemeMode.entries.forEach { mode ->
                         RadioRow(
                             title = when (mode) {
-                                ThemeMode.System -> "Follow system"
-                                ThemeMode.Light -> "Light"
-                                ThemeMode.Dark -> "Dark"
+                                ThemeMode.System -> tr("Follow system")
+                                ThemeMode.Light -> tr("Light")
+                                ThemeMode.Dark -> tr("Dark")
                             },
                             selected = settings.themeMode == mode,
                             onClick = {
@@ -69,13 +71,13 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            item { SectionHeader("Look") }
+            item { SectionHeader(tr("Look")) }
             item {
                 SettingsGroup {
                     SwitchRow(
-                        title = "Material You colors",
-                        summary = if (supportsDynamicColor) "Colors from your wallpaper"
-                        else "Needs Android 12 or newer",
+                        title = tr("Material You colors"),
+                        summary = if (supportsDynamicColor) tr("Colors from your wallpaper")
+                        else tr("Needs Android 12 or newer"),
                         icon = Icons.Rounded.Palette,
                         checked = settings.dynamicColor && supportsDynamicColor,
                         enabled = supportsDynamicColor,
@@ -85,9 +87,9 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         },
                     )
                     SwitchRow(
-                        title = "Pure black",
-                        summary = if (dark) "Black background in dark theme, saves power on AMOLED"
-                        else "Only applies in dark theme",
+                        title = tr("Pure black"),
+                        summary = if (dark) tr("Black background in dark theme, saves power on AMOLED")
+                        else tr("Only applies in dark theme"),
                         icon = Icons.Rounded.Contrast,
                         iconTone = IconTone.Secondary,
                         checked = settings.pureBlack,
@@ -97,8 +99,8 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         },
                     )
                     SwitchRow(
-                        title = "Background shapes",
-                        summary = "Accent-colored shapes behind each page",
+                        title = tr("Background shapes"),
+                        summary = tr("Accent-colored shapes behind each page"),
                         icon = Icons.Rounded.Interests,
                         iconTone = IconTone.Tertiary,
                         checked = settings.backgroundShapes,
@@ -110,24 +112,24 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            item { SectionHeader("Access") }
+            item { SectionHeader(tr("Access")) }
             item { ShizukuBanner() }
             item {
                 SettingsGroup {
                     NavigationRow(
-                        title = "Shizuku",
+                        title = tr("Shizuku"),
                         summary = shizuku.summary(),
                         icon = Icons.Rounded.Bolt,
                         onClick = { ShizukuManager.openShizukuApp(context) },
                     )
                     SwitchRow(
-                        title = "Use root",
+                        title = tr("Use root"),
                         summary = when (rootStatus) {
-                            RootStatus.Off -> "For rooted phones: works without Shizuku"
-                            RootStatus.Checking -> "Asking for root…"
+                            RootStatus.Off -> tr("For rooted phones: works without Shizuku")
+                            RootStatus.Checking -> tr("Asking for root…")
                             RootStatus.Works -> if (shizuku is ShizukuState.Granted && !(shizuku as ShizukuState.Granted).viaSu)
-                                "Root works · Shizuku is used while it's connected" else "Root works"
-                            RootStatus.Failed -> "Root not available or not allowed · tap to retry"
+                                tr("Root works · Shizuku is used while it's connected") else tr("Root works")
+                            RootStatus.Failed -> tr("Root not available or not allowed · tap to retry")
                         },
                         icon = Icons.Rounded.Tag,
                         iconTone = IconTone.Tertiary,
@@ -147,8 +149,8 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     )
                     var confirmRemoval by remember { mutableStateOf(false) }
                     SwitchRow(
-                        title = "Allow removing system apps",
-                        summary = "Uninstall removes preinstalled apps for your user. They stay on the phone and can be reinstalled from Apps › Uninstalled",
+                        title = tr("Allow removing system apps"),
+                        summary = tr("Uninstall removes preinstalled apps for your user. They stay on the phone and can be reinstalled from Apps › Uninstalled"),
                         icon = Icons.Rounded.DeleteForever,
                         iconTone = IconTone.Tertiary,
                         checked = settings.allowSystemRemoval,
@@ -158,29 +160,27 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     if (confirmRemoval) androidx.compose.material3.AlertDialog(
                         onDismissRequest = { confirmRemoval = false },
                         icon = { androidx.compose.material3.Icon(Icons.Rounded.Warning, null, tint = androidx.compose.material3.MaterialTheme.colorScheme.error) },
-                        title = { androidx.compose.material3.Text("Remove system apps?") },
+                        title = { androidx.compose.material3.Text(tr("Remove system apps?")) },
                         text = {
                             androidx.compose.material3.Text(
-                                "Removing the wrong system app can break calls, the launcher, updates or the phone's start-up. " +
-                                    "Each app can be reinstalled later from Apps › Uninstalled, but its data is gone.\n\n" +
-                                    "If the phone stops starting, a factory reset brings every app back.",
+                                tr("Removing the wrong system app can break calls, the launcher, updates or the phone's start-up. Each app can be reinstalled later from Apps › Uninstalled, but its data is gone.\n\nIf the phone stops starting, a factory reset brings every app back."),
                             )
                         },
                         confirmButton = {
                             androidx.compose.material3.TextButton(onClick = { confirmRemoval = false; prefs.setAllowSystemRemoval(true) }) {
-                                androidx.compose.material3.Text("Allow", color = androidx.compose.material3.MaterialTheme.colorScheme.error)
+                                androidx.compose.material3.Text(tr("Allow"), color = androidx.compose.material3.MaterialTheme.colorScheme.error)
                             }
                         },
-                        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmRemoval = false }) { androidx.compose.material3.Text("Cancel") } },
+                        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmRemoval = false }) { androidx.compose.material3.Text(tr("Cancel")) } },
                     )
                 }
             }
-            item { SectionHeader("Setup") }
+            item { SectionHeader(tr("Setup")) }
             item {
                 SettingsGroup {
                     NavigationRow(
-                        title = "Run setup again",
-                        summary = "Shizuku and the permissions Cody Settings uses",
+                        title = tr("Run setup again"),
+                        summary = tr("Shizuku and the permissions Cody Settings uses"),
                         icon = Icons.Rounded.RestartAlt,
                         onClick = { AppPreferences.get(context).setSetupDone(false) },
                     )

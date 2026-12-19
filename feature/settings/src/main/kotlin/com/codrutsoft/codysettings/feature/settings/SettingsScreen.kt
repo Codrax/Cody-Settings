@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.settings.nfc.NfcScreen
 import com.codrutsoft.codysettings.feature.settings.nfc.NfcSettingsScreen
 import com.codrutsoft.codysettings.feature.settings.flight.FlightModeScreen
@@ -126,7 +128,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         } else if (page == "DoNotDisturb") {
             DoNotDisturbScreen(onBack = back)
         } else if (page == "Personalization") {
-            PersonalizationScreen(onBack = back, onOpenDisplay = { stack = stack + "Display" })
+            PersonalizationScreen(onBack = back, onOpenDisplay = { stack = stack + tr("Display") })
         } else if (page == "Display") {
             DisplayScreen(onBack = back)
         } else if (page == "Sounds") {
@@ -150,7 +152,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         } else if (page == "Developer") {
             DeveloperScreen(onBack = back)
         } else if (page == "LockScreen") {
-            LockScreenScreen(onBack = back, onOpenNotifications = { stack = stack + "Notifications" })
+            LockScreenScreen(onBack = back, onOpenNotifications = { stack = stack + tr("Notifications") })
         } else if (page == "Security") {
             SecurityScreen(onBack = back)
         } else if (page == "Accounts") {
@@ -170,7 +172,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         } else if (page == "Sim") {
             SimScreen(onBack = back)
         } else if (page == "DefaultApps") {
-            DefaultAppsScreen(onBack = back, onOpenLinks = { stack = stack + "Links" })
+            DefaultAppsScreen(onBack = back, onOpenLinks = { stack = stack + tr("Links") })
         } else if (page == "Links") {
             OpeningLinksScreen(onBack = back)
         } else if (page == "Performance") {
@@ -211,7 +213,7 @@ private fun SettingsMenu(onOpen: (SettingsCategory) -> Unit) {
     val context = LocalContext.current
     val groups = SettingsCategory.entries.groupBy { it.group }.toSortedMap().values.toList()
     val toggles by rememberToggleStates()
-    ScreenScaffold(title = "Settings") { padding ->
+    ScreenScaffold(title = tr("Settings")) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 24.dp),
@@ -306,7 +308,7 @@ internal fun CategoryRow(
             Spacer(Modifier.width(12.dp))
             Icon(
                 Icons.AutoMirrored.Rounded.OpenInNew,
-                contentDescription = "Opens system settings",
+                contentDescription = tr("Opens system settings"),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
             )
@@ -385,15 +387,15 @@ internal fun RingerButton(color: Color) {
             .size(40.dp)
             .clip(CircleShape)
             .background(if (mode == RingerMode.Sound) color.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceContainerHighest)
-            .clickable(onClickLabel = "Switch to ${next.label}") {
-                scope.launch { runToggle(context, "Sound mode", "cmd audio set-ringer-mode ${next.command}") }
+            .clickable(onClickLabel = tr("Switch to %1\$s", next.label)) {
+                scope.launch { runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${next.command}") }
             },
         contentAlignment = Alignment.Center,
     ) {
         Crossfade(icon, label = "ringer") {
             Icon(
                 it,
-                contentDescription = "Sound mode: ${mode.label}",
+                contentDescription = tr("Sound mode: %1\$s", mode.label),
                 tint = if (mode == RingerMode.Sound) color else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(22.dp),
             )
@@ -411,7 +413,7 @@ internal fun openSystemPage(context: android.content.Context, actions: List<Stri
             AppLog.w("Settings", "No page for $action")
         }
     }
-    Toast.makeText(context, "Couldn't open $title", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, tr("Couldn't open %1\$s", title), Toast.LENGTH_SHORT).show()
 }
 
 /** A category's own page: its rows in one card, same look as the main list. */
@@ -474,7 +476,7 @@ private fun settingsStackFor(route: String, context: android.content.Context): L
     // Sub-pages of Bluetooth and Wi-Fi, e.g. "settings/bt:dev:<address>".
     when {
         route.startsWith("bt:") -> return listOf("menu", "Bluetooth", route)
-        route == "Links" -> return listOf("menu", "DefaultApps", "Links")
+        route == "Links" -> return listOf("menu", tr("DefaultApps"), tr("Links"))
         route.startsWith("nfc:") -> return listOf("menu", "Nfc", route)
         route.startsWith("wifi:") -> return listOf("menu", "Internet", "Internet/wifi", route)
     }

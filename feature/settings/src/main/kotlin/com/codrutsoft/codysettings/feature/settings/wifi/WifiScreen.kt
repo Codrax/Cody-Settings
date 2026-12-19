@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material3.CircularProgressIndicator
 import com.codrutsoft.codysettings.core.ui.RefreshBox
 import androidx.compose.material.icons.rounded.Link
@@ -141,28 +143,28 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
     }
 
     ScreenScaffold(
-        title = if (selecting) "${selected.size} selected" else "Wi-Fi",
+        title = if (selecting) "${selected.size} selected" else tr("Wi-Fi"),
         onBack = { if (selecting) selected = emptySet() else onBack() },
         actions = {
             // A spinner in place of the button while networks are being scanned.
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (scanning) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                 else IconButton(onClick = { scope.launch { WifiRepository.scan(context) } }, enabled = wifiOn) {
-                    Icon(Icons.Rounded.Refresh, "Scan")
+                    Icon(Icons.Rounded.Refresh, tr("Scan"))
                 }
             }
             SortButton(sort, onSort = { sort = it; prefs.sort = it }, filter = filter, onFilter = { filter = it; prefs.filter = it })
-            IconButton(onClick = onOpenSettings) { Icon(Icons.Rounded.Settings, "Wi-Fi settings") }
+            IconButton(onClick = onOpenSettings) { Icon(Icons.Rounded.Settings, tr("Wi-Fi settings")) }
         },
         bottomBar = {
             if (selecting) {
                 FloatingActionBar(
                     listOf(
-                        BarAction("Forget", Icons.Rounded.Delete) { confirmForget = true },
-                        BarAction("Select all", Icons.Rounded.SelectAll) {
+                        BarAction(tr("Forget"), Icons.Rounded.Delete) { confirmForget = true },
+                        BarAction(tr("Select all"), Icons.Rounded.SelectAll) {
                             selected = snapshot?.saved.orEmpty().mapNotNull { it.saved?.id }.toSet()
                         },
-                        BarAction("Cancel", Icons.Rounded.Close) { selected = emptySet() },
+                        BarAction(tr("Cancel"), Icons.Rounded.Close) { selected = emptySet() },
                     ),
                 )
             }
@@ -197,12 +199,12 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
         ) {
             item(key = "switch") {
                 SettingsGroup {
-                    ToggleRow(QuickToggle.Wifi, wifiOn, "Enabled")
+                    ToggleRow(QuickToggle.Wifi, wifiOn, tr("Enabled"))
                 }
             }
             item(key = "add") {
                 SettingsGroup {
-                    NavigationRow(title = "Add network", icon = Icons.Rounded.Add, showChevron = false, onClick = { adding = true })
+                    NavigationRow(title = tr("Add network"), icon = Icons.Rounded.Add, showChevron = false, onClick = { adding = true })
                 }
             }
             error?.let { message ->
@@ -212,13 +214,13 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
             }
             if (snap == null && error == null) {
                 item(key = "loading") {
-                    Text("Loading…", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(32.dp))
+                    Text(tr("Loading…"), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(32.dp))
                 }
             }
             if (snap != null) {
                 snap.connected?.let { net ->
                     item(key = "connected") {
-                        SectionHeader("Connected")
+                        SectionHeader(tr("Connected"))
                         SettingsGroup {
                             NetworkRow(
                                 net, snap.connection, top = true, onClick = { onOpenNetwork(net.key) },
@@ -226,7 +228,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                                     {
                                         scope.launch {
                                             val r = WifiRepository.signIn(context, id)
-                                            if (!r.ok) Toast.makeText(context, "Couldn't open the sign-in page: ${r.message}", Toast.LENGTH_LONG).show()
+                                            if (!r.ok) Toast.makeText(context, tr("Couldn't open the sign-in page: %1\$s", r.message), Toast.LENGTH_LONG).show()
                                         }
                                     }
                                 },
@@ -235,21 +237,21 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                     }
                 }
                 item(key = "nearbyHeader") {
-                    GroupHeader("Nearby", snap.nearby.size, nearbyOpen) { nearbyOpen = !nearbyOpen }
+                    GroupHeader(tr("Nearby"), snap.nearby.size, nearbyOpen) { nearbyOpen = !nearbyOpen }
                 }
                 if (nearbyOpen) {
-                    if (!wifiOn) item(key = "off") { Hint("Turn on Wi-Fi to see networks nearby") }
-                    else if (snap.nearby.isEmpty()) item(key = "none") { Hint(if (hidden > 0) "No networks with a ${filter.label.lowercase()} signal" else "No networks found yet") }
+                    if (!wifiOn) item(key = "off") { Hint(tr("Turn on Wi-Fi to see networks nearby")) }
+                    else if (snap.nearby.isEmpty()) item(key = "none") { Hint(if (hidden > 0) tr("No networks with a %1\$s signal", filter.label.lowercase()) else tr("No networks found yet")) }
                     itemsIndexed(snap.nearby, key = { _, n -> "n:" + n.key }) { i, net ->
                         GroupedItem(i, snap.nearby.size) { NetworkRow(net, snap.connection, onClick = { onOpenNetwork(net.key) }) }
                     }
                 }
                 item(key = "savedHeader") {
-                    GroupHeader("Saved", snap.saved.size, savedOpen) { savedOpen = !savedOpen }
+                    GroupHeader(tr("Saved"), snap.saved.size, savedOpen) { savedOpen = !savedOpen }
                 }
                 if (nearbyOpen && hidden > 0) item(key = "hidden") { Hint("$hidden weaker ${if (hidden == 1) "network" else "networks"} hidden (sort menu)") }
                 if (savedOpen) {
-                    if (snap.saved.isEmpty()) item(key = "noSaved") { Hint("No saved networks") }
+                    if (snap.saved.isEmpty()) item(key = "noSaved") { Hint(tr("No saved networks")) }
                     itemsIndexed(snap.saved, key = { _, n -> "s:" + n.key + n.saved?.id }) { i, net ->
                         val id = net.saved!!.id
                         val isSelected = id in selected
@@ -271,8 +273,8 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's Wi-Fi settings",
-                        summary = "The phone's own Wi-Fi page",
+                        title = tr("Android's Wi-Fi settings"),
+                        summary = tr("The phone's own Wi-Fi page"),
                         icon = Icons.Rounded.Wifi,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_WIFI_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS), "Wi-Fi") },
@@ -288,7 +290,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
         AlertDialog(
             onDismissRequest = { confirmForget = false },
             title = { Text("Forget $n ${if (n == 1) "network" else "networks"}?") },
-            text = { Text("Their passwords and settings are removed from this phone.") },
+            text = { Text(tr("Their passwords and settings are removed from this phone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmForget = false
@@ -296,12 +298,12 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                     selected = emptySet()
                     scope.launch {
                         val failed = ids.count { !WifiRepository.forget(context, it).ok }
-                        Toast.makeText(context, if (failed == 0) "Forgotten" else "$failed couldn't be forgotten", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, if (failed == 0) tr("Forgotten") else tr("%1\$s couldn't be forgotten", failed), Toast.LENGTH_SHORT).show()
                         WifiRepository.refresh(context)
                     }
-                }) { Text("Forget", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Forget"), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(tr("Cancel")) } },
         )
     }
 
@@ -312,7 +314,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                 val r = WifiRepository.add(context, json.put("connect", connect))
                 Toast.makeText(
                     context,
-                    if (r.ok) (if (connect) "Connecting…" else "Saved") else "Couldn't add it: ${r.message}",
+                    if (r.ok) (if (connect) tr("Connecting…") else tr("Saved")) else tr("Couldn't add it: %1\$s", r.message),
                     Toast.LENGTH_SHORT,
                 ).show()
                 WifiRepository.refresh(context)
@@ -341,10 +343,10 @@ private fun NetworkRow(
     val accent = if (net.connected) scheme.primary else scheme.onSurface
     val details = buildList {
         net.ap?.let { add(bandLabel(it.frequency)) }
-        net.ap?.let { add("${signalLabel(it.rssi)} (${it.rssi} dBm)") }
+        net.ap?.let { add(tr("%1\$s (%2\$s dBm)", signalLabel(it.rssi), it.rssi)) }
         add(net.security.label)
-        if (net.ap == null) add("Not in range")
-        if (net.saved?.autojoin == false) add("Auto connect: off")
+        if (net.ap == null) add(tr("Not in range"))
+        if (net.saved?.autojoin == false) add(tr("Auto connect: off"))
     }.joinToString(" · ")
     ListItem(
         modifier = Modifier.combinedClickable(onClick = onClick, onLongClick = onSelect),
@@ -352,7 +354,7 @@ private fun NetworkRow(
         leadingContent = {
             val icon = @Composable {
                 if (selected) {
-                    Icon(Icons.Rounded.CheckCircle, "Selected", tint = scheme.primary, modifier = Modifier.size(28.dp))
+                    Icon(Icons.Rounded.CheckCircle, tr("Selected"), tint = scheme.primary, modifier = Modifier.size(28.dp))
                 } else {
                     WifiIcon(
                         level = net.ap?.let { signalLevel(it.rssi) },
@@ -368,13 +370,13 @@ private fun NetworkRow(
                 Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .then(if (onSelect != null) Modifier.clickable(onClickLabel = "Select", onClick = onSelect) else Modifier),
+                    .then(if (onSelect != null) Modifier.clickable(onClickLabel = tr("Select"), onClick = onSelect) else Modifier),
                 contentAlignment = Alignment.Center,
             ) { icon() }
         },
         trailingContent = onSignIn?.let { signIn ->
             {
-                FilledTonalIconButton(onClick = signIn) { Icon(Icons.Rounded.Link, "Sign in") }
+                FilledTonalIconButton(onClick = signIn) { Icon(Icons.Rounded.Link, tr("Sign in")) }
             }
         },
         headlineContent = {
@@ -384,8 +386,8 @@ private fun NetworkRow(
             Column {
                 if (net.connected) {
                     val ip = connection?.ip
-                    Text(if (top && ip != null) "Connected · $ip" else "Connected", color = scheme.primary)
-                    if (connection?.captive == true) Text("Sign in required", color = scheme.tertiary)
+                    Text(if (top && ip != null) tr("Connected · %1\$s", ip) else tr("Connected"), color = scheme.primary)
+                    if (connection?.captive == true) Text(tr("Sign in required"), color = scheme.tertiary)
                 }
                 Text(details)
             }
@@ -404,7 +406,7 @@ internal fun GroupHeader(title: String, count: Int, expanded: Boolean, onToggle:
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("$title · $count", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
-        Icon(Icons.Rounded.ExpandMore, contentDescription = if (expanded) "Collapse" else "Expand", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.rotate(angle))
+        Icon(Icons.Rounded.ExpandMore, contentDescription = if (expanded) tr("Collapse") else tr("Expand"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.rotate(angle))
     }
 }
 
@@ -416,8 +418,8 @@ internal fun Hint(text: String) {
 private enum class AddSecurity(val label: String, val wire: String, val password: Boolean) {
     Wpa2("WPA2", "wpa2", true),
     Wpa3("WPA3", "wpa3", true),
-    Open("Open", "open", false),
-    Owe("Enhanced open", "owe", false),
+    Open(tr("Open"), "open", false),
+    Owe(tr("Enhanced open"), "owe", false),
     Wep("WEP", "wep", true),
 }
 
@@ -440,16 +442,16 @@ private fun AddNetworkDialog(onDismiss: () -> Unit, onDone: (JSONObject, Boolean
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Rounded.Wifi, null) },
-        title = { Text("Add network") },
+        title = { Text(tr("Add network")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(ssid, { ssid = it }, label = { Text("Network name") }, singleLine = true)
+                OutlinedTextField(ssid, { ssid = it }, label = { Text(tr("Network name")) }, singleLine = true)
                 ExposedDropdownMenuBox(expanded = menu, onExpandedChange = { menu = it }) {
                     OutlinedTextField(
                         value = security.label,
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Security") },
+                        label = { Text(tr("Security")) },
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(menu) },
                         modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                     )
@@ -465,31 +467,31 @@ private fun AddNetworkDialog(onDismiss: () -> Unit, onDone: (JSONObject, Boolean
                 if (security.password) {
                     OutlinedTextField(
                         password, { password = it },
-                        label = { Text("Password") },
+                        label = { Text(tr("Password")) },
                         singleLine = true,
                         isError = password.isNotEmpty() && !passwordOk,
                         visualTransformation = if (show) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
                         trailingIcon = {
                             IconButton(onClick = { show = !show }) {
-                                Icon(if (show) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, if (show) "Hide password" else "Show password")
+                                Icon(if (show) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, if (show) tr("Hide password") else tr("Show password"))
                             }
                         },
                     )
                 }
                 Row(Modifier.clickable { hidden = !hidden }, verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(hidden, onCheckedChange = { hidden = it })
-                    Text("Hidden network")
+                    Text(tr("Hidden network"))
                 }
             }
         },
         confirmButton = {
             Row {
-                TextButton(enabled = valid, onClick = { onDone(json(), false) }) { Text("Save") }
-                TextButton(enabled = valid, onClick = { onDone(json(), true) }) { Text("Connect") }
+                TextButton(enabled = valid, onClick = { onDone(json(), false) }) { Text(tr("Save")) }
+                TextButton(enabled = valid, onClick = { onDone(json(), true) }) { Text(tr("Connect")) }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 

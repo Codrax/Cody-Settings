@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.files.FileManagerScreen
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -79,7 +81,7 @@ fun AppsScreen(modifier: Modifier = Modifier) {
     }
 }
 
-internal enum class ListMode(val label: String) { Apps("Apps"), Activities("Activities") }
+internal enum class ListMode(val label: String) { Apps(tr("Apps")), Activities(tr("Activities")) }
 
 /** Apps | Activities switch at the top of the Apps tab. */
 @Composable

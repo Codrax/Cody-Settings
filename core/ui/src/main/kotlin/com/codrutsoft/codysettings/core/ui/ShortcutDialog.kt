@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ShortcutInfo
@@ -84,22 +86,22 @@ fun ShortcutDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Create shortcut") },
+        title = { Text(tr("Create shortcut")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     icon?.let { Image(it.asImageBitmap(), contentDescription = null, Modifier.size(56.dp).clip(CircleShape)) }
-                    OutlinedTextField(name, { name = it }, label = { Text("Name") }, singleLine = true)
+                    OutlinedTextField(name, { name = it }, label = { Text(tr("Name")) }, singleLine = true)
                 }
                 if (targets.size > 1) {
-                    Text("Opens", style = MaterialTheme.typography.labelLarge)
+                    Text(tr("Opens"), style = MaterialTheme.typography.labelLarge)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         targets.forEachIndexed { i, t ->
                             FilterChip(selected = targetIndex == i, onClick = { targetIndex = i }, label = { Text(t.label) })
                         }
                     }
                 }
-                Text("Icon", style = MaterialTheme.typography.labelLarge)
+                Text(tr("Icon"), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     icons.forEachIndexed { i, s ->
                         FilterChip(selected = iconIndex == i, onClick = { iconIndex = i }, label = { Text(s.label) })
@@ -107,7 +109,7 @@ fun ShortcutDialog(
                     FilterChip(
                         selected = iconIndex == customIndex,
                         onClick = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        label = { Text("Image…") },
+                        label = { Text(tr("Image…")) },
                     )
                 }
                 note?.let {
@@ -119,9 +121,9 @@ fun ShortcutDialog(
             TextButton(enabled = name.isNotBlank() && icon != null, onClick = {
                 pinShortcut(context, "$idPrefix:${System.currentTimeMillis()}", name.trim(), icon!!, targets[targetIndex].intent(context))
                 onDismiss()
-            }) { Text("Add") }
+            }) { Text(tr("Add")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 
@@ -143,7 +145,7 @@ private fun loadImage(context: Context, uri: Uri): Bitmap {
 private fun pinShortcut(context: Context, id: String, name: String, icon: Bitmap, intent: Intent) {
     val sm = context.getSystemService(ShortcutManager::class.java)
     if (sm == null || !sm.isRequestPinShortcutSupported) {
-        Toast.makeText(context, "Your launcher doesn't support adding shortcuts", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, tr("Your launcher doesn't support adding shortcuts"), Toast.LENGTH_LONG).show()
         return
     }
     val info = ShortcutInfo.Builder(context, id)
@@ -155,5 +157,5 @@ private fun pinShortcut(context: Context, id: String, name: String, icon: Bitmap
         .build()
     val ok = runCatching { sm.requestPinShortcut(info, null) }.getOrDefault(false)
     AppLog.i("Shortcuts", "Pin shortcut $id: $ok")
-    if (!ok) Toast.makeText(context, "Couldn't add the shortcut", Toast.LENGTH_SHORT).show()
+    if (!ok) Toast.makeText(context, tr("Couldn't add the shortcut"), Toast.LENGTH_SHORT).show()
 }

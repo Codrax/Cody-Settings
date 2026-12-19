@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -71,7 +73,7 @@ private fun SystemLink(title: String, summary: String, icon: ImageVector, action
     }
 }
 
-private fun shellNeeded() = "Needs Shizuku (or root)"
+private fun shellNeeded() = tr("Needs Shizuku (or root)")
 
 // ---------------------------------------------------------------- Cable
 
@@ -80,9 +82,7 @@ private data class CableState(val ports: List<EthernetPort>, val usbTether: Bool
 
 private suspend fun readCable(): CableState? {
     val r = ShizukuShell.run(
-        "for i in /sys/class/net/eth*; do [ -e \"\$i\" ] || continue; n=\${i##*/}; " +
-            "echo \"eth=\$n|\$(ip -o link show \$n | sed -n 's/.*state \\([A-Z]*\\).*/\\1/p' | tr A-Z a-z)|\$(ip -o link show \$n | sed -n 's/.*link\\/ether \\([0-9a-f:]*\\).*/\\1/p')|\$(cat \$i/speed 2>/dev/null)|\$(ip -4 -o addr show \$n | sed -n 's/.*inet \\([0-9./]*\\).*/\\1/p')\"; done; " +
-            "dumpsys tethering | sed -n '/Tether state/,/Upstream wanted/p'; dumpsys tethering | grep 'USB bcast' | tail -1",
+        "for i in /sys/class/net/eth*; do [ -e \"\$i\" ] || continue; n=\${i##*/}; echo \"eth=\$n|\$(ip -o link show \$n | sed -n 's/.*state \\([A-Z]*\\).*/\\1/p' | tr A-Z a-z)|\$(ip -o link show \$n | sed -n 's/.*link\\/ether \\([0-9a-f:]*\\).*/\\1/p')|\$(cat \$i/speed 2>/dev/null)|\$(ip -4 -o addr show \$n | sed -n 's/.*inet \\([0-9./]*\\).*/\\1/p')\"; done; dumpsys tethering | sed -n '/Tether state/,/Upstream wanted/p'; dumpsys tethering | grep 'USB bcast' | tail -1",
     )
     if (!r.ok) return null
     val lines = r.output.lines()
@@ -117,23 +117,23 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
         }
     }
 
-    ScreenScaffold(title = "Cable", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Cable"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val s = state
             if (!loaded) item { ShellLoading() }
             if (loaded && s == null) item { Hint(shellNeeded()) }
             if (s != null) {
                 item {
-                    SectionHeader("Ethernet")
-                    if (s.ports.isEmpty()) Hint("No Ethernet adapter connected. Plug in a USB-C Ethernet adapter to use a wired network.")
+                    SectionHeader(tr("Ethernet"))
+                    if (s.ports.isEmpty()) Hint(tr("No Ethernet adapter connected. Plug in a USB-C Ethernet adapter to use a wired network."))
                     else SettingsGroup {
                         s.ports.forEach { p ->
                             NavigationRow(
                                 title = p.name,
                                 summary = listOfNotNull(
-                                    if (p.up) "Connected" else "No cable",
+                                    if (p.up) tr("Connected") else tr("No cable"),
                                     p.ip.ifBlank { null },
-                                    p.speed?.let { if (it >= 1000) "${it / 1000} Gbps" else "$it Mbps" },
+                                    p.speed?.let { if (it >= 1000) tr("%1\$s Gbps", it / 1000) else tr("%1\$s Mbps", it) },
                                     p.mac.ifBlank { null },
                                 ).joinToString(" · "),
                                 icon = Icons.Rounded.SettingsEthernet,
@@ -143,22 +143,22 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
                     }
                 }
                 item {
-                    SectionHeader("Share this phone's internet")
+                    SectionHeader(tr("Share this phone's internet"))
                     SettingsGroup {
                         SwitchRow(
-                            title = "USB tethering",
-                            summary = (if (s.usbConnected) "Share over the USB cable" else "Connect a USB cable to a computer first") +
-                                ". Restarts ADB: start Shizuku again if it stops.",
+                            title = tr("USB tethering"),
+                            summary = (if (s.usbConnected) tr("Share over the USB cable") else tr("Connect a USB cable to a computer first")) +
+                                tr(". Restarts ADB: start Shizuku again if it stops."),
                             icon = Icons.Rounded.Usb,
                             checked = s.usbTether,
-                            onCheckedChange = { on -> tether(1, on, "USB tethering") },
+                            onCheckedChange = { on -> tether(1, on, tr("USB tethering")) },
                         )
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) SwitchRow(
-                            title = "Ethernet tethering",
-                            summary = "Share through a USB Ethernet adapter",
+                            title = tr("Ethernet tethering"),
+                            summary = tr("Share through a USB Ethernet adapter"),
                             icon = Icons.Rounded.Lan,
                             checked = s.ethTether,
-                            onCheckedChange = { on -> tether(5, on, "Ethernet tethering") },
+                            onCheckedChange = { on -> tether(5, on, tr("Ethernet tethering")) },
                         )
                     }
                 }
@@ -210,48 +210,48 @@ internal fun VpnScreen(onBack: () -> Unit) {
             item {
                 SettingsGroup {
                     NavigationRow(
-                        title = if (connected) "Connected to a VPN" else "No VPN connected",
+                        title = if (connected) tr("Connected to a VPN") else tr("No VPN connected"),
                         icon = if (connected) Icons.Rounded.VpnLock else Icons.Rounded.VpnKey,
                         showChevron = false,
                     )
                 }
             }
             item {
-                SectionHeader("VPN apps")
-                if (apps.isEmpty()) Hint("No VPN apps installed")
+                SectionHeader(tr("VPN apps"))
+                if (apps.isEmpty()) Hint(tr("No VPN apps installed"))
                 else SettingsGroup {
                     apps.forEach { (pkg, label) ->
                         ListItem(
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             leadingContent = { AppIcon(pkg, 40.dp) },
                             headlineContent = { Text(label) },
-                            supportingContent = { Text(if (pkg == always) "Always-on" + if (lockdown) " · blocks connections without VPN" else "" else pkg) },
+                            supportingContent = { Text(if (pkg == always) tr("Always-on") + if (lockdown) tr(" · blocks connections without VPN") else "" else pkg) },
                         )
                     }
                 }
             }
             if (loaded) item {
-                SectionHeader("Always-on VPN")
+                SectionHeader(tr("Always-on VPN"))
                 SettingsGroup {
                     ChoiceRow(
-                        title = "Always-on VPN",
-                        options = listOf<Pair<String?, String>>(null to "Off") + apps.map { it.first to it.second },
+                        title = tr("Always-on VPN"),
+                        options = listOf<Pair<String?, String>>(null to tr("Off")) + apps.map { it.first to it.second },
                         selected = always,
                         icon = Icons.Rounded.VpnLock,
                         enabled = canSet,
-                        summary = "Stay connected to this VPN at all times" + if (canSet) "" else " · needs root",
+                        summary = tr("Stay connected to this VPN at all times") + if (canSet) "" else tr(" · needs root"),
                         onSelect = { setAlways(it, lockdown && it != null) },
                     )
                     SwitchRow(
-                        title = "Block connections without VPN",
-                        summary = "No internet unless the always-on VPN is connected" + if (canSet) "" else " · needs root",
+                        title = tr("Block connections without VPN"),
+                        summary = tr("No internet unless the always-on VPN is connected") + if (canSet) "" else tr(" · needs root"),
                         icon = Icons.Rounded.Block,
                         checked = lockdown,
                         enabled = canSet && always != null,
                         onCheckedChange = { setAlways(always, it) },
                     )
                 }
-                if (!canSet) Hint("Without root, set these in Android's VPN settings: tap the gear next to the VPN.")
+                if (!canSet) Hint(tr("Without root, set these in Android's VPN settings: tap the gear next to the VPN."))
             }
             item { BuiltInVpns() }
             item { SystemLink("Android's VPN settings", "Add and manage VPNs", Icons.Rounded.VpnKey, listOf(Settings.ACTION_VPN_SETTINGS)) }
@@ -262,8 +262,8 @@ internal fun VpnScreen(onBack: () -> Unit) {
 // ---------------------------------------------------------------- Private DNS
 
 /** Settings.Global private_dns_mode values (AOSP ConnectivitySettingsManager). */
-private val DNS_MODES = listOf("off" to "Off", "opportunistic" to "Automatic", "hostname" to "Private DNS provider")
-private val DNS_PRESETS = listOf("Google" to "dns.google", "Cloudflare" to "one.one.one.one", "Quad9" to "dns.quad9.net", "AdGuard" to "dns.adguard-dns.com")
+private val DNS_MODES = listOf("off" to tr("Off"), "opportunistic" to tr("Automatic"), "hostname" to tr("Private DNS provider"))
+private val DNS_PRESETS = listOf(tr("Google") to "dns.google", tr("Cloudflare") to "one.one.one.one", tr("Quad9") to "dns.quad9.net", tr("AdGuard") to "dns.adguard-dns.com")
 
 @Composable
 internal fun PrivateDnsScreen(onBack: () -> Unit) {
@@ -288,12 +288,12 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
         scope.launch {
             val q = "'" + newHost.replace("'", "") + "'"
             val r = ShizukuShell.run("settings put global private_dns_specifier $q; settings put global private_dns_mode $newMode")
-            if (!r.ok) Toast.makeText(context, "Private DNS: ${r.message}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Private DNS: %1\$s", r.message), Toast.LENGTH_LONG).show()
             read()
         }
     }
 
-    ScreenScaffold(title = "Private DNS", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Private DNS"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val m = mode
             if (!loaded) item { ShellLoading() }
@@ -301,15 +301,15 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
             if (m != null) item {
                 SettingsGroup {
                     ChoiceRow(
-                        title = "Private DNS",
+                        title = tr("Private DNS"),
                         options = DNS_MODES,
                         selected = m,
                         icon = Icons.Rounded.Dns,
                         onSelect = { v -> if (v == "hostname" && host.isBlank()) editing = true else save(v) },
                     )
                     if (m == "hostname") NavigationRow(
-                        title = "Provider hostname",
-                        summary = host.ifBlank { "Not set" },
+                        title = tr("Provider hostname"),
+                        summary = host.ifBlank { tr("Not set") },
                         icon = Icons.Rounded.Edit,
                         showChevron = false,
                         onClick = { editing = true },
@@ -317,9 +317,9 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
                 }
                 Hint(
                     when (m) {
-                        "off" -> "DNS lookups aren't encrypted."
-                        "hostname" -> "All DNS lookups go, encrypted, to this provider. If it can't be reached, there's no internet."
-                        else -> "Encrypts DNS when your network's DNS server supports it."
+                        "off" -> tr("DNS lookups aren't encrypted.")
+                        "hostname" -> tr("All DNS lookups go, encrypted, to this provider. If it can't be reached, there's no internet.")
+                        else -> tr("Encrypts DNS when your network's DNS server supports it.")
                     },
                 )
             }
@@ -332,10 +332,10 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
         val valid = Regex("^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)+$").matches(text.trim())
         AlertDialog(
             onDismissRequest = { editing = false },
-            title = { Text("Private DNS provider") },
+            title = { Text(tr("Private DNS provider")) },
             text = {
                 androidx.compose.foundation.layout.Column {
-                    OutlinedTextField(text, { text = it }, singleLine = true, isError = text.isNotEmpty() && !valid, label = { Text("Hostname") })
+                    OutlinedTextField(text, { text = it }, singleLine = true, isError = text.isNotEmpty() && !valid, label = { Text(tr("Hostname")) })
                     FlowRow {
                         DNS_PRESETS.forEach { (name, h) ->
                             AssistChip(onClick = { text = h }, label = { Text(name) }, modifier = Modifier.padding(end = 6.dp))
@@ -343,8 +343,8 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
                     }
                 }
             },
-            confirmButton = { TextButton(enabled = valid, onClick = { editing = false; save("hostname", text.trim()) }) { Text("Save") } },
-            dismissButton = { TextButton(onClick = { editing = false }) { Text("Cancel") } },
+            confirmButton = { TextButton(enabled = valid, onClick = { editing = false; save("hostname", text.trim()) }) { Text(tr("Save")) } },
+            dismissButton = { TextButton(onClick = { editing = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -355,7 +355,7 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
 private data class VpnProfileRow(val key: String, val name: String, val type: Int, val server: String)
 
 /** IKEv2 types Settings offers for new profiles, by VpnProfile.TYPE_* name. */
-private val NEW_VPN_TYPES = listOf("IKEV2_IPSEC_USER_PASS" to "IKEv2/IPSec MSCHAPv2", "IKEV2_IPSEC_PSK" to "IKEv2/IPSec PSK")
+private val NEW_VPN_TYPES = listOf("IKEV2_IPSEC_USER_PASS" to tr("IKEv2/IPSec MSCHAPv2"), "IKEV2_IPSEC_PSK" to tr("IKEv2/IPSec PSK"))
 
 /**
  * The VPNs Android's own VPN settings store. Android only lets its network system read or write them,
@@ -386,17 +386,17 @@ private fun BuiltInVpns() {
     LaunchedEffect(root, com.codrutsoft.codysettings.core.ui.resumeCount()) { if (root) load() }
     fun typeLabel(t: Int) = types.entries.firstOrNull { it.value == t }?.key?.let { k -> NEW_VPN_TYPES.firstOrNull { it.first == k }?.second ?: k.replace('_', ' ') } ?: "VPN"
 
-    SectionHeader("Built-in VPNs")
+    SectionHeader(tr("Built-in VPNs"))
     if (!root) {
-        Hint("Adding VPNs to Android's own list needs root: Android only lets its network system change them. Use Android's VPN settings below.")
+        Hint(tr("Adding VPNs to Android's own list needs root: Android only lets its network system change them. Use Android's VPN settings below."))
         return
     }
-    error?.let { Hint("Couldn't read them: $it") }
+    error?.let { Hint(tr("Couldn't read them: %1\$s", it)) }
     SettingsGroup {
         profiles?.forEach { p ->
             NavigationRow(title = p.name.ifBlank { p.server }, summary = "${typeLabel(p.type)} · ${p.server}", icon = Icons.Rounded.VpnKey, onClick = { acting = p })
         }
-        NavigationRow(title = "Add VPN", summary = "IKEv2/IPSec, like Android's VPN settings", icon = Icons.Rounded.Edit, showChevron = false, onClick = { adding = true })
+        NavigationRow(title = tr("Add VPN"), summary = tr("IKEv2/IPSec, like Android's VPN settings"), icon = Icons.Rounded.Edit, showChevron = false, onClick = { adding = true })
     }
 
     acting?.let { p ->
@@ -409,9 +409,9 @@ private fun BuiltInVpns() {
                     acting = null
                     scope.launch {
                         val r = ShizukuShell.run(helper("vpnstart ${p.key}"))
-                        Toast.makeText(context, if (r.ok) "Connecting…" else "Couldn't connect: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (r.ok) tr("Connecting…") else "Couldn't connect: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
                     }
-                }) { Text("Connect") }
+                }) { Text(tr("Connect")) }
             },
             dismissButton = {
                 TextButton(onClick = {
@@ -421,7 +421,7 @@ private fun BuiltInVpns() {
                         if (!r.ok) Toast.makeText(context, "Couldn't delete it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
                         load()
                     }
-                }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Delete"), color = MaterialTheme.colorScheme.error) }
             },
         )
     }
@@ -438,16 +438,16 @@ private fun BuiltInVpns() {
         val valid = name.isNotBlank() && server.isNotBlank() && secret.isNotBlank() && (psk && identity.isNotBlank() || !psk && user.isNotBlank())
         AlertDialog(
             onDismissRequest = { adding = false },
-            title = { Text("Add VPN") },
+            title = { Text(tr("Add VPN")) },
             text = {
                 androidx.compose.foundation.layout.Column {
-                    ChoiceRow(title = "Type", options = offered, selected = type, onSelect = { type = it })
-                    OutlinedTextField(name, { name = it }, label = { Text("Name") }, singleLine = true)
-                    OutlinedTextField(server, { server = it }, label = { Text("Server address") }, singleLine = true)
-                    OutlinedTextField(identity, { identity = it }, label = { Text(if (psk) "IPSec identifier" else "IPSec identifier (optional)") }, singleLine = true)
-                    if (!psk) OutlinedTextField(user, { user = it }, label = { Text("Username") }, singleLine = true)
+                    ChoiceRow(title = tr("Type"), options = offered, selected = type, onSelect = { type = it })
+                    OutlinedTextField(name, { name = it }, label = { Text(tr("Name")) }, singleLine = true)
+                    OutlinedTextField(server, { server = it }, label = { Text(tr("Server address")) }, singleLine = true)
+                    OutlinedTextField(identity, { identity = it }, label = { Text(if (psk) tr("IPSec identifier") else tr("IPSec identifier (optional)")) }, singleLine = true)
+                    if (!psk) OutlinedTextField(user, { user = it }, label = { Text(tr("Username")) }, singleLine = true)
                     OutlinedTextField(
-                        secret, { secret = it }, label = { Text(if (psk) "IPSec pre-shared key" else "Password") }, singleLine = true,
+                        secret, { secret = it }, label = { Text(if (psk) tr("IPSec pre-shared key") else tr("Password")) }, singleLine = true,
                         visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                     )
                 }
@@ -461,12 +461,12 @@ private fun BuiltInVpns() {
                     val b64 = android.util.Base64.encodeToString(j.toString().toByteArray(), android.util.Base64.NO_WRAP)
                     scope.launch {
                         val r = ShizukuShell.run(helper("vpnadd $b64"))
-                        Toast.makeText(context, if (r.ok) "Added" else "Couldn't add it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (r.ok) tr("Added") else "Couldn't add it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
                         load()
                     }
-                }) { Text("Save") }
+                }) { Text(tr("Save")) }
             },
-            dismissButton = { TextButton(onClick = { adding = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { adding = false }) { Text(tr("Cancel")) } },
         )
     }
 }

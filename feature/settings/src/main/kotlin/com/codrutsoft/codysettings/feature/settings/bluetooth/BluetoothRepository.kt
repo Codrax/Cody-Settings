@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothDevice
@@ -31,15 +33,15 @@ data class BtProfile(val id: Int, val name: String, val policy: Int, val state: 
 }
 
 private val PROFILE_LABELS = mapOf(
-    "HEADSET" to "Calls",
-    "A2DP" to "Media audio",
-    "HID_HOST" to "Input device",
-    "PAN" to "Internet sharing",
-    "MAP" to "Text messages",
-    "HEARING_AID" to "Hearing aid",
-    "LE_AUDIO" to "LE audio",
-    "CSIP_SET_COORDINATOR" to "Coordinated set",
-    "VOLUME_CONTROL" to "Volume control",
+    "HEADSET" to tr("Calls"),
+    "A2DP" to tr("Media audio"),
+    "HID_HOST" to tr("Input device"),
+    "PAN" to tr("Internet sharing"),
+    "MAP" to tr("Text messages"),
+    "HEARING_AID" to tr("Hearing aid"),
+    "LE_AUDIO" to tr("LE audio"),
+    "CSIP_SET_COORDINATOR" to tr("Coordinated set"),
+    "VOLUME_CONTROL" to tr("Volume control"),
 )
 
 data class BtDevice(
@@ -100,9 +102,9 @@ data class BtSnapshot(
 
 /** What a device is, from its Bluetooth class; decides the icon. */
 enum class DeviceKind(val label: String, val audio: Boolean = false) {
-    Headphones("Headphones", true), Headset("Headset", true), Speaker("Speaker", true), Car("Car kit", true),
-    Audio("Audio device", true), Phone("Phone"), Computer("Computer"), Watch("Watch"), Keyboard("Keyboard"),
-    Mouse("Mouse"), Gamepad("Game controller"), Health("Health device"), Imaging("Printer or camera"), Other("Device");
+    Headphones(tr("Headphones"), true), Headset(tr("Headset"), true), Speaker(tr("Speaker"), true), Car(tr("Car kit"), true),
+    Audio(tr("Audio device"), true), Phone(tr("Phone")), Computer(tr("Computer")), Watch(tr("Watch")), Keyboard(tr("Keyboard")),
+    Mouse(tr("Mouse")), Gamepad(tr("Game controller")), Health(tr("Health device")), Imaging(tr("Printer or camera")), Other(tr("Device"));
 
     companion object {
         fun of(cls: Int): DeviceKind {
@@ -153,17 +155,17 @@ object BluetoothRepository {
 
     suspend fun refresh(context: Context) {
         if (!ShizukuShell.isAvailable) {
-            _error.value = "Needs Shizuku (or root) to list Bluetooth devices"
+            _error.value = tr("Needs Shizuku (or root) to list Bluetooth devices")
             return
         }
         val r = ShizukuShell.run(command(context, "dump"))
         if (!r.ok) {
-            _error.value = r.message.ifBlank { "Couldn't read Bluetooth" }
+            _error.value = r.message.ifBlank { tr("Couldn't read Bluetooth") }
             return
         }
         runCatching { parse(JSONObject(r.output.trim().lines().last { it.startsWith("{") })) }
             .onSuccess { _snapshot.value = it; _error.value = null }
-            .onFailure { AppLog.e(TAG, "Couldn't parse the Bluetooth dump", it); _error.value = "Couldn't read Bluetooth" }
+            .onFailure { AppLog.e(TAG, "Couldn't parse the Bluetooth dump", it); _error.value = tr("Couldn't read Bluetooth") }
     }
 
     /** Full details of any device, e.g. one only seen nearby. */
@@ -283,7 +285,7 @@ object BluetoothRepository {
     @SuppressLint("MissingPermission")
     suspend fun startDiscovery(context: Context) {
         if (!ensurePermissions(context)) {
-            _error.value = "Couldn't get permission to scan for devices"
+            _error.value = tr("Couldn't get permission to scan for devices")
             return
         }
         val app = context.applicationContext
@@ -345,34 +347,34 @@ enum class BtProperty(
     val onlyIf: String? = null,
 ) {
     StackLog(
-        "persist.log.tag.bluetooth", "Bluetooth stack log level", "How much the Bluetooth stack writes to the log",
-        listOf("" to "Default", "verbose" to "Verbose", "debug" to "Debug", "info" to "Info", "warn" to "Warn", "error" to "Error"),
+        "persist.log.tag.bluetooth", tr("Bluetooth stack log level"), tr("How much the Bluetooth stack writes to the log"),
+        listOf("" to tr("Default"), "verbose" to tr("Verbose"), "debug" to tr("Debug"), "info" to tr("Info"), "warn" to tr("Warn"), "error" to tr("Error")),
     ),
-    SnoopSocket("persist.bluetooth.btsnoopsocket.enabled", "HCI snoop log socket", "Stream the HCI snoop log over a socket (for live capture tools)"),
-    ShowNoName("persist.bluetooth.showdeviceswithoutnames", "Show devices without names", "List nearby devices that only have an address"),
-    DisableAbsVol("persist.bluetooth.disableabsvol", "Disable absolute volume", "Phone and device keep separate volumes; helps with too loud/quiet devices"),
+    SnoopSocket("persist.bluetooth.btsnoopsocket.enabled", tr("HCI snoop log socket"), tr("Stream the HCI snoop log over a socket (for live capture tools)")),
+    ShowNoName("persist.bluetooth.showdeviceswithoutnames", tr("Show devices without names"), tr("List nearby devices that only have an address")),
+    DisableAbsVol("persist.bluetooth.disableabsvol", tr("Disable absolute volume"), tr("Phone and device keep separate volumes; helps with too loud/quiet devices")),
     Avrcp(
-        "persist.bluetooth.avrcpversion", "AVRCP version", "Remote control protocol version",
-        listOf("" to "Default (1.5)", "avrcp13" to "AVRCP 1.3", "avrcp14" to "AVRCP 1.4", "avrcp15" to "AVRCP 1.5", "avrcp16" to "AVRCP 1.6"),
+        "persist.bluetooth.avrcpversion", tr("AVRCP version"), tr("Remote control protocol version"),
+        listOf("" to tr("Default (1.5)"), "avrcp13" to tr("AVRCP 1.3"), "avrcp14" to tr("AVRCP 1.4"), "avrcp15" to tr("AVRCP 1.5"), "avrcp16" to tr("AVRCP 1.6")),
     ),
     Map(
-        "persist.bluetooth.mapversion", "MAP version", "Message access protocol version",
-        listOf("" to "Default (1.4)", "map12" to "MAP 1.2", "map13" to "MAP 1.3", "map14" to "MAP 1.4"),
+        "persist.bluetooth.mapversion", tr("MAP version"), tr("Message access protocol version"),
+        listOf("" to tr("Default (1.4)"), "map12" to tr("MAP 1.2"), "map13" to tr("MAP 1.3"), "map14" to tr("MAP 1.4")),
     ),
     MaxAudio(
-        "persist.bluetooth.maxconnectedaudiodevices", "Maximum connected audio devices", "How many audio devices can be connected at once",
-        listOf("" to "Default") + (1..5).map { "$it" to "$it" },
+        "persist.bluetooth.maxconnectedaudiodevices", tr("Maximum connected audio devices"), tr("How many audio devices can be connected at once"),
+        listOf("" to tr("Default")) + (1..5).map { "$it" to "$it" },
     ),
     A2dpOffload(
-        "persist.bluetooth.a2dp_offload.disabled", "Disable A2DP hardware offload", "Encode audio on the CPU instead of the Bluetooth chip",
+        "persist.bluetooth.a2dp_offload.disabled", tr("Disable A2DP hardware offload"), tr("Encode audio on the CPU instead of the Bluetooth chip"),
         onlyIf = "bluetooth.a2dp_offload.supported",
     ),
     LeAudioOffload(
-        "persist.bluetooth.leaudio_offload.disabled", "Disable LE audio hardware offload", "Encode LE audio on the CPU instead of the Bluetooth chip",
+        "persist.bluetooth.leaudio_offload.disabled", tr("Disable LE audio hardware offload"), tr("Encode LE audio on the CPU instead of the Bluetooth chip"),
         onlyIf = "bluetooth.leaudio_offload.supported",
     ),
-    LeAudioAllowList("persist.bluetooth.leaudio.bypass_allow_list", "Bypass LE audio allowlist", "Use LE audio even with devices not on Google's list"),
-    DualMode("persist.bluetooth.enable_dual_mode_audio", "Dual mode audio", "Use classic and LE audio together on devices that support both"),
+    LeAudioAllowList("persist.bluetooth.leaudio.bypass_allow_list", tr("Bypass LE audio allowlist"), tr("Use LE audio even with devices not on Google's list")),
+    DualMode("persist.bluetooth.enable_dual_mode_audio", tr("Dual mode audio"), tr("Use classic and LE audio together on devices that support both")),
     ;
 
     companion object {
@@ -390,7 +392,7 @@ enum class BtProperty(
             val r = ShizukuShell.run("setprop ${p.key} $quoted$extra; getprop ${p.key}")
             val now = r.output.trim().lines().lastOrNull().orEmpty()
             return if (now == value) ShellResult(0, "ok", "")
-            else ShellResult(1, "", if (ShizukuShell.usesSu) r.message else "Android only lets root (or its Settings app) change this")
+            else ShellResult(1, "", if (ShizukuShell.usesSu) r.message else tr("Android only lets root (or its Settings app) change this"))
         }
     }
 }

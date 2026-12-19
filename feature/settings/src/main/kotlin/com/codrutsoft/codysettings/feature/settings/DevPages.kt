@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import android.app.ActivityManager
@@ -113,19 +115,19 @@ private const val POKE = "service call activity 1599295570 >/dev/null 2>&1"
 internal fun DisplayExtras() {
     val (s, write) = rememberShellKeys(listOf(STAY_AWAKE_K, SHOW_TOUCHES_K))
     if (s.values == null) return
-    SectionHeader("Screen on and touches")
+    SectionHeader(tr("Screen on and touches"))
     SettingsGroup {
-        SwitchRow("Stay awake while charging", (s.int(STAY_AWAKE_K) ?: 0) != 0, { v -> write(STAY_AWAKE_K, if (v) "7" else "0") },
-            summary = "The screen never turns off while plugged in", icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE_K))
-        SwitchRow("Show taps", s.on(SHOW_TOUCHES_K, false), { v -> write(SHOW_TOUCHES_K, if (v) "1" else "0") },
-            summary = "A dot where you touch the screen", icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES_K))
+        SwitchRow(tr("Stay awake while charging"), (s.int(STAY_AWAKE_K) ?: 0) != 0, { v -> write(STAY_AWAKE_K, if (v) "7" else "0") },
+            summary = tr("The screen never turns off while plugged in"), icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE_K))
+        SwitchRow(tr("Show taps"), s.on(SHOW_TOUCHES_K, false), { v -> write(SHOW_TOUCHES_K, if (v) "1" else "0") },
+            summary = tr("A dot where you touch the screen"), icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES_K))
     }
 }
 
 /* ---------------- Accessibility ---------------- */
 
 private val SCALE_STEPS = listOf(0f, 0.5f, 1f, 1.5f, 2f, 5f, 10f)
-private fun scaleLabel(v: Float) = if (v == 0f) "Off" else "${if (v % 1f == 0f) v.toInt().toString() else v.toString()}×"
+private fun scaleLabel(v: Float) = if (v == 0f) tr("Off") else "${if (v % 1f == 0f) v.toInt().toString() else v.toString()}×"
 
 @Composable
 private fun ScaleSlider(title: String, value: Float, onSet: (Float) -> Unit) {
@@ -140,17 +142,17 @@ internal fun AccessibilityScreen(onBack: () -> Unit) {
     val (s, write) = rememberShellKeys(listOf(WIN_SCALE, TRANS_SCALE, ANIM_SCALE))
     fun v(k: SKey) = s.values?.get(k)?.toFloatOrNull() ?: 1f
     val all = listOf(WIN_SCALE, TRANS_SCALE, ANIM_SCALE)
-    PageListPublic("Accessibility", onBack) {
+    PageListPublic(tr("Accessibility"), onBack) {
         if (!s.loaded) item { ShellLoading() }
-        if (s.loaded && s.values == null) item { Hint("Needs Shizuku (or root) for the settings here") }
+        if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings here")) }
         if (s.values != null) item {
-            SectionHeader("Animations")
+            SectionHeader(tr("Animations"))
             SettingsGroup {
-                SwitchRow("Remove animations", all.all { v(it) == 0f }, { off -> all.forEach { k -> write(k, if (off) "0" else "1") } },
-                    summary = "Less motion on screen", icon = Icons.Rounded.Animation)
-                ScaleSlider("Window animation scale", v(WIN_SCALE)) { write(WIN_SCALE, it.toString()) }
-                ScaleSlider("Transition animation scale", v(TRANS_SCALE)) { write(TRANS_SCALE, it.toString()) }
-                ScaleSlider("Animator duration scale", v(ANIM_SCALE)) { write(ANIM_SCALE, it.toString()) }
+                SwitchRow(tr("Remove animations"), all.all { v(it) == 0f }, { off -> all.forEach { k -> write(k, if (off) "0" else "1") } },
+                    summary = tr("Less motion on screen"), icon = Icons.Rounded.Animation)
+                ScaleSlider(tr("Window animation scale"), v(WIN_SCALE)) { write(WIN_SCALE, it.toString()) }
+                ScaleSlider(tr("Transition animation scale"), v(TRANS_SCALE)) { write(TRANS_SCALE, it.toString()) }
+                ScaleSlider(tr("Animator duration scale"), v(ANIM_SCALE)) { write(ANIM_SCALE, it.toString()) }
             }
         }
         item {
@@ -168,14 +170,14 @@ internal fun LazyListScope.multiWindowItems(s: ShellKeys, write: (SKey, String) 
     if (s.values == null) return
     fun flip(k: SKey) = { v: Boolean -> write(k, if (v) "1" else "0") }
     item {
-        SectionHeader("Multi-window")
+        SectionHeader(tr("Multi-window"))
         SettingsGroup {
-            SwitchRow("Force activities to be resizable", s.on(FORCE_RESIZABLE, false), flip(FORCE_RESIZABLE),
-                summary = "Every app can be resized for split screen and windows", icon = Icons.Rounded.CropFree, adb = s.adb(FORCE_RESIZABLE))
-            SwitchRow("Multi-window for all apps", s.on(NON_RESIZABLE_MW, false), flip(NON_RESIZABLE_MW),
-                summary = "Allow apps that don't support it in split screen", icon = Icons.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
-            SwitchRow("Freeform windows", s.on(FREEFORM, false), flip(FREEFORM),
-                summary = "Floating, desktop-style windows · restart the phone after changing", icon = Icons.Rounded.Window, adb = s.adb(FREEFORM))
+            SwitchRow(tr("Force activities to be resizable"), s.on(FORCE_RESIZABLE, false), flip(FORCE_RESIZABLE),
+                summary = tr("Every app can be resized for split screen and windows"), icon = Icons.Rounded.CropFree, adb = s.adb(FORCE_RESIZABLE))
+            SwitchRow(tr("Multi-window for all apps"), s.on(NON_RESIZABLE_MW, false), flip(NON_RESIZABLE_MW),
+                summary = tr("Allow apps that don't support it in split screen"), icon = Icons.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
+            SwitchRow(tr("Freeform windows"), s.on(FREEFORM, false), flip(FREEFORM),
+                summary = tr("Floating, desktop-style windows · restart the phone after changing"), icon = Icons.Rounded.Window, adb = s.adb(FREEFORM))
         }
     }
 }
@@ -206,12 +208,8 @@ internal fun rememberDevState(): Pair<DevState, suspend () -> Unit> {
     val st = remember { DevState() }
     val read: suspend () -> Unit = {
         val r = ShizukuShell.run(
-            "for p in debug.layout debug.hwui.force_dark debug.egl.force_msaa persist.sys.strictmode.visual; do echo \"P:\$p=$(getprop \$p)\"; done; " +
-                "cmd overlay list 2>/dev/null | grep -E 'cutout.emulation|navbar.transparent' | sed 's/^/O:/'; " +
-                "dumpsys webviewupdate 2>/dev/null | grep -E 'Valid package|Current WebView package' | sed 's/^/W:/'; " +
-                "dumpsys usb 2>/dev/null | grep -iE 'screen.?unlocked.?functions' | head -1 | sed 's/^/U:/'; " +
-                "echo \"S:$(wm size | tail -1)\"; echo \"D:$(wm density | tail -1)\"; " +
-                "logcat -g 2>/dev/null | grep '^main' | sed 's/^/L:/'; " +
+            "for p in debug.layout debug.hwui.force_dark debug.egl.force_msaa persist.sys.strictmode.visual; do echo \"P:\$p=$(getprop \$p)\"; done; cmd overlay list 2>/dev/null | grep -E 'cutout.emulation|navbar.transparent' | sed 's/^/O:/'; dumpsys webviewupdate 2>/dev/null | grep -E 'Valid package|Current WebView package' | sed 's/^/W:/'; dumpsys usb 2>/dev/null | grep -iE 'screen.?unlocked.?functions' | head -1 | sed 's/^/U:/'; " +
+                "echo \"S:$(wm size | tail -1)\"; echo \"D:$(wm density | tail -1)\"; logcat -g 2>/dev/null | grep '^main' | sed 's/^/L:/'; " +
                 helperCommand(context, DevMain::class.java) + " proclimit | sed 's/^/X:/'",
         )
         val lines = r.output.lines()
@@ -234,12 +232,12 @@ internal fun rememberDevState(): Pair<DevState, suspend () -> Unit> {
     return st to read
 }
 
-private val COLOR_SPACES = listOf(-1 to "Off", 0 to "Monochromacy", 11 to "Deuteranomaly (red-green)", 12 to "Protanomaly (red-green)", 13 to "Tritanomaly (blue-yellow)")
-private val SECONDARY = listOf("" to "None", "720x480/142" to "480p", "1280x720/213" to "720p", "1920x1080/320" to "1080p", "3840x2160/320" to "4K",
+private val COLOR_SPACES = listOf(-1 to tr("Off"), 0 to tr("Monochromacy"), 11 to tr("Deuteranomaly (red-green)"), 12 to tr("Protanomaly (red-green)"), 13 to tr("Tritanomaly (blue-yellow)"))
+private val SECONDARY = listOf("" to tr("None"), "720x480/142" to "480p", "1280x720/213" to "720p", "1920x1080/320" to "1080p", "3840x2160/320" to "4K",
     "1280x720/213,1920x1080/320" to "720p and 1080p")
-private val PROC_LIMITS = listOf(-1 to "Standard limit", 0 to "No background processes", 1 to "At most 1 process", 2 to "At most 2 processes",
-    3 to "At most 3 processes", 4 to "At most 4 processes")
-private val LOG_SIZES = listOf("64K" to "64 KB", "256K" to "256 KB", "1M" to "1 MB", "2M" to "2 MB", "4M" to "4 MB", "16M" to "16 MB")
+private val PROC_LIMITS = listOf(-1 to tr("Standard limit"), 0 to tr("No background processes"), 1 to tr("At most 1 process"), 2 to tr("At most 2 processes"),
+    3 to tr("At most 3 processes"), 4 to tr("At most 4 processes"))
+private val LOG_SIZES = listOf("64K" to tr("64 KB"), "256K" to tr("256 KB"), "1M" to tr("1 MB"), "2M" to tr("2 MB"), "4M" to tr("4 MB"), "16M" to tr("16 MB"))
 
 /** The developer rows added on top of the ADB section. */
 internal fun LazyListScope.developerMore(
@@ -252,81 +250,81 @@ internal fun LazyListScope.developerMore(
     fun setProp(name: String, on: Boolean) = run("setprop $name ${if (on) "true" else "false"}; $POKE")
     val root = ShizukuShell.usesSu
     item {
-        SectionHeader("System")
+        SectionHeader(tr("System"))
         SettingsGroup {
-            SwitchRow("Automatic system updates", !s.on(OTA_OFF, false), { v -> write(OTA_OFF, if (v) "0" else "1") },
-                summary = "Install updates when the phone restarts", icon = Icons.Rounded.SystemUpdate, adb = s.adb(OTA_OFF))
-            if (st.webviews.isNotEmpty()) ChoiceRow("WebView implementation", st.webviews.map { it to webViewLabel(it) }, st.webview,
+            SwitchRow(tr("Automatic system updates"), !s.on(OTA_OFF, false), { v -> write(OTA_OFF, if (v) "0" else "1") },
+                summary = tr("Install updates when the phone restarts"), icon = Icons.Rounded.SystemUpdate, adb = s.adb(OTA_OFF))
+            if (st.webviews.isNotEmpty()) ChoiceRow(tr("WebView implementation"), st.webviews.map { it to webViewLabel(it) }, st.webview,
                 { run("cmd webviewupdate set-webview-implementation $it") }, icon = Icons.Rounded.Web, optionApp = { it })
-            ChoiceRow("Logger buffer size", LOG_SIZES, LOG_SIZES.firstOrNull { (k, _) -> st.log?.startsWith(k.dropLast(1) + " ") == true && st.log!!.contains(if (k.endsWith("K")) "KiB" else "MiB") }?.first ?: "",
-                { run("logcat -G $it") }, summary = st.log?.let { "Now $it per log · until restart" } ?: "Until restart", icon = Icons.Rounded.Notes)
+            ChoiceRow(tr("Logger buffer size"), LOG_SIZES, LOG_SIZES.firstOrNull { (k, _) -> st.log?.startsWith(k.dropLast(1) + " ") == true && st.log!!.contains(if (k.endsWith("K")) "KiB" else "MiB") }?.first ?: "",
+                { run("logcat -G $it") }, summary = st.log?.let { tr("Now %1\$s per log · until restart", it) } ?: tr("Until restart"), icon = Icons.Rounded.Notes)
         }
     }
     item {
-        SectionHeader("Input")
+        SectionHeader(tr("Input"))
         SettingsGroup {
-            SwitchRow("Show key presses", s.on(KEY_PRESSES, false), flip(KEY_PRESSES), summary = "Physical keys you press", icon = Icons.Rounded.Keyboard, adb = s.adb(KEY_PRESSES))
-            SwitchRow("Show touchpad input", s.on(TOUCHPAD_VIS, false), flip(TOUCHPAD_VIS), summary = "Fingers on a connected touchpad", icon = Icons.Rounded.AdsClick, adb = s.adb(TOUCHPAD_VIS))
+            SwitchRow(tr("Show key presses"), s.on(KEY_PRESSES, false), flip(KEY_PRESSES), summary = tr("Physical keys you press"), icon = Icons.Rounded.Keyboard, adb = s.adb(KEY_PRESSES))
+            SwitchRow(tr("Show touchpad input"), s.on(TOUCHPAD_VIS, false), flip(TOUCHPAD_VIS), summary = tr("Fingers on a connected touchpad"), icon = Icons.Rounded.AdsClick, adb = s.adb(TOUCHPAD_VIS))
         }
     }
     item {
-        SectionHeader("Drawing")
+        SectionHeader(tr("Drawing"))
         SettingsGroup {
-            SwitchRow("Show layout bounds", prop("debug.layout"), { setProp("debug.layout", it) }, summary = "Outlines of every view, margins", icon = Icons.Rounded.GridOn)
-            SwitchRow("Force right-to-left layout", s.on(FORCE_RTL, false), { v -> run("settings put global debug.force_rtl ${if (v) 1 else 0}; setprop debug.force_rtl ${if (v) 1 else 0}; $POKE") },
-                summary = "Mirror screens as for Arabic or Hebrew · reopen apps", icon = Icons.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
-            SwitchRow("Show surface updates", false, { v -> run("service call SurfaceFlinger 1002 i32 ${if (v) 1 else 0}") },
-                summary = "Flash windows when they redraw · needs root", icon = Icons.Rounded.Layers, enabled = root)
-            ChoiceRow("Simulate secondary display", SECONDARY, s.values?.get(OVERLAY_DISPLAYS) ?: "",
+            SwitchRow(tr("Show layout bounds"), prop("debug.layout"), { setProp("debug.layout", it) }, summary = tr("Outlines of every view, margins"), icon = Icons.Rounded.GridOn)
+            SwitchRow(tr("Force right-to-left layout"), s.on(FORCE_RTL, false), { v -> run("settings put global debug.force_rtl ${if (v) 1 else 0}; setprop debug.force_rtl ${if (v) 1 else 0}; $POKE") },
+                summary = tr("Mirror screens as for Arabic or Hebrew · reopen apps"), icon = Icons.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
+            SwitchRow(tr("Show surface updates"), false, { v -> run("service call SurfaceFlinger 1002 i32 ${if (v) 1 else 0}") },
+                summary = tr("Flash windows when they redraw · needs root"), icon = Icons.Rounded.Layers, enabled = root)
+            ChoiceRow(tr("Simulate secondary display"), SECONDARY, s.values?.get(OVERLAY_DISPLAYS) ?: "",
                 { v -> if (v.isEmpty()) run("settings delete global overlay_display_devices") else write(OVERLAY_DISPLAYS, v) }, icon = Icons.Rounded.Tv, adb = s.adb(OVERLAY_DISPLAYS))
-            NavigationRow("Smallest width", summary = st.smallestWidth?.let { "$it dp" } ?: "Unknown", icon = Icons.Rounded.PhonelinkSetup, showChevron = false,
+            NavigationRow(tr("Smallest width"), summary = st.smallestWidth?.let { "$it dp" } ?: tr("Unknown"), icon = Icons.Rounded.PhonelinkSetup, showChevron = false,
                 enabled = st.minPx != null, onClick = onMinWidth)
-            if (st.cutouts.isNotEmpty()) ChoiceRow("Simulate display cutout",
-                listOf("" to "Device default") + st.cutouts.map { it.first to it.first.substringAfterLast('.').replaceFirstChar { c -> c.uppercase() } },
+            if (st.cutouts.isNotEmpty()) ChoiceRow(tr("Simulate display cutout"),
+                listOf("" to tr("Device default")) + st.cutouts.map { it.first to it.first.substringAfterLast('.').replaceFirstChar { c -> c.uppercase() } },
                 st.cutouts.firstOrNull { it.second }?.first ?: "",
                 { v -> run(if (v.isEmpty()) st.cutouts.filter { it.second }.joinToString("; ") { "cmd overlay disable ${it.first}" }.ifEmpty { "true" }
                     else "cmd overlay enable-exclusive --category $v") }, icon = Icons.Rounded.CropFree)
             st.transparentNav?.let { on ->
-                SwitchRow("Transparent navigation bar", on, { v -> run("cmd overlay ${if (v) "enable" else "disable"} com.android.internal.systemui.navbar.transparent") },
+                SwitchRow(tr("Transparent navigation bar"), on, { v -> run("cmd overlay ${if (v) "enable" else "disable"} com.android.internal.systemui.navbar.transparent") },
                     icon = Icons.Rounded.Widgets)
             }
         }
     }
     item {
-        SectionHeader("Hardware-accelerated rendering")
+        SectionHeader(tr("Hardware-accelerated rendering"))
         SettingsGroup {
-            SwitchRow("Force dark mode", prop("debug.hwui.force_dark"), { setProp("debug.hwui.force_dark", it) },
-                summary = "Dark theme even in apps without one · reopen apps", icon = Icons.Rounded.DarkMode)
-            SwitchRow("Force 4x MSAA", prop("debug.egl.force_msaa"), { setProp("debug.egl.force_msaa", it) },
-                summary = "Smoother edges in OpenGL ES 2 apps · reopen apps", icon = Icons.Rounded.Contrast)
-            SwitchRow("Disable HW overlays", false, { v -> run("service call SurfaceFlinger 1008 i32 ${if (v) 1 else 0}") },
-                summary = "Always use the GPU to compose the screen · needs root", icon = Icons.Rounded.Layers, enabled = root)
+            SwitchRow(tr("Force dark mode"), prop("debug.hwui.force_dark"), { setProp("debug.hwui.force_dark", it) },
+                summary = tr("Dark theme even in apps without one · reopen apps"), icon = Icons.Rounded.DarkMode)
+            SwitchRow(tr("Force 4x MSAA"), prop("debug.egl.force_msaa"), { setProp("debug.egl.force_msaa", it) },
+                summary = tr("Smoother edges in OpenGL ES 2 apps · reopen apps"), icon = Icons.Rounded.Contrast)
+            SwitchRow(tr("Disable HW overlays"), false, { v -> run("service call SurfaceFlinger 1008 i32 ${if (v) 1 else 0}") },
+                summary = tr("Always use the GPU to compose the screen · needs root"), icon = Icons.Rounded.Layers, enabled = root)
             val cs = if (s.on(DALTONIZER_ON, false)) s.int(DALTONIZER) ?: -1 else -1
-            ChoiceRow("Simulate color space", COLOR_SPACES, cs, { v ->
+            ChoiceRow(tr("Simulate color space"), COLOR_SPACES, cs, { v ->
                 if (v < 0) write(DALTONIZER_ON, "0") else run("settings put secure accessibility_display_daltonizer $v; settings put secure accessibility_display_daltonizer_enabled 1")
             }, icon = Icons.Rounded.ColorLens, adb = s.adb(DALTONIZER_ON))
         }
     }
     item {
-        SectionHeader("Apps")
+        SectionHeader(tr("Apps"))
         SettingsGroup {
-            SwitchRow("Strict mode", prop("persist.sys.strictmode.visual"), { v -> run("$devCmd strictmode ${if (v) 1 else 0}") },
-                summary = "Flash the screen when an app does long work on its main thread", icon = Icons.Rounded.BugReport)
-            ChoiceRow("Background process limit", PROC_LIMITS, st.procLimit ?: -1, { run("$devCmd proclimit $it") },
-                summary = "Until restart", icon = Icons.Rounded.Memory)
-            SwitchRow("Always show crash dialog", s.on(CRASH_DIALOG, false), flip(CRASH_DIALOG), summary = "Every time an app stops", icon = Icons.Rounded.Report, adb = s.adb(CRASH_DIALOG))
-            SwitchRow("Force allow apps on external", s.on(FORCE_EXTERNAL, false), flip(FORCE_EXTERNAL),
-                summary = "Any app can be moved to an SD card", icon = Icons.Rounded.SdCard, adb = s.adb(FORCE_EXTERNAL))
+            SwitchRow(tr("Strict mode"), prop("persist.sys.strictmode.visual"), { v -> run("$devCmd strictmode ${if (v) 1 else 0}") },
+                summary = tr("Flash the screen when an app does long work on its main thread"), icon = Icons.Rounded.BugReport)
+            ChoiceRow(tr("Background process limit"), PROC_LIMITS, st.procLimit ?: -1, { run("$devCmd proclimit $it") },
+                summary = tr("Until restart"), icon = Icons.Rounded.Memory)
+            SwitchRow(tr("Always show crash dialog"), s.on(CRASH_DIALOG, false), flip(CRASH_DIALOG), summary = tr("Every time an app stops"), icon = Icons.Rounded.Report, adb = s.adb(CRASH_DIALOG))
+            SwitchRow(tr("Force allow apps on external"), s.on(FORCE_EXTERNAL, false), flip(FORCE_EXTERNAL),
+                summary = tr("Any app can be moved to an SD card"), icon = Icons.Rounded.SdCard, adb = s.adb(FORCE_EXTERNAL))
         }
     }
 }
 
 private fun webViewLabel(pkg: String) = when (pkg) {
-    "com.google.android.webview" -> "Android System WebView"
-    "com.google.android.webview.beta" -> "WebView Beta"
-    "com.google.android.webview.dev" -> "WebView Dev"
-    "com.google.android.webview.canary" -> "WebView Canary"
-    "com.android.chrome" -> "Chrome"
+    "com.google.android.webview" -> tr("Android System WebView")
+    "com.google.android.webview.beta" -> tr("WebView Beta")
+    "com.google.android.webview.dev" -> tr("WebView Dev")
+    "com.google.android.webview.canary" -> tr("WebView Canary")
+    "com.android.chrome" -> tr("Chrome")
     else -> pkg
 }
 
@@ -337,19 +335,19 @@ internal fun MinWidthDialog(st: DevState, onDismiss: () -> Unit, run: (String) -
     val ok = dp != null && dp in 240..1600
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Smallest width") },
+        title = { Text(tr("Smallest width")) },
         text = {
             OutlinedTextField(text, { text = it.filter(Char::isDigit).take(4) }, singleLine = true, isError = text.isNotEmpty() && !ok,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                supportingText = { Text("In dp, 240–1600. Bigger = everything smaller. Changes the screen density.") })
+                supportingText = { Text(tr("In dp, 240–1600. Bigger = everything smaller. Changes the screen density.")) })
         },
         confirmButton = {
-            TextButton(enabled = ok, onClick = { onDismiss(); st.minPx?.let { px -> run("wm density ${px * 160 / dp!!}") } }) { Text("Set") }
+            TextButton(enabled = ok, onClick = { onDismiss(); st.minPx?.let { px -> run("wm density ${px * 160 / dp!!}") } }) { Text(tr("Set")) }
         },
         dismissButton = {
             Row {
-                TextButton(onClick = { onDismiss(); run("wm density reset") }) { Text("Reset") }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = { onDismiss(); run("wm density reset") }) { Text(tr("Reset")) }
+                TextButton(onClick = onDismiss) { Text(tr("Cancel")) }
             }
         },
     )
@@ -392,15 +390,15 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
     }
     LaunchedEffect(reloadKey()) { read() }
 
-    ScreenScaffold(title = "Performance", onBack = onBack, actions = {
-        IconButton(onClick = { tick++; scope.launch { read() } }) { Icon(Icons.Rounded.Refresh, "Refresh") }
+    ScreenScaffold(title = tr("Performance"), onBack = onBack, actions = {
+        IconButton(onClick = { tick++; scope.launch { read() } }) { Icon(Icons.Rounded.Refresh, tr("Refresh")) }
     }) { padding ->
         androidx.compose.foundation.lazy.LazyColumn(
             Modifier.padding(top = 0.dp),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             item {
-                SectionHeader("Memory")
+                SectionHeader(tr("Memory"))
                 SettingsGroup {
                     val used = mem.totalMem - mem.availMem
                     Column(Modifier.padding(20.dp)) {
@@ -408,10 +406,10 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
                         Spacer(Modifier.size(8.dp))
                         LinearProgressIndicator(progress = { used.toFloat() / mem.totalMem }, Modifier.fillMaxWidth())
                         Spacer(Modifier.size(8.dp))
-                        Text("${Formatter.formatShortFileSize(context, mem.availMem)} free" + if (mem.lowMemory) " · low on memory" else "",
+                        Text("${Formatter.formatShortFileSize(context, mem.availMem)} free" + if (mem.lowMemory) tr(" · low on memory") else "",
                             color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                         swap?.takeIf { it.first > 0 }?.let { (t, f) ->
-                            Text("Swap: ${Formatter.formatShortFileSize(context, (t - f) * 1024)} used of ${Formatter.formatShortFileSize(context, t * 1024)}",
+                            Text(tr("Swap: %1\$s used of %2\$s", Formatter.formatShortFileSize(context, (t - f) * 1024), Formatter.formatShortFileSize(context, t * 1024)),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
@@ -419,7 +417,7 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
             }
             top?.takeIf { it.isNotEmpty() }?.let { list ->
                 item {
-                    SectionHeader("Using the most memory")
+                    SectionHeader(tr("Using the most memory"))
                     SettingsGroup {
                         list.forEach { p ->
                             NavigationRow(appLabel(context, p.name) ?: p.name, summary = Formatter.formatShortFileSize(context, p.kb * 1024) + if (appLabel(context, p.name) != null) " · ${p.name}" else "",
@@ -429,14 +427,14 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
                 }
             }
             item {
-                SectionHeader("Running services" + (services?.let { " · ${it.size}" } ?: ""), loading = loading)
+                SectionHeader(tr("Running services") + (services?.let { " · ${it.size}" } ?: ""), loading = loading)
                 com.codrutsoft.codysettings.core.ui.SearchField(query, { query = it })
             }
             val q = query.trim()
             val shown = services.orEmpty().filter { q.isEmpty() || it.pkg.searchHas(q) || it.cls.searchHas(q) || appLabel(context, it.pkg)?.searchHas(q) == true }
                 .groupBy { it.pkg }.toList().sortedBy { (pkg, _) -> appLabel(context, pkg) ?: pkg }
             if (services == null && loading) item { ShellLoading() }
-            if (services == null && !loading) item { Hint("Needs Shizuku (or root) to list running services") }
+            if (services == null && !loading) item { Hint(tr("Needs Shizuku (or root) to list running services")) }
             items(shown, key = { it.first }) { (pkg, list) ->
                 SettingsGroup(Modifier.padding(vertical = 4.dp)) {
                     NavigationRow(appLabel(context, pkg) ?: pkg, summary = list.joinToString("\n") { it.cls.removePrefix(".") .substringAfterLast(".") } , icon = Icons.Rounded.SettingsApplications, appIcon = pkg,
@@ -470,14 +468,13 @@ internal fun UsbTetheringWarning(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         icon = { androidx.compose.material3.Icon(Icons.Rounded.Usb, null) },
-        title = { Text("Make USB tethering the default?") },
+        title = { Text(tr("Make USB tethering the default?")) },
         text = {
             Text(
-                "Android will switch the USB mode every time you lock and unlock the phone, even on a charger. " +
-                    "Each switch restarts adb: Wireless debugging comes back on a new port and Shizuku stops until you start it again.",
+                "Android will switch the USB mode every time you lock and unlock the phone, even on a charger. Each switch restarts adb: Wireless debugging comes back on a new port and Shizuku stops until you start it again.",
             )
         },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = onConfirm) { Text("Use USB tethering") } },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onConfirm) { Text(tr("Use USB tethering")) } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }

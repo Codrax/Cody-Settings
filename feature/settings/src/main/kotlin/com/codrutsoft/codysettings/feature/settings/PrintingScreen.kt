@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -75,16 +77,16 @@ internal fun PrintingScreen(onBack: () -> Unit) {
         scope.launch {
             val value = next.joinToString(":")
             val r = ShizukuShell.run(if (value.isEmpty()) "settings delete secure $DISABLED" else "settings put secure $DISABLED '$value'")
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change it: %1\$s", r.message), Toast.LENGTH_LONG).show()
             disabled = readDisabled()
         }
     }
 
-    ScreenScaffold(title = "Printing", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Printing"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
-                SectionHeader("Print services")
-                if (services.isEmpty()) Hint("No print services installed")
+                SectionHeader(tr("Print services"))
+                if (services.isEmpty()) Hint(tr("No print services installed"))
                 else SettingsGroup {
                     services.forEach { s ->
                         val off = disabled
@@ -95,20 +97,20 @@ internal fun PrintingScreen(onBack: () -> Unit) {
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             leadingContent = { AppIcon(s.component.packageName, 40.dp) },
                             headlineContent = { Text(s.label) },
-                            supportingContent = { Text(if (on) "On" else "Off") },
+                            supportingContent = { Text(if (on) tr("On") else tr("Off")) },
                             trailingContent = { OptimisticSwitch(checked = on, onCheckedChange = { set(s, it) }, enabled = off != null, pending = pending) },
                         )
                     }
                 }
                 if (!loaded) ShellLoading()
-                if (loaded && disabled == null) Hint("Needs Shizuku (or root) to turn services on or off")
+                if (loaded && disabled == null) Hint(tr("Needs Shizuku (or root) to turn services on or off"))
             }
             item {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's printing settings",
-                        summary = "Printers, add a service",
+                        title = tr("Android's printing settings"),
+                        summary = tr("Printers, add a service"),
                         icon = Icons.Rounded.Print,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_PRINT_SETTINGS), "Printing") },

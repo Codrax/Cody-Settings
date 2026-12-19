@@ -2,6 +2,8 @@
 
 package com.codrutsoft.codysettings.feature.home
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import androidx.compose.material.icons.rounded.Settings
@@ -72,26 +74,26 @@ import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.permissionIcon
 
 private enum class SearchCategory(val label: String, val onByDefault: Boolean) {
-    Settings("Settings", true),
-    Vendor("Vendor settings", true),
-    Apps("Apps", true),
-    Permissions("Permissions", true),
-    Advanced("Advanced", false),
+    Settings(tr("Settings"), true),
+    Vendor(tr("Vendor settings"), true),
+    Apps(tr("Apps"), true),
+    Permissions(tr("Permissions"), true),
+    Advanced(tr("Advanced"), false),
 }
 
 /** Setting categories of the Settings tab (pages themselves come later). */
 private data class SettingEntry(val title: String, val keywords: String, val icon: ImageVector)
 
 private val SETTINGS = listOf(
-    SettingEntry("Internet", "wifi wi-fi network internet", Icons.Rounded.Language),
-    SettingEntry("Bluetooth", "bluetooth pair devices", Icons.Rounded.Bluetooth),
+    SettingEntry(tr("Internet"), "wifi wi-fi network internet", Icons.Rounded.Language),
+    SettingEntry(tr("Bluetooth"), "bluetooth pair devices", Icons.Rounded.Bluetooth),
     SettingEntry("NFC", "nfc contactless pay tap", Icons.Rounded.Nfc),
-    SettingEntry("Mobile data", "mobile data cellular sim roaming", Icons.Rounded.SignalCellularAlt),
-    SettingEntry("Hotspot", "hotspot tethering share connection", Icons.Rounded.WifiTethering),
-    SettingEntry("Flight mode", "flight airplane aeroplane mode", Icons.Rounded.AirplanemodeActive),
-    SettingEntry("Sounds and vibration", "sound volume ringtone vibration", Icons.AutoMirrored.Rounded.VolumeUp),
-    SettingEntry("Notifications", "notifications alerts do not disturb", Icons.Rounded.Notifications),
-    SettingEntry("Display", "display screen brightness dark mode font", Icons.Rounded.DisplaySettings),
+    SettingEntry(tr("Mobile data"), "mobile data cellular sim roaming", Icons.Rounded.SignalCellularAlt),
+    SettingEntry(tr("Hotspot"), "hotspot tethering share connection", Icons.Rounded.WifiTethering),
+    SettingEntry(tr("Flight mode"), "flight airplane aeroplane mode", Icons.Rounded.AirplanemodeActive),
+    SettingEntry(tr("Sounds and vibration"), "sound volume ringtone vibration", Icons.AutoMirrored.Rounded.VolumeUp),
+    SettingEntry(tr("Notifications"), "notifications alerts do not disturb", Icons.Rounded.Notifications),
+    SettingEntry(tr("Display"), "display screen brightness dark mode font", Icons.Rounded.DisplaySettings),
 )
 
 private const val MAX_PER_SECTION = 30
@@ -132,16 +134,16 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) { focus.requestFocus() }
 
     val q = query.trim()
-    ScreenScaffold(title = "Search", onBack = onBack, modifier = modifier) { padding ->
+    ScreenScaffold(title = tr("Search"), onBack = onBack, modifier = modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             item {
                 TextField(
                     value = query,
                     onValueChange = { query = it },
-                    placeholder = { Text("Search") },
+                    placeholder = { Text(tr("Search")) },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                     trailingIcon = {
-                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Clear, "Clear") }
+                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Clear, tr("Clear")) }
                     },
                     singleLine = true,
                     shape = RoundedCornerShape(50),
@@ -179,7 +181,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             if (q.isEmpty()) {
-                item { Hint("Type to search. Use the pills to choose what's searched.") }
+                item { Hint(tr("Type to search. Use the pills to choose what's searched.")) }
                 return@LazyColumn
             }
 
@@ -188,7 +190,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 val hits = com.codrutsoft.codysettings.feature.settings.SETTINGS_INDEX
                     .filter { it.title.searchHas(q) || it.keywords.searchHas(q) || it.path.searchHas(q) }
                     .sortedWith(compareBy({ !it.title.searchStarts(q) }, { !it.title.searchHas(q) }, { it.title.length }))
-                section("Settings", hits.size) {
+                section(tr("Settings"), hits.size) {
                     itemsIndexed(hits.take(MAX_PER_SECTION), key = { _, s -> "s:" + s.route + s.title }) { i, s ->
                         GroupedItem(i, minOf(hits.size, MAX_PER_SECTION)) {
                             NavigationRow(
@@ -205,11 +207,11 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
             if (on(SearchCategory.Vendor)) {
-                section("Vendor settings", 0) {}
+                section(tr("Vendor settings"), 0) {}
             }
             if (on(SearchCategory.Apps)) {
                 val hits = apps.orEmpty().filter { it.label.searchHas(q) || it.packageName.searchHas(q) }
-                section("Apps", hits.size) {
+                section(tr("Apps"), hits.size) {
                     itemsIndexed(hits.take(MAX_PER_SECTION), key = { _, a -> "a:" + a.packageName }) { i, a ->
                         GroupedItem(i, minOf(hits.size, MAX_PER_SECTION)) {
                             NavigationRow(
@@ -226,7 +228,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             if (on(SearchCategory.Permissions)) {
                 val hits = catalog.values.filter { it.label.searchHas(q) || it.name.searchHas(q) }
                     .sortedBy { it.label.lowercase() }
-                section("Permissions", hits.size) {
+                section(tr("Permissions"), hits.size) {
                     itemsIndexed(hits.take(MAX_PER_SECTION), key = { _, p -> "p:" + p.name }) { i, p ->
                         GroupedItem(i, minOf(hits.size, MAX_PER_SECTION)) {
                             NavigationRow(
@@ -243,14 +245,14 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             if (on(SearchCategory.Advanced)) {
                 val all = raw
                 if (shizuku !is ShizukuState.Granted) {
-                    item { SectionHeader("Advanced") }
-                    item { Hint("Advanced search reads Android's settings tables and needs Shizuku.") }
+                    item { SectionHeader(tr("Advanced")) }
+                    item { Hint(tr("Advanced search reads Android's settings tables and needs Shizuku.")) }
                 } else if (all == null) {
-                    item { SectionHeader("Advanced") }
-                    item { Hint("Reading settings…") }
+                    item { SectionHeader(tr("Advanced")) }
+                    item { Hint(tr("Reading settings…")) }
                 } else {
                     val hits = all.filter { it.key.searchHas(q) || it.value.searchHas(q) }
-                    section("Advanced · system, secure, global", hits.size) {
+                    section(tr("Advanced · system, secure, global"), hits.size) {
                         itemsIndexed(hits.take(MAX_PER_SECTION), key = { _, r -> "r:${r.table}:${r.key}" }) { i, r ->
                             GroupedItem(i, minOf(hits.size, MAX_PER_SECTION)) {
                                 NavigationRow(
@@ -262,7 +264,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                                     onClick = {
                                         val clip = android.content.ClipData.newPlainText("Setting", "${r.table} ${r.key}")
                                         context.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(clip)
-                                        Toast.makeText(context, "Copied ${r.table} ${r.key}", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, tr("Copied %1\$s %2\$s", r.table, r.key), Toast.LENGTH_SHORT).show()
                                     },
                                 )
                             }
@@ -278,10 +280,10 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 private fun LazyListScope.section(title: String, count: Int, content: LazyListScope.() -> Unit) {
     item(key = "h:$title") { SectionHeader(if (count > 0) "$title · $count" else title) }
     if (count == 0) {
-        item(key = "e:$title") { Hint(if (title == "Vendor settings") "No vendor settings yet" else "No matches") }
+        item(key = "e:$title") { Hint(if (title == tr("Vendor settings")) tr("No vendor settings yet") else tr("No matches")) }
     } else {
         content()
-        if (count > MAX_PER_SECTION) item(key = "m:$title") { Hint("Showing the first $MAX_PER_SECTION. Type more to narrow it down.") }
+        if (count > MAX_PER_SECTION) item(key = "m:$title") { Hint(tr("Showing the first %1\$s. Type more to narrow it down.", MAX_PER_SECTION)) }
     }
 }
 

@@ -23,6 +23,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:logging"))
     implementation(project(":core:ui"))
     implementation(project(":core:shizuku"))
     implementation(platform(libs.androidx.compose.bom))

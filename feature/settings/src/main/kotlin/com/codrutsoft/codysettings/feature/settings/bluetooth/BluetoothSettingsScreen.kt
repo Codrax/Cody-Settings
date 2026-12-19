@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.settings.reloadKey
 import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import android.content.Context
@@ -60,9 +62,9 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 // BluetoothCodecConfig sample rate / bits / channel bits (public API constants).
-private val SAMPLE_RATES = listOf(1 to "44.1 kHz", 2 to "48 kHz", 4 to "88.2 kHz", 8 to "96 kHz", 16 to "176.4 kHz", 32 to "192 kHz")
+private val SAMPLE_RATES = listOf(1 to tr("44.1 kHz"), 2 to tr("48 kHz"), 4 to tr("88.2 kHz"), 8 to tr("96 kHz"), 16 to tr("176.4 kHz"), 32 to tr("192 kHz"))
 private val BITS = listOf(1 to "16 bit", 2 to "24 bit", 4 to "32 bit")
-private val CHANNELS = listOf(1 to "Mono", 2 to "Stereo")
+private val CHANNELS = listOf(1 to tr("Mono"), 2 to tr("Stereo"))
 
 /**
  * Bluetooth preferences: this phone's name, turning on automatically, who turned Bluetooth on or
@@ -94,7 +96,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
         }
     }
 
-    ScreenScaffold(title = "Bluetooth settings", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Bluetooth settings"), onBack = onBack) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
@@ -103,7 +105,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                 val snap = snapshot
                 SettingsGroup {
                     NavigationRow(
-                        title = "Phone name",
+                        title = tr("Phone name"),
                         summary = snap?.name ?: "…",
                         icon = Icons.Rounded.Edit,
                         showChevron = false,
@@ -112,22 +114,22 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                     )
                     snap?.autoOn?.let { on ->
                         SwitchRow(
-                            title = "Turn on automatically",
-                            summary = "Bluetooth turns back on the next day after you turn it off",
+                            title = tr("Turn on automatically"),
+                            summary = tr("Bluetooth turns back on the next day after you turn it off"),
                             icon = Icons.Rounded.PowerSettingsNew,
                             checked = on,
-                            onCheckedChange = { v -> change("Turn on automatically") { BluetoothRepository.setAutoOn(it, v) } },
+                            onCheckedChange = { v -> change(tr("Turn on automatically")) { BluetoothRepository.setAutoOn(it, v) } },
                         )
                     }
                     NavigationRow(
-                        title = "Bluetooth control history",
-                        summary = "Which apps turned Bluetooth on or off",
+                        title = tr("Bluetooth control history"),
+                        summary = tr("Which apps turned Bluetooth on or off"),
                         icon = Icons.Rounded.History,
                         onClick = onOpenHistory,
                     )
                     NavigationRow(
-                        title = if (restarting) "Restarting Bluetooth…" else "Restart Bluetooth",
-                        summary = "Turns it off and on again; devices reconnect after",
+                        title = if (restarting) tr("Restarting Bluetooth…") else tr("Restart Bluetooth"),
+                        summary = tr("Turns it off and on again; devices reconnect after"),
                         icon = Icons.Rounded.RestartAlt,
                         showChevron = false,
                         enabled = !restarting,
@@ -137,7 +139,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                 restarting = true
                                 val r = BluetoothRepository.restart()
                                 restarting = false
-                                Toast.makeText(context, if (r.ok) "Bluetooth restarted" else "Couldn't restart: ${r.message}", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, if (r.ok) tr("Bluetooth restarted") else tr("Couldn't restart: %1\$s", r.message), Toast.LENGTH_SHORT).show()
                                 BluetoothRepository.refresh(context)
                             }
                         },
@@ -145,23 +147,23 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                 }
             }
 
-            item(key = "advancedHeader") { SectionHeader("Advanced", loading = props == null) }
+            item(key = "advancedHeader") { SectionHeader(tr("Advanced"), loading = props == null) }
             val values = props
             if (values != null) {
                 item(key = "advanced") {
                     // persist.bluetooth.* can only be written by root (or Settings); say so up front.
-                    val rootNote = if (ShizukuShell.usesSu) "" else " · needs root"
+                    val rootNote = if (ShizukuShell.usesSu) "" else tr(" · needs root")
                     SettingsGroup {
                         val snap = snapshot
                         if (snap?.snoop != null && snap.snoopModes.isNotEmpty()) {
-                            val labels = mapOf("DISABLED" to "Disabled", "FILTERED" to "Enabled, filtered", "FULL" to "Enabled")
+                            val labels = mapOf("DISABLED" to tr("Disabled"), "FILTERED" to tr("Enabled, filtered"), "FULL" to tr("Enabled"))
                             ChoiceRow(
-                                title = "Bluetooth HCI snoop log",
-                                summary = "Records Bluetooth traffic into bug reports; restart Bluetooth to apply",
+                                title = tr("Bluetooth HCI snoop log"),
+                                summary = tr("Records Bluetooth traffic into bug reports; restart Bluetooth to apply"),
                                 icon = Icons.Rounded.BugReport,
                                 options = snap.snoopModes.entries.sortedBy { it.value }.map { it.value to (labels[it.key] ?: it.key) },
                                 selected = snap.snoop,
-                                onSelect = { m -> change("HCI snoop log", "Restart Bluetooth to apply") { BluetoothRepository.setSnoop(it, m) } },
+                                onSelect = { m -> change(tr("HCI snoop log"), tr("Restart Bluetooth to apply")) { BluetoothRepository.setSnoop(it, m) } },
                             )
                         }
                         BtProperty.entries.forEach { p ->
@@ -178,7 +180,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                     icon = propIcon(p),
                                     checked = current == "true",
                                     enabled = writable,
-                                    onCheckedChange = { on -> change(p.title, "Restart Bluetooth to apply") { BtProperty.write(p, on.toString()) } },
+                                    onCheckedChange = { on -> change(p.title, tr("Restart Bluetooth to apply")) { BtProperty.write(p, on.toString()) } },
                                 )
                             } else {
                                 ChoiceRow(
@@ -188,13 +190,13 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                     options = choices,
                                     selected = current,
                                     enabled = writable,
-                                    onSelect = { v -> change(p.title, "Restart Bluetooth to apply") { BtProperty.write(p, v) } },
+                                    onSelect = { v -> change(p.title, tr("Restart Bluetooth to apply")) { BtProperty.write(p, v) } },
                                 )
                             }
                         }
                         NavigationRow(
-                            title = "Developer options",
-                            summary = "Android's own page for these settings",
+                            title = tr("Developer options"),
+                            summary = tr("Android's own page for these settings"),
                             icon = Icons.Rounded.DeveloperMode,
                             trailing = { androidx.compose.material3.Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                             onClick = { openSystemPage(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), "Developer options") },
@@ -203,7 +205,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                 }
             }
 
-            snapshot?.codec?.let { codec -> item(key = "codec") { CodecGroup(codec) { j -> change("Audio codec") { BluetoothRepository.setCodec(it, j) } } } }
+            snapshot?.codec?.let { codec -> item(key = "codec") { CodecGroup(codec) { j -> change(tr("Audio codec")) { BluetoothRepository.setCodec(it, j) } } } }
         }
     }
 
@@ -211,20 +213,20 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
         var name by remember { mutableStateOf(snapshot?.name.orEmpty()) }
         AlertDialog(
             onDismissRequest = { renaming = false },
-            title = { Text("Phone name") },
+            title = { Text(tr("Phone name")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(name, { name = it }, singleLine = true)
-                    Text("Other devices see this name when they look for Bluetooth devices.", style = MaterialTheme.typography.bodySmall)
+                    Text(tr("Other devices see this name when they look for Bluetooth devices."), style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
                 TextButton(enabled = name.isNotBlank(), onClick = {
                     renaming = false
-                    change("Phone name") { BluetoothRepository.setPhoneName(it, name.trim()) }
-                }) { Text("Rename") }
+                    change(tr("Phone name")) { BluetoothRepository.setPhoneName(it, name.trim()) }
+                }) { Text(tr("Rename")) }
             },
-            dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { renaming = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -235,28 +237,28 @@ private fun CodecGroup(codec: CodecState, onChange: (JSONObject) -> Unit) {
     val cur = codec.current
     val caps = codec.selectable.firstOrNull { it.type == cur.type }
     fun bits(mask: Int?, all: List<Pair<Int, String>>) = all.filter { mask == null || (mask and it.first) != 0 || it.first == 0 }
-    SectionHeader("Audio codec · experimental")
+    SectionHeader(tr("Audio codec · experimental"))
     SettingsGroup {
         ChoiceRow(
-            title = "Codec",
-            summary = "For ${codec.device}",
+            title = tr("Codec"),
+            summary = tr("For %1\$s", codec.device),
             icon = Icons.Rounded.Audiotrack,
             options = codec.selectable.map { it.type to it.name }.ifEmpty { listOf(cur.type to cur.name) },
             selected = cur.type,
             onSelect = { onChange(JSONObject().put("type", it)) },
         )
         ChoiceRow(
-            title = "Sample rate", icon = Icons.Rounded.GraphicEq,
+            title = tr("Sample rate"), icon = Icons.Rounded.GraphicEq,
             options = bits(caps?.sampleRate, SAMPLE_RATES), selected = cur.sampleRate,
             onSelect = { onChange(JSONObject().put("sampleRate", it)) },
         )
         ChoiceRow(
-            title = "Bits per sample", icon = Icons.Rounded.Tune,
+            title = tr("Bits per sample"), icon = Icons.Rounded.Tune,
             options = bits(caps?.bitsPerSample, BITS), selected = cur.bitsPerSample,
             onSelect = { onChange(JSONObject().put("bitsPerSample", it)) },
         )
         ChoiceRow(
-            title = "Channel mode", icon = Icons.Rounded.Lan,
+            title = tr("Channel mode"), icon = Icons.Rounded.Lan,
             options = bits(caps?.channelMode, CHANNELS), selected = cur.channelMode,
             onSelect = { onChange(JSONObject().put("channelMode", it)) },
         )
@@ -283,21 +285,21 @@ internal fun BluetoothHistoryScreen(onBack: () -> Unit) {
         val h = BluetoothRepository.history()
         if (h == null) failed = true else entries = h
     }
-    ScreenScaffold(title = "Bluetooth control history", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Bluetooth control history"), onBack = onBack) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             val list = entries
             when {
-                failed -> item { Hint("Couldn't read the history (needs Shizuku or root)") }
-                list == null -> item { Hint("Loading…") }
-                list.isEmpty() -> item { Hint("No history yet") }
+                failed -> item { Hint(tr("Couldn't read the history (needs Shizuku or root)")) }
+                list == null -> item { Hint(tr("Loading…")) }
+                list.isEmpty() -> item { Hint(tr("No history yet")) }
                 else -> itemsIndexed(list) { i, e ->
                     GroupedItem(i, list.size) {
                         val turnedOn = e.action.startsWith("Enable", ignoreCase = true)
                         NavigationRow(
-                            title = if (turnedOn) "Turned on" else if (e.action.startsWith("Disable", true)) "Turned off" else e.action,
+                            title = if (turnedOn) tr("Turned on") else if (e.action.startsWith("Disable", true)) "Turned off" else e.action,
                             summary = listOf(e.time, e.reason.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }, e.app)
                                 .filter { it.isNotBlank() }.joinToString(" · "),
                             icon = if (turnedOn) Icons.Rounded.Bluetooth else Icons.Rounded.BluetoothDisabled,

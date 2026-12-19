@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.nfc
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.settings.reloadKey
 import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import android.content.Context
@@ -100,7 +102,7 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
     ScreenScaffold(
         title = "NFC",
         onBack = onBack,
-        actions = { IconButton(onClick = onOpenSettings) { Icon(Icons.Rounded.Settings, "NFC settings") } },
+        actions = { IconButton(onClick = onOpenSettings) { Icon(Icons.Rounded.Settings, tr("NFC settings")) } },
     ) { padding ->
         RefreshBox(
             refreshing = pulled,
@@ -111,42 +113,42 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
             ) {
-                item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.Nfc, on, "Enabled") } }
+                item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.Nfc, on, tr("Enabled")) } }
                 error?.let { item(key = "error") { Hint(it) } }
                 val snap = snapshot
                 if (snap != null) {
                     item(key = "payments") {
-                        SectionHeader("Contactless payments")
+                        SectionHeader(tr("Contactless payments"))
                         SettingsGroup {
                             val apps = snap.payment.map { it.component.packageName }.distinct()
                             ChoiceRow(
-                                title = if (NfcRepository.usesWalletRole) "Default wallet app" else "Default payment app",
-                                options = listOf<Pair<String?, String>>(null to "None") + apps.map { it to appLabel(context, it) },
+                                title = if (NfcRepository.usesWalletRole) tr("Default wallet app") else tr("Default payment app"),
+                                options = listOf<Pair<String?, String>>(null to tr("None")) + apps.map { it to appLabel(context, it) },
                                 selected = snap.defaultPayment,
                                 icon = Icons.Rounded.Wallet,
                                 optionApp = { it },
-                                summary = if (apps.isEmpty()) "No payment apps installed" else null,
-                                onSelect = { pkg -> change("Default payment app") { NfcRepository.setDefaultPayment(it, pkg, snap.payment) } },
+                                summary = if (apps.isEmpty()) tr("No payment apps installed") else null,
+                                onSelect = { pkg -> change(tr("Default payment app")) { NfcRepository.setDefaultPayment(it, pkg, snap.payment) } },
                             )
                             if (apps.isNotEmpty()) {
                                 ChoiceRow(
-                                    title = "Pay with the default app",
-                                    options = listOf(false to "Always", true to "Unless another payment app is open"),
+                                    title = tr("Pay with the default app"),
+                                    options = listOf(false to tr("Always"), true to tr("Unless another payment app is open")),
                                     selected = snap.foreground,
                                     icon = Icons.Rounded.Payments,
-                                    onSelect = { v -> change("Pay with the default app") { NfcRepository.setForeground(v) } },
+                                    onSelect = { v -> change(tr("Pay with the default app")) { NfcRepository.setForeground(v) } },
                                 )
                             }
                         }
                     }
                     if (snap.other.isNotEmpty()) item(key = "other") {
-                        SectionHeader("Other NFC services")
+                        SectionHeader(tr("Other NFC services"))
                         SettingsGroup {
                             snap.other.forEach { s ->
                                 AppSwitchRow(
                                     pkg = s.component.packageName,
                                     title = serviceLabel(context, s),
-                                    summary = listOf(s.description, if (s.onHost) "" else "on the SIM or secure chip").filter { it.isNotBlank() }.joinToString(" · ")
+                                    summary = listOf(s.description, if (s.onHost) "" else tr("on the SIM or secure chip")).filter { it.isNotBlank() }.joinToString(" · ")
                                         .ifBlank { appLabel(context, s.component.packageName) },
                                     checked = s.enabled,
                                     onChange = { v -> change(serviceLabel(context, s)) { NfcRepository.setOther(it, s.component, v) } },
@@ -156,7 +158,7 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                     }
                     snap.tagApps?.takeIf { it.isNotEmpty() }?.let { apps ->
                         item(key = "tagsHeader") {
-                            GroupHeader("Apps that open from NFC tags", apps.size, tagAppsOpen) { tagAppsOpen = !tagAppsOpen }
+                            GroupHeader(tr("Apps that open from NFC tags"), apps.size, tagAppsOpen) { tagAppsOpen = !tagAppsOpen }
                         }
                         if (tagAppsOpen) item(key = "tags") {
                             SettingsGroup {
@@ -164,7 +166,7 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                                     AppSwitchRow(
                                         pkg = pkg,
                                         title = appLabel(context, pkg),
-                                        summary = "May open when a tag is read",
+                                        summary = tr("May open when a tag is read"),
                                         checked = allowed,
                                         onChange = { v -> change(appLabel(context, pkg)) { NfcRepository.setTagApp(it, pkg, v) } },
                                     )
@@ -172,14 +174,14 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                             }
                         }
                     }
-                    item(key = "experimental") { Hint("Experimental: not yet checked on a phone with NFC") }
+                    item(key = "experimental") { Hint(tr("Experimental: not yet checked on a phone with NFC")) }
                 }
                 item(key = "link") {
                     Spacer(Modifier.size(12.dp))
                     SettingsGroup {
                         NavigationRow(
-                            title = "Android's NFC settings",
-                            summary = "The phone's own NFC page",
+                            title = tr("Android's NFC settings"),
+                            summary = tr("The phone's own NFC page"),
                             icon = Icons.Rounded.Nfc,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                             onClick = { openSystemPage(context, listOf(Settings.ACTION_NFC_SETTINGS), "NFC") },
@@ -216,9 +218,9 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
         if (snapshot == null) NfcRepository.refresh(context)
         props = NfcProperty.read()
     }
-    val rootNote = " · needs root"
+    val rootNote = tr(" · needs root")
 
-    ScreenScaffold(title = "NFC settings", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("NFC settings"), onBack = onBack) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
@@ -228,34 +230,34 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     snap?.secure?.let { v ->
                         SwitchRow(
-                            title = "Require device unlock for NFC",
-                            summary = "Payments and transit only work while the phone is unlocked",
+                            title = tr("Require device unlock for NFC"),
+                            summary = tr("Payments and transit only work while the phone is unlocked"),
                             icon = Icons.Rounded.Lock,
                             checked = v,
-                            onCheckedChange = { on -> change("Require unlock") { NfcRepository.setSecure(it, on) } },
+                            onCheckedChange = { on -> change(tr("Require unlock")) { NfcRepository.setSecure(it, on) } },
                         )
                     }
                     snap?.reader?.let { v ->
                         SwitchRow(
-                            title = "Read NFC tags",
-                            summary = "Let the phone read tags and cards, not only pay · experimental",
+                            title = tr("Read NFC tags"),
+                            summary = tr("Let the phone read tags and cards, not only pay · experimental"),
                             icon = Icons.Rounded.Contactless,
                             checked = v,
-                            onCheckedChange = { on -> change("Read NFC tags") { NfcRepository.setReader(it, on) } },
+                            onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } },
                         )
                     }
                     snap?.powerSave?.let { v ->
                         SwitchRow(
-                            title = "NFC power saving",
-                            summary = "Stops looking for tags to save battery · experimental",
+                            title = tr("NFC power saving"),
+                            summary = tr("Stops looking for tags to save battery · experimental"),
                             icon = Icons.Rounded.BatterySaver,
                             checked = v,
-                            onCheckedChange = { on -> change("Power saving") { NfcRepository.setPowerSave(it, on) } },
+                            onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } },
                         )
                     }
                     NavigationRow(
-                        title = "Contactless payments",
-                        summary = "Android's own payments page",
+                        title = tr("Contactless payments"),
+                        summary = tr("Android's own payments page"),
                         icon = Icons.Rounded.Payments,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_NFC_PAYMENT_SETTINGS, Settings.ACTION_NFC_SETTINGS), "Contactless payments") },
@@ -263,7 +265,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                 }
             }
             item(key = "advanced") {
-                SectionHeader("Advanced", loading = props == null)
+                SectionHeader(tr("Advanced"), loading = props == null)
                 val values = props
                 if (values != null) SettingsGroup {
                     NfcProperty.entries.forEach { p ->
@@ -277,15 +279,15 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             onCheckedChange = { on ->
                                 scope.launch {
                                     val r = NfcProperty.write(p, on)
-                                    Toast.makeText(context, if (r.ok) "Restart the phone to apply" else "${p.title}: ${r.message}", Toast.LENGTH_LONG).show()
+                                    Toast.makeText(context, if (r.ok) tr("Restart the phone to apply") else "${p.title}: ${r.message}", Toast.LENGTH_LONG).show()
                                     props = NfcProperty.read()
                                 }
                             },
                         )
                     }
                     NavigationRow(
-                        title = "Developer options",
-                        summary = "Android's own page for these settings",
+                        title = tr("Developer options"),
+                        summary = tr("Android's own page for these settings"),
                         icon = Icons.Rounded.DeveloperMode,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), "Developer options") },

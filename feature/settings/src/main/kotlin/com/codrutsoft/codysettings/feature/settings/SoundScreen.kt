@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.offset
@@ -101,18 +103,18 @@ private val KEYBOARD_VIBRATION = Key("system", "keyboard_vibration_enabled")
 
 /** Vibration intensities: 0 off, 1 low, 2 medium, 3 high. [config] holds the phone's default when the key is unset. */
 private enum class Intensity(val label: String, val key: Key, val config: String, val usage: Int, val icon: ImageVector) {
-    Ring("Calls", Key("system", "ring_vibration_intensity"), "config_defaultRingVibrationIntensity", 33, Icons.Rounded.Call),
-    Notification("Notifications", Key("system", "notification_vibration_intensity"), "config_defaultNotificationVibrationIntensity", 49, Icons.Rounded.Notifications),
-    Alarm("Alarms", Key("system", "alarm_vibration_intensity"), "config_defaultAlarmVibrationIntensity", 17, Icons.Rounded.Alarm),
-    Touch("Touch feedback", Key("system", "haptic_feedback_intensity"), "config_defaultHapticFeedbackIntensity", 18, Icons.Rounded.TouchApp),
-    Media("Media", Key("system", "media_vibration_intensity"), "config_defaultMediaVibrationIntensity", 19, Icons.Rounded.MusicNote),
+    Ring(tr("Calls"), Key("system", "ring_vibration_intensity"), "config_defaultRingVibrationIntensity", 33, Icons.Rounded.Call),
+    Notification(tr("Notifications"), Key("system", "notification_vibration_intensity"), "config_defaultNotificationVibrationIntensity", 49, Icons.Rounded.Notifications),
+    Alarm(tr("Alarms"), Key("system", "alarm_vibration_intensity"), "config_defaultAlarmVibrationIntensity", 17, Icons.Rounded.Alarm),
+    Touch(tr("Touch feedback"), Key("system", "haptic_feedback_intensity"), "config_defaultHapticFeedbackIntensity", 18, Icons.Rounded.TouchApp),
+    Media(tr("Media"), Key("system", "media_vibration_intensity"), "config_defaultMediaVibrationIntensity", 19, Icons.Rounded.MusicNote),
     ;
 
     fun default(): Int = Resources.getSystem().getIdentifier(config, "integer", "android").takeIf { it != 0 }
         ?.let { runCatching { Resources.getSystem().getInteger(it) }.getOrNull() } ?: 2
 }
 
-private val INTENSITY_LABELS = listOf("Off", "Low", "Medium", "High")
+private val INTENSITY_LABELS = listOf(tr("Off"), tr("Low"), tr("Medium"), tr("High"))
 
 private val ALL_KEYS = listOf(DTMF, TOUCH_SOUNDS, LOCK_SOUNDS, CHARGING_SOUNDS, CHARGING_VIBRATION, VIBRATE_ON, VIBRATE_WHEN_RINGING, RAMPING_RINGER, HAPTIC_FEEDBACK, KEYBOARD_VIBRATION) +
     Intensity.entries.map { it.key }
@@ -171,7 +173,7 @@ private fun testTone(stream: Int) {
 
 @Composable
 private fun TestButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick) { Icon(Icons.Rounded.PlayArrow, contentDescription = "Test", tint = MaterialTheme.colorScheme.primary) }
+    IconButton(onClick = onClick) { Icon(Icons.Rounded.PlayArrow, contentDescription = tr("Test"), tint = MaterialTheme.colorScheme.primary) }
 }
 
 // ---------------------------------------------------------------- rows
@@ -206,14 +208,14 @@ private fun SliderRow(
 
 /** Volume streams (AudioManager / AudioSystem STREAM_*). Assistant (11) and Accessibility (10) are hidden numbers. */
 private val STREAMS = listOf(
-    Triple(AudioManager.STREAM_RING, "Ringtone", Icons.Rounded.RingVolume),
-    Triple(AudioManager.STREAM_NOTIFICATION, "Notifications", Icons.Rounded.Notifications),
-    Triple(AudioManager.STREAM_MUSIC, "Media", Icons.Rounded.MusicNote),
-    Triple(AudioManager.STREAM_ALARM, "Alarm", Icons.Rounded.Alarm),
-    Triple(AudioManager.STREAM_VOICE_CALL, "Calls", Icons.Rounded.Call),
-    Triple(AudioManager.STREAM_SYSTEM, "System", Icons.Rounded.TouchApp),
-    Triple(11, "Assistant", Icons.AutoMirrored.Rounded.VolumeUp),
-    Triple(AudioManager.STREAM_ACCESSIBILITY, "Accessibility", Icons.AutoMirrored.Rounded.VolumeUp),
+    Triple(AudioManager.STREAM_RING, tr("Ringtone"), Icons.Rounded.RingVolume),
+    Triple(AudioManager.STREAM_NOTIFICATION, tr("Notifications"), Icons.Rounded.Notifications),
+    Triple(AudioManager.STREAM_MUSIC, tr("Media"), Icons.Rounded.MusicNote),
+    Triple(AudioManager.STREAM_ALARM, tr("Alarm"), Icons.Rounded.Alarm),
+    Triple(AudioManager.STREAM_VOICE_CALL, tr("Calls"), Icons.Rounded.Call),
+    Triple(AudioManager.STREAM_SYSTEM, tr("System"), Icons.Rounded.TouchApp),
+    Triple(11, tr("Assistant"), Icons.AutoMirrored.Rounded.VolumeUp),
+    Triple(AudioManager.STREAM_ACCESSIBILITY, tr("Accessibility"), Icons.AutoMirrored.Rounded.VolumeUp),
 )
 
 @Composable
@@ -232,7 +234,7 @@ private fun Volumes() {
         onDispose { context.unregisterReceiver(receiver) }
     }
     val silent = rememberRingerMode().value != RingerMode.Sound
-    SectionHeader("Volume")
+    SectionHeader(tr("Volume"))
     SettingsGroup {
         STREAMS.forEach { (stream, label, icon) ->
             val max = remember(stream) { runCatching { am.getStreamMaxVolume(stream) }.getOrDefault(0) }
@@ -242,7 +244,7 @@ private fun Volumes() {
             val muted = silent && stream in listOf(AudioManager.STREAM_RING, AudioManager.STREAM_NOTIFICATION, AudioManager.STREAM_SYSTEM)
             SliderRow(
                 title = label, icon = if (muted) Icons.AutoMirrored.Rounded.VolumeOff else icon, value = value, range = min..max,
-                valueLabel = if (muted) "Muted" else "$value / $max", enabled = !muted,
+                valueLabel = if (muted) tr("Muted") else "$value / $max", enabled = !muted,
                 onChange = { v ->
                     // Apps may set most streams; when Android refuses (e.g. Do not disturb), the shell can.
                     val ok = runCatching { am.setStreamVolume(stream, v, 0) }.isSuccess && am.getStreamVolume(stream) == v
@@ -298,7 +300,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
         scope.launch {
             if (!Settings.System.canWrite(context)) ShizukuShell.run("appops set ${context.packageName} WRITE_SETTINGS allow")
             val ok = runCatching { RingtoneManager.setActualDefaultRingtoneUri(context, type, uri) }.isSuccess
-            if (!ok) Toast.makeText(context, "Couldn't change it: needs Shizuku", Toast.LENGTH_LONG).show()
+            if (!ok) Toast.makeText(context, tr("Couldn't change it: needs Shizuku"), Toast.LENGTH_LONG).show()
             tones++
         }
     }
@@ -313,78 +315,78 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, if (key != null) existing else RingtoneManager.getActualDefaultRingtoneUri(context, type)))
     }
     fun uriName(uri: Uri?): String = runCatching {
-        if (uri == null) return "Silent"
-        uri.getQueryParameter("title") ?: RingtoneManager.getRingtone(context, uri)?.getTitle(context) ?: "Unknown"
-    }.getOrDefault("Unknown")
+        if (uri == null) return tr("Silent")
+        uri.getQueryParameter("title") ?: RingtoneManager.getRingtone(context, uri)?.getTitle(context) ?: tr("Unknown")
+    }.getOrDefault(tr("Unknown"))
     fun toneName(type: Int): String = uriName(RingtoneManager.getActualDefaultRingtoneUri(context, type))
 
-    ScreenScaffold(title = "Sounds and vibration", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Sounds and vibration"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
-                RingerSelector(modes, mode) { m -> scope.launch { runToggle(context, "Sound mode", "cmd audio set-ringer-mode ${m.command}") } }
+                RingerSelector(modes, mode) { m -> scope.launch { runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${m.command}") } }
             }
             item {
-                SectionHeader("Sounds")
+                SectionHeader(tr("Sounds"))
                 SettingsGroup {
                     key(tones, extraTones) {
                         val perSim = extraTones.isNotEmpty()
-                        NavigationRow(title = if (perSim) "Ringtone · SIM 1" else "Ringtone", summary = toneName(RingtoneManager.TYPE_RINGTONE), icon = Icons.Rounded.RingVolume, onClick = { pick(RingtoneManager.TYPE_RINGTONE, "Ringtone") })
+                        NavigationRow(title = if (perSim) tr("Ringtone · SIM 1") else tr("Ringtone"), summary = toneName(RingtoneManager.TYPE_RINGTONE), icon = Icons.Rounded.RingVolume, onClick = { pick(RingtoneManager.TYPE_RINGTONE, tr("Ringtone")) })
                         extraTones.filter { it.first.startsWith("ringtone") }.forEach { (k, v) ->
                             NavigationRow(
-                                title = "Ringtone · SIM ${k.takeLastWhile { it.isDigit() }}", summary = uriName(v?.let(Uri::parse)) + " · experimental",
+                                title = tr("Ringtone · SIM %1\$s", k.takeLastWhile { it.isDigit() }), summary = uriName(v?.let(Uri::parse)) + tr(" · experimental"),
                                 icon = Icons.Rounded.RingVolume,
-                                onClick = { pick(RingtoneManager.TYPE_RINGTONE, "Ringtone", k, v?.let(Uri::parse)) },
+                                onClick = { pick(RingtoneManager.TYPE_RINGTONE, tr("Ringtone"), k, v?.let(Uri::parse)) },
                             )
                         }
-                        NavigationRow(title = if (perSim) "Notification sound · SIM 1" else "Notification sound", summary = toneName(RingtoneManager.TYPE_NOTIFICATION), icon = Icons.Rounded.Notifications, onClick = { pick(RingtoneManager.TYPE_NOTIFICATION, "Notification sound") })
+                        NavigationRow(title = if (perSim) tr("Notification sound · SIM 1") else tr("Notification sound"), summary = toneName(RingtoneManager.TYPE_NOTIFICATION), icon = Icons.Rounded.Notifications, onClick = { pick(RingtoneManager.TYPE_NOTIFICATION, tr("Notification sound")) })
                         extraTones.filter { it.first.startsWith("notification_sound") }.forEach { (k, v) ->
                             NavigationRow(
-                                title = "Notification sound · SIM ${k.takeLastWhile { it.isDigit() }}", summary = uriName(v?.let(Uri::parse)) + " · experimental",
+                                title = tr("Notification sound · SIM %1\$s", k.takeLastWhile { it.isDigit() }), summary = uriName(v?.let(Uri::parse)) + tr(" · experimental"),
                                 icon = Icons.Rounded.Notifications,
-                                onClick = { pick(RingtoneManager.TYPE_NOTIFICATION, "Notification sound", k, v?.let(Uri::parse)) },
+                                onClick = { pick(RingtoneManager.TYPE_NOTIFICATION, tr("Notification sound"), k, v?.let(Uri::parse)) },
                             )
                         }
-                        NavigationRow(title = "Alarm sound", summary = toneName(RingtoneManager.TYPE_ALARM), icon = Icons.Rounded.Alarm, onClick = { pick(RingtoneManager.TYPE_ALARM, "Alarm sound") })
+                        NavigationRow(title = tr("Alarm sound"), summary = toneName(RingtoneManager.TYPE_ALARM), icon = Icons.Rounded.Alarm, onClick = { pick(RingtoneManager.TYPE_ALARM, tr("Alarm sound")) })
                     }
                 }
-                if (extraTones.isEmpty()) Hint("This phone keeps one ringtone and one notification sound for all SIMs. Phones that keep one per SIM (like Samsung) show a row for each SIM here.")
+                if (extraTones.isEmpty()) Hint(tr("This phone keeps one ringtone and one notification sound for all SIMs. Phones that keep one per SIM (like Samsung) show a row for each SIM here."))
             }
             item { Volumes() }
             if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint("Needs Shizuku (or root) for the settings below") }
+            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings below")) }
             if (s.values != null) {
                 item {
-                    SectionHeader("System sounds")
+                    SectionHeader(tr("System sounds"))
                     SettingsGroup {
-                        SwitchRow("Touch sounds", s.on(TOUCH_SOUNDS), { v ->
+                        SwitchRow(tr("Touch sounds"), s.on(TOUCH_SOUNDS), { v ->
                             write(TOUCH_SOUNDS, if (v) "1" else "0")
                             context.getSystemService(AudioManager::class.java).run { if (v) loadSoundEffects() else unloadSoundEffects() }
                         }, icon = Icons.Rounded.TouchApp)
-                        SwitchRow("Dial pad tones", s.on(DTMF), { write(DTMF, if (it) "1" else "0") }, icon = Icons.Rounded.Dialpad)
-                        SwitchRow("Screen lock sound", s.on(LOCK_SOUNDS), { write(LOCK_SOUNDS, if (it) "1" else "0") }, summary = "When locking and unlocking", icon = Icons.Rounded.Lock)
-                        SwitchRow("Charging sound", s.on(CHARGING_SOUNDS), { write(CHARGING_SOUNDS, if (it) "1" else "0") }, summary = "When a charger is connected", icon = Icons.Rounded.BatteryChargingFull)
+                        SwitchRow(tr("Dial pad tones"), s.on(DTMF), { write(DTMF, if (it) "1" else "0") }, icon = Icons.Rounded.Dialpad)
+                        SwitchRow(tr("Screen lock sound"), s.on(LOCK_SOUNDS), { write(LOCK_SOUNDS, if (it) "1" else "0") }, summary = tr("When locking and unlocking"), icon = Icons.Rounded.Lock)
+                        SwitchRow(tr("Charging sound"), s.on(CHARGING_SOUNDS), { write(CHARGING_SOUNDS, if (it) "1" else "0") }, summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull)
                         NavigationRow(
-                            title = "Keyboard sounds", summary = "Set in your keyboard app", icon = Icons.Rounded.Keyboard,
+                            title = tr("Keyboard sounds"), summary = tr("Set in your keyboard app"), icon = Icons.Rounded.Keyboard,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                             onClick = { openSystemPage(context, listOf(Settings.ACTION_INPUT_METHOD_SETTINGS), "Keyboards") },
                         )
                     }
                 }
                 item {
-                    SectionHeader("Vibration")
+                    SectionHeader(tr("Vibration"))
                     SettingsGroup {
                         val on = s.on(VIBRATE_ON)
-                        SwitchRow("Vibration and haptics", on, { write(VIBRATE_ON, if (it) "1" else "0") }, icon = Icons.Rounded.Vibration)
-                        SwitchRow("Vibrate for calls", s.on(VIBRATE_WHEN_RINGING, false), { write(VIBRATE_WHEN_RINGING, if (it) "1" else "0") },
-                            summary = "Vibrate while the phone rings", icon = Icons.Rounded.Call, enabled = on)
-                        SwitchRow("Vibrate first, then ring", s.on(RAMPING_RINGER, false), { write(RAMPING_RINGER, if (it) "1" else "0") },
-                            summary = "The ringtone gets gradually louder", icon = Icons.Rounded.RingVolume, enabled = on)
-                        NavigationRow(title = "Notification vibration", summary = INTENSITY_LABELS[s.intensity(Intensity.Notification)], icon = Icons.Rounded.Notifications, enabled = on, onClick = { onOpen("Sounds/notifvib") })
-                        NavigationRow(title = "System vibration", summary = "Touch, keyboard, charging", icon = Icons.Rounded.TouchApp, enabled = on, onClick = { onOpen("Sounds/sysvib") })
+                        SwitchRow(tr("Vibration and haptics"), on, { write(VIBRATE_ON, if (it) "1" else "0") }, icon = Icons.Rounded.Vibration)
+                        SwitchRow(tr("Vibrate for calls"), s.on(VIBRATE_WHEN_RINGING, false), { write(VIBRATE_WHEN_RINGING, if (it) "1" else "0") },
+                            summary = tr("Vibrate while the phone rings"), icon = Icons.Rounded.Call, enabled = on)
+                        SwitchRow(tr("Vibrate first, then ring"), s.on(RAMPING_RINGER, false), { write(RAMPING_RINGER, if (it) "1" else "0") },
+                            summary = tr("The ringtone gets gradually louder"), icon = Icons.Rounded.RingVolume, enabled = on)
+                        NavigationRow(title = tr("Notification vibration"), summary = INTENSITY_LABELS[s.intensity(Intensity.Notification)], icon = Icons.Rounded.Notifications, enabled = on, onClick = { onOpen("Sounds/notifvib") })
+                        NavigationRow(title = tr("System vibration"), summary = tr("Touch, keyboard, charging"), icon = Icons.Rounded.TouchApp, enabled = on, onClick = { onOpen("Sounds/sysvib") })
                     }
                 }
                 item {
-                    SectionHeader("Vibration intensity")
+                    SectionHeader(tr("Vibration intensity"))
                     SettingsGroup {
                         val on = s.on(VIBRATE_ON)
                         listOf(Intensity.Ring, Intensity.Notification, Intensity.Touch, Intensity.Media, Intensity.Alarm).forEach { i ->
@@ -397,7 +399,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's sound settings", summary = "Do not disturb, spatial audio, more",
+                        title = tr("Android's sound settings"), summary = tr("Do not disturb, spatial audio, more"),
                         icon = Icons.AutoMirrored.Rounded.VolumeUp,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_SOUND_SETTINGS), "Sound") },
@@ -424,20 +426,20 @@ private fun IntensityRow(s: SoundState, write: (Key, String) -> Unit, i: Intensi
 @Composable
 internal fun NotificationVibrationScreen(onBack: () -> Unit) {
     val (s, write) = rememberSoundState()
-    ScreenScaffold(title = "Notification vibration", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Notification vibration"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint("Needs Shizuku (or root)") }
+            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root)")) }
             if (s.values != null) item {
                 val on = s.on(VIBRATE_ON)
                 SettingsGroup {
-                    SwitchRow("Vibrate for notifications", s.intensity(Intensity.Notification) > 0,
+                    SwitchRow(tr("Vibrate for notifications"), s.intensity(Intensity.Notification) > 0,
                         { write(Intensity.Notification.key, if (it) Intensity.Notification.default().coerceAtLeast(1).toString() else "0") },
                         icon = Icons.Rounded.Notifications, enabled = on)
                     IntensityRow(s, write, Intensity.Notification, on)
                     IntensityRow(s, write, Intensity.Alarm, on)
                 }
-                Hint("Android vibrates the same way for every notification; apps can pick their own pattern. Choosing a pattern is a Samsung feature: Vendor › Samsung › Sounds and vibration.")
+                Hint(tr("Android vibrates the same way for every notification; apps can pick their own pattern. Choosing a pattern is a Samsung feature: Vendor › Samsung › Sounds and vibration."))
             }
         }
     }
@@ -446,20 +448,20 @@ internal fun NotificationVibrationScreen(onBack: () -> Unit) {
 @Composable
 internal fun SystemVibrationScreen(onBack: () -> Unit) {
     val (s, write) = rememberSoundState()
-    ScreenScaffold(title = "System vibration", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("System vibration"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint("Needs Shizuku (or root)") }
+            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root)")) }
             if (s.values != null) item {
                 val on = s.on(VIBRATE_ON)
                 SettingsGroup {
-                    SwitchRow("Touch feedback", s.on(HAPTIC_FEEDBACK), { write(HAPTIC_FEEDBACK, if (it) "1" else "0") },
-                        summary = "Vibrate when tapping buttons and long-pressing", icon = Icons.Rounded.TouchApp, enabled = on)
+                    SwitchRow(tr("Touch feedback"), s.on(HAPTIC_FEEDBACK), { write(HAPTIC_FEEDBACK, if (it) "1" else "0") },
+                        summary = tr("Vibrate when tapping buttons and long-pressing"), icon = Icons.Rounded.TouchApp, enabled = on)
                     IntensityRow(s, write, Intensity.Touch, on && s.on(HAPTIC_FEEDBACK))
-                    SwitchRow("Keyboard vibration", s.on(KEYBOARD_VIBRATION), { write(KEYBOARD_VIBRATION, if (it) "1" else "0") },
-                        summary = "For keyboards that follow the system setting", icon = Icons.Rounded.Keyboard, enabled = on)
-                    SwitchRow("Charging vibration", s.on(CHARGING_VIBRATION), { write(CHARGING_VIBRATION, if (it) "1" else "0") },
-                        summary = "When a charger is connected", icon = Icons.Rounded.BatteryChargingFull, enabled = on)
+                    SwitchRow(tr("Keyboard vibration"), s.on(KEYBOARD_VIBRATION), { write(KEYBOARD_VIBRATION, if (it) "1" else "0") },
+                        summary = tr("For keyboards that follow the system setting"), icon = Icons.Rounded.Keyboard, enabled = on)
+                    SwitchRow(tr("Charging vibration"), s.on(CHARGING_VIBRATION), { write(CHARGING_VIBRATION, if (it) "1" else "0") },
+                        summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull, enabled = on)
                     IntensityRow(s, write, Intensity.Media, on)
                 }
             }

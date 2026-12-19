@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.other.advanced
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import android.content.Context
@@ -88,8 +90,7 @@ internal fun deleteCommand(e: Entry): String? = when (e.source) {
 
 private suspend fun readAll(): List<Entry>? {
     val r = ShizukuShell.run(
-        "echo '##system'; settings list system; echo '##secure'; settings list secure; echo '##global'; settings list global; " +
-            "echo '##prop'; getprop; echo '##dc'; device_config list 2>/dev/null",
+        "echo '##system'; settings list system; echo '##secure'; settings list secure; echo '##global'; settings list global; echo '##prop'; getprop; echo '##dc'; device_config list 2>/dev/null",
     )
     if (!r.ok && r.output.isBlank()) return null
     val out = ArrayList<Entry>(8000)
@@ -138,9 +139,9 @@ private fun kindOf(v: String?): Kind = when {
 
 /** Why [value] can't replace [old] (keeps the type: a number stays a number), or null. */
 private fun problem(old: String?, value: String): String? = when (kindOf(old)) {
-    Kind.Bool01, Kind.Int -> if (value.toLongOrNull() == null) "Must be a whole number" else null
+    Kind.Bool01, Kind.Int -> if (value.toLongOrNull() == null) tr("Must be a whole number") else null
     Kind.BoolWord -> if (!value.equals("true", true) && !value.equals("false", true)) "Must be true or false" else null
-    Kind.Float -> if (value.toDoubleOrNull() == null) "Must be a number" else null
+    Kind.Float -> if (value.toDoubleOrNull() == null) tr("Must be a number") else null
     Kind.Text -> null
 }
 
@@ -199,23 +200,20 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
         AlertDialog(
             onDismissRequest = onBack,
             icon = { Icon(Icons.Rounded.Warning, null, tint = MaterialTheme.colorScheme.error) },
-            title = { Text("Advanced users only") },
+            title = { Text(tr("Advanced users only")) },
             text = {
                 Text(
-                    "This page shows every setting on the phone, raw, and lets you change any of them.\n\n" +
-                        "A wrong value can break features, make the phone unstable, or keep it from starting. " +
-                        "Nothing here is checked beyond the value's type.\n\n" +
-                        "Changes are made at once. Undo at the top reverses the ones made while this page is open.",
+                    tr("This page shows every setting on the phone, raw, and lets you change any of them.\n\nA wrong value can break features, make the phone unstable, or keep it from starting. Nothing here is checked beyond the value's type.\n\nChanges are made at once. Undo at the top reverses the ones made while this page is open."),
                 )
             },
             confirmButton = {
                 TextButton(onClick = { prefs.edit().putBoolean(WARNED, true).apply(); warned = true }) {
-                    Text("I understand", color = MaterialTheme.colorScheme.error)
+                    Text(tr("I understand"), color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = onBack) { Text("Go back") } },
+            dismissButton = { TextButton(onClick = onBack) { Text(tr("Go back")) } },
         )
-        ScreenScaffold(title = "Advanced", onBack = onBack) { }
+        ScreenScaffold(title = tr("Advanced"), onBack = onBack) { }
         return
     }
 
@@ -226,19 +224,19 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(
-        title = "Advanced",
+        title = tr("Advanced"),
         onBack = onBack,
         actions = {
             IconButton(onClick = {
                 // Scrolled down: go back up to the search box (and open it if closed).
                 if (listState.firstVisibleItemIndex > 0 && searching) scope.launch { listState.animateScrollToItem(0) }
                 else { searching = !searching; if (!searching) query = "" else scope.launch { listState.scrollToItem(0) } }
-            }) { Icon(Icons.Rounded.Search, "Search") }
-            IconButton(onClick = { adding = true }) { Icon(Icons.Rounded.Add, "Add a setting") }
+            }) { Icon(Icons.Rounded.Search, tr("Search")) }
+            IconButton(onClick = { adding = true }) { Icon(Icons.Rounded.Add, tr("Add a setting")) }
             IconButton(enabled = history.isNotEmpty(), onClick = {
                 val last = history.removeAt(history.lastIndex)
                 run(last.entry, last.old, record = false)
-            }) { Icon(Icons.AutoMirrored.Rounded.Undo, "Undo") }
+            }) { Icon(Icons.AutoMirrored.Rounded.Undo, tr("Undo")) }
         },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 32.dp)) {
@@ -247,12 +245,12 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
                 LaunchedEffect(Unit) { focus.requestFocus() }
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).focusRequester(focus),
-                    placeholder = { Text("Key or value") }, singleLine = true,
+                    placeholder = { Text(tr("Key or value")) }, singleLine = true,
                 )
             }
             item {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FilterChip(filter == null, { filter = null }, label = { Text("All") })
+                    FilterChip(filter == null, { filter = null }, label = { Text(tr("All")) })
                     listOf(Source.System to "system", Source.Secure to "secure", Source.Global to "global", Source.Prop to "props", Source.DeviceConfig to "config").forEach { (s, l) ->
                         FilterChip(filter == s, { filter = if (filter == s) null else s }, label = { Text(l) })
                     }
@@ -262,7 +260,7 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
                 Row(Modifier.fillMaxWidth().padding(32.dp), horizontalArrangement = Arrangement.Center) { CircularProgressIndicator() }
             }
             if (!loading && all == null) item {
-                Text("Needs Shizuku (or root)", Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("Needs Shizuku (or root)"), Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             shown.forEach { (group, entries) ->
                 // Searching opens every group; otherwise tap a header to open it.
@@ -325,18 +323,18 @@ private fun EditDialog(e: Entry, onDismiss: () -> Unit, onSave: (String) -> Unit
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Now: ${e.value ?: "null"}", fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
-                OutlinedTextField(value, { value = it }, label = { Text("Value") }, isError = err != null, supportingText = err?.let { { Text(it) } })
+                OutlinedTextField(value, { value = it }, label = { Text(tr("Value")) }, isError = err != null, supportingText = err?.let { { Text(it) } })
                 CommandPreview(putCommand(e, value))
                 if (e.source == Source.Prop && !e.key.startsWith("debug.") && !e.key.startsWith("log.")) {
-                    Text("Most properties can only be changed with root; persist.* ones survive a restart.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    Text(tr("Most properties can only be changed with root; persist.* ones survive a restart."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
             }
         },
-        confirmButton = { TextButton(enabled = err == null && value != e.value, onClick = { onSave(value) }) { Text("Run") } },
+        confirmButton = { TextButton(enabled = err == null && value != e.value, onClick = { onSave(value) }) { Text(tr("Run")) } },
         dismissButton = {
             Row {
-                if (deleteCommand(e) != null) TextButton(onClick = onDelete) { Text("Delete", color = MaterialTheme.colorScheme.error) }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                if (deleteCommand(e) != null) TextButton(onClick = onDelete) { Text(tr("Delete"), color = MaterialTheme.colorScheme.error) }
+                TextButton(onClick = onDismiss) { Text(tr("Cancel")) }
             }
         },
     )
@@ -352,7 +350,7 @@ private fun AddDialog(all: List<Entry>, onDismiss: () -> Unit, onAdd: (Entry, St
     val entry = Entry(source, source.label, key.trim(), existing?.value)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add or set a value") },
+        title = { Text(tr("Add or set a value")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -360,18 +358,18 @@ private fun AddDialog(all: List<Entry>, onDismiss: () -> Unit, onAdd: (Entry, St
                         FilterChip(source == s, { source = s }, label = { Text(l) })
                     }
                 }
-                OutlinedTextField(key, { key = it }, label = { Text(if (source == Source.DeviceConfig) "namespace/key" else "Key") }, singleLine = true)
-                OutlinedTextField(value, { value = it }, label = { Text("Value") }, singleLine = true)
+                OutlinedTextField(key, { key = it }, label = { Text(if (source == Source.DeviceConfig) "namespace/key" else tr("Key")) }, singleLine = true)
+                OutlinedTextField(value, { value = it }, label = { Text(tr("Value")) }, singleLine = true)
                 if (valid) {
                     CommandPreview(putCommand(entry, value))
                     if (existing == null) Text(
-                        "This key doesn't exist on this phone yet. Android may ignore it, or a feature may read it in a way you don't expect. Undo deletes it again.",
+                        tr("This key doesn't exist on this phone yet. Android may ignore it, or a feature may read it in a way you don't expect. Undo deletes it again."),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
                     )
                 }
             }
         },
-        confirmButton = { TextButton(enabled = valid, onClick = { onAdd(entry, value) }) { Text("Run") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(enabled = valid, onClick = { onAdd(entry, value) }) { Text(tr("Run")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }

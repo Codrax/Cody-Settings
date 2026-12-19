@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import android.content.Context
@@ -74,34 +76,34 @@ private fun services(pm: PackageManager, action: String) =
     pm.queryIntentServices(Intent(action), PackageManager.MATCH_ALL).map { it.serviceInfo.packageName }.toSet()
 
 private val ROLES = listOf(
-    RoleDef("BROWSER", "Browser", "Opens web links", Icons.Rounded.Language, true) { pm ->
+    RoleDef("BROWSER", tr("Browser"), tr("Opens web links"), Icons.Rounded.Language, true) { pm ->
         // A browser handles http links for any site: its matching filter names no host.
         pm.queryIntentActivities(Intent(Intent.ACTION_VIEW, Uri.parse("http://")).addCategory(Intent.CATEGORY_BROWSABLE),
             PackageManager.MATCH_ALL or PackageManager.GET_RESOLVED_FILTER)
             .filter { (it.filter?.countDataAuthorities() ?: 1) == 0 }.map { it.activityInfo.packageName }.toSet()
     },
-    RoleDef("DIALER", "Phone", "Makes and answers calls", Icons.Rounded.Call, false) { pm ->
+    RoleDef("DIALER", tr("Phone"), tr("Makes and answers calls"), Icons.Rounded.Call, false) { pm ->
         activities(pm, Intent(Intent.ACTION_DIAL, Uri.parse("tel:")))
     },
-    RoleDef("SMS", "SMS", "Sends and receives text messages", Icons.Rounded.Sms, false) { pm ->
+    RoleDef("SMS", "SMS", tr("Sends and receives text messages"), Icons.Rounded.Sms, false) { pm ->
         pm.queryBroadcastReceivers(Intent("android.provider.Telephony.SMS_DELIVER"), PackageManager.MATCH_ALL).map { it.activityInfo.packageName }.toSet()
     },
-    RoleDef("HOME", "Home screen", "Launcher", Icons.Rounded.Home, false) { pm ->
+    RoleDef("HOME", tr("Home screen"), tr("Launcher"), Icons.Rounded.Home, false) { pm ->
         activities(pm, Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)) - "com.android.settings"
     },
-    RoleDef("ASSISTANT", "Digital assistant", "Long-press home or power", Icons.Rounded.Assistant, true) { pm ->
+    RoleDef("ASSISTANT", tr("Digital assistant"), tr("Long-press home or power"), Icons.Rounded.Assistant, true) { pm ->
         services(pm, "android.service.voice.VoiceInteractionService") + activities(pm, Intent(Intent.ACTION_ASSIST))
     },
-    RoleDef("CALL_SCREENING", "Caller ID and spam", "Identifies callers, blocks spam", Icons.AutoMirrored.Rounded.PhoneCallback, true) { pm ->
+    RoleDef("CALL_SCREENING", tr("Caller ID and spam"), tr("Identifies callers, blocks spam"), Icons.AutoMirrored.Rounded.PhoneCallback, true) { pm ->
         services(pm, "android.telecom.CallScreeningService")
     },
-    RoleDef("WALLET", "Wallet", "Contactless payments", Icons.Rounded.Contactless, true) { pm ->
+    RoleDef("WALLET", tr("Wallet"), tr("Contactless payments"), Icons.Rounded.Contactless, true) { pm ->
         services(pm, "android.nfc.cardemulation.action.HOST_APDU_SERVICE")
     },
-    RoleDef("EMERGENCY", "Emergency app", "Emergency information", Icons.Rounded.Emergency, true) { pm ->
+    RoleDef("EMERGENCY", tr("Emergency app"), tr("Emergency information"), Icons.Rounded.Emergency, true) { pm ->
         activities(pm, Intent("android.telephony.action.EMERGENCY_ASSISTANCE"))
     },
-    RoleDef("NOTES", "Notes", "Notes from the lock screen and stylus", Icons.AutoMirrored.Rounded.StickyNote2, true) { pm ->
+    RoleDef("NOTES", tr("Notes"), tr("Notes from the lock screen and stylus"), Icons.AutoMirrored.Rounded.StickyNote2, true) { pm ->
         activities(pm, Intent("android.intent.action.CREATE_NOTE"))
     },
 )
@@ -139,10 +141,10 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
     LaunchedEffect(reloadKey()) { read() }
     val run = rememberRun { read() }
 
-    PageListPublic("Default apps", onBack) {
+    PageListPublic(tr("Default apps"), onBack) {
         item {
             if (!loaded) ShellLoading()
-            if (loaded && holders == null) Hint("Needs Shizuku (or root) to change default apps here")
+            if (loaded && holders == null) Hint(tr("Needs Shizuku (or root) to change default apps here"))
         }
         holders?.let { h ->
             item {
@@ -150,7 +152,7 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
                     ROLES.filter { it.role in available || available.isEmpty() }.forEach { def ->
                         val holder = h[def.role].orEmpty()
                         val options = buildList {
-                            if (def.allowNone || holder.isEmpty()) add("" to "None")
+                            if (def.allowNone || holder.isEmpty()) add("" to tr("None"))
                             addAll(candidates.value[def.role].orEmpty())
                             if (holder.isNotEmpty() && none { it.first == holder }) add(holder to linkAppLabel(context, holder))
                         }
@@ -170,9 +172,9 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
             }
         }
         item {
-            SectionHeader("Links")
+            SectionHeader(tr("Links"))
             SettingsGroup {
-                NavigationRow("Opening links", summary = "Which app opens which link", icon = Icons.Rounded.Link, onClick = onOpenLinks)
+                NavigationRow(tr("Opening links"), summary = tr("Which app opens which link"), icon = Icons.Rounded.Link, onClick = onOpenLinks)
                 SystemLink("Android's default apps", "Everything else", Icons.Rounded.Home, Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
             }
         }
@@ -260,16 +262,16 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
         if (cmds.isNotEmpty()) run(cmds.joinToString("; "))
     }
 
-    PageListPublic("Opening links", onBack) {
+    PageListPublic(tr("Opening links"), onBack) {
         item {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                SegmentedButton(!byLink, { byLink = false }, SegmentedButtonDefaults.itemShape(0, 2)) { Text("By app") }
-                SegmentedButton(byLink, { byLink = true }, SegmentedButtonDefaults.itemShape(1, 2)) { Text("By link") }
+                SegmentedButton(!byLink, { byLink = false }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(tr("By app")) }
+                SegmentedButton(byLink, { byLink = true }, SegmentedButtonDefaults.itemShape(1, 2)) { Text(tr("By link")) }
             }
             androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 4.dp))
             com.codrutsoft.codysettings.core.ui.SearchField(query, { query = it })
             if (!loaded) ShellLoading()
-            if (loaded && apps == null) Hint("Needs Shizuku (or root) to read which app opens which link")
+            if (loaded && apps == null) Hint(tr("Needs Shizuku (or root) to read which app opens which link"))
         }
         val list = apps ?: return@PageListPublic
         val q = query.trim()
@@ -282,8 +284,8 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
                         val opens = (a.verified + a.selected).size
                         NavigationRow(
                             labels[a.pkg] ?: a.pkg,
-                            summary = if (!a.allowed) "Doesn't open links · ${a.domains.size} supported"
-                                else "Opens $opens of ${a.domains.size} links" + if (a.verified.isNotEmpty()) " · ${a.verified.size} verified" else "",
+                            summary = if (!a.allowed) tr("Doesn't open links · %1\$s supported", a.domains.size)
+                                else tr("Opens %1\$s of %2\$s links", opens, a.domains.size) + if (a.verified.isNotEmpty()) " · ${a.verified.size} verified" else "",
                             icon = Icons.Rounded.Link, appIcon = a.pkg, showChevron = false,
                             trailing = {
                                 Switch(a.allowed, { v -> run("pm set-app-links-allowed --user $u --package ${a.pkg} $v") })
@@ -302,13 +304,13 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
                                 androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
                                     Text(d, style = MaterialTheme.typography.bodyMedium)
                                     val note = when {
-                                        isVerified -> "Verified"
-                                        owner != null -> "Opens in ${labels[owner.pkg]}"
+                                        isVerified -> tr("Verified")
+                                        owner != null -> tr("Opens in %1\$s", labels[owner.pkg])
                                         else -> null
                                     }
                                     if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                if (isVerified) Icon(Icons.Rounded.Verified, "Verified", Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary)
+                                if (isVerified) Icon(Icons.Rounded.Verified, tr("Verified"), Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary)
                                 else Checkbox(d in a.selected, { v -> assign(d, if (v) a.pkg else null) }, enabled = a.allowed)
                             }
                         }
@@ -332,9 +334,9 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
                             val owner = verifiedBy ?: apps4.firstOrNull { d in it.selected }
                             ChoiceRow(
                                 title = d,
-                                options = listOf<String?>(null).map { it to "Browser (no app)" } + apps4.map { it.pkg to (labels[it.pkg] ?: it.pkg) },
+                                options = listOf<String?>(null).map { it to tr("Browser (no app)") } + apps4.map { it.pkg to (labels[it.pkg] ?: it.pkg) },
                                 selected = owner?.pkg,
-                                summary = if (verifiedBy != null) "Verified for ${labels[verifiedBy.pkg]}" else null,
+                                summary = if (verifiedBy != null) tr("Verified for %1\$s", labels[verifiedBy.pkg]) else null,
                                 icon = Icons.Rounded.Link,
                                 optionApp = { it },
                                 enabled = verifiedBy == null,

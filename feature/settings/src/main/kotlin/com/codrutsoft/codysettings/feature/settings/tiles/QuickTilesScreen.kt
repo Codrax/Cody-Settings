@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.tiles
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.app.StatusBarManager
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,9 +30,9 @@ import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 fun QuickTilesScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val enabled = remember { mutableStateMapOf<QuickTile, Boolean>().apply { QuickTile.entries.forEach { put(it, it.isEnabled(context)) } } }
-    ScreenScaffold(title = "Quick Settings tiles", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Quick Settings tiles"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
-            item { Hint("Turn a tile on, then tap Add, or add it yourself from the Quick Settings edit (pencil) panel.") }
+            item { Hint(tr("Turn a tile on, then tap Add, or add it yourself from the Quick Settings edit (pencil) panel.")) }
             item {
                 SettingsGroup {
                     QuickTile.entries.forEach { t ->
@@ -44,14 +46,14 @@ fun QuickTilesScreen(onBack: () -> Unit) {
                                     if (on && android.os.Build.VERSION.SDK_INT >= 33) TextButton(onClick = {
                                         t.requestAdd(context) { r ->
                                             val msg = when (r) {
-                                                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> "Added"
-                                                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> "Already in Quick Settings"
+                                                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> tr("Added")
+                                                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> tr("Already in Quick Settings")
                                                 StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED -> null
-                                                else -> "Couldn't add it here; use the Quick Settings edit panel"
+                                                else -> tr("Couldn't add it here; use the Quick Settings edit panel")
                                             }
                                             msg?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
                                         }
-                                    }) { Text("Add") }
+                                    }) { Text(tr("Add")) }
                                     Switch(checked = on, onCheckedChange = { v -> t.setEnabled(context, v); enabled[t] = v })
                                 }
                             },

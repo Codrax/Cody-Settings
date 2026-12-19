@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.SearchField
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material3.IconButton
@@ -93,14 +95,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal enum class AppInfoTab(val label: String, val icon: ImageVector) {
-    Info("Info", Icons.Rounded.Info),
-    Permissions("Permissions", Icons.Rounded.Security),
-    Notifications("Notifications", Icons.Rounded.Notifications),
-    Battery("Battery", Icons.Rounded.BatteryStd),
-    Data("Data", Icons.Rounded.DataUsage),
-    Defaults("Defaults", Icons.Rounded.Link),
-    Activities("Activities", Icons.Rounded.Layers),
-    Components("Components", Icons.Rounded.Extension),
+    Info(tr("Info"), Icons.Rounded.Info),
+    Permissions(tr("Permissions"), Icons.Rounded.Security),
+    Notifications(tr("Notifications"), Icons.Rounded.Notifications),
+    Battery(tr("Battery"), Icons.Rounded.BatteryStd),
+    Data(tr("Data"), Icons.Rounded.DataUsage),
+    Defaults(tr("Defaults"), Icons.Rounded.Link),
+    Activities(tr("Activities"), Icons.Rounded.Layers),
+    Components(tr("Components"), Icons.Rounded.Extension),
 }
 
 /** Details, settings and actions for one app, split into tabs under a fixed header. */
@@ -123,8 +125,8 @@ internal fun AppInfoScreen(
 
     if (app == null) {
         PlaceholderScreen(
-            title = "App info",
-            description = "This app is no longer installed.",
+            title = tr("App info"),
+            description = tr("This app is no longer installed."),
             onBack = onBack,
             modifier = modifier,
         )
@@ -177,16 +179,16 @@ internal fun AppInfoScreen(
     val pkg = app.packageName
     val settingActions = remember(pkg, app.uid) {
         AppSettingActions(
-            setPermission = { perm, on -> change("Permission $perm") { AppSettingsRepository.setRuntimePermission(pkg, perm, on) } },
+            setPermission = { perm, on -> change(tr("Permission %1\$s", perm)) { AppSettingsRepository.setRuntimePermission(pkg, perm, on) } },
             setOp = { sa, on -> change(sa.title) { AppSettingsRepository.setOp(pkg, sa.op, if (on) "allow" else sa.offMode) } },
-            setManageIfUnused = { on -> change("Manage if unused") { AppSettingsRepository.setManageIfUnused(pkg, on) } },
-            setNotifications = { on -> change("Notifications") { AppSettingsRepository.setNotifications(pkg, on) } },
-            setBattery = { mode -> change("Battery: ${mode.label}") { AppSettingsRepository.setBattery(pkg, mode) } },
-            setBackgroundData = { on -> change("Background data") { AppSettingsRepository.setBackgroundData(app.uid, on) } },
-            setUnrestrictedData = { on -> change("Unrestricted data") { AppSettingsRepository.setUnrestrictedData(app.uid, on) } },
-            setDataSaver = { on -> change("Data Saver") { AppSettingsRepository.setDataSaver(on) } },
-            setOpenLinks = { on -> change("Open supported links") { AppSettingsRepository.setOpenLinks(pkg, on) } },
-            setAllLinks = { on -> change("Link choices") { AppSettingsRepository.setAllLinksSelected(pkg, on) } },
+            setManageIfUnused = { on -> change(tr("Manage if unused")) { AppSettingsRepository.setManageIfUnused(pkg, on) } },
+            setNotifications = { on -> change(tr("Notifications")) { AppSettingsRepository.setNotifications(pkg, on) } },
+            setBattery = { mode -> change(tr("Battery: %1\$s", mode.label)) { AppSettingsRepository.setBattery(pkg, mode) } },
+            setBackgroundData = { on -> change(tr("Background data")) { AppSettingsRepository.setBackgroundData(app.uid, on) } },
+            setUnrestrictedData = { on -> change(tr("Unrestricted data")) { AppSettingsRepository.setUnrestrictedData(app.uid, on) } },
+            setDataSaver = { on -> change(tr("Data Saver")) { AppSettingsRepository.setDataSaver(on) } },
+            setOpenLinks = { on -> change(tr("Open supported links")) { AppSettingsRepository.setOpenLinks(pkg, on) } },
+            setAllLinks = { on -> change(tr("Link choices")) { AppSettingsRepository.setAllLinksSelected(pkg, on) } },
             setLink = { domain, on -> change(domain) { AppSettingsRepository.setLinkSelected(pkg, domain, on) } },
         )
     }
@@ -205,21 +207,21 @@ internal fun AppInfoScreen(
 
     // Samsung-style bar pinned to the bottom. Past six buttons, the rest go into "More".
     val barActions = buildList {
-        add(BarAction("Open", Icons.Rounded.PlayArrow, enabled = launchIntent != null) {
+        add(BarAction(tr("Open"), Icons.Rounded.PlayArrow, enabled = launchIntent != null) {
             launchIntent?.let { context.startActivity(it) }
         })
         if (app.isUninstalled) {
-            add(BarAction("Install", Icons.Rounded.InstallMobile) { act(AppAction.Install) })
+            add(BarAction(tr("Install"), Icons.Rounded.InstallMobile) { act(AppAction.Install) })
         } else {
-            add(BarAction("Uninstall", Icons.Rounded.Delete) { act(AppAction.Uninstall) })
+            add(BarAction(tr("Uninstall"), Icons.Rounded.Delete) { act(AppAction.Uninstall) })
         }
-        if (AppAction.Enable.appliesTo(app)) add(BarAction("Enable", Icons.Rounded.CheckCircle) { act(AppAction.Enable) })
-        else add(BarAction("Disable", Icons.Rounded.Block, enabled = AppAction.Disable.appliesTo(app)) { act(AppAction.Disable) })
-        add(BarAction("Force stop", Icons.Rounded.Stop, enabled = AppAction.ForceStop.appliesTo(app)) { act(AppAction.ForceStop) })
-        add(BarAction("System info", Icons.AutoMirrored.Rounded.OpenInNew) { openSystemAppInfo(context, packageName) })
-        add(BarAction("Archive", Icons.Rounded.Archive, enabled = AppAction.Archive.appliesTo(app)) { act(AppAction.Archive) })
+        if (AppAction.Enable.appliesTo(app)) add(BarAction(tr("Enable"), Icons.Rounded.CheckCircle) { act(AppAction.Enable) })
+        else add(BarAction(tr("Disable"), Icons.Rounded.Block, enabled = AppAction.Disable.appliesTo(app)) { act(AppAction.Disable) })
+        add(BarAction(tr("Force stop"), Icons.Rounded.Stop, enabled = AppAction.ForceStop.appliesTo(app)) { act(AppAction.ForceStop) })
+        add(BarAction(tr("System info"), Icons.AutoMirrored.Rounded.OpenInNew) { openSystemAppInfo(context, packageName) })
+        add(BarAction(tr("Archive"), Icons.Rounded.Archive, enabled = AppAction.Archive.appliesTo(app)) { act(AppAction.Archive) })
         if (AppAction.UninstallUpdates.appliesTo(app)) {
-            add(BarAction("Uninstall updates", Icons.Rounded.History) { act(AppAction.UninstallUpdates) })
+            add(BarAction(tr("Uninstall updates"), Icons.Rounded.History) { act(AppAction.UninstallUpdates) })
         }
     }
 
@@ -262,13 +264,13 @@ internal fun AppInfoScreen(
     }
 
     ScreenScaffold(
-        title = "App info",
+        title = tr("App info"),
         onBack = onBack,
         modifier = modifier,
         compactTitle = true,
         actions = {
             if (!app.isUninstalled) {
-                IconButton(onClick = { showManifest = true }) { Icon(Icons.Rounded.Code, contentDescription = "View manifest") }
+                IconButton(onClick = { showManifest = true }) { Icon(Icons.Rounded.Code, contentDescription = tr("View manifest")) }
             }
         },
         bottomBar = { FloatingActionBar(barActions) },
@@ -359,7 +361,7 @@ internal fun AppInfoScreen(
                 }
                 AppInfoTab.Permissions -> permissionsTab(
                     app, permissions, settings, shizuku, settingActions,
-                    onCopy = { copy(context, "Permission", it) },
+                    onCopy = { copy(context, tr("Permission"), it) },
                     query = permQuery, onQuery = { permQuery = it },
                 )
                 AppInfoTab.Notifications -> notificationsTab(app, settings, shizuku, settingActions, notifQuery, { notifQuery = it }) {
@@ -375,7 +377,7 @@ internal fun AppInfoScreen(
                     openStock(context, Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS), packageName)
                 }
                 AppInfoTab.Activities -> {
-                    item { SearchField(actQuery, onChange = { actQuery = it }, placeholder = "Search") }
+                    item { SearchField(actQuery, onChange = { actQuery = it }, placeholder = tr("Search")) }
                     item { ActivityKindPills(actExported, actPrivate, { actExported = it }, { actPrivate = it }) }
                     val list = ownActivities
                     if (list == null) {
@@ -395,7 +397,7 @@ internal fun AppInfoScreen(
                 AppInfoTab.Components -> componentsTab(
                     packageName = packageName,
                     components = components,
-                    onCopy = { copy(context, "Component", it) },
+                    onCopy = { copy(context, tr("Component"), it) },
                 )
             }
             }

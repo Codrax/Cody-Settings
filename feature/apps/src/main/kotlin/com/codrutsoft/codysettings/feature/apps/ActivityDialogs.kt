@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.apps.AppEntry
 import com.codrutsoft.codysettings.core.ui.routeIntent
 import com.codrutsoft.codysettings.core.ui.shortcutIconSize
@@ -72,27 +74,27 @@ internal fun RunWithParamsDialog(
     val badLine = extras.lines().any { it.isNotBlank() && ('=' !in it || it.substringBefore('=').isBlank()) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Run with parameters") },
+        title = { Text(tr("Run with parameters")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(a.flatName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedTextField(action, { action = it }, label = { Text("Action") },
+                OutlinedTextField(action, { action = it }, label = { Text(tr("Action")) },
                     placeholder = { Text("android.intent.action.VIEW") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(data, { data = it }, label = { Text("Data URI") },
+                OutlinedTextField(data, { data = it }, label = { Text(tr("Data URI")) },
                     placeholder = { Text("https://example.com") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(
                     extras, { extras = it },
-                    label = { Text("Extras") },
+                    label = { Text(tr("Extras")) },
                     placeholder = { Text("key=value\nenabled=true\ncount=3") },
                     isError = badLine,
-                    supportingText = { Text(if (badLine) "Each line needs key=value" else "One per line. true/false and numbers keep their type.") },
+                    supportingText = { Text(if (badLine) tr("Each line needs key=value") else tr("One per line. true/false and numbers keep their type.")) },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
-        confirmButton = { TextButton(enabled = !badLine, onClick = { onRun(action, data, parsed) }) { Text("Run") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(enabled = !badLine, onClick = { onRun(action, data, parsed) }) { Text(tr("Run")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 
@@ -103,10 +105,10 @@ internal fun ShortcutDialog(a: ActivityEntry, onDismiss: () -> Unit) {
     ShortcutDialog(
         defaultName = a.title,
         icons = listOf(
-            ShortcutIcon("Activity icon") { c ->
+            ShortcutIcon(tr("Activity icon")) { c ->
                 c.packageManager.getActivityIcon(ComponentName(a.packageName, a.className)).toBitmap(shortcutIconSize(c), shortcutIconSize(c))
             },
-            ShortcutIcon("App icon") { c ->
+            ShortcutIcon(tr("App icon")) { c ->
                 c.packageManager.getApplicationIcon(a.packageName).toBitmap(shortcutIconSize(c), shortcutIconSize(c))
             },
         ),
@@ -125,7 +127,7 @@ internal fun ShortcutDialog(a: ActivityEntry, onDismiss: () -> Unit) {
         ),
         idPrefix = "act:${a.flatName}",
         onDismiss = onDismiss,
-        note = if (private) "This activity opens through Shizuku, so Shizuku must be running when you tap the shortcut." else null,
+        note = if (private) tr("This activity opens through Shizuku, so Shizuku must be running when you tap the shortcut.") else null,
     )
 }
 
@@ -137,13 +139,13 @@ internal fun AppShortcutDialog(app: AppEntry, onDismiss: () -> Unit) {
     ShortcutDialog(
         defaultName = app.label,
         icons = listOf(
-            ShortcutIcon("App icon") { c ->
+            ShortcutIcon(tr("App icon")) { c ->
                 c.packageManager.getApplicationIcon(app.packageName).toBitmap(shortcutIconSize(c), shortcutIconSize(c))
             },
         ),
         targets = listOfNotNull(
-            launch?.let { ShortcutTarget("The app") { Intent(launch) } },
-            ShortcutTarget("App info here") { c -> routeIntent(c, "apps/info:${app.packageName}") },
+            launch?.let { ShortcutTarget(tr("The app")) { Intent(launch) } },
+            ShortcutTarget(tr("App info here")) { c -> routeIntent(c, "apps/info:${app.packageName}") },
         ),
         idPrefix = "app:${app.packageName}",
         onDismiss = onDismiss,

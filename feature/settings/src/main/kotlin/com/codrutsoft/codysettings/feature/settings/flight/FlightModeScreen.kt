@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.flight
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.settings.ShellLoading
 import com.codrutsoft.codysettings.feature.settings.reloadKey
 import com.codrutsoft.codysettings.feature.settings.shizukuReady
@@ -47,10 +49,10 @@ import kotlinx.coroutines.launch
 
 /** A radio in Settings.Global.AIRPLANE_MODE_RADIOS, by the name Android uses there. */
 private enum class Radio(val id: String, val label: String, val icon: ImageVector, val feature: String?) {
-    Wifi("wifi", "Wi-Fi", Icons.Rounded.Wifi, PackageManager.FEATURE_WIFI),
-    Bluetooth("bluetooth", "Bluetooth", Icons.Rounded.Bluetooth, PackageManager.FEATURE_BLUETOOTH),
+    Wifi("wifi", tr("Wi-Fi"), Icons.Rounded.Wifi, PackageManager.FEATURE_WIFI),
+    Bluetooth("bluetooth", tr("Bluetooth"), Icons.Rounded.Bluetooth, PackageManager.FEATURE_BLUETOOTH),
     Nfc("nfc", "NFC", Icons.Rounded.Nfc, PackageManager.FEATURE_NFC),
-    Uwb("uwb", "Ultra-wideband (UWB)", Icons.Rounded.Radar, "android.hardware.uwb"),
+    Uwb("uwb", tr("Ultra-wideband (UWB)"), Icons.Rounded.Radar, "android.hardware.uwb"),
     ;
 
     fun available(context: Context) = feature == null || context.packageManager.hasSystemFeature(feature)
@@ -83,24 +85,24 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
     fun put(key: String, value: String) {
         scope.launch {
             val r = ShizukuShell.run("settings put global $key '$value'")
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change it: %1\$s", r.message), Toast.LENGTH_LONG).show()
             config = readConfig()
         }
     }
 
-    ScreenScaffold(title = "Flight mode", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Flight mode"), onBack = onBack) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
-            item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.FlightMode, on, "Enabled") } }
+            item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.FlightMode, on, tr("Enabled")) } }
             val c = config
             if (!loaded) item { ShellLoading() }
-            if (loaded && c == null) item(key = "needs") { Hint("Needs Shizuku (or root) for the options below") }
+            if (loaded && c == null) item(key = "needs") { Hint(tr("Needs Shizuku (or root) for the options below")) }
             if (c != null) {
                 val radios = Radio.entries.filter { it.available(context) }
                 item(key = "radios") {
-                    SectionHeader("Flight mode turns off")
+                    SectionHeader(tr("Flight mode turns off"))
                     SettingsGroup {
                         radios.forEach { radio ->
                             SwitchRow(
@@ -111,10 +113,10 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                             )
                         }
                     }
-                    Hint("Calls and mobile data always turn off. Changes apply the next time flight mode turns on.")
+                    Hint(tr("Calls and mobile data always turn off. Changes apply the next time flight mode turns on."))
                 }
                 item(key = "toggleable") {
-                    SectionHeader("Can be turned back on in flight mode")
+                    SectionHeader(tr("Can be turned back on in flight mode"))
                     SettingsGroup {
                         radios.filter { it == Radio.Wifi || it == Radio.Bluetooth || it == Radio.Nfc }.forEach { radio ->
                             SwitchRow(
@@ -131,8 +133,8 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                         Spacer(Modifier.size(12.dp))
                         SettingsGroup {
                             SwitchRow(
-                                title = "Remember Wi-Fi and Bluetooth",
-                                summary = "If you turn them back on in flight mode, they stay on next time · experimental",
+                                title = tr("Remember Wi-Fi and Bluetooth"),
+                                summary = tr("If you turn them back on in flight mode, they stay on next time · experimental"),
                                 icon = Icons.Rounded.Memory,
                                 checked = remember,
                                 onCheckedChange = { v -> put(REMEMBER, if (v) "1" else "0") },
@@ -145,8 +147,8 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's flight mode settings",
-                        summary = "The phone's own page",
+                        title = tr("Android's flight mode settings"),
+                        summary = tr("The phone's own page"),
                         icon = Icons.Rounded.AirplanemodeActive,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_AIRPLANE_MODE_SETTINGS), "Flight mode") },

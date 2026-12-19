@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Add
 import android.provider.Settings
@@ -82,10 +84,10 @@ internal fun SimScreen(onBack: () -> Unit) {
         state = r.output.lines().lastOrNull { it.startsWith("{") }?.let { runCatching { parseSims(it) }.getOrNull() }
         error = when {
             state != null -> null
-            !ShizukuShell.isAvailable -> "Needs Shizuku (or root) to manage SIMs here"
+            !ShizukuShell.isAvailable -> tr("Needs Shizuku (or root) to manage SIMs here")
             (r.output + r.error).let { it.contains("ClassNotFoundException") || it.trim().endsWith("Aborted") } ->
-                "Couldn't start the SIM helper. Reinstall the app fully (not with Apply Changes), then try again."
-            else -> "Couldn't read the SIMs: " + r.message.removePrefix("error: ")
+                tr("Couldn't start the SIM helper. Reinstall the app fully (not with Apply Changes), then try again.")
+            else -> tr("Couldn't read the SIMs: ") + r.message.removePrefix("error: ")
         }
         loaded = true
     }
@@ -104,47 +106,47 @@ internal fun SimScreen(onBack: () -> Unit) {
         if (loaded && s == null) item { Hint(error.orEmpty()) }
         if (s != null) {
             val active = s.sims.filter { it.active }.sortedBy { it.slot }
-            fun label(sim: Sim) = sim.name.ifBlank { sim.carrier.ifBlank { "SIM ${sim.slot + 1}" } }
+            fun label(sim: Sim) = sim.name.ifBlank { sim.carrier.ifBlank { tr("SIM %1\$s", sim.slot + 1) } }
             if (active.size > 1) item {
-                SectionHeader("Preferred SIM")
+                SectionHeader(tr("Preferred SIM"))
                 SettingsGroup {
                     val options = active.map { it.id to label(it) }
-                    ChoiceRow("Mobile data", options, s.data, { run("data $it", "Mobile data uses ${label(active.first { a -> a.id == it })}") },
+                    ChoiceRow(tr("Mobile data"), options, s.data, { run("data $it", tr("Mobile data uses %1\$s", label(active.first { a -> a.id == it }))) },
                         icon = Icons.Rounded.SwapVert, summary = "experimental")
-                    ChoiceRow("Calls", options, s.voice, { run("voice $it", "Calls use ${label(active.first { a -> a.id == it })}") },
+                    ChoiceRow(tr("Calls"), options, s.voice, { run("voice $it", tr("Calls use %1\$s", label(active.first { a -> a.id == it }))) },
                         icon = Icons.Rounded.Call, summary = "experimental")
-                    ChoiceRow("SMS", options, s.sms, { run("sms $it", "SMS uses ${label(active.first { a -> a.id == it })}") },
+                    ChoiceRow("SMS", options, s.sms, { run("sms $it", tr("SMS uses %1\$s", label(active.first { a -> a.id == it }))) },
                         icon = Icons.Rounded.Sms)
                     // Android keeps this on the SIM that isn't used for data: it may take over when it's better.
                     val others = active.filter { it.id != s.data && it.autoData != null }
                     if (others.isNotEmpty()) SwitchRow(
-                        "Data switching", others.any { it.autoData == true },
+                        tr("Data switching"), others.any { it.autoData == true },
                         { on -> scope.launch { others.forEach { o -> ShizukuShell.run("$helper autodata ${o.id} ${if (on) 1 else 0}") }; read() } },
-                        summary = "Use the other SIM's mobile data when it's better · experimental", icon = Icons.Rounded.SwapVert,
+                        summary = tr("Use the other SIM's mobile data when it's better · experimental"), icon = Icons.Rounded.SwapVert,
                     )
                 }
             }
             active.forEach { sim ->
                 item(key = "sim:${sim.id}") {
-                    SectionHeader("SIM ${sim.slot + 1}" + if (sim.embedded) " · eSIM" else "")
+                    SectionHeader(tr("SIM %1\$s", sim.slot + 1) + if (sim.embedded) tr(" · eSIM") else "")
                     SettingsGroup {
-                        NavigationRow(label(sim), summary = sim.carrier.ifBlank { null }?.let { "$it · tap to rename" } ?: "Tap to rename",
+                        NavigationRow(label(sim), summary = sim.carrier.ifBlank { null }?.let { "$it · tap to rename" } ?: tr("Tap to rename"),
                             icon = Icons.Rounded.SimCard, showChevron = false, trailing = { Icon(Icons.Rounded.Edit, null) },
                             onClick = { renaming = sim })
-                        SwitchRow("Use this SIM", sim.on, { on -> if (on) run("power ${sim.id} 1", "${label(sim)} on") else turningOff = sim },
-                            summary = "Turns the SIM's calls, messages and data on or off · experimental", icon = Icons.Rounded.SimCard, optimistic = false)
-                        SwitchRow("Roaming", sim.roaming, { on -> run("roaming ${sim.id} ${if (on) 1 else 0}", "Roaming ${if (on) "on" else "off"}") },
-                            summary = "Mobile data abroad · experimental", icon = Icons.Rounded.Public)
+                        SwitchRow(tr("Use this SIM"), sim.on, { on -> if (on) run("power ${sim.id} 1", "${label(sim)} on") else turningOff = sim },
+                            summary = tr("Turns the SIM's calls, messages and data on or off · experimental"), icon = Icons.Rounded.SimCard, optimistic = false)
+                        SwitchRow(tr("Roaming"), sim.roaming, { on -> run("roaming ${sim.id} ${if (on) 1 else 0}", "Roaming ${if (on) "on" else "off"}") },
+                            summary = tr("Mobile data abroad · experimental"), icon = Icons.Rounded.Public)
                         if (sim.backupCall != null && active.size > 1) SwitchRow(
-                            "Backup calling", sim.backupCall,
+                            tr("Backup calling"), sim.backupCall,
                             { on -> run("backupcall ${sim.id} ${if (on) 1 else 0}", "Backup calling ${if (on) "on" else "off"}") },
-                            summary = "Calls and messages over the other SIM's mobile data when this one has no signal · experimental",
+                            summary = tr("Calls and messages over the other SIM's mobile data when this one has no signal · experimental"),
                             icon = Icons.Rounded.Call,
                         )
                         // Changing the lock needs the SIM PIN: Android's own page asks for it.
                         NavigationRow(
-                            "SIM card lock",
-                            summary = when (sim.pinLock) { true -> "On · PIN asked when the phone starts"; false -> "Off"; null -> "PIN for this SIM" },
+                            tr("SIM card lock"),
+                            summary = when (sim.pinLock) { true -> tr("On · PIN asked when the phone starts"); false -> tr("Off"); null -> tr("PIN for this SIM") },
                             icon = Icons.Rounded.Lock,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                             onClick = {
@@ -162,7 +164,7 @@ internal fun SimScreen(onBack: () -> Unit) {
             }
             val saved = s.sims.filter { !it.active }
             if (saved.isNotEmpty()) item {
-                SectionHeader("Not in the phone")
+                SectionHeader(tr("Not in the phone"))
                 SettingsGroup {
                     saved.forEach { NavigationRow(label(it), summary = (if (it.embedded) "eSIM" else "SIM") + " used before", icon = Icons.Rounded.SimCard, showChevron = false) }
                 }
@@ -171,7 +173,7 @@ internal fun SimScreen(onBack: () -> Unit) {
         item {
             Spacer(Modifier.size(12.dp))
             SettingsGroup {
-                NavigationRow("Add eSIM", summary = "Scan a QR code or download from your carrier",
+                NavigationRow(tr("Add eSIM"), summary = tr("Scan a QR code or download from your carrier"),
                     icon = Icons.Rounded.Add, trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                     onClick = {
                         scope.launch {
@@ -182,7 +184,7 @@ internal fun SimScreen(onBack: () -> Unit) {
                             if (!ok) openSystem()
                         }
                     })
-                NavigationRow("Android's SIM manager", summary = "eSIMs, adding and removing SIMs",
+                NavigationRow(tr("Android's SIM manager"), summary = tr("eSIMs, adding and removing SIMs"),
                     icon = Icons.Rounded.SimCard, trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { openSystem() })
             }
         }
@@ -192,21 +194,21 @@ internal fun SimScreen(onBack: () -> Unit) {
         var text by remember(sim.id) { mutableStateOf(sim.name) }
         AlertDialog(
             onDismissRequest = { renaming = null },
-            title = { Text("SIM name") },
+            title = { Text(tr("SIM name")) },
             text = { OutlinedTextField(text, { text = it.take(30) }, singleLine = true) },
             confirmButton = {
-                TextButton(enabled = text.isNotBlank(), onClick = { renaming = null; run("name ${sim.id} ${q(text.trim())}", "Renamed") }) { Text("Save") }
+                TextButton(enabled = text.isNotBlank(), onClick = { renaming = null; run("name ${sim.id} ${q(text.trim())}", tr("Renamed")) }) { Text(tr("Save")) }
             },
-            dismissButton = { TextButton(onClick = { renaming = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { renaming = null }) { Text(tr("Cancel")) } },
         )
     }
     turningOff?.let { sim ->
         AlertDialog(
             onDismissRequest = { turningOff = null },
             title = { Text("Turn off ${sim.name.ifBlank { "this SIM" }}?") },
-            text = { Text("No calls, messages or mobile data on this SIM until you turn it back on.") },
-            confirmButton = { TextButton(onClick = { turningOff = null; run("power ${sim.id} 0", "SIM off") }) { Text("Turn off") } },
-            dismissButton = { TextButton(onClick = { turningOff = null }) { Text("Cancel") } },
+            text = { Text(tr("No calls, messages or mobile data on this SIM until you turn it back on.")) },
+            confirmButton = { TextButton(onClick = { turningOff = null; run("power ${sim.id} 0", tr("SIM off")) }) { Text(tr("Turn off")) } },
+            dismissButton = { TextButton(onClick = { turningOff = null }) { Text(tr("Cancel")) } },
         )
     }
 }

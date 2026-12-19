@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -51,7 +53,7 @@ fun DestinationMenuBox(destination: Destination, content: @Composable (openMenu:
         content { menu = true }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(
-                text = { Text(if (favorite) "Unfavorite" else "Favorite") },
+                text = { Text(if (favorite) tr("Unfavorite") else tr("Favorite")) },
                 leadingIcon = { Icon(if (favorite) Icons.Rounded.StarOutline else Icons.Rounded.Star, null) },
                 onClick = {
                     menu = false
@@ -59,7 +61,7 @@ fun DestinationMenuBox(destination: Destination, content: @Composable (openMenu:
                 },
             )
             DropdownMenuItem(
-                text = { Text("Create shortcut") },
+                text = { Text(tr("Create shortcut")) },
                 leadingIcon = { Icon(Icons.Rounded.AddToHomeScreen, null) },
                 onClick = {
                     menu = false
@@ -80,10 +82,10 @@ fun PageShortcutDialog(destination: Destination, onDismiss: () -> Unit) {
     ShortcutDialog(
         defaultName = destination.title,
         icons = listOf(
-            ShortcutIcon("Page icon") { c ->
+            ShortcutIcon(tr("Page icon")) { c ->
                 withContext(Dispatchers.Main) { renderRoundIcon(c, painter, destination.color, density, direction) }
             },
-            ShortcutIcon("App icon") { c ->
+            ShortcutIcon(tr("App icon")) { c ->
                 c.packageManager.getApplicationIcon(c.packageName).toBitmap(shortcutIconSize(c), shortcutIconSize(c))
             },
         ),

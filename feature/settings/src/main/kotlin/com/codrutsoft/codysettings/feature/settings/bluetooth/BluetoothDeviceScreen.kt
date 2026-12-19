@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -70,13 +72,13 @@ import kotlinx.coroutines.launch
 
 /** Audio device types in the order Android's Settings lists them; labels for AudioManager's names. */
 private val CATEGORY_LABELS = listOf(
-    "HEADPHONES" to "Headphones",
-    "SPEAKER" to "Speaker",
-    "CARKIT" to "Car kit",
-    "HEARING_AID" to "Hearing aid",
-    "WATCH" to "Watch",
-    "RECEIVER" to "Receiver",
-    "OTHER" to "Other",
+    "HEADPHONES" to tr("Headphones"),
+    "SPEAKER" to tr("Speaker"),
+    "CARKIT" to tr("Car kit"),
+    "HEARING_AID" to tr("Hearing aid"),
+    "WATCH" to tr("Watch"),
+    "RECEIVER" to tr("Receiver"),
+    "OTHER" to tr("Other"),
 )
 
 /**
@@ -135,16 +137,16 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
         bottomBar = {
             FloatingActionBar(
                 if (paired) listOf(
-                    if (connected) BarAction("Disconnect", Icons.Rounded.LinkOff, enabled = !busy) {
-                        act("Disconnect") { BluetoothRepository.disconnect(it, address) }
-                    } else BarAction("Connect", Icons.Rounded.Link, enabled = !busy) {
-                        act("Connect") { BluetoothRepository.connect(it, address) }
+                    if (connected) BarAction(tr("Disconnect"), Icons.Rounded.LinkOff, enabled = !busy) {
+                        act(tr("Disconnect")) { BluetoothRepository.disconnect(it, address) }
+                    } else BarAction(tr("Connect"), Icons.Rounded.Link, enabled = !busy) {
+                        act(tr("Connect")) { BluetoothRepository.connect(it, address) }
                     },
-                    BarAction("Rename", Icons.Rounded.Edit) { renaming = true },
-                    BarAction("Forget", Icons.Rounded.Delete) { confirmForget = true },
+                    BarAction(tr("Rename"), Icons.Rounded.Edit) { renaming = true },
+                    BarAction(tr("Forget"), Icons.Rounded.Delete) { confirmForget = true },
                 ) else listOf(
-                    BarAction(if (device?.bond == 11) "Pairing…" else "Pair", Icons.Rounded.Link, enabled = !busy && device?.bond != 11) {
-                        act("Pair") { BluetoothRepository.pair(it, address) }
+                    BarAction(if (device?.bond == 11) tr("Pairing…") else tr("Pair"), Icons.Rounded.Link, enabled = !busy && device?.bond != 11) {
+                        act(tr("Pair")) { BluetoothRepository.pair(it, address) }
                     },
                 ),
             )
@@ -164,10 +166,10 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                     Text(label, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
                     Text(
                         when {
-                            connected -> "Connected"
-                            paired -> "Paired"
-                            device?.bond == 11 -> "Pairing…"
-                            else -> "Not paired"
+                            connected -> tr("Connected")
+                            paired -> tr("Paired")
+                            device?.bond == 11 -> tr("Pairing…")
+                            else -> tr("Not paired")
                         },
                         color = if (connected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -182,12 +184,12 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
             val profiles = device?.profiles.orEmpty().filter { it.policy >= 0 }
             if (paired && (profiles.isNotEmpty() || device.pbap != 0 || device.map != 0 || device.sim != 0)) {
                 item(key = "profiles") {
-                    SectionHeader("Use for")
+                    SectionHeader(tr("Use for"))
                     SettingsGroup {
                         profiles.forEach { p ->
                             SwitchRow(
                                 title = p.label,
-                                summary = if (p.connected) "Connected" else null,
+                                summary = if (p.connected) tr("Connected") else null,
                                 icon = profileIcon(p.name),
                                 checked = p.allowed,
                                 onCheckedChange = { on -> act(p.label) { BluetoothRepository.setPolicy(it, address, p.id, on) } },
@@ -195,16 +197,16 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                         }
                         // 0 = the device never asked for it, so there's nothing to switch.
                         if (device.pbap != 0) SwitchRow(
-                            title = "Contacts and call history", summary = "Let the device read them (e.g. a car kit)", icon = Icons.Rounded.Contacts,
-                            checked = device.pbap == 1, onCheckedChange = { on -> act("Contacts") { BluetoothRepository.setAccess(it, address, "pbap", on) } },
+                            title = tr("Contacts and call history"), summary = tr("Let the device read them (e.g. a car kit)"), icon = Icons.Rounded.Contacts,
+                            checked = device.pbap == 1, onCheckedChange = { on -> act(tr("Contacts")) { BluetoothRepository.setAccess(it, address, "pbap", on) } },
                         )
                         if (device.map != 0) SwitchRow(
-                            title = "Text messages access", summary = "Let the device read and send messages", icon = Icons.AutoMirrored.Rounded.Message,
-                            checked = device.map == 1, onCheckedChange = { on -> act("Messages") { BluetoothRepository.setAccess(it, address, "map", on) } },
+                            title = tr("Text messages access"), summary = tr("Let the device read and send messages"), icon = Icons.AutoMirrored.Rounded.Message,
+                            checked = device.map == 1, onCheckedChange = { on -> act(tr("Messages")) { BluetoothRepository.setAccess(it, address, "map", on) } },
                         )
                         if (device.sim != 0) SwitchRow(
-                            title = "SIM access", summary = "Let the device use this phone's SIM", icon = Icons.Rounded.SimCard,
-                            checked = device.sim == 1, onCheckedChange = { on -> act("SIM access") { BluetoothRepository.setAccess(it, address, "sim", on) } },
+                            title = tr("SIM access"), summary = tr("Let the device use this phone's SIM"), icon = Icons.Rounded.SimCard,
+                            checked = device.sim == 1, onCheckedChange = { on -> act(tr("SIM access")) { BluetoothRepository.setAccess(it, address, "sim", on) } },
                         )
                     }
                 }
@@ -213,39 +215,39 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
             val categories = snapshot?.categories.orEmpty()
             if (paired && device.isAudio && device.category != null && !device.categoryFixed && categories.isNotEmpty()) {
                 item(key = "type") {
-                    SectionHeader("Audio")
+                    SectionHeader(tr("Audio"))
                     SettingsGroup {
-                        val options = listOf(categories["UNKNOWN"] to "Not set") +
+                        val options = listOf(categories["UNKNOWN"] to tr("Not set")) +
                             CATEGORY_LABELS.mapNotNull { (name, text) -> categories[name]?.let { it to text } }
                         ChoiceRow(
-                            title = "Audio device type",
-                            summary = "Helps Android pick sound settings (e.g. spatial audio)",
+                            title = tr("Audio device type"),
+                            summary = tr("Helps Android pick sound settings (e.g. spatial audio)"),
                             icon = Icons.Rounded.Speaker,
                             options = options.filter { it.first != null }.map { it.first!! to it.second },
                             selected = device.category,
-                            onSelect = { c -> act("Audio device type") { BluetoothRepository.setCategory(it, address, c) } },
+                            onSelect = { c -> act(tr("Audio device type")) { BluetoothRepository.setCategory(it, address, c) } },
                         )
                     }
                 }
             }
 
             item(key = "info") {
-                SectionHeader("Details")
+                SectionHeader(tr("Details"))
                 SettingsGroup {
-                    InfoRow("Address", address, Icons.Rounded.Fingerprint, context)
-                    device?.name?.takeIf { it != device.label }?.let { InfoRow("Name it reports", it, Icons.Rounded.Bluetooth, context) }
-                    device?.type?.let { InfoRow("Bluetooth type", typeLabel(it), Icons.Rounded.SettingsInputAntenna, context) }
+                    InfoRow(tr("Address"), address, Icons.Rounded.Fingerprint, context)
+                    device?.name?.takeIf { it != device.label }?.let { InfoRow(tr("Name it reports"), it, Icons.Rounded.Bluetooth, context) }
+                    device?.type?.let { InfoRow(tr("Bluetooth type"), typeLabel(it), Icons.Rounded.SettingsInputAntenna, context) }
                     val cls = device?.cls?.takeIf { it != 0 } ?: seen?.cls?.takeIf { it != 0 }
-                    cls?.let { InfoRow("Device class", "${kind.label} (0x%06X)".format(it), Icons.Rounded.Category, context) }
-                    device?.battery?.let { InfoRow("Battery", "$it%", Icons.Rounded.Battery5Bar, context) }
-                    seen?.rssi?.let { InfoRow("Signal", "$it dBm", Icons.Rounded.NetworkCell, context) }
+                    cls?.let { InfoRow(tr("Device class"), "${kind.label} (0x%06X)".format(it), Icons.Rounded.Category, context) }
+                    device?.battery?.let { InfoRow(tr("Battery"), "$it%", Icons.Rounded.Battery5Bar, context) }
+                    seen?.rssi?.let { InfoRow(tr("Signal"), tr("%1\$s dBm", it), Icons.Rounded.NetworkCell, context) }
                     device?.metadata.orEmpty().forEach { (key, value) ->
                         InfoRow(metadataLabel(key), value, Icons.Rounded.Info, context)
                     }
-                    device?.bondingApp?.let { InfoRow("Paired by", it, Icons.Rounded.Apps, context) }
+                    device?.bondingApp?.let { InfoRow(tr("Paired by"), it, Icons.Rounded.Apps, context) }
                     val uuids = device?.uuids.orEmpty()
                     if (uuids.isNotEmpty()) {
-                        InfoRow("Services (${uuids.size})", uuids.joinToString("\n") { serviceName(it) }, Icons.Rounded.Memory, context)
+                        InfoRow(tr("Services (%1\$s)", uuids.size), uuids.joinToString("\n") { serviceName(it) }, Icons.Rounded.Memory, context)
                     }
                 }
             }
@@ -256,40 +258,40 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
         var name by remember { mutableStateOf(device?.label.orEmpty()) }
         AlertDialog(
             onDismissRequest = { renaming = false },
-            title = { Text("Rename") },
+            title = { Text(tr("Rename")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(name, { name = it }, label = { Text("Name") }, singleLine = true)
-                    Text("Only on this phone; the device keeps its own name.", style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(name, { name = it }, label = { Text(tr("Name")) }, singleLine = true)
+                    Text(tr("Only on this phone; the device keeps its own name."), style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
                 TextButton(enabled = name.isNotBlank(), onClick = {
                     renaming = false
-                    act("Rename") { BluetoothRepository.rename(it, address, name.trim()) }
-                }) { Text("Rename") }
+                    act(tr("Rename")) { BluetoothRepository.rename(it, address, name.trim()) }
+                }) { Text(tr("Rename")) }
             },
-            dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { renaming = false }) { Text(tr("Cancel")) } },
         )
     }
 
     if (confirmForget) {
         AlertDialog(
             onDismissRequest = { confirmForget = false },
-            title = { Text("Forget $label?") },
-            text = { Text("It's unpaired and has to be paired again to connect.") },
+            title = { Text(tr("Forget %1\$s?", label)) },
+            text = { Text(tr("It's unpaired and has to be paired again to connect.")) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmForget = false
                     scope.launch {
                         val r = BluetoothRepository.unpair(context, address)
-                        Toast.makeText(context, if (r.ok) "Forgotten" else "Couldn't forget it: ${r.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, if (r.ok) tr("Forgotten") else tr("Couldn't forget it: %1\$s", r.message), Toast.LENGTH_SHORT).show()
                         BluetoothRepository.refresh(context)
                         if (r.ok) onBack()
                     }
-                }) { Text("Forget", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Forget"), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -304,16 +306,16 @@ private fun InfoRow(title: String, value: String, icon: ImageVector, context: Co
         showChevron = false,
         onClick = {
             context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(title, value))
-            Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, tr("Copied"), Toast.LENGTH_SHORT).show()
         },
     )
 }
 
 private fun typeLabel(type: Int) = when (type) {
-    1 -> "Classic"
-    2 -> "Low Energy"
-    3 -> "Classic + Low Energy"
-    else -> "Unknown"
+    1 -> tr("Classic")
+    2 -> tr("Low Energy")
+    3 -> tr("Classic + Low Energy")
+    else -> tr("Unknown")
 }
 
 private fun profileIcon(name: String): ImageVector = when (name) {
@@ -331,13 +333,13 @@ private fun metadataLabel(key: String) = key.lowercase().replace('_', ' ').repla
 
 /** Common services by their standard 16-bit numbers (Bluetooth SIG assigned numbers). */
 private val SERVICES = mapOf(
-    "1101" to "Serial port", "1105" to "Object push", "1108" to "Headset", "110a" to "Audio source", "110b" to "Audio sink",
-    "110c" to "Remote control target", "110e" to "Remote control", "110f" to "Remote control controller", "1112" to "Headset audio gateway",
-    "1115" to "Network access (PANU)", "1116" to "Network access point", "111e" to "Hands-free", "111f" to "Hands-free audio gateway",
-    "1124" to "Input device (HID)", "112d" to "SIM access", "112f" to "Phonebook access", "1132" to "Message access",
-    "1200" to "Device ID", "1800" to "Generic access", "1801" to "Generic attribute", "180a" to "Device information",
-    "180f" to "Battery", "1812" to "Input device (HID over GATT)", "184e" to "Audio stream control", "184f" to "Broadcast audio scan",
-    "1850" to "Published audio capabilities", "1854" to "Hearing access",
+    "1101" to tr("Serial port"), "1105" to tr("Object push"), "1108" to tr("Headset"), "110a" to tr("Audio source"), "110b" to tr("Audio sink"),
+    "110c" to tr("Remote control target"), "110e" to tr("Remote control"), "110f" to tr("Remote control controller"), "1112" to tr("Headset audio gateway"),
+    "1115" to tr("Network access (PANU)"), "1116" to tr("Network access point"), "111e" to tr("Hands-free"), "111f" to tr("Hands-free audio gateway"),
+    "1124" to tr("Input device (HID)"), "112d" to tr("SIM access"), "112f" to tr("Phonebook access"), "1132" to tr("Message access"),
+    "1200" to tr("Device ID"), "1800" to tr("Generic access"), "1801" to tr("Generic attribute"), "180a" to tr("Device information"),
+    "180f" to tr("Battery"), "1812" to tr("Input device (HID over GATT)"), "184e" to tr("Audio stream control"), "184f" to tr("Broadcast audio scan"),
+    "1850" to tr("Published audio capabilities"), "1854" to tr("Hearing access"),
 )
 
 private fun serviceName(uuid: String): String {

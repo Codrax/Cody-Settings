@@ -2,6 +2,8 @@
 
 package com.codrutsoft.codysettings.feature.other.logs
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,7 +57,7 @@ fun LogsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 
     ScreenScaffold(
-        title = "Logs",
+        title = tr("Logs"),
         onBack = onBack,
         modifier = modifier,
         actions = {
@@ -66,11 +68,11 @@ fun LogsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         .setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, "Cody Settings logs")
                         .putExtra(Intent.EXTRA_TEXT, AppLog.export())
-                    context.startActivity(Intent.createChooser(send, "Share logs"))
+                    context.startActivity(Intent.createChooser(send, tr("Share logs")))
                 },
-            ) { Icon(Icons.Rounded.Share, contentDescription = "Share logs") }
+            ) { Icon(Icons.Rounded.Share, contentDescription = tr("Share logs")) }
             IconButton(enabled = entries.isNotEmpty(), onClick = AppLog::clear) {
-                Icon(Icons.Rounded.Delete, contentDescription = "Clear logs")
+                Icon(Icons.Rounded.Delete, contentDescription = tr("Clear logs"))
             }
         },
     ) { padding ->
@@ -94,7 +96,7 @@ fun LogsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 item {
                     Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
                         Text(
-                            if (entries.isEmpty()) "No logs yet" else "Nothing matches these filters",
+                            if (entries.isEmpty()) tr("No logs yet") else tr("Nothing matches these filters"),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -123,7 +125,7 @@ private fun LogRow(entry: LogEntry) {
     ) {
         if (entry.previousSession) {
             Text(
-                "From previous session",
+                tr("From previous session"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.error,
             )

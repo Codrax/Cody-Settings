@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material.icons.rounded.Share
 import com.codrutsoft.codysettings.core.ui.RefreshBox
 import android.provider.Settings
@@ -161,24 +163,24 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
     val pairedRows = order(paired.map { BtRow(it.address, it, nearbyMap[it.address]) })
 
     ScreenScaffold(
-        title = if (selecting) "${selected.size} selected" else "Bluetooth",
+        title = if (selecting) "${selected.size} selected" else tr("Bluetooth"),
         onBack = { if (selecting) selected = emptySet() else onBack() },
         actions = {
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (discovering) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                 else IconButton(onClick = { scope.launch { BluetoothRepository.startDiscovery(context) } }, enabled = on) {
-                    Icon(Icons.Rounded.Refresh, "Scan")
+                    Icon(Icons.Rounded.Refresh, tr("Scan"))
                 }
             }
             SortButton(sort, onSort = { sort = it; prefs.sort = it })
-            IconButton(onClick = onOpenSettings) { Icon(Icons.Rounded.Settings, "Bluetooth settings") }
+            IconButton(onClick = onOpenSettings) { Icon(Icons.Rounded.Settings, tr("Bluetooth settings")) }
         },
         bottomBar = {
             if (selecting) {
                 FloatingActionBar(
                     listOf(
-                        BarAction("Forget", Icons.Rounded.Delete) { confirmForget = true },
-                        BarAction("Disconnect", Icons.Rounded.LinkOff, enabled = selected.any { pairedBy[it]?.connected == true }) {
+                        BarAction(tr("Forget"), Icons.Rounded.Delete) { confirmForget = true },
+                        BarAction(tr("Disconnect"), Icons.Rounded.LinkOff, enabled = selected.any { pairedBy[it]?.connected == true }) {
                             val list = selected.filter { pairedBy[it]?.connected == true }
                             selected = emptySet()
                             scope.launch {
@@ -186,8 +188,8 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
                                 BluetoothRepository.refresh(context)
                             }
                         },
-                        BarAction("Select all", Icons.Rounded.SelectAll) { selected = paired.map { it.address }.toSet() },
-                        BarAction("Cancel", Icons.Rounded.Close) { selected = emptySet() },
+                        BarAction(tr("Select all"), Icons.Rounded.SelectAll) { selected = paired.map { it.address }.toSet() },
+                        BarAction(tr("Cancel"), Icons.Rounded.Close) { selected = emptySet() },
                     ),
                 )
             }
@@ -209,30 +211,30 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp),
         ) {
-            item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.Bluetooth, on, "Enabled") } }
+            item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.Bluetooth, on, tr("Enabled")) } }
             error?.let { message ->
                 item(key = "error") { Hint(message) }
             }
-            if (snap == null && error == null) item(key = "loading") { Hint("Loading…") }
+            if (snap == null && error == null) item(key = "loading") { Hint(tr("Loading…")) }
             if (connectedRows.isNotEmpty()) {
                 item(key = "connected") {
-                    SectionHeader("Connected")
+                    SectionHeader(tr("Connected"))
                     SettingsGroup {
                         connectedRows.forEach { row -> DeviceRow(row, onClick = { onOpenDevice(row.address) }) }
                     }
                 }
             }
-            item(key = "nearbyHeader") { GroupHeader("Nearby", nearbyRows.size, nearbyOpen) { nearbyOpen = !nearbyOpen } }
+            item(key = "nearbyHeader") { GroupHeader(tr("Nearby"), nearbyRows.size, nearbyOpen) { nearbyOpen = !nearbyOpen } }
             if (nearbyOpen) {
-                if (!on) item(key = "off") { Hint("Turn on Bluetooth to see devices nearby") }
-                else if (nearbyRows.isEmpty()) item(key = "none") { Hint(if (discovering) "Looking for devices…" else "No devices found yet") }
+                if (!on) item(key = "off") { Hint(tr("Turn on Bluetooth to see devices nearby")) }
+                else if (nearbyRows.isEmpty()) item(key = "none") { Hint(if (discovering) tr("Looking for devices…") else tr("No devices found yet")) }
                 itemsIndexed(nearbyRows, key = { _, r -> "n:" + r.address }) { i, row ->
                     GroupedItem(i, nearbyRows.size) { DeviceRow(row, onClick = { onOpenDevice(row.address) }) }
                 }
             }
-            item(key = "pairedHeader") { GroupHeader("Paired", pairedRows.size, pairedOpen) { pairedOpen = !pairedOpen } }
+            item(key = "pairedHeader") { GroupHeader(tr("Paired"), pairedRows.size, pairedOpen) { pairedOpen = !pairedOpen } }
             if (pairedOpen) {
-                if (snap != null && pairedRows.isEmpty()) item(key = "noPaired") { Hint(if (on || snap.on) "No paired devices" else "Turn on Bluetooth to see paired devices") }
+                if (snap != null && pairedRows.isEmpty()) item(key = "noPaired") { Hint(if (on || snap.on) tr("No paired devices") else tr("Turn on Bluetooth to see paired devices")) }
                 itemsIndexed(pairedRows, key = { _, r -> "p:" + r.address }) { i, row ->
                     val isSelected = row.address in selected
                     GroupedItem(
@@ -252,8 +254,8 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Bluetooth tethering",
-                        summary = "Share this phone's internet over Bluetooth",
+                        title = tr("Bluetooth tethering"),
+                        summary = tr("Share this phone's internet over Bluetooth"),
                         icon = Icons.Rounded.Share,
                         onClick = onOpenTethering,
                     )
@@ -261,8 +263,8 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's Bluetooth settings",
-                        summary = "The phone's own Bluetooth page",
+                        title = tr("Android's Bluetooth settings"),
+                        summary = tr("The phone's own Bluetooth page"),
                         icon = Icons.Rounded.Bluetooth,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_BLUETOOTH_SETTINGS), "Bluetooth") },
@@ -278,7 +280,7 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
         AlertDialog(
             onDismissRequest = { confirmForget = false },
             title = { Text("Forget $n ${if (n == 1) "device" else "devices"}?") },
-            text = { Text("They are unpaired and have to be paired again to connect.") },
+            text = { Text(tr("They are unpaired and have to be paired again to connect.")) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmForget = false
@@ -286,12 +288,12 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
                     selected = emptySet()
                     scope.launch {
                         val failed = list.count { !BluetoothRepository.unpair(context, it).ok }
-                        Toast.makeText(context, if (failed == 0) "Forgotten" else "$failed couldn't be forgotten", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, if (failed == 0) tr("Forgotten") else tr("%1\$s couldn't be forgotten", failed), Toast.LENGTH_SHORT).show()
                         BluetoothRepository.refresh(context)
                     }
-                }) { Text("Forget", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Forget"), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -304,8 +306,8 @@ private fun DeviceRow(row: BtRow, onClick: () -> Unit, selected: Boolean = false
     val details = buildList {
         add(row.kind.label)
         row.paired?.battery?.let { add("Battery $it%") }
-        row.seen?.rssi?.let { add("$it dBm") }
-        if (row.paired != null && row.seen == null && !row.connected) add("Not in range")
+        row.seen?.rssi?.let { add(tr("%1\$s dBm", it)) }
+        if (row.paired != null && row.seen == null && !row.connected) add(tr("Not in range"))
     }.joinToString(" · ")
     ListItem(
         modifier = Modifier.combinedClickable(onClick = onClick, onLongClick = onSelect),
@@ -315,10 +317,10 @@ private fun DeviceRow(row: BtRow, onClick: () -> Unit, selected: Boolean = false
                 Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .then(if (onSelect != null) Modifier.clickable(onClickLabel = "Select", onClick = onSelect) else Modifier),
+                    .then(if (onSelect != null) Modifier.clickable(onClickLabel = tr("Select"), onClick = onSelect) else Modifier),
                 contentAlignment = Alignment.Center,
             ) {
-                if (selected) Icon(Icons.Rounded.CheckCircle, "Selected", tint = scheme.primary, modifier = Modifier.size(28.dp))
+                if (selected) Icon(Icons.Rounded.CheckCircle, tr("Selected"), tint = scheme.primary, modifier = Modifier.size(28.dp))
                 else Icon(row.kind.icon, null, tint = if (row.connected) scheme.primary else scheme.onSurfaceVariant, modifier = Modifier.size(26.dp))
             }
         },
@@ -326,8 +328,8 @@ private fun DeviceRow(row: BtRow, onClick: () -> Unit, selected: Boolean = false
         supportingContent = {
             Column {
                 when {
-                    row.connected -> Text("Connected", color = scheme.primary)
-                    row.paired != null -> Text("Paired")
+                    row.connected -> Text(tr("Connected"), color = scheme.primary)
+                    row.paired != null -> Text(tr("Paired"))
                 }
                 Text(details)
             }

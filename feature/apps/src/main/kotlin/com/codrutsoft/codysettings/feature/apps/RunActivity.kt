@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.app.Activity
 import android.os.Bundle
 import android.widget.Toast
@@ -31,10 +33,10 @@ class RunActivity : Activity() {
             ShizukuManager.refresh()
             val ready = withTimeoutOrNull(3000) { ShizukuManager.state.first { it is ShizukuState.Granted } }
             if (ready == null) {
-                Toast.makeText(this@RunActivity, "Shizuku isn't running. Start it, then try the shortcut again.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@RunActivity, tr("Shizuku isn't running. Start it, then try the shortcut again."), Toast.LENGTH_LONG).show()
             } else {
                 val r = ActivityCatalog.runWithShizuku(entry)
-                if (!r.ok) Toast.makeText(this@RunActivity, "Couldn't open it: ${r.message}", Toast.LENGTH_LONG).show()
+                if (!r.ok) Toast.makeText(this@RunActivity, tr("Couldn't open it: %1\$s", r.message), Toast.LENGTH_LONG).show()
             }
             finish()
         }

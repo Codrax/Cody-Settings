@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHighlight
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.size
@@ -35,12 +37,12 @@ import androidx.compose.foundation.layout.padding
 import com.codrutsoft.codysettings.core.ui.TonalIcon
 
 /** How the Wi-Fi and Bluetooth lists are ordered. */
-enum class ListSort(val label: String) { Signal("Signal strength"), Name("Name") }
+enum class ListSort(val label: String) { Signal(tr("Signal strength")), Name(tr("Name")) }
 
 /** Hides weak networks / devices: the weakest signal still listed. */
 enum class SignalFilter(val label: String, val minRssi: Int) {
     // Same steps as the Wi-Fi bars and their labels (signalLevel).
-    All("Show all", Int.MIN_VALUE), Fair("Fair or better", -77), Good("Good or better", -66), Strong("Excellent only", -55),
+    All(tr("Show all"), Int.MIN_VALUE), Fair(tr("Fair or better"), -77), Good(tr("Good or better"), -66), Strong(tr("Excellent only"), -55),
 }
 
 /** Sort (and filter) choices per list, kept between visits. */
@@ -59,9 +61,9 @@ class ListPrefs(context: Context, private val list: String) {
 internal fun SortButton(sort: ListSort, onSort: (ListSort) -> Unit, filter: SignalFilter? = null, onFilter: (SignalFilter) -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, "Sort") }
+        IconButton(onClick = { open = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, tr("Sort")) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            Text("Sort by", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
+            Text(tr("Sort by"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding12())
             ListSort.entries.forEach { s ->
                 DropdownMenuItem(
@@ -72,7 +74,7 @@ internal fun SortButton(sort: ListSort, onSort: (ListSort) -> Unit, filter: Sign
             }
             if (filter != null) {
                 HorizontalDivider()
-                Text("Signal", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
+                Text(tr("Signal"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding12())
                 SignalFilter.entries.forEach { f ->
                     DropdownMenuItem(

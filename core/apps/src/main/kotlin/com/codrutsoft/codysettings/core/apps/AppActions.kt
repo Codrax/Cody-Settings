@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.os.Build
 import android.os.Process
 import com.codrutsoft.codysettings.core.logging.AppLog
@@ -7,14 +9,14 @@ import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 
 /** Things you can do to an app through Shizuku. */
 enum class AppAction(val label: String, val pastTense: String, val needsConfirm: Boolean) {
-    Uninstall("Uninstall", "Uninstalled", true),
+    Uninstall(tr("Uninstall"), tr("Uninstalled"), true),
     /** Re-install an app that was uninstalled for this user (system apps keep their APK). */
-    Install("Install", "Installed", false),
-    Archive("Archive", "Archived", true),
-    ForceStop("Force stop", "Stopped", false),
-    Disable("Disable", "Disabled", true),
-    Enable("Enable", "Enabled", false),
-    UninstallUpdates("Uninstall updates", "Removed updates of", true);
+    Install(tr("Install"), tr("Installed"), false),
+    Archive(tr("Archive"), tr("Archived"), true),
+    ForceStop(tr("Force stop"), tr("Stopped"), false),
+    Disable(tr("Disable"), tr("Disabled"), true),
+    Enable(tr("Enable"), tr("Enabled"), false),
+    UninstallUpdates(tr("Uninstall updates"), tr("Removed updates of"), true);
 
     /** Whether this action makes sense for [app]. */
     fun appliesTo(app: AppEntry): Boolean = when (this) {
@@ -70,12 +72,11 @@ object AppActions {
     private fun explain(error: String): String = when {
         // Seen on Android 17 (API 37): ADB/Shizuku can no longer remove system apps per user.
         "only root can delete system app" in error ->
-            "Android refused the usual way. Turn on Other › Settings › Allow removing system apps to remove it for your user " +
-                "(it can be reinstalled later from Apps › Uninstalled), or disable it instead."
+            tr("Android refused the usual way. Turn on Other › Settings › Allow removing system apps to remove it for your user (it can be reinstalled later from Apps › Uninstalled), or disable it instead.")
         // app_process couldn't find the helper in the installed APK: Android Studio's "Apply Changes" updates the running
         // code but not the APK file the helper is started from.
         error.trim() == "Aborted" ->
-            "The installed copy of Cody Settings is out of date (Android Studio's Apply Changes doesn't update it). Reinstall the app fully, then try again."
+            tr("The installed copy of Cody Settings is out of date (Android Studio's Apply Changes doesn't update it). Reinstall the app fully, then try again.")
         else -> error
     }
 
@@ -84,7 +85,7 @@ object AppActions {
     suspend fun run(action: AppAction, apps: List<AppEntry>, ownPackage: String, systemRemover: String? = null): List<ActionResult> {
         val results = apps.filter { action.appliesTo(it) }.map { app ->
             if (app.packageName == ownPackage) {
-                return@map ActionResult(app, false, "Skipped: can't do this to Cody Settings itself")
+                return@map ActionResult(app, false, tr("Skipped: can't do this to Cody Settings itself"))
             }
             val r = ShizukuShell.run(commandFor(action, app, systemRemover))
             // `pm` sometimes exits 0 but prints "Failure [...]".

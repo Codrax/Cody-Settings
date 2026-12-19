@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.files
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -32,7 +34,7 @@ internal object FileEditor {
         val dir = File(context.cacheDir, "edit/${System.nanoTime()}").apply { mkdirs() }
         val copy = File(dir, name)
         val r = withContext(Dispatchers.IO) { copy.outputStream().use { AppFiles.read(path, it) } }
-        check(r.ok) { "Couldn't read the file: ${r.message}" }
+        check(r.ok) { tr("Couldn't read the file: %1\$s", r.message) }
         val session = EditSession(path, copy, withContext(Dispatchers.IO) { sha256(copy) })
 
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", copy)
@@ -45,7 +47,7 @@ internal object FileEditor {
         // "Open with": every app that can open this type. Unknown types (e.g. config files with
         // no extension) are offered as text, so they can be edited and saved back.
         val type = if (mime == "*/*") "text/plain" else mime
-        val chooser = Intent.createChooser(intent(Intent.ACTION_VIEW, type), "Open $name with").addFlags(flags)
+        val chooser = Intent.createChooser(intent(Intent.ACTION_VIEW, type), tr("Open %1\$s with", name)).addFlags(flags)
         context.startActivity(chooser)
         AppLog.i(TAG, "Opening $path ($mime)")
         session

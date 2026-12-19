@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.shizuku
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,13 +26,13 @@ import androidx.compose.ui.unit.dp
 
 /** One-line description of the Shizuku state, for settings rows. */
 fun ShizukuState.summary(): String = when (this) {
-    is ShizukuState.Granted -> if (viaSu) "Using root (su) instead of Shizuku"
+    is ShizukuState.Granted -> if (viaSu) tr("Using root (su) instead of Shizuku")
     else "Connected via ${if (viaRoot) "root" else "ADB"} · API $version"
-    ShizukuState.PermissionNeeded -> "Running, permission not granted"
-    ShizukuState.Denied -> "Permission denied"
-    ShizukuState.NotRunning -> "Not running"
-    ShizukuState.NotInstalled -> "Not installed"
-    ShizukuState.Unsupported -> "Version too old"
+    ShizukuState.PermissionNeeded -> tr("Running, permission not granted")
+    ShizukuState.Denied -> tr("Permission denied")
+    ShizukuState.NotRunning -> tr("Not running")
+    ShizukuState.NotInstalled -> tr("Not installed")
+    ShizukuState.Unsupported -> tr("Version too old")
 }
 
 /**
@@ -45,21 +47,21 @@ fun ShizukuBanner(modifier: Modifier = Modifier) {
     AnimatedVisibility(visible = state !is ShizukuState.Granted, modifier = modifier) {
         val (title, body, action) = when (state) {
             ShizukuState.NotInstalled -> Triple(
-                "Shizuku isn't installed",
-                "Hidden settings need Shizuku (no root required).",
-                "Get Shizuku",
+                tr("Shizuku isn't installed"),
+                tr("Hidden settings need Shizuku (no root required)."),
+                tr("Get Shizuku"),
             )
             ShizukuState.NotRunning -> Triple(
-                "Shizuku isn't running",
-                "Start it in the Shizuku app. Without root, this is needed after every reboot.",
-                "Open Shizuku",
+                tr("Shizuku isn't running"),
+                tr("Start it in the Shizuku app. Without root, this is needed after every reboot."),
+                tr("Open Shizuku"),
             )
-            ShizukuState.Unsupported -> Triple("Shizuku is too old", "Update to version 11 or newer.", "Open Shizuku")
-            ShizukuState.PermissionNeeded -> Triple("Allow Shizuku access", "Shizuku is running. Let Cody Settings use it.", "Allow")
+            ShizukuState.Unsupported -> Triple(tr("Shizuku is too old"), tr("Update to version 11 or newer."), tr("Open Shizuku"))
+            ShizukuState.PermissionNeeded -> Triple(tr("Allow Shizuku access"), tr("Shizuku is running. Let Cody Settings use it."), tr("Allow"))
             ShizukuState.Denied -> Triple(
-                "Shizuku access denied",
-                "Allow Cody Settings in the Shizuku app's authorized apps.",
-                "Open Shizuku",
+                tr("Shizuku access denied"),
+                tr("Allow Cody Settings in the Shizuku app's authorized apps."),
+                tr("Open Shizuku"),
             )
             is ShizukuState.Granted -> return@AnimatedVisibility
         }

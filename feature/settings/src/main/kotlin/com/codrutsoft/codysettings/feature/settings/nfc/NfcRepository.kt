@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.nfc
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
@@ -58,7 +60,7 @@ object NfcRepository {
 
     suspend fun refresh(context: Context) {
         if (!ShizukuShell.isAvailable) {
-            _error.value = "Needs Shizuku (or root) to read NFC"
+            _error.value = tr("Needs Shizuku (or root) to read NFC")
             return
         }
         val r = ShizukuShell.run(
@@ -69,13 +71,13 @@ object NfcRepository {
         )
         val json = r.output.lines().lastOrNull { it.startsWith("{") }
         if (json == null) {
-            _error.value = r.message.ifBlank { "Couldn't read NFC" }.removePrefix("error: ")
+            _error.value = r.message.ifBlank { tr("Couldn't read NFC") }.removePrefix("error: ")
             return
         }
         val extra = r.output.lines().filter { '=' in it && !it.startsWith("{") }.associate { it.substringBefore('=') to it.substringAfter('=').trim() }
         runCatching { parse(JSONObject(json), extra) }
             .onSuccess { _snapshot.value = it; _error.value = null }
-            .onFailure { AppLog.e(TAG, "Couldn't parse the NFC dump", it); _error.value = "Couldn't read NFC" }
+            .onFailure { AppLog.e(TAG, "Couldn't parse the NFC dump", it); _error.value = tr("Couldn't read NFC") }
     }
 
     private fun parse(o: JSONObject, extra: Map<String, String>): NfcSnapshot {
@@ -130,8 +132,8 @@ object NfcRepository {
 
 /** Developer options for NFC; names as Android's Settings app uses them. Need root (persist.*) and a restart. */
 enum class NfcProperty(val key: String, val title: String, val summary: String, val on: String, val off: String) {
-    SnoopLog("persist.nfc.snoop_log_mode", "NFC NCI unfiltered log", "Log full NFC packets (may include private data) · restart to apply", "full", "filtered"),
-    VendorLog("persist.nfc.vendor_debug_enabled", "NFC verbose vendor log", "Extra vendor logs in bug reports · restart to apply", "true", "false"),
+    SnoopLog("persist.nfc.snoop_log_mode", tr("NFC NCI unfiltered log"), tr("Log full NFC packets (may include private data) · restart to apply"), "full", "filtered"),
+    VendorLog("persist.nfc.vendor_debug_enabled", tr("NFC verbose vendor log"), tr("Extra vendor logs in bug reports · restart to apply"), "true", "false"),
     ;
 
     companion object {
@@ -144,7 +146,7 @@ enum class NfcProperty(val key: String, val title: String, val summary: String, 
             val value = if (on) p.on else p.off
             val r = ShizukuShell.run("setprop ${p.key} $value; getprop ${p.key}")
             return if (r.output.trim().lines().lastOrNull() == value) ShellResult(0, "ok", "")
-            else ShellResult(1, "", if (ShizukuShell.usesSu) r.message else "Android only lets root (or its Settings app) change this")
+            else ShellResult(1, "", if (ShizukuShell.usesSu) r.message else tr("Android only lets root (or its Settings app) change this"))
         }
     }
 }

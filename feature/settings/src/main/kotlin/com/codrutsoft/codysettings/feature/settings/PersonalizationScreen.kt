@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.app.WallpaperManager
 import android.content.Intent
 import android.widget.Toast
@@ -66,8 +68,8 @@ private const val THEME_KEY = "theme_customization_overlay_packages"
 private const val P = "android.theme.customization."
 
 private val PRESETS = listOf(0xFF6750A4, 0xFF3E8BFF, 0xFF00897B, 0xFF43A047, 0xFFF9A825, 0xFFEF6C00, 0xFFD81B60, 0xFF8D6E63, 0xFF607D8B)
-private val STYLES = listOf("TONAL_SPOT" to "Tonal spot (default)", "VIBRANT" to "Vibrant", "EXPRESSIVE" to "Expressive", "SPRITZ" to "Spritz (soft)",
-    "RAINBOW" to "Rainbow", "FRUIT_SALAD" to "Fruit salad", "MONOCHROMATIC" to "Monochrome", "NEUTRAL" to "Neutral")
+private val STYLES = listOf("TONAL_SPOT" to tr("Tonal spot (default)"), "VIBRANT" to tr("Vibrant"), "EXPRESSIVE" to tr("Expressive"), "SPRITZ" to tr("Spritz (soft)"),
+    "RAINBOW" to tr("Rainbow"), "FRUIT_SALAD" to tr("Fruit salad"), "MONOCHROMATIC" to tr("Monochrome"), "NEUTRAL" to tr("Neutral"))
 
 @Composable
 internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit) {
@@ -106,32 +108,32 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
     val fromWallpaper = theme?.optString(P + "color_source")?.let { it.isEmpty() || it.contains("wallpaper") } ?: true
     val currentColor = theme?.optString(P + "system_palette")?.removePrefix("#")?.toLongOrNull(16)?.let { it or 0xFF000000 }
 
-    ScreenScaffold(title = "Personalization", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Personalization"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
-                SectionHeader("Wallpaper")
+                SectionHeader(tr("Wallpaper"))
                 SettingsGroup {
                     wallpaper?.let { bmp ->
                         Image(
-                            bmp, contentDescription = "Current wallpaper", contentScale = ContentScale.Crop,
+                            bmp, contentDescription = tr("Current wallpaper"), contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxWidth().height(200.dp).padding(12.dp).clip(RoundedCornerShape(20.dp)),
                         )
                     }
                     NavigationRow(
-                        title = "Change wallpaper", summary = "Home screen and lock screen", icon = Icons.Rounded.Wallpaper,
+                        title = tr("Change wallpaper"), summary = tr("Home screen and lock screen"), icon = Icons.Rounded.Wallpaper,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = {
                             runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                .onFailure { Toast.makeText(context, "This phone has no wallpaper picker", Toast.LENGTH_SHORT).show() }
+                                .onFailure { Toast.makeText(context, tr("This phone has no wallpaper picker"), Toast.LENGTH_SHORT).show() }
                         },
                     )
                 }
             }
             if (!loaded) item { ShellLoading() }
-            if (loaded && theme == null) item { Hint("Needs Shizuku (or root) to change colors") }
+            if (loaded && theme == null) item { Hint(tr("Needs Shizuku (or root) to change colors")) }
             theme?.let { t ->
                 item {
-                    SectionHeader("Colors")
+                    SectionHeader(tr("Colors"))
                     SettingsGroup {
                         LazyRow(contentPadding = PaddingValues(horizontal = 14.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             item {
@@ -149,21 +151,21 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                             }
                         }
                         ChoiceRow(
-                            title = "Color style",
+                            title = tr("Color style"),
                             options = STYLES,
                             selected = t.optString(P + "theme_style").ifEmpty { "TONAL_SPOT" },
                             icon = Icons.Rounded.Style,
-                            summary = if (fromWallpaper) "Colors from your wallpaper" else "Your color",
+                            summary = if (fromWallpaper) tr("Colors from your wallpaper") else tr("Your color"),
                             onSelect = { v -> save { put(P + "theme_style", v) } },
                         )
                     }
                 }
                 if (fonts.isNotEmpty()) item {
-                    SectionHeader("Font")
+                    SectionHeader(tr("Font"))
                     SettingsGroup {
                         ChoiceRow(
-                            title = "System font",
-                            options = listOf("" to "Default") + fonts.map { it to it.removePrefix("com.android.theme.font.").replaceFirstChar { c -> c.uppercase() } },
+                            title = tr("System font"),
+                            options = listOf("" to tr("Default")) + fonts.map { it to it.removePrefix("com.android.theme.font.").replaceFirstChar { c -> c.uppercase() } },
                             selected = t.optString(P + "font"),
                             icon = Icons.Rounded.FontDownload,
                             summary = "experimental",
@@ -173,11 +175,11 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                 }
             }
             item {
-                SectionHeader("More")
+                SectionHeader(tr("More"))
                 SettingsGroup {
-                    NavigationRow(title = "Dark theme", summary = "In Display", icon = Icons.Rounded.DarkMode, onClick = onOpenDisplay)
+                    NavigationRow(title = tr("Dark theme"), summary = tr("In Display"), icon = Icons.Rounded.DarkMode, onClick = onOpenDisplay)
                     NavigationRow(
-                        title = "Android's wallpaper and style", summary = "Themed icons, clock, app grid", icon = Icons.Rounded.Palette,
+                        title = tr("Android's wallpaper and style"), summary = tr("Themed icons, clock, app grid"), icon = Icons.Rounded.Palette,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf("android.settings.WALLPAPER_SETTINGS", Intent.ACTION_SET_WALLPAPER), "Wallpaper and style") },
                     )

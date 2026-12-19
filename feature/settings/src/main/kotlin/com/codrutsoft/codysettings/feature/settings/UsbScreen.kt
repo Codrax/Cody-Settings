@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.widget.Toast
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
@@ -25,7 +27,7 @@ import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 
 /** What a USB cable is used for. "" = charging only. ncm is the newer tethering some phones use. */
-internal val USB_MODES = listOf("" to "Charging only", "mtp" to "File transfer (MTP)", "ptp" to "Photo transfer (PTP)", "rndis" to "USB tethering", "midi" to "MIDI")
+internal val USB_MODES = listOf("" to tr("Charging only"), "mtp" to tr("File transfer (MTP)"), "ptp" to tr("Photo transfer (PTP)"), "rndis" to tr("USB tethering"), "midi" to "MIDI")
 
 private class UsbState(
     val connected: Boolean, val current: String, val default: String, val speed: String?,
@@ -73,39 +75,39 @@ internal fun UsbScreen(onBack: () -> Unit) {
     PageListPublic("USB", onBack) {
         val s = state
         if (!loaded) item { ShellLoading() }
-        if (loaded && s == null) item { Hint("Needs Shizuku (or root) to read and change USB settings here") }
+        if (loaded && s == null) item { Hint(tr("Needs Shizuku (or root) to read and change USB settings here")) }
         if (s != null) {
             item {
-                SectionHeader("This connection")
+                SectionHeader(tr("This connection"))
                 SettingsGroup {
                     NavigationRow(
-                        if (s.connected) "Connected" else "Not connected",
-                        summary = if (s.connected) s.speed?.let { "Speed: $it" } ?: "Connected to a computer or charger" else "Plug in a USB cable to choose what it's used for",
+                        if (s.connected) tr("Connected") else tr("Not connected"),
+                        summary = if (s.connected) s.speed?.let { tr("Speed: %1\$s", it) } ?: tr("Connected to a computer or charger") else tr("Plug in a USB cable to choose what it's used for"),
                         icon = Icons.Rounded.Cable, showChevron = false,
                     )
-                    ChoiceRow("Use USB for", USB_MODES, s.current, { run("svc usb setFunctions $it", null) },
+                    ChoiceRow(tr("Use USB for"), USB_MODES, s.current, { run("svc usb setFunctions $it", null) },
                         icon = Icons.Rounded.Usb, enabled = s.connected,
-                        summary = "Only while this cable is plugged in")
+                        summary = tr("Only while this cable is plugged in"))
                 }
             }
             item {
-                SectionHeader("When you plug in")
+                SectionHeader(tr("When you plug in"))
                 SettingsGroup {
                     // Anything but "Charging only" makes Android switch USB modes at every lock and unlock, which restarts
                     // adb: Wireless debugging then comes back on a new port and Shizuku stops. USB tethering asks first.
-                    ChoiceRow("Default USB configuration", USB_MODES, s.default,
+                    ChoiceRow(tr("Default USB configuration"), USB_MODES, s.default,
                         { if (it == "rndis") confirmTethering = it else run("svc usb setScreenUnlockedFunctions $it", null) },
-                        summary = "Used when you connect USB with the phone unlocked", icon = Icons.Rounded.Usb)
+                        summary = tr("Used when you connect USB with the phone unlocked"), icon = Icons.Rounded.Usb)
                 }
             }
             item {
-                SectionHeader("More")
+                SectionHeader(tr("More"))
                 SettingsGroup {
-                    SwitchRow("USB debugging", s.debugging, { on -> run("settings put global adb_enabled ${if (on) 1 else 0}", null) },
-                        summary = "ADB over a USB cable", icon = Icons.Rounded.BugReport, adb = settingsAdb("global", "adb_enabled", if (s.debugging) "1" else "0"))
-                    SwitchRow("Disable USB audio routing", s.audioRoutingOff,
+                    SwitchRow(tr("USB debugging"), s.debugging, { on -> run("settings put global adb_enabled ${if (on) 1 else 0}", null) },
+                        summary = tr("ADB over a USB cable"), icon = Icons.Rounded.BugReport, adb = settingsAdb("global", "adb_enabled", if (s.debugging) "1" else "0"))
+                    SwitchRow(tr("Disable USB audio routing"), s.audioRoutingOff,
                         { on -> run("settings put secure usb_audio_automatic_routing_disabled ${if (on) 1 else 0}", null) },
-                        summary = "Don't send sound to USB headphones and DACs automatically · experimental", icon = Icons.Rounded.Headphones,
+                        summary = tr("Don't send sound to USB headphones and DACs automatically · experimental"), icon = Icons.Rounded.Headphones,
                         adb = settingsAdb("secure", "usb_audio_automatic_routing_disabled", if (s.audioRoutingOff) "1" else "0"))
                 }
             }

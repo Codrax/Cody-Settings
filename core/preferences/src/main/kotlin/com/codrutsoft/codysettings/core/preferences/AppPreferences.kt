@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.preferences
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,10 +14,10 @@ enum class ThemeMode { System, Light, Dark }
 enum class AppsDisplay { InfoPills, Permissions, LastUsed, None }
 
 enum class AppsSort(val label: String, val defaultDescending: Boolean) {
-    Name("Name", false),
-    RecentlyUpdated("Last updated", true),
-    RecentlyInstalled("Installed", true),
-    Size("Size", true),
+    Name(tr("Name"), false),
+    RecentlyUpdated(tr("Last updated"), true),
+    RecentlyInstalled(tr("Installed"), true),
+    Size(tr("Size"), true),
 }
 
 /** Cody Settings' own preferences (not Android settings). */

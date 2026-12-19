@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.settings.reloadKey
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
@@ -59,15 +61,15 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
     }
     LaunchedEffect(reloadKey()) { while (true) { read(); delay(5_000) } }
 
-    ScreenScaffold(title = "Bluetooth tethering", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Bluetooth tethering"), onBack = onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             error?.let { item { Hint(it) } }
             state?.let { s ->
                 item {
                     SettingsGroup {
                         SwitchRow(
-                            title = "Bluetooth tethering",
-                            summary = "Share this phone's internet with paired devices over Bluetooth",
+                            title = tr("Bluetooth tethering"),
+                            summary = tr("Share this phone's internet with paired devices over Bluetooth"),
                             icon = Icons.Rounded.Share,
                             checked = s.on,
                             onCheckedChange = { on ->
@@ -80,10 +82,10 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
                             },
                         )
                     }
-                    Hint("On the other device, pair with this phone and choose it for internet access (for example, \"Join PAN\" or \"Connect using → Access point\").")
+                    Hint(tr("On the other device, pair with this phone and choose it for internet access (for example, \"Join PAN\" or \"Connect using → Access point\")."))
                 }
                 if (s.devices.isNotEmpty()) item {
-                    SectionHeader("Using this phone's internet")
+                    SectionHeader(tr("Using this phone's internet"))
                     SettingsGroup {
                         s.devices.forEach { (address, name) ->
                             NavigationRow(title = name.ifBlank { address }, summary = address, icon = Icons.Rounded.BluetoothConnected, showChevron = false)
@@ -95,8 +97,8 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = "Android's tethering settings",
-                        summary = "Hotspot and tethering page",
+                        title = tr("Android's tethering settings"),
+                        summary = tr("Hotspot and tethering page"),
                         icon = Icons.Rounded.Devices,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf("android.settings.TETHER_SETTINGS"), "Tethering") },

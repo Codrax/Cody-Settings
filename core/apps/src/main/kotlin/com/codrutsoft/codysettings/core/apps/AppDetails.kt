@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 /** A permission an app asks for, for the App info page. */
 data class AppPermission(
     val name: String,
@@ -35,10 +37,10 @@ data class AppStorage(
 )
 
 enum class ComponentType(val label: String) {
-    Activity("Activities"),
-    Service("Services"),
-    Receiver("Receivers"),
-    Provider("Providers"),
+    Activity(tr("Activities")),
+    Service(tr("Services")),
+    Receiver(tr("Receivers")),
+    Provider(tr("Providers")),
 }
 
 /** One activity/service/receiver/provider declared by an app. */

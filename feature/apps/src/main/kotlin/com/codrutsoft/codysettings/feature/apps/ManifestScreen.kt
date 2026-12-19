@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import android.content.Context
 import android.content.Intent
@@ -45,22 +47,22 @@ internal fun ManifestScreen(packageName: String, label: String, onBack: () -> Un
         value = withContext(Dispatchers.IO) { runCatching { readManifest(context, packageName) } }
     }
     ScreenScaffold(
-        title = "Manifest",
+        title = tr("Manifest"),
         onBack = onBack,
         compactTitle = true,
         actions = {
             val xml = text?.getOrNull()
             if (xml != null) {
                 IconButton(onClick = { openManifestExternally(context, packageName, xml) }) {
-                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, "Open in another app")
+                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, tr("Open in another app"))
                 }
-                IconButton(onClick = { copy(context, "Manifest", xml) }) { Icon(Icons.Rounded.ContentCopy, "Copy") }
+                IconButton(onClick = { copy(context, tr("Manifest"), xml) }) { Icon(Icons.Rounded.ContentCopy, tr("Copy")) }
                 IconButton(onClick = {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, "$label AndroidManifest.xml")
                         .putExtra(Intent.EXTRA_TEXT, xml)
-                    context.startActivity(Intent.createChooser(send, "Share manifest"))
-                }) { Icon(Icons.Rounded.Share, "Share") }
+                    context.startActivity(Intent.createChooser(send, tr("Share manifest")))
+                }) { Icon(Icons.Rounded.Share, tr("Share")) }
             }
         },
     ) { padding ->
@@ -69,7 +71,7 @@ internal fun ManifestScreen(packageName: String, label: String, onBack: () -> Un
             when {
                 result == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 result.isFailure -> Text(
-                    "Can't read the manifest: ${result.exceptionOrNull()?.message}",
+                    tr("Can't read the manifest: %1\$s", result.exceptionOrNull()?.message),
                     Modifier.padding(24.dp),
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -105,11 +107,11 @@ internal fun openManifestExternally(context: Context, packageName: String, xml: 
     val view = listOf("text/xml", "application/xml", "text/plain")
         .map(::viewAs)
         .firstOrNull { context.packageManager.queryIntentActivities(it, 0).isNotEmpty() } ?: viewAs("text/plain")
-    val chooser = Intent.createChooser(view, "Open manifest with").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    val chooser = Intent.createChooser(view, tr("Open manifest with")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     try {
         context.startActivity(chooser)
     } catch (e: android.content.ActivityNotFoundException) {
-        android.widget.Toast.makeText(context, "No app can open XML files", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, tr("No app can open XML files"), android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -117,7 +119,7 @@ internal fun openManifestExternally(context: Context, packageName: String, xml: 
 internal suspend fun openManifestExternally(context: Context, packageName: String) {
     val xml = withContext(Dispatchers.IO) { runCatching { readManifest(context, packageName) } }
     xml.onSuccess { openManifestExternally(context, packageName, it) }
-        .onFailure { android.widget.Toast.makeText(context, "Can't read the manifest: ${it.message}", android.widget.Toast.LENGTH_LONG).show() }
+        .onFailure { android.widget.Toast.makeText(context, tr("Can't read the manifest: %1\$s", it.message), android.widget.Toast.LENGTH_LONG).show() }
 }
 
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"

@@ -2,6 +2,8 @@
 
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.SearchField
 import androidx.compose.foundation.layout.FlowRow
@@ -116,38 +118,38 @@ internal fun LazyListScope.infoTab(
     onPlayStore: () -> Unit,
 ) {
     app.debloat?.let { info ->
-        item { SectionHeader("Debloat info") }
+        item { SectionHeader(tr("Debloat info")) }
         item { DebloatSection(info, onCopy) }
     }
 
-    item { SectionHeader("Details") }
+    item { SectionHeader(tr("Details")) }
     item {
         SettingsGroup {
-            DetailRow(Icons.Rounded.NewReleases, "Version", "${app.versionName ?: "?"} (${app.versionCode})", onCopy)
-            DetailRow(Icons.Rounded.Code, "SDK", "Targets API ${app.targetSdk} · min API ${app.minSdk}", onCopy, IconTone.Secondary)
+            DetailRow(Icons.Rounded.NewReleases, tr("Version"), "${app.versionName ?: "?"} (${app.versionCode})", onCopy)
+            DetailRow(Icons.Rounded.Code, "SDK", tr("Targets API %1\$s · min API %2\$s", app.targetSdk, app.minSdk), onCopy, IconTone.Secondary)
             DetailRow(Icons.Rounded.Badge, "UID", app.uid.toString(), onCopy, IconTone.Tertiary)
-            DetailRow(Icons.Rounded.Storefront, "Installed by", installer ?: if (app.isSystem) "System image" else "Unknown", onCopy, IconTone.Secondary)
-            DetailRow(Icons.Rounded.CalendarMonth, "First installed", formatDate(app.firstInstallTime), onCopy)
-            DetailRow(Icons.Rounded.Update, "Last updated", formatDate(app.lastUpdateTime), onCopy, IconTone.Tertiary)
-            DetailRow(Icons.Rounded.Schedule, "Last used", lastUsed, onCopy, IconTone.Secondary)
+            DetailRow(Icons.Rounded.Storefront, tr("Installed by"), installer ?: if (app.isSystem) tr("System image") else tr("Unknown"), onCopy, IconTone.Secondary)
+            DetailRow(Icons.Rounded.CalendarMonth, tr("First installed"), formatDate(app.firstInstallTime), onCopy)
+            DetailRow(Icons.Rounded.Update, tr("Last updated"), formatDate(app.lastUpdateTime), onCopy, IconTone.Tertiary)
+            DetailRow(Icons.Rounded.Schedule, tr("Last used"), lastUsed, onCopy, IconTone.Secondary)
         }
     }
 
-    item { SectionHeader("More") }
+    item { SectionHeader(tr("More")) }
     item {
         SettingsGroup {
             NavigationRow(
-                title = "Play Store page",
+                title = tr("Play Store page"),
                 icon = Icons.Rounded.Shop,
                 trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                 onClick = onPlayStore,
             )
             NavigationRow(
-                title = "Copy package name",
+                title = tr("Copy package name"),
                 icon = Icons.Rounded.ContentCopy,
                 iconTone = IconTone.Secondary,
                 showChevron = false,
-                onClick = { onCopy("Package name", app.packageName) },
+                onClick = { onCopy(tr("Package name"), app.packageName) },
             )
         }
     }
@@ -157,17 +159,17 @@ internal fun LazyListScope.infoTab(
 @Composable
 private fun DebloatSection(info: DebloatInfo, onCopy: (String, String) -> Unit) {
     val (tone, iconTone, meaning) = when (info.safety) {
-        RemovalSafety.Recommended -> Triple(PillTone.Primary, IconTone.Primary, "Safe to remove for most people")
-        RemovalSafety.Advanced -> Triple(PillTone.Secondary, IconTone.Secondary, "Removing it may break some features")
-        RemovalSafety.Expert -> Triple(PillTone.Warning, IconTone.Tertiary, "Only remove if you know what it does")
-        RemovalSafety.Unsafe -> Triple(PillTone.Error, IconTone.Error, "Removing it can break the system or bootloop")
+        RemovalSafety.Recommended -> Triple(PillTone.Primary, IconTone.Primary, tr("Safe to remove for most people"))
+        RemovalSafety.Advanced -> Triple(PillTone.Secondary, IconTone.Secondary, tr("Removing it may break some features"))
+        RemovalSafety.Expert -> Triple(PillTone.Warning, IconTone.Tertiary, tr("Only remove if you know what it does"))
+        RemovalSafety.Unsafe -> Triple(PillTone.Error, IconTone.Error, tr("Removing it can break the system or bootloop"))
     }
     val listName = when (info.list) {
-        "Oem" -> "Manufacturer (OEM)"
-        "Aosp" -> "Android (AOSP)"
-        "Carrier" -> "Carrier"
-        "Google" -> "Google"
-        "Misc" -> "Miscellaneous"
+        "Oem" -> tr("Manufacturer (OEM)")
+        "Aosp" -> tr("Android (AOSP)")
+        "Carrier" -> tr("Carrier")
+        "Google" -> tr("Google")
+        "Misc" -> tr("Miscellaneous")
         else -> info.list
     }
     SettingsGroup {
@@ -186,31 +188,31 @@ private fun DebloatSection(info: DebloatInfo, onCopy: (String, String) -> Unit) 
                 modifier = Modifier.padding(start = 72.dp, end = 20.dp, bottom = 12.dp),
             )
         }
-        NavigationRow(title = "List", summary = listName, icon = Icons.Rounded.Category, iconTone = IconTone.Secondary)
+        NavigationRow(title = tr("List"), summary = listName, icon = Icons.Rounded.Category, iconTone = IconTone.Secondary)
         if (info.dependencies.isNotEmpty()) {
             val text = info.dependencies.joinToString("\n")
             NavigationRow(
-                title = "Related packages",
+                title = tr("Related packages"),
                 summary = text,
                 icon = Icons.Rounded.Link,
                 iconTone = IconTone.Tertiary,
                 showChevron = false,
-                onClick = { onCopy("Related packages", text) },
+                onClick = { onCopy(tr("Related packages"), text) },
             )
         }
         if (info.neededBy.isNotEmpty()) {
             val text = info.neededBy.joinToString("\n")
             NavigationRow(
-                title = "Needed by",
+                title = tr("Needed by"),
                 summary = text,
                 icon = Icons.Rounded.Warning,
                 iconTone = IconTone.Error,
                 showChevron = false,
-                onClick = { onCopy("Needed by", text) },
+                onClick = { onCopy(tr("Needed by"), text) },
             )
         }
         Text(
-            text = "From the Universal Android Debloater (UAD-ng) list",
+            text = tr("From the Universal Android Debloater (UAD-ng) list"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 10.dp),
@@ -239,12 +241,12 @@ internal fun LazyListScope.permissionsTab(
     val q = query.trim()
     fun AppPermission.hit() = q.isEmpty() || label.searchHas(q) || name.searchHas(q)
 
-    if (q.isEmpty()) item { SectionHeader("Unused app") }
+    if (q.isEmpty()) item { SectionHeader(tr("Unused app")) }
     if (q.isEmpty()) item {
         SettingsGroup {
             SwitchRow(
-                title = "Manage app if unused",
-                summary = "Remove permissions, delete temporary files and stop notifications if the app isn't used for a few months",
+                title = tr("Manage app if unused"),
+                summary = tr("Remove permissions, delete temporary files and stop notifications if the app isn't used for a few months"),
                 icon = Icons.Rounded.AutoDelete,
                 checked = settings?.manageIfUnused ?: false,
                 enabled = settings != null,
@@ -256,7 +258,7 @@ internal fun LazyListScope.permissionsTab(
     val requested = permissions.associate { it.name to it.granted }
     val special = SPECIAL_ACCESS.filter { it.permission == null || it.permission in requested }
         .filter { q.isEmpty() || it.title.searchHas(q) || it.summary.searchHas(q) || (it.permission ?: it.op).searchHas(q) }
-    if (special.isNotEmpty()) item { SectionHeader("Special access") }
+    if (special.isNotEmpty()) item { SectionHeader(tr("Special access")) }
     if (special.isNotEmpty()) item {
         SettingsGroup {
             special.forEach { sa ->
@@ -279,23 +281,23 @@ internal fun LazyListScope.permissionsTab(
     val development = permissions.filter { it.development && !it.runtime && it.hit() }
     val other = permissions.filterNot { it.toggleable }.filter { it.hit() }
     if (q.isNotEmpty() && special.isEmpty() && runtime.isEmpty() && development.isEmpty() && other.isEmpty()) {
-        item { emptyText("No permissions match") }
+        item { emptyText(tr("No permissions match")) }
     }
 
     if (runtime.isNotEmpty()) {
-        item { SectionHeader("Runtime · ${runtime.count { it.granted }} of ${runtime.size} allowed") }
+        item { SectionHeader(tr("Runtime · %1\$s of %2\$s allowed", runtime.count { it.granted }, runtime.size)) }
         itemsIndexed(runtime, key = { _, p -> "r:" + p.name }) { i, perm ->
             GroupedItem(i, runtime.size) { PermissionRow(perm, shizuku, actions, onCopy) }
         }
     }
     if (development.isNotEmpty()) {
-        item { SectionHeader("ADB-only · ${development.count { it.granted }} of ${development.size} granted") }
+        item { SectionHeader(tr("ADB-only · %1\$s of %2\$s granted", development.count { it.granted }, development.size)) }
         itemsIndexed(development, key = { _, p -> "d:" + p.name }) { i, perm ->
             GroupedItem(i, development.size) { PermissionRow(perm, shizuku, actions, onCopy) }
         }
     }
     if (other.isNotEmpty()) {
-        item { SectionHeader("Other · ${other.size}") }
+        item { SectionHeader(tr("Other · %1\$s", other.size)) }
         itemsIndexed(other, key = { _, p -> "o:" + p.name }) { i, perm ->
             GroupedItem(i, other.size) { PermissionRow(perm, shizuku, actions, onCopy) }
         }
@@ -317,9 +319,9 @@ private fun PermissionRow(perm: AppPermission, shizuku: Boolean, actions: AppSet
                     enabled = shizuku,
                     onCheckedChange = { actions.setPermission(perm.name, it) },
                 )
-                perm.unknown -> Pill("Unknown")
-                perm.granted -> Pill("Granted", PillTone.Primary)
-                else -> Pill("Not granted")
+                perm.unknown -> Pill(tr("Unknown"))
+                perm.granted -> Pill(tr("Granted"), PillTone.Primary)
+                else -> Pill(tr("Not granted"))
             }
         },
         onClick = { onCopy(perm.name) },
@@ -338,19 +340,19 @@ internal fun LazyListScope.notificationsTab(
     onOpenStock: () -> Unit,
 ) {
     if (!shizuku) item { ShizukuBanner() }
-    item { SectionHeader("Notifications") }
+    item { SectionHeader(tr("Notifications")) }
     item {
         SettingsGroup {
             val allowed = settings?.notificationsAllowed
             if (settings != null && allowed == null) {
                 NavigationRow(
-                    "Managed by Android",
-                    summary = "This app has no notification permission to switch",
+                    tr("Managed by Android"),
+                    summary = tr("This app has no notification permission to switch"),
                     icon = Icons.Rounded.Notifications,
                 )
             } else {
                 SwitchRow(
-                    title = "Allow notifications",
+                    title = tr("Allow notifications"),
                     icon = Icons.Rounded.Notifications,
                     checked = allowed ?: false,
                     enabled = settings != null,
@@ -365,7 +367,7 @@ internal fun LazyListScope.notificationsTab(
     item {
         androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 12.dp))
         SettingsGroup {
-            StockRow("Android's notification settings", "Everything else for this app's notifications", Icons.Rounded.Tune, onOpenStock)
+            StockRow(tr("Android's notification settings"), tr("Everything else for this app's notifications"), Icons.Rounded.Tune, onOpenStock)
         }
     }
 }
@@ -379,7 +381,7 @@ internal fun LazyListScope.batteryTab(
     onOpenStock: () -> Unit,
 ) {
     if (!shizuku) item { ShizukuBanner() }
-    item { SectionHeader("Background usage") }
+    item { SectionHeader(tr("Background usage")) }
     item {
         SettingsGroup {
             // Select right away; the real mode is shown once it's re-read.
@@ -406,7 +408,7 @@ internal fun LazyListScope.batteryTab(
             }
             if (settings?.batteryLockedBySystem == true) {
                 Text(
-                    "Android keeps this app unrestricted; it can't be changed.",
+                    tr("Android keeps this app unrestricted; it can't be changed."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
@@ -416,7 +418,7 @@ internal fun LazyListScope.batteryTab(
     }
     item {
         SettingsGroup {
-            StockRow("Battery usage", "Usage since last full charge, in Android's App info", Icons.Rounded.BatteryChargingFull, onOpenStock)
+            StockRow(tr("Battery usage"), tr("Usage since last full charge, in Android's App info"), Icons.Rounded.BatteryChargingFull, onOpenStock)
         }
     }
 }
@@ -432,30 +434,30 @@ internal fun LazyListScope.dataTab(
     onGrantUsage: () -> Unit,
 ) {
     if (!shizuku) item { ShizukuBanner() }
-    item { SectionHeader("Last 30 days") }
+    item { SectionHeader(tr("Last 30 days")) }
     item {
         val context = LocalContext.current
         fun size(b: Long) = Formatter.formatShortFileSize(context, b)
         SettingsGroup {
             when {
                 !hasUsageAccess -> NavigationRow(
-                    title = "Data use needs usage access",
-                    summary = "Allow it to see how much data this app used",
+                    title = tr("Data use needs usage access"),
+                    summary = tr("Allow it to see how much data this app used"),
                     icon = Icons.Rounded.QueryStats,
                     iconTone = IconTone.Tertiary,
                     showChevron = false,
-                    trailing = { FilledTonalButton(onClick = onGrantUsage) { Text("Allow") } },
+                    trailing = { FilledTonalButton(onClick = onGrantUsage) { Text(tr("Allow")) } },
                 )
-                usage == null -> NavigationRow("Loading…", icon = Icons.Rounded.DataUsage)
+                usage == null -> NavigationRow(tr("Loading…"), icon = Icons.Rounded.DataUsage)
                 else -> {
                     NavigationRow(
-                        title = "Mobile data · ${size(usage.mobileTotal)}",
-                        summary = "Foreground ${size(usage.mobileForeground)} · background ${size(usage.mobileBackground)}",
+                        title = tr("Mobile data · %1\$s", size(usage.mobileTotal)),
+                        summary = tr("Foreground %1\$s · background %2\$s", size(usage.mobileForeground), size(usage.mobileBackground)),
                         icon = Icons.Rounded.SignalCellularAlt,
                     )
                     NavigationRow(
-                        title = "Wi-Fi · ${size(usage.wifiTotal)}",
-                        summary = "Foreground ${size(usage.wifiForeground)} · background ${size(usage.wifiBackground)}",
+                        title = tr("Wi-Fi · %1\$s", size(usage.wifiTotal)),
+                        summary = tr("Foreground %1\$s · background %2\$s", size(usage.wifiForeground), size(usage.wifiBackground)),
                         icon = Icons.Rounded.Wifi,
                         iconTone = IconTone.Secondary,
                     )
@@ -463,20 +465,20 @@ internal fun LazyListScope.dataTab(
             }
         }
     }
-    item { SectionHeader("Mobile data") }
+    item { SectionHeader(tr("Mobile data")) }
     item {
         SettingsGroup {
             SwitchRow(
-                title = "Background data",
-                summary = "Let the app use mobile data while you're not using it",
+                title = tr("Background data"),
+                summary = tr("Let the app use mobile data while you're not using it"),
                 icon = Icons.Rounded.SyncAlt,
                 checked = settings?.backgroundData ?: true,
                 enabled = settings != null,
                 onCheckedChange = actions.setBackgroundData,
             )
             SwitchRow(
-                title = "Unrestricted data",
-                summary = "Ignore Data Saver for this app",
+                title = tr("Unrestricted data"),
+                summary = tr("Ignore Data Saver for this app"),
                 icon = Icons.Rounded.AllInclusive,
                 iconTone = IconTone.Secondary,
                 checked = settings?.unrestrictedData ?: false,
@@ -484,8 +486,8 @@ internal fun LazyListScope.dataTab(
                 onCheckedChange = actions.setUnrestrictedData,
             )
             SwitchRow(
-                title = "Data Saver",
-                summary = "For the whole phone: stop background data for apps that aren't unrestricted",
+                title = tr("Data Saver"),
+                summary = tr("For the whole phone: stop background data for apps that aren't unrestricted"),
                 icon = Icons.Rounded.DataSaverOn,
                 iconTone = IconTone.Tertiary,
                 checked = settings?.dataSaverOn ?: false,
@@ -509,30 +511,30 @@ internal fun LazyListScope.defaultsTab(
         loadingItem()
         return
     }
-    item { SectionHeader("Open by default") }
+    item { SectionHeader(tr("Open by default")) }
     item {
         SettingsGroup {
             val openLinks = settings?.openLinks
             if (openLinks == null) {
-                NavigationRow("No web links", summary = "This app doesn't say it opens any websites", icon = Icons.Rounded.Link)
+                NavigationRow(tr("No web links"), summary = tr("This app doesn't say it opens any websites"), icon = Icons.Rounded.Link)
             } else {
                 SwitchRow(
-                    title = "Open supported links",
-                    summary = "Open links to the sites below in this app",
+                    title = tr("Open supported links"),
+                    summary = tr("Open links to the sites below in this app"),
                     icon = Icons.Rounded.Link,
                     checked = openLinks,
                     onCheckedChange = actions.setOpenLinks,
                 )
                 NavigationRow(
-                    title = "Add all supported links",
+                    title = tr("Add all supported links"),
                     icon = Icons.Rounded.AddLink,
                     iconTone = IconTone.Secondary,
                     showChevron = false,
                     onClick = { actions.setAllLinks(true) },
                 )
                 NavigationRow(
-                    title = "Remove link choices",
-                    summary = "Verified sites stay",
+                    title = tr("Remove link choices"),
+                    summary = tr("Verified sites stay"),
                     icon = Icons.Rounded.LinkOff,
                     iconTone = IconTone.Tertiary,
                     showChevron = false,
@@ -542,13 +544,13 @@ internal fun LazyListScope.defaultsTab(
         }
     }
     settings?.domains?.takeIf { it.isNotEmpty() }?.let { domains ->
-        item { SectionHeader("Supported links · ${domains.size}") }
+        item { SectionHeader(tr("Supported links · %1\$s", domains.size)) }
         itemsIndexed(domains, key = { _, d -> "dom:" + d.domain }) { i, d ->
             GroupedItem(i, domains.size) {
                 // Verified sites always open in the app, so their switch is fixed on.
                 SwitchRow(
                     title = d.domain,
-                    summary = if (d.verified) "Verified · follows Open supported links" else null,
+                    summary = if (d.verified) tr("Verified · follows Open supported links") else null,
                     checked = d.verified || d.selected,
                     enabled = shizuku && !d.verified,
                     onCheckedChange = { actions.setLink(d.domain, it) },
@@ -556,16 +558,16 @@ internal fun LazyListScope.defaultsTab(
             }
         }
     }
-    item { SectionHeader("Default app") }
+    item { SectionHeader(tr("Default app")) }
     item {
         SettingsGroup {
             val roles = settings?.roles.orEmpty()
             NavigationRow(
-                title = if (roles.isEmpty()) "Not a default app" else "Default for",
+                title = if (roles.isEmpty()) tr("Not a default app") else tr("Default for"),
                 summary = roles.joinToString(", ").ifEmpty { null },
                 icon = Icons.Rounded.Star,
             )
-            StockRow("Change default apps", "Android's Default apps page", Icons.Rounded.Apps, onOpenDefaultApps)
+            StockRow(tr("Change default apps"), tr("Android's Default apps page"), Icons.Rounded.Apps, onOpenDefaultApps)
         }
     }
 }
@@ -586,29 +588,29 @@ internal fun LazyListScope.storageTab(
         loadingItem()
         return
     }
-    item { SectionHeader("Space used") }
+    item { SectionHeader(tr("Space used")) }
     item {
         val context = LocalContext.current
         fun size(bytes: Long?) = bytes?.let { Formatter.formatShortFileSize(context, it) } ?: "—"
         SettingsGroup {
             if (!hasUsageAccess) {
                 NavigationRow(
-                    title = "Sizes need usage access",
-                    summary = "Allow it to see how much space this app uses",
+                    title = tr("Sizes need usage access"),
+                    summary = tr("Allow it to see how much space this app uses"),
                     icon = Icons.Rounded.QueryStats,
                     iconTone = IconTone.Tertiary,
                     showChevron = false,
-                    trailing = { FilledTonalButton(onClick = onGrantUsage) { Text("Allow") } },
+                    trailing = { FilledTonalButton(onClick = onGrantUsage) { Text(tr("Allow")) } },
                 )
             } else {
                 val total = listOfNotNull(storage.appBytes, storage.dataBytes, storage.cacheBytes)
                     .takeIf { it.isNotEmpty() }?.sum()
-                NavigationRow("App", summary = size(storage.appBytes), icon = Icons.Rounded.Apps)
-                NavigationRow("User data", summary = size(storage.dataBytes), icon = Icons.Rounded.DataObject, iconTone = IconTone.Secondary)
-                NavigationRow("Cache", summary = size(storage.cacheBytes), icon = Icons.Rounded.Cached, iconTone = IconTone.Tertiary)
-                NavigationRow("Total", summary = size(total), icon = Icons.Rounded.PieChart)
+                NavigationRow(tr("App"), summary = size(storage.appBytes), icon = Icons.Rounded.Apps)
+                NavigationRow(tr("User data"), summary = size(storage.dataBytes), icon = Icons.Rounded.DataObject, iconTone = IconTone.Secondary)
+                NavigationRow(tr("Cache"), summary = size(storage.cacheBytes), icon = Icons.Rounded.Cached, iconTone = IconTone.Tertiary)
+                NavigationRow(tr("Total"), summary = size(total), icon = Icons.Rounded.PieChart)
             }
-            StockRow("Clear data or cache", "In Android's App info › Storage", Icons.Rounded.CleaningServices, onManage)
+            StockRow(tr("Clear data or cache"), tr("In Android's App info › Storage"), Icons.Rounded.CleaningServices, onManage)
         }
     }
 
@@ -616,9 +618,9 @@ internal fun LazyListScope.storageTab(
     item {
         SettingsGroup {
             NavigationRow(
-                title = if (storage.splitApks.isEmpty()) "Export APK" else "Export APKs",
-                summary = if (storage.splitApks.isEmpty()) "Save a copy of the app's APK"
-                else "Base + ${storage.splitApks.size} split APKs, saved together as one .apks file",
+                title = if (storage.splitApks.isEmpty()) tr("Export APK") else tr("Export APKs"),
+                summary = if (storage.splitApks.isEmpty()) tr("Save a copy of the app's APK")
+                else tr("Base + %1\$s split APKs, saved together as one .apks file", storage.splitApks.size),
                 icon = Icons.Rounded.Download,
                 onClick = onExport,
             )
@@ -626,7 +628,7 @@ internal fun LazyListScope.storageTab(
     }
 
     if (folders.isNotEmpty()) {
-        item { SectionHeader("Folders") }
+        item { SectionHeader(tr("Folders")) }
         item {
             SettingsGroup {
                 folders.forEach { f ->
@@ -642,21 +644,21 @@ internal fun LazyListScope.storageTab(
         }
     }
 
-    item { SectionHeader("Locations") }
+    item { SectionHeader(tr("Locations")) }
     item {
         SettingsGroup {
-            DetailRow(Icons.Rounded.Inventory2, "APK", storage.apkPath ?: "Unknown", onCopy)
+            DetailRow(Icons.Rounded.Inventory2, "APK", storage.apkPath ?: tr("Unknown"), onCopy)
             if (storage.splitApks.isNotEmpty()) {
                 DetailRow(
                     Icons.Rounded.Layers,
-                    "Split APKs · ${storage.splitApks.size}",
+                    tr("Split APKs · %1\$s", storage.splitApks.size),
                     storage.splitApks.joinToString("\n") { it.substringAfterLast('/') },
                     onCopy,
                     IconTone.Secondary,
                 )
             }
-            DetailRow(Icons.Rounded.Folder, "Data", storage.dataDir ?: "Unknown", onCopy, IconTone.Tertiary)
-            DetailRow(Icons.Rounded.Memory, "Native libraries", storage.nativeLibDir ?: "None", onCopy, IconTone.Secondary)
+            DetailRow(Icons.Rounded.Folder, tr("Data"), storage.dataDir ?: tr("Unknown"), onCopy, IconTone.Tertiary)
+            DetailRow(Icons.Rounded.Memory, tr("Native libraries"), storage.nativeLibDir ?: tr("None"), onCopy, IconTone.Secondary)
         }
     }
 }
@@ -686,7 +688,7 @@ internal fun LazyListScope.componentsTab(
         return
     }
     if (components.isEmpty()) {
-        emptyItem("No components found")
+        emptyItem(tr("No components found"))
         return
     }
     item(key = "component-filter") {
@@ -726,7 +728,7 @@ private fun ComponentListContent(packageName: String, components: List<AppCompon
     }
     if (shown.isEmpty()) {
         Text(
-            "None",
+            tr("None"),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp),
         )
@@ -735,15 +737,15 @@ private fun ComponentListContent(packageName: String, components: List<AppCompon
         GroupedItem(i, shown.size) {
             NavigationRow(
                 title = c.name.removePrefix(packageName).let { if (it.startsWith(".")) it else c.name.substringAfterLast('.') },
-                summary = c.name + (c.permission?.let { "\nNeeds $it" } ?: ""),
+                summary = c.name + (c.permission?.let { tr("\nNeeds %1\$s", it) } ?: ""),
                 showChevron = false,
                 trailing = {
                     androidx.compose.foundation.layout.Column(
                         horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        if (c.exported) Pill("Exported", PillTone.Tertiary)
-                        if (!c.enabled) Pill("Disabled", PillTone.Error)
+                        if (c.exported) Pill(tr("Exported"), PillTone.Tertiary)
+                        if (!c.enabled) Pill(tr("Disabled"), PillTone.Error)
                     }
                 },
                 onClick = { onCopy(c.name) },
@@ -792,7 +794,7 @@ private fun LazyListScope.emptyItem(text: String) {
 }
 
 private fun formatDate(time: Long): String =
-    if (time <= 0) "Unknown" else DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(time))
+    if (time <= 0) tr("Unknown") else DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(time))
 
 /** Callbacks the settings tabs use to change things (all through Shizuku). */
 internal class AppSettingActions(

@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,5 +45,5 @@ fun PlaceholderScreen(
 @Preview
 @Composable
 private fun PlaceholderScreenPreview() {
-    CodySettingsTheme { PlaceholderScreen("Home", "Coming soon") }
+    CodySettingsTheme { PlaceholderScreen(tr("Home"), tr("Coming soon")) }
 }

@@ -12,6 +12,7 @@ class CodySettingsApp : Application() {
     override fun onCreate() {
         super.onCreate()
         AppLog.init(this)
+        com.codrutsoft.codysettings.core.logging.Tr.init(this)
         AppLog.i(
             "App",
             "Started on ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",

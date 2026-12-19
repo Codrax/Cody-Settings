@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,7 +57,7 @@ fun ScreenScaffold(
                     navigationIcon = {
                         if (onBack != null) {
                             IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Back"))
                             }
                         }
                     },
@@ -72,7 +74,7 @@ fun ScreenScaffold(
                     navigationIcon = {
                         if (onBack != null) {
                             IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Back"))
                             }
                         }
                     },

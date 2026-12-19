@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -21,16 +23,16 @@ internal fun AppPills(app: AppEntry, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         when (app.safety) {
-            RemovalSafety.Recommended -> Pill("Recommended", PillTone.Primary)
-            RemovalSafety.Advanced -> Pill("Advanced", PillTone.Secondary)
-            RemovalSafety.Expert -> Pill("Expert", PillTone.Warning)
-            RemovalSafety.Unsafe -> Pill("Unsafe", PillTone.Error)
+            RemovalSafety.Recommended -> Pill(tr("Recommended"), PillTone.Primary)
+            RemovalSafety.Advanced -> Pill(tr("Advanced"), PillTone.Secondary)
+            RemovalSafety.Expert -> Pill(tr("Expert"), PillTone.Warning)
+            RemovalSafety.Unsafe -> Pill(tr("Unsafe"), PillTone.Error)
             null -> Unit
         }
-        if (app.isSystem) Pill("System") else Pill("User", PillTone.Tertiary)
-        if (app.isUpdatedSystem) Pill("Updated")
-        if (app.isUninstalled) Pill("Uninstalled", PillTone.Error)
-        else if (!app.isEnabled) Pill("Disabled", PillTone.Error)
-        if (app.isDebuggable) Pill("Debuggable", PillTone.Tertiary)
+        if (app.isSystem) Pill(tr("System")) else Pill(tr("User"), PillTone.Tertiary)
+        if (app.isUpdatedSystem) Pill(tr("Updated"))
+        if (app.isUninstalled) Pill(tr("Uninstalled"), PillTone.Error)
+        else if (!app.isEnabled) Pill(tr("Disabled"), PillTone.Error)
+        if (app.isDebuggable) Pill(tr("Debuggable"), PillTone.Tertiary)
     }
 }

@@ -21,6 +21,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:logging"))
     api(libs.kotlinx.coroutines.android)
 
 }

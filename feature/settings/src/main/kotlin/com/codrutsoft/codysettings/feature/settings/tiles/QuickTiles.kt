@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.tiles
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.app.StatusBarManager
@@ -24,14 +26,14 @@ import kotlinx.coroutines.launch
 
 /** A Quick Settings tile the user can turn on in the app. */
 enum class QuickTile(val label: String, val icon: Int, val service: Class<out TileService>) {
-    Wifi("Wi-Fi", R.drawable.ic_tile_wifi, WifiTile::class.java),
-    Bluetooth("Bluetooth", R.drawable.ic_tile_bluetooth, BluetoothTile::class.java),
+    Wifi(tr("Wi-Fi"), R.drawable.ic_tile_wifi, WifiTile::class.java),
+    Bluetooth(tr("Bluetooth"), R.drawable.ic_tile_bluetooth, BluetoothTile::class.java),
     Nfc("NFC", R.drawable.ic_tile_nfc, NfcTile::class.java),
-    Hotspot("Hotspot", R.drawable.ic_tile_hotspot, HotspotTile::class.java),
-    FlightMode("Flight mode", R.drawable.ic_tile_flight, FlightModeTile::class.java),
-    MobileData("Mobile data", R.drawable.ic_tile_data, MobileDataTile::class.java),
-    Files("Files", R.drawable.ic_tile_files, FilesTile::class.java),
-    Apps("Apps", R.drawable.ic_tile_apps, AppsTile::class.java),
+    Hotspot(tr("Hotspot"), R.drawable.ic_tile_hotspot, HotspotTile::class.java),
+    FlightMode(tr("Flight mode"), R.drawable.ic_tile_flight, FlightModeTile::class.java),
+    MobileData(tr("Mobile data"), R.drawable.ic_tile_data, MobileDataTile::class.java),
+    Files(tr("Files"), R.drawable.ic_tile_files, FilesTile::class.java),
+    Apps(tr("Apps"), R.drawable.ic_tile_apps, AppsTile::class.java),
     ;
 
     private fun component(context: Context) = ComponentName(context, service)
@@ -71,7 +73,7 @@ internal abstract class ToggleTile(private val toggle: QuickToggle) : TileServic
 
     override fun onClick() {
         if (!ShizukuShell.isAvailable) {
-            Toast.makeText(this, "${toggle.label}: needs Shizuku (or root)", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, tr("%1\$s: needs Shizuku (or root)", toggle.label), Toast.LENGTH_SHORT).show()
             return
         }
         val on = qsTile?.state != Tile.STATE_ACTIVE

@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.device
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -119,17 +121,17 @@ internal enum class Vendor(
     private val manufacturers: List<String>,
     private val brands: List<String> = emptyList(),
 ) {
-    Samsung("Samsung", Color(0xFF1428A0), listOf("samsung")),
-    Pixel("Google Pixel", Color(0xFF4285F4), listOf("google")),
-    Xiaomi("Xiaomi · Redmi · POCO", Color(0xFFFF6900), listOf("xiaomi"), listOf("redmi", "poco")),
-    Huawei("Huawei", Color(0xFFCF0A2C), listOf("huawei")),
-    Honor("Honor", Color(0xFF0A0A0A), listOf("honor")),
-    OnePlus("OnePlus · OPPO · realme", Color(0xFFF5010C), listOf("oneplus", "oppo", "realme")),
-    Vivo("vivo · iQOO", Color(0xFF415FFF), listOf("vivo"), listOf("iqoo")),
-    Motorola("Motorola", Color(0xFF001428), listOf("motorola")),
-    Sony("Sony", Color(0xFF000000), listOf("sony")),
+    Samsung(tr("Samsung"), Color(0xFF1428A0), listOf("samsung")),
+    Pixel(tr("Google Pixel"), Color(0xFF4285F4), listOf("google")),
+    Xiaomi(tr("Xiaomi · Redmi · POCO"), Color(0xFFFF6900), listOf("xiaomi"), listOf("redmi", "poco")),
+    Huawei(tr("Huawei"), Color(0xFFCF0A2C), listOf("huawei")),
+    Honor(tr("Honor"), Color(0xFF0A0A0A), listOf("honor")),
+    OnePlus(tr("OnePlus · OPPO · realme"), Color(0xFFF5010C), listOf("oneplus", "oppo", "realme")),
+    Vivo(tr("vivo · iQOO"), Color(0xFF415FFF), listOf("vivo"), listOf("iqoo")),
+    Motorola(tr("Motorola"), Color(0xFF001428), listOf("motorola")),
+    Sony(tr("Sony"), Color(0xFF000000), listOf("sony")),
     Asus("ASUS", Color(0xFF00539B), listOf("asus")),
-    Nothing("Nothing", Color(0xFF1A1A1A), listOf("nothing")),
+    Nothing(tr("Nothing"), Color(0xFF1A1A1A), listOf("nothing")),
     ;
 
     fun matches(): Boolean {
@@ -152,136 +154,136 @@ private val SETTINGS = Target.Action(Settings.ACTION_SETTINGS)
 
 private fun sections(v: Vendor): List<VendorSection> = when (v) {
     Vendor.Samsung -> listOf(
-        VendorSection("Memory and battery", listOf(
-            VendorItem.Toggle("RAM Plus", "Swap file for more memory. Restart the phone after changing", Icons.Rounded.Memory,
+        VendorSection(tr("Memory and battery"), listOf(
+            VendorItem.Toggle(tr("RAM Plus"), tr("Swap file for more memory. Restart the phone after changing"), Icons.Rounded.Memory,
                 "global", "ram_expand_size", listOf(Target.App("com.samsung.android.lool")), listKey = "ram_expand_size_list",
-                format = { v -> v.toIntOrNull()?.let { mb -> if (mb == 0) "Off" else if (mb % 1024 == 0) "${mb / 1024} GB" else "$mb MB" } ?: v }),
-            VendorItem.Toggle("Battery protection", "Stop charging before full, to keep the battery healthy", Icons.Rounded.BatteryChargingFull,
+                format = { v -> v.toIntOrNull()?.let { mb -> if (mb == 0) tr("Off") else if (mb % 1024 == 0) tr("%1\$s GB", mb / 1024) else tr("%1\$s MB", mb) } ?: v }),
+            VendorItem.Toggle(tr("Battery protection"), tr("Stop charging before full, to keep the battery healthy"), Icons.Rounded.BatteryChargingFull,
                 "global", "protect_battery", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
             // Key names not yet checked on a phone: each row is a switch only if the phone has the key, otherwise a link.
-            VendorItem.Toggle("Fast charging", "Charge faster with a fast charger", Icons.Rounded.BatteryChargingFull,
+            VendorItem.Toggle(tr("Fast charging"), tr("Charge faster with a fast charger"), Icons.Rounded.BatteryChargingFull,
                 "system", "adaptive_fast_charging", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
-            VendorItem.Toggle("Super fast charging", "With a Super Fast Charging (PD) charger", Icons.Rounded.BatteryChargingFull,
+            VendorItem.Toggle(tr("Super fast charging"), tr("With a Super Fast Charging (PD) charger"), Icons.Rounded.BatteryChargingFull,
                 "system", "super_fast_charging", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
-            VendorItem.Toggle("Fast wireless charging", "Faster on a supported wireless charger; may be louder and warmer", Icons.Rounded.BatteryChargingFull,
+            VendorItem.Toggle(tr("Fast wireless charging"), tr("Faster on a supported wireless charger; may be louder and warmer"), Icons.Rounded.BatteryChargingFull,
                 "system", "wireless_fast_charging", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
-            link("Wireless power sharing", "Charge earbuds or a watch on the back of the phone. Battery › Wireless power sharing", Icons.Rounded.BatteryChargingFull,
+            link(tr("Wireless power sharing"), tr("Charge earbuds or a watch on the back of the phone. Battery › Wireless power sharing"), Icons.Rounded.BatteryChargingFull,
                 Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool")),
-            VendorItem.Toggle("Show charging information", "Charging speed and time left, on the lock screen and Always On Display", Icons.Rounded.BatteryChargingFull,
+            VendorItem.Toggle(tr("Show charging information"), tr("Charging speed and time left, on the lock screen and Always On Display"), Icons.Rounded.BatteryChargingFull,
                 "system", "charging_info_always", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
-            link("Sleeping apps", "Apps Samsung stops in the background. Battery › Background usage limits", Icons.Rounded.Block,
+            link(tr("Sleeping apps"), tr("Apps Samsung stops in the background. Battery › Background usage limits"), Icons.Rounded.Block,
                 Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool")),
         )),
-        VendorSection("Display", listOf(
-            link("Screen mode", "Display › Screen mode (Vivid / Natural)", Icons.Rounded.Tune, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
-            VendorItem.Toggle("Eye comfort shield", "Samsung's blue light filter. Adaptive and schedule: Display › Eye comfort shield", Icons.Rounded.Tune,
+        VendorSection(tr("Display"), listOf(
+            link(tr("Screen mode"), tr("Display › Screen mode (Vivid / Natural)"), Icons.Rounded.Tune, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
+            VendorItem.Toggle(tr("Eye comfort shield"), tr("Samsung's blue light filter. Adaptive and schedule: Display › Eye comfort shield"), Icons.Rounded.Tune,
                 "system", "blue_light_filter", listOf(Target.Action(Settings.ACTION_DISPLAY_SETTINGS))),
-            link("Easy mode", "Display › Easy mode: bigger icons and text, simpler layout", Icons.Rounded.Smartphone, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
-            link("Navigation bar options", "Display › Navigation bar: button order, gesture hints, swipe gestures", Icons.Rounded.Gesture, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
-            VendorItem.Toggle("Gesture hint", "The bar at the bottom with gesture navigation", Icons.Rounded.Gesture,
+            link(tr("Easy mode"), tr("Display › Easy mode: bigger icons and text, simpler layout"), Icons.Rounded.Smartphone, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
+            link(tr("Navigation bar options"), tr("Display › Navigation bar: button order, gesture hints, swipe gestures"), Icons.Rounded.Gesture, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
+            VendorItem.Toggle(tr("Gesture hint"), tr("The bar at the bottom with gesture navigation"), Icons.Rounded.Gesture,
                 "global", "navigation_bar_gesture_hint", listOf(Target.Action(Settings.ACTION_DISPLAY_SETTINGS))),
-            link("Accidental touch protection", "Display › Accidental touch protection: ignore touches in a pocket or bag", Icons.Rounded.Block, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
-            VendorItem.Toggle("Touch sensitivity", "Higher sensitivity, for screen protectors", Icons.Rounded.Gesture,
+            link(tr("Accidental touch protection"), tr("Display › Accidental touch protection: ignore touches in a pocket or bag"), Icons.Rounded.Block, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
+            VendorItem.Toggle(tr("Touch sensitivity"), tr("Higher sensitivity, for screen protectors"), Icons.Rounded.Gesture,
                 "system", "auto_adjust_touch", listOf(Target.Action(Settings.ACTION_DISPLAY_SETTINGS))),
         )),
-        VendorSection("Notifications", listOf(
-            link("Notification pop-up style", "Notifications › Notification pop-up style: Brief or Detailed", Icons.Rounded.Tune, SETTINGS),
-            link("Lock screen notification style", "Lock screen › Notifications: icons only or details", Icons.Rounded.Tune, SETTINGS),
-            link("Show app icons", "Notifications › Advanced settings › Show app icons", Icons.Rounded.Extension, SETTINGS),
-            link("Notification sorting", "Notifications › Advanced settings › Sort by time or priority", Icons.Rounded.Tune, SETTINGS),
+        VendorSection(tr("Notifications"), listOf(
+            link(tr("Notification pop-up style"), tr("Notifications › Notification pop-up style: Brief or Detailed"), Icons.Rounded.Tune, SETTINGS),
+            link(tr("Lock screen notification style"), tr("Lock screen › Notifications: icons only or details"), Icons.Rounded.Tune, SETTINGS),
+            link(tr("Show app icons"), tr("Notifications › Advanced settings › Show app icons"), Icons.Rounded.Extension, SETTINGS),
+            link(tr("Notification sorting"), tr("Notifications › Advanced settings › Sort by time or priority"), Icons.Rounded.Tune, SETTINGS),
         )),
-        VendorSection("Connections", listOf(
-            link("Block pairing requests", "Bluetooth › ⋮ › Advanced settings", Icons.Rounded.Block, Target.Action(Settings.ACTION_BLUETOOTH_SETTINGS)),
+        VendorSection(tr("Connections"), listOf(
+            link(tr("Block pairing requests"), tr("Bluetooth › ⋮ › Advanced settings"), Icons.Rounded.Block, Target.Action(Settings.ACTION_BLUETOOTH_SETTINGS)),
             // One UI's SIM manager (the S23 answers this action with it); the option itself isn't a key the shell can change.
-            link("Dual SIM always on", "In One UI's SIM manager: take calls on one SIM while the other is busy",
+            link(tr("Dual SIM always on"), tr("In One UI's SIM manager: take calls on one SIM while the other is busy"),
                 Icons.Rounded.SimCard, Target.Action(Settings.ACTION_MANAGE_ALL_SIM_PROFILES_SETTINGS)),
         )),
-        VendorSection("Sounds and vibration", listOf(
-            link("Ringtone for each SIM", "Sounds and vibration › Ringtone", Icons.Rounded.SimCard, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
-            link("Use Volume keys for media", "Sounds and vibration › Volume", Icons.AutoMirrored.Rounded.VolumeUp, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
-            link("Vibration patterns", "Sounds and vibration › Call / Notification vibration pattern", Icons.Rounded.Vibration, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
-            link("Keyboard sound and vibration", "Sounds and vibration › System sound/vibration control", Icons.Rounded.Keyboard, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
-            link("Dolby Atmos and equalizer", "Sounds and vibration › Sound quality and effects", Icons.Rounded.MusicNote, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
+        VendorSection(tr("Sounds and vibration"), listOf(
+            link(tr("Ringtone for each SIM"), tr("Sounds and vibration › Ringtone"), Icons.Rounded.SimCard, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
+            link(tr("Use Volume keys for media"), tr("Sounds and vibration › Volume"), Icons.AutoMirrored.Rounded.VolumeUp, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
+            link(tr("Vibration patterns"), tr("Sounds and vibration › Call / Notification vibration pattern"), Icons.Rounded.Vibration, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
+            link(tr("Keyboard sound and vibration"), tr("Sounds and vibration › System sound/vibration control"), Icons.Rounded.Keyboard, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
+            link(tr("Dolby Atmos and equalizer"), tr("Sounds and vibration › Sound quality and effects"), Icons.Rounded.MusicNote, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
         )),
-        VendorSection("Customization", listOf(
-            link("Side button", "Advanced features › Side button", Icons.Rounded.Gesture, SETTINGS),
-            link("Modes and Routines", "Automations by time, place or app", Icons.Rounded.Tune, Target.App("com.samsung.android.app.routines")),
-            link("Good Lock", "Samsung's customization modules", Icons.Rounded.Extension,
+        VendorSection(tr("Customization"), listOf(
+            link(tr("Side button"), tr("Advanced features › Side button"), Icons.Rounded.Gesture, SETTINGS),
+            link(tr("Modes and Routines"), tr("Automations by time, place or app"), Icons.Rounded.Tune, Target.App("com.samsung.android.app.routines")),
+            link(tr("Good Lock"), tr("Samsung's customization modules"), Icons.Rounded.Extension,
                 Target.App("com.samsung.android.goodlock"), Target.Store("com.samsung.android.goodlock")),
         )),
     )
     Vendor.Pixel -> listOf(
-        VendorSection("Battery", listOf(
-            VendorItem.Toggle("Adaptive charging", "Finish charging just before you unplug", Icons.Rounded.BatteryChargingFull, "secure", "adaptive_charging_enabled",
+        VendorSection(tr("Battery"), listOf(
+            VendorItem.Toggle(tr("Adaptive charging"), tr("Finish charging just before you unplug"), Icons.Rounded.BatteryChargingFull, "secure", "adaptive_charging_enabled",
                 listOf(Target.Action(Intent.ACTION_POWER_USAGE_SUMMARY))),
         )),
-        VendorSection("Display", listOf(
-            link("Increase touch sensitivity", "Display › Increase touch sensitivity: for screen protectors", Icons.Rounded.Gesture, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
-            link("Prevent accidental touches", "Display › Prevent accidental touches", Icons.Rounded.Block, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
+        VendorSection(tr("Display"), listOf(
+            link(tr("Increase touch sensitivity"), tr("Display › Increase touch sensitivity: for screen protectors"), Icons.Rounded.Gesture, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
+            link(tr("Prevent accidental touches"), tr("Display › Prevent accidental touches"), Icons.Rounded.Block, Target.Action(Settings.ACTION_DISPLAY_SETTINGS)),
         )),
-        VendorSection("Pixel features", listOf(
-            link("Quick Tap", "System › Gestures › Quick Tap", Icons.Rounded.Gesture, SETTINGS),
-            link("Now Playing", "Sound & vibration › Now Playing", Icons.Rounded.MusicNote, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
+        VendorSection(tr("Pixel features"), listOf(
+            link(tr("Quick Tap"), tr("System › Gestures › Quick Tap"), Icons.Rounded.Gesture, SETTINGS),
+            link(tr("Now Playing"), tr("Sound & vibration › Now Playing"), Icons.Rounded.MusicNote, Target.Action(Settings.ACTION_SOUND_SETTINGS)),
         )),
     )
     Vendor.Xiaomi -> listOf(
-        VendorSection("Background apps", listOf(
-            link("Autostart", "Which apps may start on their own", Icons.Rounded.RocketLaunch,
+        VendorSection(tr("Background apps"), listOf(
+            link(tr("Autostart"), tr("Which apps may start on their own"), Icons.Rounded.RocketLaunch,
                 Target.Component("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")),
-            link("Battery saver for apps", "No restrictions / Battery saver per app", Icons.Rounded.BatteryChargingFull,
+            link(tr("Battery saver for apps"), tr("No restrictions / Battery saver per app"), Icons.Rounded.BatteryChargingFull,
                 Target.Component("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity")),
-            link("Security app", "Cleaner, permissions, speed boost", Icons.Rounded.Security, Target.App("com.miui.securitycenter")),
+            link(tr("Security app"), tr("Cleaner, permissions, speed boost"), Icons.Rounded.Security, Target.App("com.miui.securitycenter")),
         )),
-        VendorSection("System", listOf(
-            link("MIUI / HyperOS optimization", "Developer options › Turn on MIUI optimization", Icons.Rounded.Tune, Target.Action(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)),
+        VendorSection(tr("System"), listOf(
+            link(tr("MIUI / HyperOS optimization"), tr("Developer options › Turn on MIUI optimization"), Icons.Rounded.Tune, Target.Action(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)),
         )),
     )
     Vendor.Huawei -> listOf(
-        VendorSection("Background apps", listOf(
-            link("App launch", "Let apps start and run in the background", Icons.Rounded.RocketLaunch,
+        VendorSection(tr("Background apps"), listOf(
+            link(tr("App launch"), tr("Let apps start and run in the background"), Icons.Rounded.RocketLaunch,
                 Target.Component("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"), Target.App("com.huawei.systemmanager")),
-            link("Phone Manager", "Cleaner, battery, app launch", Icons.Rounded.Security, Target.App("com.huawei.systemmanager")),
+            link(tr("Phone Manager"), tr("Cleaner, battery, app launch"), Icons.Rounded.Security, Target.App("com.huawei.systemmanager")),
         )),
     )
     Vendor.Honor -> listOf(
-        VendorSection("Background apps", listOf(
-            link("App launch", "Battery › App launch", Icons.Rounded.RocketLaunch, Target.Action(Intent.ACTION_POWER_USAGE_SUMMARY)),
-            link("Optimizer", "Cleaner, battery, app launch", Icons.Rounded.Security, Target.App("com.hihonor.systemmanager")),
+        VendorSection(tr("Background apps"), listOf(
+            link(tr("App launch"), tr("Battery › App launch"), Icons.Rounded.RocketLaunch, Target.Action(Intent.ACTION_POWER_USAGE_SUMMARY)),
+            link(tr("Optimizer"), tr("Cleaner, battery, app launch"), Icons.Rounded.Security, Target.App("com.hihonor.systemmanager")),
         )),
     )
     Vendor.OnePlus -> listOf(
-        VendorSection("Background apps", listOf(
-            link("Auto launch", "Which apps may start on their own", Icons.Rounded.RocketLaunch,
+        VendorSection(tr("Background apps"), listOf(
+            link(tr("Auto launch"), tr("Which apps may start on their own"), Icons.Rounded.RocketLaunch,
                 Target.Component("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity"), Target.App("com.coloros.phonemanager")),
-            link("Phone Manager", "Cleaner, battery, privacy", Icons.Rounded.Security, Target.App("com.coloros.phonemanager")),
+            link(tr("Phone Manager"), tr("Cleaner, battery, privacy"), Icons.Rounded.Security, Target.App("com.coloros.phonemanager")),
         )),
     )
     Vendor.Vivo -> listOf(
-        VendorSection("Background apps", listOf(
-            link("Background startup", "Which apps may start in the background", Icons.Rounded.RocketLaunch,
+        VendorSection(tr("Background apps"), listOf(
+            link(tr("Background startup"), tr("Which apps may start in the background"), Icons.Rounded.RocketLaunch,
                 Target.Component("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"), Target.App("com.iqoo.secure")),
-            link("i Manager", "Cleaner, battery, app manager", Icons.Rounded.Security, Target.App("com.iqoo.secure")),
+            link(tr("i Manager"), tr("Cleaner, battery, app manager"), Icons.Rounded.Security, Target.App("com.iqoo.secure")),
         )),
     )
     Vendor.Motorola -> listOf(
-        VendorSection("Moto", listOf(
-            link("Moto gestures", "Chop for flashlight, twist for camera…", Icons.Rounded.Gesture, Target.App("com.motorola.actions")),
+        VendorSection(tr("Moto"), listOf(
+            link(tr("Moto gestures"), tr("Chop for flashlight, twist for camera…"), Icons.Rounded.Gesture, Target.App("com.motorola.actions")),
         )),
     )
     Vendor.Sony -> listOf(
-        VendorSection("Battery", listOf(
-            link("STAMINA mode and Battery Care", "Battery", Icons.Rounded.BatteryChargingFull, Target.Action(Intent.ACTION_POWER_USAGE_SUMMARY)),
+        VendorSection(tr("Battery"), listOf(
+            link(tr("STAMINA mode and Battery Care"), tr("Battery"), Icons.Rounded.BatteryChargingFull, Target.Action(Intent.ACTION_POWER_USAGE_SUMMARY)),
         )),
     )
     Vendor.Asus -> listOf(
-        VendorSection("Background apps", listOf(
-            link("Auto-start manager", "Which apps may start on their own", Icons.Rounded.RocketLaunch,
+        VendorSection(tr("Background apps"), listOf(
+            link(tr("Auto-start manager"), tr("Which apps may start on their own"), Icons.Rounded.RocketLaunch,
                 Target.Component("com.asus.mobilemanager", "com.asus.mobilemanager.autostart.AutoStartActivity"), Target.App("com.asus.mobilemanager")),
         )),
     )
     Vendor.Nothing -> listOf(
-        VendorSection("Nothing", listOf(
-            link("Glyph Interface", "Settings › Glyph Interface", Icons.Rounded.Extension, SETTINGS),
+        VendorSection(tr("Nothing"), listOf(
+            link(tr("Glyph Interface"), tr("Settings › Glyph Interface"), Icons.Rounded.Extension, SETTINGS),
         )),
     )
 }
@@ -297,7 +299,7 @@ private fun open(context: Context, targets: List<Target>) {
         }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (runCatching { context.startActivity(intent) }.isSuccess) return
     }
-    Toast.makeText(context, "This phone has no such page", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, tr("This phone has no such page"), Toast.LENGTH_SHORT).show()
 }
 
 // ---------------------------------------------------------------- screen
@@ -313,7 +315,7 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
     var askingNone by remember { mutableStateOf(false) }
 
     ScreenScaffold(
-        title = "Vendor",
+        title = tr("Vendor"),
         modifier = modifier,
         actions = {
             VendorPicker(mine, selected) { v ->
@@ -327,7 +329,7 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
                 SettingsGroup {
                     NavigationRow(
                         title = Build.MANUFACTURER.replaceFirstChar { it.uppercase() } + " " + Build.MODEL,
-                        summary = "Android ${Build.VERSION.RELEASE} · API ${Build.VERSION.SDK_INT}" + (mine?.let { " · ${it.label}" } ?: ""),
+                        summary = tr("Android %1\$s · API %2\$s", Build.VERSION.RELEASE, Build.VERSION.SDK_INT) + (mine?.let { " · ${it.label}" } ?: ""),
                         icon = Icons.Rounded.Smartphone,
                         showChevron = false,
                     )
@@ -335,8 +337,8 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
             }
             if (selected == null) item {
                 Text(
-                    if (mine == null) "Nothing for ${Build.MANUFACTURER} phones yet. Pick a vendor at the top to look at theirs."
-                    else "No vendor picked",
+                    if (mine == null) tr("Nothing for %1\$s phones yet. Pick a vendor at the top to look at theirs.", Build.MANUFACTURER)
+                    else tr("No vendor picked"),
                     Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -344,7 +346,7 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
             if (selected != null) {
                 if (selected != mine) item {
                     Text(
-                        "These are ${selected.label} settings. On this phone they will most likely do nothing.",
+                        tr("These are %1\$s settings. On this phone they will most likely do nothing.", selected.label),
                         Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodyMedium,
@@ -358,8 +360,8 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
                 }
                 item {
                     Text(
-                        "Arrow = opens ${selected.label}'s own page; the summary says where to tap. These pages are experimental: " +
-                            "they couldn't be checked on a real ${selected.label} phone yet.",
+                        tr("Arrow = opens %1\$s's own page; the summary says where to tap. These pages are experimental: ", selected.label) +
+                            tr("they couldn't be checked on a real %1\$s phone yet.", selected.label),
                         Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
@@ -372,23 +374,23 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
     asking?.let { v ->
         AlertDialog(
             onDismissRequest = { asking = null },
-            title = { Text("Show ${v.label} settings?") },
+            title = { Text(tr("Show %1\$s settings?", v.label)) },
             text = {
                 Text(
-                    (if (mine != null) "This is a ${mine.label} phone. " else "This phone isn't a ${v.label}. ") +
-                        "${v.label} settings will most likely do nothing here, or open pages that don't exist.",
+                    (if (mine != null) tr("This is a %1\$s phone. ", mine.label) else tr("This phone isn't a %1\$s. ", v.label)) +
+                        tr("%1\$s settings will most likely do nothing here, or open pages that don't exist.", v.label),
                 )
             },
-            confirmButton = { TextButton(onClick = { selectedName = v.name; asking = null }) { Text("Show anyway") } },
-            dismissButton = { TextButton(onClick = { asking = null }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { selectedName = v.name; asking = null }) { Text(tr("Show anyway")) } },
+            dismissButton = { TextButton(onClick = { asking = null }) { Text(tr("Cancel")) } },
         )
     }
     if (askingNone) AlertDialog(
         onDismissRequest = { askingNone = false },
-        title = { Text("Hide ${mine?.label} settings?") },
-        text = { Text("This is a ${mine?.label} phone; with None, its own settings won't be shown.") },
-        confirmButton = { TextButton(onClick = { selectedName = null; askingNone = false }) { Text("Hide") } },
-        dismissButton = { TextButton(onClick = { askingNone = false }) { Text("Cancel") } },
+        title = { Text(tr("Hide %1\$s settings?", mine?.label)) },
+        text = { Text(tr("This is a %1\$s phone; with None, its own settings won't be shown.", mine?.label)) },
+        confirmButton = { TextButton(onClick = { selectedName = null; askingNone = false }) { Text(tr("Hide")) } },
+        dismissButton = { TextButton(onClick = { askingNone = false }) { Text(tr("Cancel")) } },
     )
 }
 
@@ -404,13 +406,13 @@ private fun VendorPicker(mine: Vendor?, selected: Vendor?, onPick: (Vendor?) -> 
         ) {
             VendorLogo(selected, 24)
             Text(selected?.label?.substringBefore(" ·") ?: "None", style = MaterialTheme.typography.labelLarge)
-            Icon(Icons.Rounded.ArrowDropDown, contentDescription = "Vendor")
+            Icon(Icons.Rounded.ArrowDropDown, contentDescription = tr("Vendor"))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             @Composable fun entry(v: Vendor?, note: String? = null) = DropdownMenuItem(
                 text = {
                     Text(
-                        (v?.label ?: "None") + (note?.let { " · $it" } ?: ""),
+                        (v?.label ?: tr("None")) + (note?.let { " · $it" } ?: ""),
                         fontWeight = if (v == selected) FontWeight.Bold else null,
                     )
                 },
@@ -443,7 +445,7 @@ private fun VendorRow(item: VendorItem) {
     when (item) {
         is VendorItem.Link -> NavigationRow(
             title = item.title,
-            summary = item.summary + " · experimental",
+            summary = item.summary + tr(" · experimental"),
             icon = item.icon,
             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
             onClick = { open(context, item.targets) },
@@ -500,7 +502,7 @@ private fun SettingRow(item: VendorItem.Toggle) {
         NavigationRow(
             title = item.title,
             summary = (if (isChoice && value != null) item.format(value) + " · " else "") +
-                item.summary + " · experimental" + if (noShell) " · needs Shizuku" else "",
+                item.summary + tr(" · experimental") + if (noShell) tr(" · needs Shizuku") else "",
             icon = item.icon,
             enabled = s != null,
             showChevron = false,
@@ -511,7 +513,7 @@ private fun SettingRow(item: VendorItem.Toggle) {
             onClick = { if (isChoice) choosing = true else write(if (value == "1") "0" else "1") },
         )
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            if (item.targets.isNotEmpty()) DropdownMenuItem(text = { Text("View page") }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { menu = false; open(context, item.targets) })
+            if (item.targets.isNotEmpty()) DropdownMenuItem(text = { Text(tr("View page")) }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { menu = false; open(context, item.targets) })
             if (showAdb) com.codrutsoft.codysettings.core.ui.AdbMenuItems(
                 com.codrutsoft.codysettings.core.ui.settingsAdb(item.table, item.key, value),
             ) { menu = false }

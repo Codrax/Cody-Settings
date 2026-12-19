@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.shizuku.ShellResult
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 import java.io.InputStream
@@ -136,7 +138,7 @@ object AppFiles {
             if (move && parent == dest) continue
             if (dest == src || dest.startsWith("$src/")) {
                 failed++
-                lastError = "Can't put $name inside itself"
+                lastError = tr("Can't put %1\$s inside itself", name)
                 continue
             }
             val target = uniqueName(name, taken).also { taken += it }
@@ -161,7 +163,7 @@ object AppFiles {
     /** File names can't be empty, ".", ".." or contain a slash. */
     fun checkName(name: String): String {
         val n = name.trim()
-        require(n.isNotEmpty() && n != "." && n != ".." && '/' !in n && '\u0000' !in n) { "Invalid name" }
+        require(n.isNotEmpty() && n != "." && n != ".." && '/' !in n && '\u0000' !in n) { tr("Invalid name") }
         return n
     }
 }

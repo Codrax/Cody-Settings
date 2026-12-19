@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.shizuku
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.logging.AppLog
 import kotlinx.coroutines.Dispatchers
 import java.io.InputStream
@@ -44,7 +46,7 @@ object ShizukuShell {
         else newProcess.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
 
     suspend fun run(command: String): ShellResult = withContext(Dispatchers.IO) {
-        if (!isAvailable) return@withContext ShellResult(-1, "", "Shizuku isn't connected (and root isn't in use)")
+        if (!isAvailable) return@withContext ShellResult(-1, "", tr("Shizuku isn't connected (and root isn't in use)"))
         AppLog.i(TAG, "$ $command")
         val result = runCatching {
             val process = start(command)
@@ -69,7 +71,7 @@ object ShizukuShell {
      */
     suspend fun stream(command: String, stdin: InputStream? = null, stdout: OutputStream? = null): ShellResult =
         withContext(Dispatchers.IO) {
-            if (!isAvailable) return@withContext ShellResult(-1, "", "Shizuku isn't connected (and root isn't in use)")
+            if (!isAvailable) return@withContext ShellResult(-1, "", tr("Shizuku isn't connected (and root isn't in use)"))
             AppLog.i(TAG, "$ $command (streaming)")
             runCatching {
                 val process = start(command)

@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,7 +32,7 @@ fun String.searchStarts(query: String): Boolean = replace(SPACES, "").startsWith
 
 /** The app's search box: rounded, filled, with a clear button. */
 @Composable
-fun SearchField(query: String, onChange: (String) -> Unit, placeholder: String = "Search", modifier: Modifier = Modifier) {
+fun SearchField(query: String, onChange: (String) -> Unit, placeholder: String = tr("Search"), modifier: Modifier = Modifier) {
     TextField(
         value = query,
         onValueChange = onChange,
@@ -38,7 +40,7 @@ fun SearchField(query: String, onChange: (String) -> Unit, placeholder: String =
         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
-                IconButton(onClick = { onChange("") }) { Icon(Icons.Rounded.Clear, contentDescription = "Clear") }
+                IconButton(onClick = { onChange("") }) { Icon(Icons.Rounded.Clear, contentDescription = tr("Clear")) }
             }
         },
         singleLine = true,

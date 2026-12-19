@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.layout.size
 import com.codrutsoft.codysettings.core.ui.searchHas
 import android.widget.Toast
@@ -48,11 +50,11 @@ private data class Category(
 
 /** Importance levels, as Android's page names them. */
 private val LEVELS = listOf(
-    4 to "Sound and pop-up",
-    3 to "Sound",
-    2 to "Silent",
-    1 to "Silent and minimized",
-    0 to "Off",
+    4 to tr("Sound and pop-up"),
+    3 to tr("Sound"),
+    2 to tr("Silent"),
+    1 to tr("Silent and minimized"),
+    0 to tr("Off"),
 )
 
 private fun levelIcon(importance: Int) = when (importance) {
@@ -99,16 +101,16 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
             error = null
         } else {
             error = when {
-                !ShizukuShell.isAvailable -> "Needs Shizuku (or root) to change categories here"
+                !ShizukuShell.isAvailable -> tr("Needs Shizuku (or root) to change categories here")
                 (r.output + r.error).let { it.contains("ClassNotFoundException") || it.trim().endsWith("Aborted") } -> "Couldn't start the helper. Reinstall the app fully (not with Apply Changes)."
-                else -> "Couldn't read the categories: " + r.message.removePrefix("error: ")
+                else -> tr("Couldn't read the categories: ") + r.message.removePrefix("error: ")
             }
         }
         loaded = true
     }
     LaunchedEffect(app.packageName, ShizukuShell.isAvailable) { read() }
 
-    SectionHeader("Categories")
+    SectionHeader(tr("Categories"))
     if (!loaded) {
         Box(Modifier.padding(16.dp).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
@@ -117,8 +119,8 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
     if (list == null || list.isEmpty()) {
         SettingsGroup {
             NavigationRow(
-                if (list == null) "Categories aren't available here" else "No categories",
-                summary = error ?: "This app hasn't made any notification categories yet",
+                if (list == null) tr("Categories aren't available here") else tr("No categories"),
+                summary = error ?: tr("This app hasn't made any notification categories yet"),
                 icon = Icons.Rounded.NotificationsNone,
             )
         }
@@ -131,7 +133,7 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
         q.isEmpty() || c.name.searchHas(q) || c.desc.searchHas(q) || (groups[c.group] ?: c.group).searchHas(q)
     }
     if (shown.isEmpty()) Text(
-        "No categories match", color = MaterialTheme.colorScheme.onSurfaceVariant,
+        tr("No categories match"), color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp),
     )
     // Grouped as the app groups them; categories without a group come first.
@@ -163,11 +165,11 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
 @Composable
 private fun CategoryRow(c: Category, enabled: Boolean, busy: Boolean, levels: List<Pair<Int, String>>, onPick: (Int) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    val current = LEVELS.firstOrNull { it.first == c.importance }?.second ?: "Default"
+    val current = LEVELS.firstOrNull { it.first == c.importance }?.second ?: tr("Default")
     Box {
         NavigationRow(
             c.name,
-            summary = current + (if (c.conversation) " · conversation" else "") + if (c.desc.isNotBlank()) "\n${c.desc}" else "",
+            summary = current + (if (c.conversation) tr(" · conversation") else "") + if (c.desc.isNotBlank()) "\n${c.desc}" else "",
             icon = if (c.conversation) Icons.Rounded.Forum else levelIcon(c.importance),
             enabled = enabled,
             showChevron = false,

@@ -2,6 +2,8 @@
 
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.SearchField
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
@@ -83,8 +85,8 @@ internal class ActivityUi(private val context: Context, private val scope: Corou
     fun run(a: ActivityEntry) = runActivity(context, scope, a) { problem = it }
 
     fun copyName(a: ActivityEntry) {
-        copy(context, "Activity", a.flatName)
-        Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+        copy(context, tr("Activity"), a.flatName)
+        Toast.makeText(context, tr("Copied"), Toast.LENGTH_SHORT).show()
     }
 
     fun runWithParams(a: ActivityEntry, action: String, data: String, extras: List<IntentExtra>) {
@@ -127,7 +129,7 @@ internal fun ActivityDialogs(ui: ActivityUi) {
         AlertDialog(
             onDismissRequest = { ui.problem = null },
             confirmButton = { TextButton(onClick = { ui.problem = null }) { Text("OK") } },
-            title = { Text("Couldn't open it") },
+            title = { Text(tr("Couldn't open it")) },
             text = { Text(it) },
         )
     }
@@ -156,8 +158,8 @@ internal fun ActivityKindPills(exported: Boolean, private: Boolean, onExported: 
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ){
-        run { ToggleChip("Exported", exported, onExported) }
-        run { ToggleChip("Private", private, onPrivate) }
+        run { ToggleChip(tr("Exported"), exported, onExported) }
+        run { ToggleChip(tr("Private"), private, onPrivate) }
     }
 }
 
@@ -192,10 +194,10 @@ internal fun ActivitiesScreen(header: @Composable () -> Unit, modifier: Modifier
         all.orEmpty().matching(query, showExported, showPrivate)
     }
 
-    ScreenScaffold(title = "Activities", modifier = modifier) { padding ->
+    ScreenScaffold(title = tr("Activities"), modifier = modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             item { header() }
-            item { SearchField(query, onChange = { query = it }, placeholder = "Search") }
+            item { SearchField(query, onChange = { query = it }, placeholder = tr("Search")) }
             item { ActivityKindPills(showExported, showPrivate, { showExported = it }, { showPrivate = it }) }
             if (all == null) {
                 item {
@@ -210,7 +212,7 @@ internal fun ActivitiesScreen(header: @Composable () -> Unit, modifier: Modifier
                 if (visible.size > shown) {
                     item {
                         TextButton(onClick = { shown += PAGE }, modifier = Modifier.fillMaxWidth().padding(8.dp)) {
-                            Text("Show more (${visible.size - shown} left)")
+                            Text(tr("Show more (%1\$s left)", visible.size - shown))
                         }
                     }
                 }
@@ -258,7 +260,7 @@ private fun ActivityRow(
                 buildString {
                     if (showApp) append(a.appLabel).append(" · ")
                     append(a.className.removePrefix(a.packageName))
-                    if (!a.enabled) append(" · disabled")
+                    if (!a.enabled) append(tr(" · disabled"))
                 },
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -267,25 +269,25 @@ private fun ActivityRow(
         },
         trailingContent = {
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = "More") }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = tr("More")) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(
-                        text = { Text("Run") },
+                        text = { Text(tr("Run")) },
                         leadingIcon = { Icon(Icons.Rounded.PlayArrow, null) },
                         onClick = { menu = false; onRun() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Run with parameters") },
+                        text = { Text(tr("Run with parameters")) },
                         leadingIcon = { Icon(Icons.Rounded.Tune, null) },
                         onClick = { menu = false; onRunWithParams() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Create shortcut") },
+                        text = { Text(tr("Create shortcut")) },
                         leadingIcon = { Icon(Icons.AutoMirrored.Rounded.AddToHomeScreen, null) },
                         onClick = { menu = false; onShortcut() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Copy name") },
+                        text = { Text(tr("Copy name")) },
                         leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
                         onClick = { menu = false; onCopy() },
                     )
@@ -311,7 +313,7 @@ internal fun runActivity(context: Context, scope: CoroutineScope, a: ActivityEnt
             return
         }
     } else if (!ShizukuShell.isAvailable) {
-        onProblem("Private activities open through Shizuku. Start Shizuku and try again.")
+        onProblem(tr("Private activities open through Shizuku. Start Shizuku and try again."))
         return
     }
     scope.launch {
@@ -322,7 +324,7 @@ internal fun runActivity(context: Context, scope: CoroutineScope, a: ActivityEnt
 
 /** Turns Android's error into something readable; the private-activity case gets a real explanation. */
 internal fun explain(a: ActivityEntry, error: String): String = when {
-    "Permission Denial" in error -> "Android refused to open it.\n\n$error"
+    "Permission Denial" in error -> tr("Android refused to open it.\n\n%1\$s", error)
     else -> error
 }
 

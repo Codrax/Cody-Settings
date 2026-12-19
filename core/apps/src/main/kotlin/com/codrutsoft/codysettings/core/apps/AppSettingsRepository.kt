@@ -1,13 +1,15 @@
 package com.codrutsoft.codysettings.core.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.shizuku.ShellResult
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 
 /** Android's three battery modes for an app. */
 enum class BatteryMode(val label: String, val summary: String) {
-    Unrestricted("Unrestricted", "Runs freely in the background. May use more battery."),
-    Optimized("Optimized", "Android balances background use and battery. Recommended."),
-    Restricted("Restricted", "Background activity is blocked. Notifications may be late."),
+    Unrestricted(tr("Unrestricted"), tr("Runs freely in the background. May use more battery.")),
+    Optimized(tr("Optimized"), tr("Android balances background use and battery. Recommended.")),
+    Restricted(tr("Restricted"), tr("Background activity is blocked. Notifications may be late.")),
 }
 
 /** A "special access" switch backed by an app op, like Settings › Special app access. */
@@ -23,27 +25,27 @@ data class SpecialAccess(
 
 val SPECIAL_ACCESS = listOf(
     SpecialAccess(
-        "PROJECT_MEDIA", "Record screen without asking",
-        "Skips the \"Start recording or casting?\" prompt, e.g. for Phone Link. ADB only.", null, offMode = "default",
+        "PROJECT_MEDIA", tr("Record screen without asking"),
+        tr("Skips the \"Start recording or casting?\" prompt, e.g. for Phone Link. ADB only."), null, offMode = "default",
     ),
-    SpecialAccess("WRITE_SETTINGS", "Modify system settings", "Change brightness, ringtone and other system settings", "android.permission.WRITE_SETTINGS"),
-    SpecialAccess("SYSTEM_ALERT_WINDOW", "Display over other apps", "Draw on top of other apps", "android.permission.SYSTEM_ALERT_WINDOW"),
-    SpecialAccess("REQUEST_INSTALL_PACKAGES", "Install unknown apps", "Install APKs from this app", "android.permission.REQUEST_INSTALL_PACKAGES"),
-    SpecialAccess("MANAGE_EXTERNAL_STORAGE", "All files access", "Read and change every file in storage", "android.permission.MANAGE_EXTERNAL_STORAGE"),
-    SpecialAccess("SCHEDULE_EXACT_ALARM", "Alarms & reminders", "Set exact alarms and time-critical reminders", "android.permission.SCHEDULE_EXACT_ALARM"),
-    SpecialAccess("GET_USAGE_STATS", "Usage access", "See which apps you use and how often", "android.permission.PACKAGE_USAGE_STATS", offMode = "ignore"),
+    SpecialAccess("WRITE_SETTINGS", tr("Modify system settings"), tr("Change brightness, ringtone and other system settings"), "android.permission.WRITE_SETTINGS"),
+    SpecialAccess("SYSTEM_ALERT_WINDOW", tr("Display over other apps"), tr("Draw on top of other apps"), "android.permission.SYSTEM_ALERT_WINDOW"),
+    SpecialAccess("REQUEST_INSTALL_PACKAGES", tr("Install unknown apps"), tr("Install APKs from this app"), "android.permission.REQUEST_INSTALL_PACKAGES"),
+    SpecialAccess("MANAGE_EXTERNAL_STORAGE", tr("All files access"), tr("Read and change every file in storage"), "android.permission.MANAGE_EXTERNAL_STORAGE"),
+    SpecialAccess("SCHEDULE_EXACT_ALARM", tr("Alarms & reminders"), tr("Set exact alarms and time-critical reminders"), "android.permission.SCHEDULE_EXACT_ALARM"),
+    SpecialAccess("GET_USAGE_STATS", tr("Usage access"), tr("See which apps you use and how often"), "android.permission.PACKAGE_USAGE_STATS", offMode = "ignore"),
 )
 
 /** Default-app roles worth showing, with readable names. */
 val ROLES = linkedMapOf(
-    "android.app.role.BROWSER" to "Browser",
-    "android.app.role.HOME" to "Home (launcher)",
-    "android.app.role.DIALER" to "Phone",
+    "android.app.role.BROWSER" to tr("Browser"),
+    "android.app.role.HOME" to tr("Home (launcher)"),
+    "android.app.role.DIALER" to tr("Phone"),
     "android.app.role.SMS" to "SMS",
-    "android.app.role.ASSISTANT" to "Digital assistant",
-    "android.app.role.CALL_SCREENING" to "Caller ID & spam",
-    "android.app.role.WALLET" to "Wallet",
-    "android.app.role.NOTES" to "Notes",
+    "android.app.role.ASSISTANT" to tr("Digital assistant"),
+    "android.app.role.CALL_SCREENING" to tr("Caller ID & spam"),
+    "android.app.role.WALLET" to tr("Wallet"),
+    "android.app.role.NOTES" to tr("Notes"),
 )
 
 data class LinkDomain(val domain: String, val verified: Boolean, val selected: Boolean)

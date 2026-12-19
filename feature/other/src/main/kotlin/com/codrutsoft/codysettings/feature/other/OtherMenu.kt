@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.other
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material.icons.rounded.Dashboard
 import com.codrutsoft.codysettings.core.ui.DestinationMenuBox
 import androidx.compose.material.icons.rounded.Folder
@@ -23,15 +25,15 @@ import com.codrutsoft.codysettings.feature.other.about.appVersion
 @Composable
 internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifier) {
     val version = appVersion(LocalContext.current)
-    ScreenScaffold(title = "Other", modifier = modifier) { padding ->
+    ScreenScaffold(title = tr("Other"), modifier = modifier) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item { OtherHero(version.name) }
-            item { SectionHeader("Tools") }
+            item { SectionHeader(tr("Tools")) }
             item {
                 SettingsGroup {
                     DestinationMenuBox(otherDestination(OtherPage.Advanced)) { openMenu ->
                         NavigationRow(
-                            title = "Advanced",
+                            title = tr("Advanced"),
                             summary = "Every setting, as adb shell sees it",
                             icon = Icons.Rounded.Build,
                             iconTone = IconTone.Tertiary,
@@ -41,8 +43,8 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     }
                     DestinationMenuBox(otherDestination(OtherPage.Files)) { openMenu ->
                         NavigationRow(
-                            title = "Files",
-                            summary = "Browse the whole phone through Shizuku",
+                            title = tr("Files"),
+                            summary = tr("Browse the whole phone through Shizuku"),
                             icon = Icons.Rounded.Folder,
                                                     onLongClick = openMenu,
                             onClick = { onOpen(OtherPage.Files) },
@@ -50,13 +52,13 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     }
                 }
             }
-            item { SectionHeader("App") }
+            item { SectionHeader(tr("App")) }
             item {
                 SettingsGroup {
                     DestinationMenuBox(otherDestination(OtherPage.Tiles)) { openMenu ->
                         NavigationRow(
-                            title = "Quick Settings tiles",
-                            summary = "Wi-Fi, Bluetooth, NFC, hotspot… in the notification panel",
+                            title = tr("Quick Settings tiles"),
+                            summary = tr("Wi-Fi, Bluetooth, NFC, hotspot… in the notification panel"),
                             icon = Icons.Rounded.Dashboard,
                             onLongClick = openMenu,
                             onClick = { onOpen(OtherPage.Tiles) },
@@ -64,8 +66,8 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     }
                     DestinationMenuBox(otherDestination(OtherPage.AppSettings)) { openMenu ->
                         NavigationRow(
-                            title = "Settings",
-                            summary = "Theme, colors, Shizuku",
+                            title = tr("Settings"),
+                            summary = tr("Theme, colors, Shizuku"),
                             icon = Icons.Rounded.Tune,
                                                     onLongClick = openMenu,
                             onClick = { onOpen(OtherPage.AppSettings) },
@@ -73,8 +75,8 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     }
                     DestinationMenuBox(otherDestination(OtherPage.Logs)) { openMenu ->
                         NavigationRow(
-                            title = "Logs",
-                            summary = "What the app did, for troubleshooting",
+                            title = tr("Logs"),
+                            summary = tr("What the app did, for troubleshooting"),
                             icon = Icons.AutoMirrored.Rounded.Article,
                             iconTone = IconTone.Secondary,
                                                     onLongClick = openMenu,
@@ -83,8 +85,8 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     }
                     DestinationMenuBox(otherDestination(OtherPage.About)) { openMenu ->
                         NavigationRow(
-                            title = "About",
-                            summary = "Version ${version.name}, links",
+                            title = tr("About"),
+                            summary = tr("Version %1\$s, links", version.name),
                             icon = Icons.Rounded.Info,
                             iconTone = IconTone.Tertiary,
                                                     onLongClick = openMenu,

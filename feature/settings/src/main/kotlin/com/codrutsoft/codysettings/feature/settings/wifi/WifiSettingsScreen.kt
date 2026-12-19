@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.feature.settings.reloadKey
 import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import com.codrutsoft.codysettings.core.ui.NavigationRow
@@ -64,7 +66,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
         }
     }
 
-    ScreenScaffold(title = "Wi-Fi settings", onBack = onBack) { padding ->
+    ScreenScaffold(title = tr("Wi-Fi settings"), onBack = onBack) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
@@ -73,7 +75,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                 val snap = snapshot
                 if (snap != null && snap.passpoint == null && snap.wepAllowed == null && advanced?.isEmpty() == true) {
                     Text(
-                        "This Android version doesn't offer these settings.",
+                        tr("This Android version doesn't offer these settings."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(32.dp),
                     )
@@ -81,17 +83,17 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     snap?.passpoint?.let { on ->
                         SwitchRow(
-                            title = "Hotspot 2.0",
-                            summary = "Connect to Passpoint networks (airports, cafés, carriers) without signing in",
+                            title = tr("Hotspot 2.0"),
+                            summary = tr("Connect to Passpoint networks (airports, cafés, carriers) without signing in"),
                             icon = Icons.Rounded.WifiTethering,
                             checked = on,
-                            onCheckedChange = { change("Hotspot 2.0") { c -> WifiRepository.setPasspoint(c, it) } },
+                            onCheckedChange = { change(tr("Hotspot 2.0")) { c -> WifiRepository.setPasspoint(c, it) } },
                         )
                     }
                     snap?.wepAllowed?.let { on ->
                         SwitchRow(
-                            title = "Allow WEP networks",
-                            summary = "WEP is old and easy to break; only turn on for devices that need it",
+                            title = tr("Allow WEP networks"),
+                            summary = tr("WEP is old and easy to break; only turn on for devices that need it"),
                             icon = Icons.Rounded.Lock,
                             checked = on,
                             onCheckedChange = { change("WEP") { c -> WifiRepository.setWepAllowed(c, it) } },
@@ -102,8 +104,8 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
             item(key = "restart") {
                 SettingsGroup {
                     NavigationRow(
-                        title = if (restarting) "Restarting Wi-Fi…" else "Restart Wi-Fi",
-                        summary = "Restarts the Wi-Fi chip and its software; you're reconnected after",
+                        title = if (restarting) tr("Restarting Wi-Fi…") else tr("Restart Wi-Fi"),
+                        summary = tr("Restarts the Wi-Fi chip and its software; you're reconnected after"),
                         icon = Icons.Rounded.RestartAlt,
                         showChevron = false,
                         enabled = !restarting,
@@ -111,7 +113,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             scope.launch {
                                 restarting = true
                                 val r = WifiRepository.restartSubsystem(context)
-                                Toast.makeText(context, if (r.ok) "Wi-Fi is restarting" else "Couldn't restart: ${r.message}", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, if (r.ok) tr("Wi-Fi is restarting") else tr("Couldn't restart: %1\$s", r.message), Toast.LENGTH_SHORT).show()
                                 kotlinx.coroutines.delay(4_000)
                                 restarting = false
                                 WifiRepository.refresh(context)
@@ -121,9 +123,9 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                 }
             }
             // The header shows right away, with a spinner until the switches are read.
-            if (advanced == null) item { SectionHeader("Advanced", loading = true) }
+            if (advanced == null) item { SectionHeader(tr("Advanced"), loading = true) }
             advanced?.takeIf { it.isNotEmpty() }?.let { values ->
-                item { SectionHeader("Advanced") }
+                item { SectionHeader(tr("Advanced")) }
                 item {
                     SettingsGroup {
                         WifiAdvanced.all.forEach { option ->

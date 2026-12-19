@@ -2,6 +2,8 @@
 
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.searchHas
 import com.codrutsoft.codysettings.core.ui.searchStarts
 import androidx.compose.foundation.layout.FlowRow
@@ -74,7 +76,7 @@ internal fun PermissionPills(
                 FilterChip(
                     selected = false,
                     onClick = onPick,
-                    label = { Text("Permission") },
+                    label = { Text(tr("Permission")) },
                     leadingIcon = { Icon(Icons.Rounded.Security, contentDescription = null, Modifier.size(18.dp)) },
                     shape = RoundedCornerShape(50),
                 )
@@ -82,14 +84,14 @@ internal fun PermissionPills(
                 InputChip(
                     selected = true,
                     onClick = onPick,
-                    label = { Text("Permission: $label") },
+                    label = { Text(tr("Permission: %1\$s", label)) },
                     leadingIcon = {
                         Icon(permissionIcon(permission) ?: Icons.Rounded.Key, contentDescription = null, Modifier.size(18.dp))
                     },
                     trailingIcon = {
                         Icon(
                             Icons.Rounded.Clear,
-                            contentDescription = "Clear permission filter",
+                            contentDescription = tr("Clear permission filter"),
                             modifier = Modifier.size(18.dp).clip(CircleShape).clickable(onClick = onClear),
                         )
                     },
@@ -173,7 +175,7 @@ internal fun PermissionPickerSheet(
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             if (common.isNotEmpty()) {
-                item(key = "h:common") { SectionHeader("Common") }
+                item(key = "h:common") { SectionHeader(tr("Common")) }
                 itemsIndexed(common, key = { _, p -> "c:" + p.name }) { i, p ->
                     val n = counts[p.name] ?: 0
                     GroupedItem(i, common.size) {
@@ -188,9 +190,9 @@ internal fun PermissionPickerSheet(
                 }
             }
             listOf(
-                PermissionKind.Runtime to "Runtime",
-                PermissionKind.Special to "Special access",
-                PermissionKind.Development to "ADB-only",
+                PermissionKind.Runtime to tr("Runtime"),
+                PermissionKind.Special to tr("Special access"),
+                PermissionKind.Development to tr("ADB-only"),
             ).forEach { (kind, title) ->
                 val list = groups[kind].orEmpty()
                 if (list.isNotEmpty()) {
@@ -212,7 +214,7 @@ internal fun PermissionPickerSheet(
             if (groups.isEmpty() && common.isEmpty()) {
                 item {
                     Text(
-                        "No permissions match",
+                        tr("No permissions match"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(32.dp),
                     )

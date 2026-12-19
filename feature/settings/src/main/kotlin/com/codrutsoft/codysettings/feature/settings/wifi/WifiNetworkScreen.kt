@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Block
@@ -96,7 +98,7 @@ import org.json.JSONObject
 internal val IPV4 = Regex("^((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)$")
 internal fun isIp(s: String) = IPV4.matches(s.trim())
 
-private val METERED = listOf(0 to "Automatic", 1 to "Metered", 2 to "Not metered")
+private val METERED = listOf(0 to tr("Automatic"), 1 to tr("Metered"), 2 to tr("Not metered"))
 
 /**
  * One network: what it is, its password, and (when saved) its settings. Changes are kept on the page
@@ -109,9 +111,9 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
     val snapshot by WifiRepository.snapshot.collectAsState()
     val net = snapshot?.find(key)
     if (net == null) {
-        ScreenScaffold(title = "Network", onBack = onBack, compactTitle = true) { padding ->
+        ScreenScaffold(title = tr("Network"), onBack = onBack, compactTitle = true) { padding ->
             Text(
-                if (snapshot == null) "Loading…" else "This network isn't around any more.",
+                if (snapshot == null) tr("Loading…") else tr("This network isn't around any more."),
                 modifier = Modifier.padding(padding).padding(32.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -207,10 +209,10 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
         val r = WifiRepository.save(context, changes)
         WifiRepository.refresh(context)
         if (r.ok) {
-            toast("Saved")
+            toast(tr("Saved"))
             onBack()
         } else {
-            toast("Couldn't save: ${r.message}")
+            toast(tr("Couldn't save: %1\$s", r.message))
         }
     }
 
@@ -227,7 +229,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                 else -> null
             }
             if (wire == null) {
-                toast("Use Android's Wi-Fi settings for this kind of network")
+                toast(tr("Use Android's Wi-Fi settings for this kind of network"))
                 context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return@act
             }
@@ -235,19 +237,19 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
             if (net.security.needsPassword) json.put("password", newPassword)
             WifiRepository.add(context, json)
         }
-        toast(if (r.ok) "Connecting…" else "Couldn't connect: ${r.message}")
+        toast(if (r.ok) tr("Connecting…") else tr("Couldn't connect: %1\$s", r.message))
         WifiRepository.refresh(context)
     }
 
     val passwordReady = !net.security.needsPassword || newPassword.length >= (if (net.security == WifiSecurity.Wep) 5 else 8)
     val actions = buildList {
-        add(BarAction("Cancel", Icons.Rounded.Close) { onBack() })
+        add(BarAction(tr("Cancel"), Icons.Rounded.Close) { onBack() })
         if (saved != null) {
-            add(BarAction("Save", Icons.Rounded.Save, enabled = changed && ipValid && proxyValid && !busy) { save() })
-            if (!net.connected && net.nearby) add(BarAction("Connect", Icons.Rounded.Wifi, enabled = !busy) { connect() })
-            add(BarAction("Forget", Icons.Rounded.Delete, enabled = !busy) { confirmForget = true })
+            add(BarAction(tr("Save"), Icons.Rounded.Save, enabled = changed && ipValid && proxyValid && !busy) { save() })
+            if (!net.connected && net.nearby) add(BarAction(tr("Connect"), Icons.Rounded.Wifi, enabled = !busy) { connect() })
+            add(BarAction(tr("Forget"), Icons.Rounded.Delete, enabled = !busy) { confirmForget = true })
         } else {
-            add(BarAction("Connect", Icons.Rounded.Wifi, enabled = passwordReady && !busy) { connect() })
+            add(BarAction(tr("Connect"), Icons.Rounded.Wifi, enabled = passwordReady && !busy) { connect() })
         }
     }
 
@@ -268,13 +270,13 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                 item {
                     SettingsGroup {
                         NavigationRow(
-                            title = "Sign in to network",
-                            summary = "This network needs you to sign in on its web page",
+                            title = tr("Sign in to network"),
+                            summary = tr("This network needs you to sign in on its web page"),
                             icon = Icons.Rounded.Link,
                             onClick = {
                                 scope.launch {
                                     val r = WifiRepository.signIn(context, id)
-                                    if (!r.ok) toast("Couldn't open the sign-in page: ${r.message}")
+                                    if (!r.ok) toast(tr("Couldn't open the sign-in page: %1\$s", r.message))
                                 }
                             },
                         )
@@ -289,7 +291,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                             Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                                 OutlinedTextField(
                                     newPassword, { newPassword = it },
-                                    label = { Text("Password") },
+                                    label = { Text(tr("Password")) },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth(),
                                     visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
@@ -302,11 +304,11 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                             ListItem(
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                                 leadingContent = { TonalIcon(Icons.Rounded.Key) },
-                                headlineContent = { Text("Password") },
+                                headlineContent = { Text(tr("Password")) },
                                 supportingContent = {
                                     Text(
                                         when {
-                                            pw == null -> "This phone doesn't share saved passwords; see it in Android's settings"
+                                            pw == null -> tr("This phone doesn't share saved passwords; see it in Android's settings")
                                             showPassword -> pw
                                             else -> "•".repeat(pw.length.coerceIn(8, 16))
                                         },
@@ -319,20 +321,20 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                                     } else {
                                         IconButton(onClick = {
                                             context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                                        }) { Icon(Icons.Rounded.Settings, "Open Android's Wi-Fi settings") }
+                                        }) { Icon(Icons.Rounded.Settings, tr("Open Android's Wi-Fi settings")) }
                                     }
                                 },
                                 modifier = if (pw != null && showPassword) Modifier.clickable {
                                     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Wi-Fi password", pw))
-                                    toast("Password copied")
+                                    toast(tr("Password copied"))
                                 } else Modifier,
                             )
                         }
                     }
                     if (saved != null) {
                         SwitchRow(
-                            title = "Auto reconnect",
-                            summary = "Join this network by itself when it's in range",
+                            title = tr("Auto reconnect"),
+                            summary = tr("Join this network by itself when it's in range"),
                             icon = Icons.Rounded.Sync,
                             checked = autojoin,
                             onCheckedChange = { autojoin = it },
@@ -340,25 +342,25 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                     }
                     conn?.routerPage?.let { url ->
                         NavigationRow(
-                            title = "Manage router",
+                            title = tr("Manage router"),
                             summary = url,
                             icon = Icons.Rounded.Router,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                             onClick = {
                                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                    .onFailure { toast("No browser to open $url") }
+                                    .onFailure { toast(tr("No browser to open %1\$s", url)) }
                             },
                         )
                     }
                     (conn?.bssid ?: net.ap?.bssid)?.takeIf { it.isNotBlank() }?.let { bssid ->
                         NavigationRow(
-                            title = "Router MAC address",
+                            title = tr("Router MAC address"),
                             summary = bssid,
                             icon = Icons.Rounded.Link,
                             showChevron = false,
                             onClick = {
                                 context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Router MAC", bssid))
-                                toast("Copied")
+                                toast(tr("Copied"))
                             },
                         )
                     }
@@ -369,21 +371,21 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
             val freq = conn?.frequency ?: net.ap?.frequency
             if (freq != null) {
                 item {
-                    SectionHeader("Connection")
+                    SectionHeader(tr("Connection"))
                     SettingsGroup {
                         val names = snapshot?.standards.orEmpty()
-                        Detail("Band", listOfNotNull(bandLabel(freq), channelOf(freq)?.let { "channel $it" }, "$freq MHz").joinToString(" · "), Icons.Rounded.SettingsInputAntenna)
-                        net.ap?.width?.let(::widthLabel)?.let { Detail("Channel width", it, Icons.Rounded.SettingsEthernet) }
-                        standardLabel(conn?.standard ?: net.ap?.standard ?: 0, names)?.let { Detail("Wi-Fi standard", it, Icons.Rounded.Wifi) }
-                        (conn?.rssi ?: net.ap?.rssi)?.let { Detail("Signal", "$it dBm", Icons.Rounded.NetworkWifi) }
+                        Detail(tr("Band"), listOfNotNull(bandLabel(freq), channelOf(freq)?.let { "channel $it" }, tr("%1\$s MHz", freq)).joinToString(" · "), Icons.Rounded.SettingsInputAntenna)
+                        net.ap?.width?.let(::widthLabel)?.let { Detail(tr("Channel width"), it, Icons.Rounded.SettingsEthernet) }
+                        standardLabel(conn?.standard ?: net.ap?.standard ?: 0, names)?.let { Detail(tr("Wi-Fi standard"), it, Icons.Rounded.Wifi) }
+                        (conn?.rssi ?: net.ap?.rssi)?.let { Detail(tr("Signal"), tr("%1\$s dBm", it), Icons.Rounded.NetworkWifi) }
                         if (conn != null) {
-                            val speeds = listOfNotNull(conn.txMbps?.let { "send $it Mbps" }, conn.rxMbps?.let { "receive $it Mbps" }).joinToString(" · ")
-                            if (speeds.isNotEmpty()) Detail("Link speed", speeds, Icons.Rounded.Speed)
+                            val speeds = listOfNotNull(conn.txMbps?.let { tr("send %1\$s Mbps", it) }, conn.rxMbps?.let { tr("receive %1\$s Mbps", it) }).joinToString(" · ")
+                            if (speeds.isNotEmpty()) Detail(tr("Link speed"), speeds, Icons.Rounded.Speed)
                             if (conn.maxTxMbps != null || conn.maxRxMbps != null) {
-                                Detail("Maximum link speed", "send ${conn.maxTxMbps ?: "?"} Mbps · receive ${conn.maxRxMbps ?: "?"} Mbps", Icons.Rounded.Speed)
+                                Detail(tr("Maximum link speed"), "send ${conn.maxTxMbps ?: "?"} Mbps · receive ${conn.maxRxMbps ?: "?"} Mbps", Icons.Rounded.Speed)
                             }
-                            conn.validated?.let { Detail("Internet", if (conn.captive) "Sign in required" else if (it) "Working" else "No internet", Icons.Rounded.Public) }
-                            conn.score?.let { Detail("Connection score", "$it / 100 (Android's own rating)", Icons.Rounded.Insights) }
+                            conn.validated?.let { Detail(tr("Internet"), if (conn.captive) tr("Sign in required") else if (it) tr("Working") else tr("No internet"), Icons.Rounded.Public) }
+                            conn.score?.let { Detail(tr("Connection score"), tr("%1\$s / 100 (Android's own rating)", it), Icons.Rounded.Insights) }
                         }
                     }
                 }
@@ -392,63 +394,63 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
             // When it was used and who set it up, where this phone keeps that.
             if (saved != null) {
                 val lines = buildList {
-                    saved.lastConnected?.let { add(Triple("Last connected", formatTime(it), Icons.Rounded.History)) }
-                    saved.lastDisconnected?.let { add(Triple("Last disconnected", formatTime(it), Icons.Rounded.History)) }
-                    saved.timesConnected?.let { add(Triple("Times connected", "$it", Icons.Rounded.Numbers)) }
-                    saved.everInternet?.let { add(Triple("Had internet before", if (it) "Yes" else "Never", Icons.Rounded.Public)) }
-                    if (saved.portalSeen == true) add(Triple("Sign-in page", "This network has asked for a sign-in before", Icons.Rounded.Link))
-                    saved.disabledReason?.let { add(Triple("Not connecting because", it.lowercase().replace('_', ' ').replaceFirstChar { c -> c.uppercase() }, Icons.Rounded.Block)) }
-                    saved.addedBy?.let { add(Triple("Added by", it, Icons.Rounded.Apps)) }
-                    saved.changedBy?.let { add(Triple("Last changed by", it + (saved.lastUpdated?.let { t -> " · ${formatTime(t)}" } ?: ""), Icons.Rounded.Edit)) }
+                    saved.lastConnected?.let { add(Triple(tr("Last connected"), formatTime(it), Icons.Rounded.History)) }
+                    saved.lastDisconnected?.let { add(Triple(tr("Last disconnected"), formatTime(it), Icons.Rounded.History)) }
+                    saved.timesConnected?.let { add(Triple(tr("Times connected"), "$it", Icons.Rounded.Numbers)) }
+                    saved.everInternet?.let { add(Triple(tr("Had internet before"), if (it) tr("Yes") else tr("Never"), Icons.Rounded.Public)) }
+                    if (saved.portalSeen == true) add(Triple(tr("Sign-in page"), tr("This network has asked for a sign-in before"), Icons.Rounded.Link))
+                    saved.disabledReason?.let { add(Triple(tr("Not connecting because"), it.lowercase().replace('_', ' ').replaceFirstChar { c -> c.uppercase() }, Icons.Rounded.Block)) }
+                    saved.addedBy?.let { add(Triple(tr("Added by"), it, Icons.Rounded.Apps)) }
+                    saved.changedBy?.let { add(Triple(tr("Last changed by"), it + (saved.lastUpdated?.let { t -> " · ${formatTime(t)}" } ?: ""), Icons.Rounded.Edit)) }
                 }
                 if (lines.isNotEmpty()) item {
-                    SectionHeader("History")
+                    SectionHeader(tr("History"))
                     SettingsGroup { lines.forEach { (t, v, i) -> Detail(t, v, i) } }
                 }
             }
 
             if (saved != null) {
                 item {
-                    SectionHeader("IP settings")
+                    SectionHeader(tr("IP settings"))
                     SettingsGroup {
-                        Choice(listOf("DHCP", "Static"), if (ipStatic) 1 else 0) { ipStatic = it == 1 }
+                        Choice(listOf("DHCP", tr("Static")), if (ipStatic) 1 else 0) { ipStatic = it == 1 }
                         FieldColumn {
-                            Field("IP address", address, ipStatic, KeyboardType.Decimal, error = ipStatic && !isIp(address)) { address = it }
-                            Field("Prefix length", prefix, ipStatic, KeyboardType.Number, error = ipStatic && prefix.toIntOrNull() !in 0..32) { prefix = it }
-                            Field("Gateway", gateway, ipStatic, KeyboardType.Decimal, error = ipStatic && gateway.isNotBlank() && !isIp(gateway)) { gateway = it }
-                            Field("DNS 1", dns1, ipStatic, KeyboardType.Decimal, error = ipStatic && dns1.isNotBlank() && !isIp(dns1)) { dns1 = it }
-                            Field("DNS 2", dns2, ipStatic, KeyboardType.Decimal, error = ipStatic && dns2.isNotBlank() && !isIp(dns2)) { dns2 = it }
+                            Field(tr("IP address"), address, ipStatic, KeyboardType.Decimal, error = ipStatic && !isIp(address)) { address = it }
+                            Field(tr("Prefix length"), prefix, ipStatic, KeyboardType.Number, error = ipStatic && prefix.toIntOrNull() !in 0..32) { prefix = it }
+                            Field(tr("Gateway"), gateway, ipStatic, KeyboardType.Decimal, error = ipStatic && gateway.isNotBlank() && !isIp(gateway)) { gateway = it }
+                            Field(tr("DNS 1"), dns1, ipStatic, KeyboardType.Decimal, error = ipStatic && dns1.isNotBlank() && !isIp(dns1)) { dns1 = it }
+                            Field(tr("DNS 2"), dns2, ipStatic, KeyboardType.Decimal, error = ipStatic && dns2.isNotBlank() && !isIp(dns2)) { dns2 = it }
                         }
                     }
                 }
                 item {
-                    SectionHeader("Proxy")
+                    SectionHeader(tr("Proxy"))
                     SettingsGroup {
                         Choice(ProxyMode.entries.map { it.label }, proxyMode.ordinal) { proxyMode = ProxyMode.entries[it] }
                         FieldColumn {
                             val manual = proxyMode == ProxyMode.Manual
-                            Field("Host", host, manual, KeyboardType.Uri, error = manual && host.isBlank()) { host = it }
-                            Field("Port", port, manual, KeyboardType.Number, error = manual && port.toIntOrNull() !in 1..65535) { port = it }
-                            Field("Bypass for (comma separated)", exclusion, manual, KeyboardType.Uri) { exclusion = it }
-                            Field("PAC URL", pac, proxyMode == ProxyMode.Pac, KeyboardType.Uri, error = proxyMode == ProxyMode.Pac && pac.isBlank()) { pac = it }
+                            Field(tr("Host"), host, manual, KeyboardType.Uri, error = manual && host.isBlank()) { host = it }
+                            Field(tr("Port"), port, manual, KeyboardType.Number, error = manual && port.toIntOrNull() !in 1..65535) { port = it }
+                            Field(tr("Bypass for (comma separated)"), exclusion, manual, KeyboardType.Uri) { exclusion = it }
+                            Field(tr("PAC URL"), pac, proxyMode == ProxyMode.Pac, KeyboardType.Uri, error = proxyMode == ProxyMode.Pac && pac.isBlank()) { pac = it }
                         }
                     }
                 }
                 item {
-                    SectionHeader("Privacy and data")
+                    SectionHeader(tr("Privacy and data"))
                     SettingsGroup {
                         MeteredRow(metered) { metered = it }
                         SwitchRow(
-                            title = "Randomized MAC",
-                            summary = if (randomMac) "This network sees a made-up MAC address" else "This network sees the phone's own MAC address",
+                            title = tr("Randomized MAC"),
+                            summary = if (randomMac) tr("This network sees a made-up MAC address") else tr("This network sees the phone's own MAC address"),
                             icon = Icons.Rounded.Shuffle,
                             checked = randomMac,
                             onCheckedChange = { randomMac = it },
                         )
                         if (saved.sendHostname != null) {
                             SwitchRow(
-                                title = "Send device name",
-                                summary = "Tell the network this phone's name when connecting",
+                                title = tr("Send device name"),
+                                summary = tr("Tell the network this phone's name when connecting"),
                                 icon = Icons.Rounded.Smartphone,
                                 checked = sendName,
                                 onCheckedChange = { sendName = it },
@@ -463,8 +465,8 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
     if (confirmForget && saved != null) {
         AlertDialog(
             onDismissRequest = { confirmForget = false },
-            title = { Text("Forget ${net.ssid}?") },
-            text = { Text("Its password and settings are removed from this phone.") },
+            title = { Text(tr("Forget %1\$s?", net.ssid)) },
+            text = { Text(tr("Its password and settings are removed from this phone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmForget = false
@@ -472,15 +474,15 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                         val r = WifiRepository.forget(context, saved.id)
                         WifiRepository.refresh(context)
                         if (r.ok) {
-                            toast("Forgotten")
+                            toast(tr("Forgotten"))
                             onBack()
                         } else {
-                            toast("Couldn't forget it: ${r.message}")
+                            toast(tr("Couldn't forget it: %1\$s", r.message))
                         }
                     }
-                }) { Text("Forget", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Forget"), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -508,9 +510,9 @@ private fun Header(net: WifiNetwork, conn: Connection?) {
         }
         Spacer(Modifier.size(8.dp))
         Text(net.ssid, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-        if (net.connected) Text("Connected", color = scheme.primary, style = MaterialTheme.typography.titleSmall)
+        if (net.connected) Text(tr("Connected"), color = scheme.primary, style = MaterialTheme.typography.titleSmall)
         Text(
-            listOfNotNull(net.security.label, net.ap?.let { bandLabel(it.frequency) }, if (net.ap == null) "Not in range" else null).joinToString(" · "),
+            listOfNotNull(net.security.label, net.ap?.let { bandLabel(it.frequency) }, if (net.ap == null) tr("Not in range") else null).joinToString(" · "),
             color = scheme.onSurfaceVariant,
         )
         val ipMac = listOfNotNull(conn?.ip, conn?.mac)
@@ -528,7 +530,7 @@ private fun Header(net: WifiNetwork, conn: Connection?) {
 @Composable
 private fun EyeButton(shown: Boolean, onClick: () -> Unit) {
     IconButton(onClick = onClick) {
-        Icon(if (shown) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, if (shown) "Hide password" else "Show password")
+        Icon(if (shown) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, if (shown) tr("Hide password") else tr("Show password"))
     }
 }
 
@@ -571,8 +573,8 @@ private fun MeteredRow(value: Int, onChange: (Int) -> Unit) {
     ListItem(
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         leadingContent = { TonalIcon(Icons.Rounded.DataUsage) },
-        headlineContent = { Text("Metered network") },
-        supportingContent = { Text("Metered networks limit background data") },
+        headlineContent = { Text(tr("Metered network")) },
+        supportingContent = { Text(tr("Metered networks limit background data")) },
         trailingContent = {
             Box {
                 TextButton(onClick = { open = true }) {
@@ -603,7 +605,7 @@ private fun Detail(title: String, value: String, icon: androidx.compose.ui.graph
         showChevron = false,
         onClick = {
             context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(title, value))
-            android.widget.Toast.makeText(context, "Copied", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, tr("Copied"), android.widget.Toast.LENGTH_SHORT).show()
         },
     )
 }

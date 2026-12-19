@@ -2,6 +2,8 @@
 
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import com.codrutsoft.codysettings.core.ui.SearchField
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -174,17 +176,17 @@ internal fun AppsListScreen(
     val barActions = listOfNotNull(
         // With one app picked, a shortcut to it comes first.
         selectedApps.singleOrNull()?.takeIf { !it.isUninstalled }?.let { app ->
-            BarAction("Shortcut", Icons.Rounded.AddToHomeScreen) { shortcutFor = app }
+            BarAction(tr("Shortcut"), Icons.Rounded.AddToHomeScreen) { shortcutFor = app }
         },
-        BarAction("Uninstall", Icons.Rounded.Delete, can(AppAction.Uninstall)) { act(AppAction.Uninstall) },
-        BarAction("Install", Icons.Rounded.InstallMobile, can(AppAction.Install)) { act(AppAction.Install) },
-        BarAction("Archive", Icons.Rounded.Archive, can(AppAction.Archive)) { act(AppAction.Archive) },
-        BarAction("Force stop", Icons.Rounded.Block, can(AppAction.ForceStop)) { act(AppAction.ForceStop) },
-        BarAction("Disable", Icons.Rounded.Block, can(AppAction.Disable)) { act(AppAction.Disable) },
-        BarAction("Enable", Icons.Rounded.CheckCircle, can(AppAction.Enable)) { act(AppAction.Enable) },
-        BarAction("Uninstall updates", Icons.Rounded.History, can(AppAction.UninstallUpdates)) { act(AppAction.UninstallUpdates) },
-        BarAction("Select all shown", Icons.Rounded.SelectAll) { selected = selected + visible.map { it.packageName } },
-        BarAction("Copy package names", Icons.Rounded.ContentCopy) {
+        BarAction(tr("Uninstall"), Icons.Rounded.Delete, can(AppAction.Uninstall)) { act(AppAction.Uninstall) },
+        BarAction(tr("Install"), Icons.Rounded.InstallMobile, can(AppAction.Install)) { act(AppAction.Install) },
+        BarAction(tr("Archive"), Icons.Rounded.Archive, can(AppAction.Archive)) { act(AppAction.Archive) },
+        BarAction(tr("Force stop"), Icons.Rounded.Block, can(AppAction.ForceStop)) { act(AppAction.ForceStop) },
+        BarAction(tr("Disable"), Icons.Rounded.Block, can(AppAction.Disable)) { act(AppAction.Disable) },
+        BarAction(tr("Enable"), Icons.Rounded.CheckCircle, can(AppAction.Enable)) { act(AppAction.Enable) },
+        BarAction(tr("Uninstall updates"), Icons.Rounded.History, can(AppAction.UninstallUpdates)) { act(AppAction.UninstallUpdates) },
+        BarAction(tr("Select all shown"), Icons.Rounded.SelectAll) { selected = selected + visible.map { it.packageName } },
+        BarAction(tr("Copy package names"), Icons.Rounded.ContentCopy) {
             context.getSystemService(ClipboardManager::class.java)
                 .setPrimaryClip(ClipData.newPlainText("Package names", selected.sorted().joinToString("\n")))
             AppLog.i("Apps", "Copied ${selected.size} package names")
@@ -203,7 +205,7 @@ internal fun AppsListScreen(
     var pulled by remember { mutableStateOf(false) }
     val listScope = rememberCoroutineScope()
     ScreenScaffold(
-        title = if (selecting) "${selected.size} selected" else "Apps",
+        title = if (selecting) "${selected.size} selected" else tr("Apps"),
         onBack = if (selecting) ({ selected = emptySet() }) else null,
         modifier = modifier,
         bottomBar = {
@@ -218,10 +220,10 @@ internal fun AppsListScreen(
                 // A spinner in place of the button while the list reloads.
                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                     if (loading) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-                    else IconButton(onClick = { AppRepository.refresh() }) { Icon(Icons.Rounded.Refresh, contentDescription = "Reload") }
+                    else IconButton(onClick = { AppRepository.refresh() }) { Icon(Icons.Rounded.Refresh, contentDescription = tr("Reload")) }
                 }
                 IconButton(onClick = { showSheet = true }) {
-                    Icon(Icons.Rounded.FilterList, contentDescription = "Sort and display")
+                    Icon(Icons.Rounded.FilterList, contentDescription = tr("Sort and display"))
                 }
             }
         },
@@ -288,7 +290,7 @@ internal fun AppsListScreen(
                             Spacer(Modifier.width(4.dp))
                             Icon(
                                 if (settings.appsSortDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
-                                contentDescription = if (settings.appsSortDescending) "Descending" else "Ascending",
+                                contentDescription = if (settings.appsSortDescending) tr("Descending") else tr("Ascending"),
                                 modifier = Modifier.size(18.dp),
                             )
                         }
@@ -298,7 +300,7 @@ internal fun AppsListScreen(
                 // Each group can be folded away by tapping its header.
                 val groups = if (permission == null) listOf(Triple<String?, String, List<AppEntry>>(null, "", visible)) else {
                     val (allowed, denied) = visible.partition { it.permissions[permission] == true }
-                    listOf(Triple("Allowed", "allowed", allowed), Triple("Not allowed", "denied", denied))
+                    listOf(Triple(tr("Allowed"), "allowed", allowed), Triple(tr("Not allowed"), "denied", denied))
                         .filter { it.third.isNotEmpty() }
                 }
                 // Runtime and ADB-only permissions can be switched with pm grant/revoke; special access can't.
@@ -419,11 +421,11 @@ private fun UsageAccessBanner(onGrant: () -> Unit) {
         ) {
             Icon(Icons.Rounded.QueryStats, contentDescription = null)
             Text(
-                "Allow usage access to see when each app was last used.",
+                tr("Allow usage access to see when each app was last used."),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f),
             )
-            FilledTonalButton(onClick = onGrant) { Text("Allow") }
+            FilledTonalButton(onClick = onGrant) { Text(tr("Allow")) }
         }
     }
 }
@@ -454,7 +456,7 @@ private fun AppRow(
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Tapping the icon selects the app (same as a long press).
-            Box(Modifier.clip(CircleShape).clickable(onClickLabel = if (selected) "Deselect" else "Select", onClick = onLongClick)) {
+            Box(Modifier.clip(CircleShape).clickable(onClickLabel = if (selected) tr("Deselect") else tr("Select"), onClick = onLongClick)) {
                 AppIcon(app.packageName, 44.dp, dimmed = !app.isEnabled || app.isUninstalled)
                 if (selected) {
                     Box(
@@ -463,7 +465,7 @@ private fun AppRow(
                             .clip(CircleShape)
                             .background(scheme.primary),
                         contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = scheme.onPrimary) }
+                    ) { Icon(Icons.Rounded.Check, contentDescription = tr("Selected"), tint = scheme.onPrimary) }
                 }
             }
             Spacer(Modifier.width(14.dp))
@@ -503,14 +505,14 @@ private fun DetailText(text: String) {
 }
 
 internal fun permissionSummary(app: AppEntry): String = when (app.runtimePermissionsRequested) {
-    0 -> "No permissions"
+    0 -> tr("No permissions")
     else -> "${app.runtimePermissionsGranted} of ${app.runtimePermissionsRequested} permissions allowed"
 }
 
 internal fun lastUsedSummary(lastUsed: Long?, hasUsageAccess: Boolean): String = when {
-    !hasUsageAccess -> "Last used: needs usage access"
-    lastUsed == null -> "Not used in the last year"
-    else -> "Used " + DateUtils.getRelativeTimeSpanString(lastUsed, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+    !hasUsageAccess -> tr("Last used: needs usage access")
+    lastUsed == null -> tr("Not used in the last year")
+    else -> tr("Used ") + DateUtils.getRelativeTimeSpanString(lastUsed, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
 }
 
 @Composable
@@ -523,22 +525,22 @@ private fun DisplaySheet(
     onDisplay: (AppsDisplay) -> Unit,
 ) {
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
-        SectionHeader("Sort by")
+        SectionHeader(tr("Sort by"))
         AppsSort.entries.forEach { value ->
             RadioRow(value.label, selected = sort == value, onClick = { onSort(value) })
         }
         SwitchRow(
-            title = "Descending",
-            summary = if (sort == AppsSort.Name) "Z to A" else "Newest or largest first",
+            title = tr("Descending"),
+            summary = if (sort == AppsSort.Name) tr("Z to A") else tr("Newest or largest first"),
             checked = descending,
             onCheckedChange = onDescending,
         )
-        SectionHeader("Show under each app")
+        SectionHeader(tr("Show under each app"))
         listOf(
-            AppsDisplay.InfoPills to "Info pills",
-            AppsDisplay.Permissions to "Permissions",
-            AppsDisplay.LastUsed to "Last used",
-            AppsDisplay.None to "Nothing",
+            AppsDisplay.InfoPills to tr("Info pills"),
+            AppsDisplay.Permissions to tr("Permissions"),
+            AppsDisplay.LastUsed to tr("Last used"),
+            AppsDisplay.None to tr("Nothing"),
         ).forEach { (value, label) ->
             RadioRow(label, selected = display == value, onClick = { onDisplay(value) })
         }
@@ -566,7 +568,7 @@ private fun GroupHeader(title: String, count: Int, expanded: Boolean, onToggle: 
         )
         Icon(
             Icons.Rounded.ExpandMore,
-            contentDescription = if (expanded) "Collapse" else "Expand",
+            contentDescription = if (expanded) tr("Collapse") else tr("Expand"),
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(22.dp).rotate(turn),
         )

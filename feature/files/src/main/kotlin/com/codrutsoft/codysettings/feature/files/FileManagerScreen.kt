@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.files
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.foundation.clickable
@@ -90,7 +92,7 @@ import com.codrutsoft.codysettings.core.ui.GroupedItem
 import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import kotlinx.coroutines.launch
 
-private enum class NewKind(val title: String) { Folder("New folder"), File("New file") }
+private enum class NewKind(val title: String) { Folder(tr("New folder")), File(tr("New file")) }
 
 /** Items copied or cut, waiting to be pasted into another folder. */
 private data class Clip(val paths: List<String>, val cut: Boolean)
@@ -160,7 +162,7 @@ fun FileManagerScreen(
     fun work(label: String, block: suspend () -> String?) {
         scope.launch {
             busy = label
-            val message = runCatching { block() }.getOrElse { it.message ?: "Failed" }
+            val message = runCatching { block() }.getOrElse { it.message ?: tr("Failed") }
             busy = null
             reload++
             message?.let(::toast)
@@ -172,10 +174,10 @@ fun FileManagerScreen(
         val session = editing ?: return@LifecycleEventEffect
         editing = null
         if (session.changed()) {
-            work("Saving…") {
+            work(tr("Saving…")) {
                 val r = FileEditor.saveBack(session)
                 session.discard()
-                if (r.ok) "Saved ${session.originalPath.substringAfterLast('/')}" else "Couldn't save: ${r.message}"
+                if (r.ok) tr("Saved %1\$s", session.originalPath.substringAfterLast('/')) else "Couldn't save: ${r.message}"
             }
         } else {
             session.discard()
@@ -184,22 +186,22 @@ fun FileManagerScreen(
 
     val saveOne = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
         val entry = chosen.singleOrNull()
-        if (uri != null && entry != null) work("Saving…") {
-            if (FileTransfer.saveFile(context, entry, uri)) "Saved ${entry.name}" else "Couldn't save ${entry.name}"
+        if (uri != null && entry != null) work(tr("Saving…")) {
+            if (FileTransfer.saveFile(context, entry, uri)) tr("Saved %1\$s", entry.name) else tr("Couldn't save %1\$s", entry.name)
         }
     }
     val saveMany = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         val items = chosen
-        if (tree != null && items.isNotEmpty()) work("Saving…") {
+        if (tree != null && items.isNotEmpty()) work(tr("Saving…")) {
             val failed = FileTransfer.saveInto(context, items, tree)
             selected = emptySet()
-            if (failed == 0) "Saved" else "$failed files couldn't be saved"
+            if (failed == 0) tr("Saved") else tr("%1\$s files couldn't be saved", failed)
         }
     }
     val upload = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        if (uris.isNotEmpty()) work("Uploading…") {
+        if (uris.isNotEmpty()) work(tr("Uploading…")) {
             val failed = FileTransfer.upload(context, uris, path, entries.orEmpty().map { it.name }.toSet())
-            if (failed == 0) "Uploaded ${uris.size} ${if (uris.size == 1) "file" else "files"}" else "$failed couldn't be uploaded"
+            if (failed == 0) "Uploaded ${uris.size} ${if (uris.size == 1) "file" else "files"}" else tr("%1\$s couldn't be uploaded", failed)
         }
     }
 
@@ -210,14 +212,14 @@ fun FileManagerScreen(
         scope.launch {
             when {
                 !target.startsWith("/") -> toast("Type a full path, starting with /")
-                !inside(target) -> toast("Only folders inside $rootPath can be opened here")
+                !inside(target) -> toast(tr("Only folders inside %1\$s can be opened here", rootPath))
                 else -> when (AppFiles.kindOf(target)) {
                     AppFiles.Kind.Folder -> open(target)
                     AppFiles.Kind.File -> {
                         open(parentOf(target))
                         selected = setOf(target)
                     }
-                    null -> toast("Not found, or not allowed")
+                    null -> toast(tr("Not found, or not allowed"))
                 }
             }
         }
@@ -225,61 +227,61 @@ fun FileManagerScreen(
 
     fun openFile(e: FileEntry) {
         scope.launch {
-            busy = "Opening…"
+            busy = tr("Opening…")
             FileEditor.open(context, e.path)
                 .onSuccess { editing = it }
-                .onFailure { toast(it.message ?: "Couldn't open ${e.name}") }
+                .onFailure { toast(it.message ?: tr("Couldn't open %1\$s", e.name)) }
             busy = null
         }
     }
 
     val barActions = if (selecting) listOf(
-        BarAction("Copy", Icons.Rounded.FileCopy) {
+        BarAction(tr("Copy"), Icons.Rounded.FileCopy) {
             clip = Clip(selected.toList(), cut = false)
             selected = emptySet()
         },
-        BarAction("Cut", Icons.Rounded.ContentCut) {
+        BarAction(tr("Cut"), Icons.Rounded.ContentCut) {
             clip = Clip(selected.toList(), cut = true)
             selected = emptySet()
         },
-        BarAction("Save", Icons.Rounded.Save) {
+        BarAction(tr("Save"), Icons.Rounded.Save) {
             val one = chosen.singleOrNull()
             if (one != null && !one.isDirectory) saveOne.launch(one.name) else saveMany.launch(null)
         },
-        BarAction("Delete", Icons.Rounded.Delete) { confirmDelete = true },
-        BarAction("Info", Icons.Rounded.Info, enabled = selected.size == 1) { infoFor = selected.single() },
-        BarAction("Select all", Icons.Rounded.SelectAll) { selected = entries.orEmpty().map { it.path }.toSet() },
-        BarAction("Copy path", Icons.Rounded.ContentCopy, enabled = selected.size == 1) {
-            copyText(context, "Path", selected.single())
-            toast("Path copied")
+        BarAction(tr("Delete"), Icons.Rounded.Delete) { confirmDelete = true },
+        BarAction(tr("Info"), Icons.Rounded.Info, enabled = selected.size == 1) { infoFor = selected.single() },
+        BarAction(tr("Select all"), Icons.Rounded.SelectAll) { selected = entries.orEmpty().map { it.path }.toSet() },
+        BarAction(tr("Copy path"), Icons.Rounded.ContentCopy, enabled = selected.size == 1) {
+            copyText(context, tr("Path"), selected.single())
+            toast(tr("Path copied"))
         },
     ) else clip?.let { c ->
         val n = c.paths.size
         listOf(
-            BarAction(if (c.cut) "Move here ($n)" else "Paste ($n)", Icons.Rounded.ContentPaste) {
+            BarAction(if (c.cut) tr("Move here (%1\$s)", n) else tr("Paste (%1\$s)", n), Icons.Rounded.ContentPaste) {
                 val target = path
-                work(if (c.cut) "Moving…" else "Copying…") {
+                work(if (c.cut) tr("Moving…") else tr("Copying…")) {
                     val (failed, error) = AppFiles.paste(c.paths, target, move = c.cut)
                     clip = null
                     when {
-                        failed == 0 -> if (c.cut) "Moved" else "Copied"
+                        failed == 0 -> if (c.cut) tr("Moved") else tr("Copied")
                         else -> "$failed couldn't be ${if (c.cut) "moved" else "copied"}: $error"
                     }
                 }
             },
-            BarAction("Cancel", Icons.Rounded.Close) { clip = null },
+            BarAction(tr("Cancel"), Icons.Rounded.Close) { clip = null },
         )
     } ?: listOf(
-        BarAction("Upload", Icons.Rounded.Upload) { upload.launch(arrayOf("*/*")) },
-        BarAction("New folder", Icons.Rounded.CreateNewFolder) { newKind = NewKind.Folder },
-        BarAction("New file", Icons.AutoMirrored.Rounded.NoteAdd) { newKind = NewKind.File },
-        BarAction("Info", Icons.Rounded.Info) { infoFor = path },
+        BarAction(tr("Upload"), Icons.Rounded.Upload) { upload.launch(arrayOf("*/*")) },
+        BarAction(tr("New folder"), Icons.Rounded.CreateNewFolder) { newKind = NewKind.Folder },
+        BarAction(tr("New file"), Icons.AutoMirrored.Rounded.NoteAdd) { newKind = NewKind.File },
+        BarAction(tr("Info"), Icons.Rounded.Info) { infoFor = path },
     )
 
     ScreenScaffold(
         title = when {
             selecting -> "${selected.size} selected"
-            clip != null -> if (clip!!.cut) "Move to…" else "Paste to…"
+            clip != null -> if (clip!!.cut) tr("Move to…") else tr("Paste to…")
             path == startPath -> title
             else -> path.substringAfterLast('/')
         },
@@ -288,13 +290,13 @@ fun FileManagerScreen(
         compactTitle = true,
         actions = {
             if (homePath != null && path != homePath) {
-                IconButton(onClick = { open(homePath) }) { Icon(Icons.Rounded.Home, "Home folder") }
+                IconButton(onClick = { open(homePath) }) { Icon(Icons.Rounded.Home, tr("Home folder")) }
             }
             IconButton(onClick = {
-                copyText(context, "Path", path)
-                toast("Path copied")
-            }) { Icon(Icons.Rounded.ContentCopy, "Copy path") }
-            IconButton(onClick = { reload++ }) { Icon(Icons.Rounded.Refresh, "Refresh") }
+                copyText(context, tr("Path"), path)
+                toast(tr("Path copied"))
+            }) { Icon(Icons.Rounded.ContentCopy, tr("Copy path")) }
+            IconButton(onClick = { reload++ }) { Icon(Icons.Rounded.Refresh, tr("Refresh")) }
         },
         bottomBar = { FloatingActionBar(barActions) },
     ) { padding ->
@@ -313,7 +315,7 @@ fun FileManagerScreen(
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         leadingContent = { Icon(Icons.Rounded.ArrowUpward, null, tint = MaterialTheme.colorScheme.primary) },
                         headlineContent = { Text("..") },
-                        supportingContent = { Text("Up to ${parentOf(path)}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(tr("Up to %1\$s", parentOf(path)), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     )
                 }
                 Box(Modifier.size(8.dp))
@@ -325,7 +327,7 @@ fun FileManagerScreen(
                 }
                 list.isEmpty() -> item {
                     Text(
-                        if (unreadable) "Can't open this folder (no permission)" else "Empty folder",
+                        if (unreadable) tr("Can't open this folder (no permission)") else tr("Empty folder"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(32.dp),
                     )
@@ -372,9 +374,9 @@ fun FileManagerScreen(
     newKind?.let { kind ->
         NameDialog(kind.title, onDismiss = { newKind = null }) { name ->
             newKind = null
-            work("Creating…") {
+            work(tr("Creating…")) {
                 val r: ShellResult = if (kind == NewKind.Folder) AppFiles.createFolder(path, name) else AppFiles.createFile(path, name)
-                if (r.ok) null else "Couldn't create it: ${r.message}"
+                if (r.ok) null else tr("Couldn't create it: %1\$s", r.message)
             }
         }
     }
@@ -383,19 +385,19 @@ fun FileManagerScreen(
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Delete $n ${if (n == 1) "item" else "items"}?") },
-            text = { Text("Folders are deleted with everything inside. This can't be undone.") },
+            text = { Text(tr("Folders are deleted with everything inside. This can't be undone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
                     val paths = selected.toList()
-                    work("Deleting…") {
+                    work(tr("Deleting…")) {
                         val r = AppFiles.delete(paths)
                         selected = emptySet()
-                        if (r.ok) "Deleted" else "Couldn't delete everything: ${r.message}"
+                        if (r.ok) tr("Deleted") else tr("Couldn't delete everything: %1\$s", r.message)
                     }
-                }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Delete"), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(tr("Cancel")) } },
         )
     }
     infoFor?.let { target -> InfoDialog(target, onDismiss = { infoFor = null }) }
@@ -432,7 +434,7 @@ private fun PathField(path: String, modifier: Modifier = Modifier, onGo: (String
         leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null, modifier = Modifier.size(20.dp)) },
         trailingIcon = {
             if (focused && text != path) {
-                IconButton(onClick = ::go) { Icon(Icons.AutoMirrored.Rounded.ArrowForward, "Go") }
+                IconButton(onClick = ::go) { Icon(Icons.AutoMirrored.Rounded.ArrowForward, tr("Go")) }
             }
         },
         keyboardOptions = KeyboardOptions(
@@ -476,7 +478,7 @@ private fun FileRow(e: FileEntry, selected: Boolean, onSelect: () -> Unit, modif
         },
         headlineContent = { Text(e.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         supportingContent = {
-            Text(if (e.isDirectory) "Folder · $modified" else "${Formatter.formatShortFileSize(context, e.size)} · $modified")
+            Text(if (e.isDirectory) tr("Folder · %1\$s", modified) else "${Formatter.formatShortFileSize(context, e.size)} · $modified")
         },
     )
 }
@@ -491,13 +493,13 @@ private fun NameDialog(title: String, onDismiss: () -> Unit, onCreate: (String) 
         text = {
             OutlinedTextField(
                 name, { name = it },
-                label = { Text("Name") },
+                label = { Text(tr("Name")) },
                 singleLine = true,
                 isError = name.isNotEmpty() && !valid,
             )
         },
-        confirmButton = { TextButton(enabled = valid, onClick = { onCreate(name.trim()) }) { Text("Create") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(enabled = valid, onClick = { onCreate(name.trim()) }) { Text(tr("Create")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 
@@ -514,21 +516,21 @@ private fun InfoDialog(target: String, onDismiss: () -> Unit) {
                 CircularProgressIndicator()
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    InfoLine("Type", d.type)
-                    InfoLine("Size", Formatter.formatFileSize(context, d.size) + (d.fileCount?.let { " · $it files" } ?: ""))
-                    InfoLine("Path", d.path, mono = true)
-                    InfoLine("Permissions", d.permissions, mono = true)
-                    InfoLine("Owner", d.owner, mono = true)
-                    InfoLine("Modified", DateUtils.formatDateTime(context, d.modified, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR))
+                    InfoLine(tr("Type"), d.type)
+                    InfoLine(tr("Size"), Formatter.formatFileSize(context, d.size) + (d.fileCount?.let { " · $it files" } ?: ""))
+                    InfoLine(tr("Path"), d.path, mono = true)
+                    InfoLine(tr("Permissions"), d.permissions, mono = true)
+                    InfoLine(tr("Owner"), d.owner, mono = true)
+                    InfoLine(tr("Modified"), DateUtils.formatDateTime(context, d.modified, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR))
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Close")) } },
         dismissButton = {
             TextButton(onClick = {
-                copyText(context, "Path", target)
-                Toast.makeText(context, "Path copied", Toast.LENGTH_SHORT).show()
-            }) { Text("Copy path") }
+                copyText(context, tr("Path"), target)
+                Toast.makeText(context, tr("Path copied"), Toast.LENGTH_SHORT).show()
+            }) { Text(tr("Copy path")) }
         },
     )
 }

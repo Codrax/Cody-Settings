@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.util.Base64
 import com.codrutsoft.codysettings.core.logging.AppLog
@@ -14,15 +16,15 @@ import org.json.JSONObject
 
 /** Security as shown to the user. [group] decides which scan results and saved networks are the same network. */
 enum class WifiSecurity(val label: String, val group: Int) {
-    Open("Open", 0),
-    Owe("Enhanced open", 0),
+    Open(tr("Open"), 0),
+    Owe(tr("Enhanced open"), 0),
     Wep("WEP", 1),
     Wpa("WPA", 2),
     Wpa2("WPA2", 2),
     Wpa3("WPA3", 2),
     Wpa2Wpa3("WPA2/WPA3", 2),
-    Enterprise("Enterprise", 3),
-    Other("Other", 4);
+    Enterprise(tr("Enterprise"), 3),
+    Other(tr("Other"), 4);
 
     val needsPassword get() = group == 1 || group == 2
 
@@ -83,7 +85,7 @@ data class Connection(
 
 data class IpSettings(val static: Boolean, val address: String, val prefix: String, val gateway: String, val dns1: String, val dns2: String)
 
-enum class ProxyMode(val label: String, val wire: String) { None("None", "NONE"), Manual("Manual", "STATIC"), Pac("Auto-config", "PAC") }
+enum class ProxyMode(val label: String, val wire: String) { None(tr("None"), "NONE"), Manual(tr("Manual"), "STATIC"), Pac(tr("Auto-config"), "PAC") }
 
 data class ProxySettings(val mode: ProxyMode, val host: String, val port: String, val exclusion: String, val pac: String)
 
@@ -159,14 +161,14 @@ object WifiRepository {
     /** Re-reads everything; with [scan], asks for a fresh scan first (results show up on a later refresh). */
     suspend fun refresh(context: Context, scan: Boolean = false) {
         if (!ShizukuShell.isAvailable) {
-            _error.value = "Needs Shizuku (or root) to list Wi-Fi networks"
+            _error.value = tr("Needs Shizuku (or root) to list Wi-Fi networks")
             return
         }
         if (scan) ShizukuShell.run("cmd wifi start-scan")
         val r = ShizukuShell.run(command(context, "dump"))
         if (!r.ok) {
             AppLog.w(TAG, "dump failed: ${r.message}")
-            _error.value = r.message.ifBlank { "Couldn't read Wi-Fi networks" }
+            _error.value = r.message.ifBlank { tr("Couldn't read Wi-Fi networks") }
             return
         }
         runCatching { parse(JSONObject(r.output)) }
@@ -176,7 +178,7 @@ object WifiRepository {
             }
             .onFailure {
                 AppLog.e(TAG, "Couldn't parse the Wi-Fi dump", it)
-                _error.value = "Couldn't read Wi-Fi networks"
+                _error.value = tr("Couldn't read Wi-Fi networks")
             }
     }
 
@@ -378,10 +380,10 @@ fun signalLevel(rssi: Int): Int = when {
 }
 
 fun bandLabel(frequency: Int): String = when {
-    frequency < 3000 -> "2.4 GHz"
-    frequency < 5925 -> "5 GHz"
-    frequency < 7200 -> "6 GHz"
-    else -> "60 GHz"
+    frequency < 3000 -> tr("2.4 GHz")
+    frequency < 5925 -> tr("5 GHz")
+    frequency < 7200 -> tr("6 GHz")
+    else -> tr("60 GHz")
 }
 
 /** A switch's state; [present] is false when its settings key was never written on this phone. */
@@ -399,20 +401,20 @@ enum class WifiAdvanced(
     /** The key stores the opposite (e.g. "offload disabled"). */
     val inverted: Boolean = false,
 ) {
-    Wakeup("wakeup", "Turn on Wi-Fi automatically", "Wi-Fi turns back on near saved networks, like home"),
-    OpenNotifier("openNotifier", "Notify about public networks", "Tell me when a good open network is nearby"),
-    ScanAlways("scanAlways", "Wi-Fi scanning", "Apps and location can scan for networks even when Wi-Fi is off"),
-    D2d("d2d", "Wi-Fi Direct with Wi-Fi off", "Allow Wi-Fi Direct (sharing, casting) while Wi-Fi is off"),
-    MobileDataAlwaysOn("mobile_data_always_on", "Mobile data always active",
-        "Keep mobile data on while on Wi-Fi, for faster switching (uses more battery)", globalKey = "mobile_data_always_on"),
-    TetherOffload("tether_offload", "Tethering hardware acceleration",
-        "Let the modem handle hotspot traffic; turn off if tethering misbehaves", globalKey = "tether_offload_disabled", inverted = true),
-    Verbose("verbose", "Wi-Fi verbose logging", "More detail in the Wi-Fi logs and per-network signal info"),
-    Throttle("throttle", "Wi-Fi scan throttling", "Limit how often apps can scan; off lets them scan as often as they ask"),
-    NonPersistentMac("non_persistent_mac", "Wi-Fi non-persistent MAC randomization",
-        "A new random MAC on every connection, for every network", globalKey = "wifi_non_persistent_mac_randomization_force_enabled"),
-    DisplayCertification("display_cert", "Wireless display certification",
-        "Extra options for Wi-Fi Display (Miracast) certification", globalKey = "wifi_display_certification_on"),
+    Wakeup("wakeup", tr("Turn on Wi-Fi automatically"), tr("Wi-Fi turns back on near saved networks, like home")),
+    OpenNotifier("openNotifier", tr("Notify about public networks"), tr("Tell me when a good open network is nearby")),
+    ScanAlways("scanAlways", tr("Wi-Fi scanning"), tr("Apps and location can scan for networks even when Wi-Fi is off")),
+    D2d("d2d", tr("Wi-Fi Direct with Wi-Fi off"), tr("Allow Wi-Fi Direct (sharing, casting) while Wi-Fi is off")),
+    MobileDataAlwaysOn("mobile_data_always_on", tr("Mobile data always active"),
+        tr("Keep mobile data on while on Wi-Fi, for faster switching (uses more battery)"), globalKey = "mobile_data_always_on"),
+    TetherOffload("tether_offload", tr("Tethering hardware acceleration"),
+        tr("Let the modem handle hotspot traffic; turn off if tethering misbehaves"), globalKey = "tether_offload_disabled", inverted = true),
+    Verbose("verbose", tr("Wi-Fi verbose logging"), tr("More detail in the Wi-Fi logs and per-network signal info")),
+    Throttle("throttle", tr("Wi-Fi scan throttling"), tr("Limit how often apps can scan; off lets them scan as often as they ask")),
+    NonPersistentMac("non_persistent_mac", tr("Wi-Fi non-persistent MAC randomization"),
+        tr("A new random MAC on every connection, for every network"), globalKey = "wifi_non_persistent_mac_randomization_force_enabled"),
+    DisplayCertification("display_cert", tr("Wireless display certification"),
+        tr("Extra options for Wi-Fi Display (Miracast) certification"), globalKey = "wifi_display_certification_on"),
     ;
 
     companion object { val all = entries }
@@ -429,12 +431,12 @@ fun channelOf(freq: Int): Int? = when (freq) {
 
 /** ScanResult.CHANNEL_WIDTH_* (public API values). */
 fun widthLabel(width: Int): String? = when (width) {
-    0 -> "20 MHz"
-    1 -> "40 MHz"
-    2 -> "80 MHz"
-    3 -> "160 MHz"
-    4 -> "80+80 MHz"
-    5 -> "320 MHz"
+    0 -> tr("20 MHz")
+    1 -> tr("40 MHz")
+    2 -> tr("80 MHz")
+    3 -> tr("160 MHz")
+    4 -> tr("80+80 MHz")
+    5 -> tr("320 MHz")
     else -> null
 }
 
@@ -443,11 +445,11 @@ fun standardLabel(standard: Int, names: Map<String, Int>): String? {
     val name = names.entries.firstOrNull { it.value == standard }?.key ?: return null
     return when (name) {
         "LEGACY" -> "802.11a/b/g"
-        "11N" -> "Wi-Fi 4 (802.11n)"
-        "11AC" -> "Wi-Fi 5 (802.11ac)"
-        "11AX" -> "Wi-Fi 6 (802.11ax)"
-        "11AD" -> "WiGig (802.11ad)"
-        "11BE" -> "Wi-Fi 7 (802.11be)"
+        "11N" -> tr("Wi-Fi 4 (802.11n)")
+        "11AC" -> tr("Wi-Fi 5 (802.11ac)")
+        "11AX" -> tr("Wi-Fi 6 (802.11ax)")
+        "11AD" -> tr("WiGig (802.11ad)")
+        "11BE" -> tr("Wi-Fi 7 (802.11be)")
         "UNKNOWN" -> null
         else -> name
     }
@@ -455,8 +457,8 @@ fun standardLabel(standard: Int, names: Map<String, Int>): String? {
 
 /** Words for a signal level, matching the bars ([signalLevel]). */
 fun signalLabel(rssi: Int): String = when (signalLevel(rssi)) {
-    4 -> "Excellent"
-    3 -> "Good"
-    2 -> "Fair"
-    else -> "Weak"
+    4 -> tr("Excellent")
+    3 -> tr("Good")
+    2 -> tr("Fair")
+    else -> tr("Weak")
 }

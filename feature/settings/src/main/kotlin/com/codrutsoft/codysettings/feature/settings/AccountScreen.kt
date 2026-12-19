@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
@@ -53,10 +55,10 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
         // Say what actually went wrong: Shizuku off, or the helper failing (e.g. an app installed with Apply Changes).
         error = when {
             items != null -> null
-            !ShizukuShell.isAvailable -> "Needs Shizuku (or root) to change sync here"
+            !ShizukuShell.isAvailable -> tr("Needs Shizuku (or root) to change sync here")
             (r.output + r.error).let { it.contains("ClassNotFoundException") || it.trim().endsWith("Aborted") } ->
-                "Couldn't start the sync helper. Reinstall the app fully (not with Apply Changes), then try again."
-            else -> "Couldn't read this account's sync: " + r.message.removePrefix("error: ")
+                tr("Couldn't start the sync helper. Reinstall the app fully (not with Apply Changes), then try again.")
+            else -> tr("Couldn't read this account's sync: ") + r.message.removePrefix("error: ")
         }
         loaded = true
     }
@@ -74,7 +76,7 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
             SettingsGroup { NavigationRow(name, summary = accountLabel(type), icon = Icons.Rounded.AccountCircle, appIcon = accountApp(context, type)) }
         }
         item {
-            SectionHeader("Sync")
+            SectionHeader(tr("Sync"))
             if (!loaded) ShellLoading()
             if (loaded) SettingsGroup {
                 items?.forEach { (authority, on) ->
@@ -82,22 +84,22 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
                         summary = authority, icon = Icons.Rounded.Sync,
                         appIcon = runCatching { context.packageManager.resolveContentProvider(authority, 0)?.packageName }.getOrNull())
                 }
-                if (items?.isEmpty() == true) NavigationRow("Nothing to sync", icon = Icons.Rounded.Sync)
-                if (items != null) NavigationRow("Sync now", summary = "Everything above that's on", icon = Icons.Rounded.Sync, showChevron = false,
-                    onClick = { run("$helper syncnow $user $who", "Syncing…") })
+                if (items?.isEmpty() == true) NavigationRow(tr("Nothing to sync"), icon = Icons.Rounded.Sync)
+                if (items != null) NavigationRow(tr("Sync now"), summary = tr("Everything above that's on"), icon = Icons.Rounded.Sync, showChevron = false,
+                    onClick = { run("$helper syncnow $user $who", tr("Syncing…")) })
                 // Couldn't read sync here: say why, and offer Android's page for this account instead.
                 if (items == null) NavigationRow(
-                    "Sync in Android settings", summary = error ?: "Couldn't read this account's sync", icon = Icons.Rounded.Sync,
+                    tr("Sync in Android settings"), summary = error ?: tr("Couldn't read this account's sync"), icon = Icons.Rounded.Sync,
                     trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { openSystem() },
                 )
             }
         }
         item {
-            SectionHeader("Account")
+            SectionHeader(tr("Account"))
             SettingsGroup {
-                NavigationRow("Remove account", summary = "From this phone; the account itself isn't deleted", icon = Icons.Rounded.DeleteForever,
+                NavigationRow(tr("Remove account"), summary = tr("From this phone; the account itself isn't deleted"), icon = Icons.Rounded.DeleteForever,
                     showChevron = false, onClick = { confirmRemove = true })
-                NavigationRow("Open in Android settings", summary = "Everything else for this account", icon = Icons.Rounded.AccountCircle,
+                NavigationRow(tr("Open in Android settings"), summary = tr("Everything else for this account"), icon = Icons.Rounded.AccountCircle,
                     trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { openSystem() })
             }
         }
@@ -105,31 +107,31 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
 
     if (confirmRemove) AlertDialog(
         onDismissRequest = { confirmRemove = false },
-        title = { Text("Remove $name?") },
-        text = { Text("Its messages, contacts and other data are removed from this phone. The account itself stays, and you can add it again.") },
+        title = { Text(tr("Remove %1\$s?", name)) },
+        text = { Text(tr("Its messages, contacts and other data are removed from this phone. The account itself stays, and you can add it again.")) },
         confirmButton = {
             TextButton(onClick = {
                 confirmRemove = false
                 scope.launch {
                     val r = ShizukuShell.run("$helper remove $who")
-                    if (r.ok) { Toast.makeText(context, "Removed $name", Toast.LENGTH_SHORT).show(); onBack() }
+                    if (r.ok) { Toast.makeText(context, tr("Removed %1\$s", name), Toast.LENGTH_SHORT).show(); onBack() }
                     else {
                         // Android lets only the system and the account's own app remove it: finish there.
-                        Toast.makeText(context, "Android only lets its own Settings remove this account. Opening it…", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, tr("Android only lets its own Settings remove this account. Opening it…"), Toast.LENGTH_LONG).show()
                         openSystem()
                     }
                 }
-            }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+            }) { Text(tr("Remove"), color = MaterialTheme.colorScheme.error) }
         },
-        dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text(tr("Cancel")) } },
     )
 }
 
 internal fun accountLabel(type: String) = when (type) {
-    "com.google" -> "Google"
-    "com.osp.app.signin" -> "Samsung account"
-    "com.microsoft.workaccount", "com.microsoft.office" -> "Microsoft"
-    "com.whatsapp" -> "WhatsApp"
+    "com.google" -> tr("Google")
+    "com.osp.app.signin" -> tr("Samsung account")
+    "com.microsoft.workaccount", "com.microsoft.office" -> tr("Microsoft")
+    "com.whatsapp" -> tr("WhatsApp")
     else -> type
 }
 

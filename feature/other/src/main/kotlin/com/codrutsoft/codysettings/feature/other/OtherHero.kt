@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.other
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.animation.core.LinearEasing
@@ -71,18 +73,18 @@ internal fun OtherHero(versionName: String, modifier: Modifier = Modifier) {
             ) {
                 Image(
                     painter = painterResource(R.drawable.codrutsoft_logo),
-                    contentDescription = "Codrut Software logo",
+                    contentDescription = tr("Codrut Software logo"),
                     modifier = Modifier.size(52.dp),
                 )
             }
             Text(
-                "Codrut Software",
+                tr("Codrut Software"),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = scheme.onPrimaryContainer,
             )
             Text(
-                "Cody Settings · $versionName",
+                tr("Cody Settings · %1\$s", versionName),
                 style = MaterialTheme.typography.bodyMedium,
                 color = scheme.onPrimaryContainer.copy(alpha = 0.8f),
             )

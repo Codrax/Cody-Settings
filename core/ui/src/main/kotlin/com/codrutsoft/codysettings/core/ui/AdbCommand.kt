@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -32,7 +34,7 @@ fun AdbMenuItems(cmd: AdbCommand, close: () -> Unit) {
     fun copy(text: String) {
         close()
         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("adb", text))
-        Toast.makeText(context, "Copied: $text", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, tr("Copied: %1\$s", text), Toast.LENGTH_SHORT).show()
     }
     DropdownMenuItem(text = { Text("Copy adb get command") }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) }, onClick = { copy(cmd.get) })
     DropdownMenuItem(text = { Text("Copy adb set command") }, leadingIcon = { Icon(Icons.Rounded.Edit, null) }, onClick = { copy(cmd.set) })
