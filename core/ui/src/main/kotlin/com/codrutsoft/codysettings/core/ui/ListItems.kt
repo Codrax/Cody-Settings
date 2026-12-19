@@ -111,8 +111,11 @@ fun NavigationRow(
     appIcon: String? = null,
     /** The setting's adb commands: long-press copies them when that's switched on in the app's settings. */
     adb: AdbCommand? = null,
+    /** False where the row only points at a setting (search results): the setting's own page flashes it. */
+    highlight: Boolean = true,
     onClick: (() -> Unit)? = null,
 ) {
+    val hl = if (highlight) Modifier.searchHighlight(title) else Modifier
     val adbMenu = adb != null && onLongClick == null && adbCommandsOn()
     var menu by remember { mutableStateOf(false) }
     val longClick = onLongClick ?: if (adbMenu) ({ menu = true }) else null
@@ -121,8 +124,8 @@ fun NavigationRow(
         modifier = when {
             onClick != null || longClick != null ->
                 // Long-press still copies the commands when the row itself is greyed out.
-                modifier.combinedClickable(enabled = enabled || adbMenu, onClick = { if (enabled) onClick?.invoke() }, onLongClick = longClick)
-            else -> modifier
+                modifier.then(hl).combinedClickable(enabled = enabled || adbMenu, onClick = { if (enabled) onClick?.invoke() }, onLongClick = longClick)
+            else -> modifier.then(hl)
         },
         headlineContent = { Text(title) },
         supportingContent = summary?.let { { Text(it) } },

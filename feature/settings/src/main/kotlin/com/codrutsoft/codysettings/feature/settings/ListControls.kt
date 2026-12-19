@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.searchHighlight
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
@@ -111,7 +112,7 @@ internal fun <T> ChoiceRow(
     val value = options.firstOrNull { it.first == selected }?.second ?: selected.toString()
     Box {
         ListItem(
-            modifier = Modifier.combinedClickable(
+            modifier = Modifier.searchHighlight(title).combinedClickable(
                 enabled = enabled || showAdb,
                 onClick = { if (enabled) open = true },
                 onLongClick = if (showAdb) ({ adbMenu = true }) else null,

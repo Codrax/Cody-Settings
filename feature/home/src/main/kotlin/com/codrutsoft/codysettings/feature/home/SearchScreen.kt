@@ -194,7 +194,11 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                             NavigationRow(
                                 s.title, summary = s.path,
                                 icon = SETTINGS.firstOrNull { e -> s.path.startsWith(e.title) }?.icon ?: Icons.Rounded.Settings,
-                                onClick = { AppNavigator.go(NavRequest.Open(s.route)) },
+                                highlight = false,
+                                onClick = {
+                                    com.codrutsoft.codysettings.core.ui.SearchHighlight.set(s.title)
+                                    AppNavigator.go(NavRequest.Open(s.route))
+                                },
                             )
                         }
                     }

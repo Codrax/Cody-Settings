@@ -13,8 +13,13 @@ private fun group(path: String, route: String, vararg items: Pair<String, String
 val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     // The pages themselves.
     SettingsCategory.entries.forEach { add(IndexedSetting(it.title, "Settings", "settings/${it.name}", it.summary)) }
-    addAll(group("Internet", "settings/Internet/wifi",
-        "Wi-Fi" to "wifi wlan network", "Saved networks" to "forget wifi", "Restart Wi-Fi" to "wifi reset", "Network sign-in" to "captive portal"))
+    addAll(group("Internet", "settings/Internet/wifi", "Wi-Fi" to "wifi wlan network", "Saved" to "saved networks forget wifi"))
+    addAll(group("Internet › Wi-Fi › Wi-Fi settings", "settings/wifi:settings",
+        "Restart Wi-Fi" to "wifi reset", "Hotspot 2.0" to "passpoint", "Allow WEP networks" to "",
+        "Turn on Wi-Fi automatically" to "", "Notify about public networks" to "open", "Wi-Fi scanning" to "location",
+        "Wi-Fi Direct with Wi-Fi off" to "", "Mobile data always active" to "", "Tethering hardware acceleration" to "offload",
+        "Wi-Fi verbose logging" to "", "Wi-Fi scan throttling" to "", "Wi-Fi non-persistent MAC randomization" to "mac",
+        "Wireless display certification" to "miracast"))
     addAll(group("Internet › Mobile data", "settings/Internet/mobile",
         "Mobile data" to "cellular 4g 5g", "Data roaming" to "roaming abroad", "Preferred network type" to "5g 4g lte 3g 2g",
         "Data saver" to "background data", "Mobile data always active" to "", "Data used" to "usage"))
@@ -25,8 +30,9 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     addAll(group("Bluetooth", "settings/Bluetooth", "Bluetooth" to "pair devices", "Bluetooth tethering" to "share internet pan"))
     addAll(group("NFC", "settings/Nfc", "NFC" to "", "Contactless payments" to "wallet pay tap default", "Other NFC services" to ""))
     addAll(group("Hotspot", "settings/Hotspot",
-        "Hotspot name" to "ssid", "Hotspot password" to "", "Hotspot band" to "2.4 5 6 ghz", "Hotspot security" to "wpa3 wpa2", "Maximum connected devices" to ""))
-    addAll(group("Flight mode", "settings/FlightMode", "Flight mode" to "airplane aeroplane", "Radios flight mode turns off" to ""))
+        "Hotspot name" to "ssid", "Password" to "hotspot password", "Band" to "hotspot 2.4 5 6 ghz", "Security" to "hotspot wpa3 wpa2",
+        "Hide hotspot name" to "", "Turn off automatically" to "hotspot", "Maximum connected devices" to ""))
+    addAll(group("Flight mode", "settings/FlightMode", "Flight mode" to "airplane aeroplane", "Flight mode turns off" to "radios", "Remember Wi-Fi and Bluetooth" to ""))
     addAll(group("Sounds and vibration", "settings/Sounds",
         "Sound mode" to "mute vibrate silent", "Ringtone" to "ring sim", "Notification sound" to "", "Alarm sound" to "",
         "Volume" to "media ring alarm call", "Touch sounds" to "", "Dial pad tones" to "dtmf", "Screen lock sound" to "", "Charging sound" to "",
@@ -36,12 +42,12 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         "Touch feedback" to "haptic", "Keyboard vibration" to "", "Charging vibration" to ""))
     addAll(group("Notifications", "settings/Notifications",
         "Pop-up notifications" to "heads up", "Snooze" to "", "Notification cooldown" to "", "Show on lock screen" to "",
-        "Hide content while locked" to "private sensitive", "Silent notifications on lock screen" to "", "Battery percentage" to "status bar",
+        "Hide content while locked" to "private sensitive", "Show silent notifications" to "lock screen", "Battery percentage" to "status bar",
         "Vibrate icon" to "status bar", "Conversations" to "", "Bubbles" to "", "Suggested actions and replies" to "smart reply enhanced",
         "Notification dots" to "badge", "Notification history" to ""))
     addAll(group("Do not disturb", "settings/DoNotDisturb",
-        "Do not disturb" to "dnd zen", "Calls during Do not disturb" to "", "Messages during Do not disturb" to "", "Repeat callers" to "",
-        "Alarms during Do not disturb" to "", "Do not disturb duration" to ""))
+        "Do not disturb" to "dnd zen", "Calls" to "do not disturb dnd", "Messages" to "do not disturb dnd", "Repeat callers" to "",
+        "Alarms" to "do not disturb dnd", "Duration from Quick Settings" to "do not disturb dnd"))
     addAll(group("Display", "settings/Display",
         "Dark theme" to "night mode light", "Dark theme schedule" to "sunset", "Brightness" to "adaptive", "Refresh rate" to "hz 120 90 60 smooth",
         "Screen zoom" to "display size density", "Font size and style" to "text", "Screen timeout" to "sleep", "Navigation" to "gestures buttons",
@@ -51,7 +57,7 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     addAll(group("Printing", "settings/Printing", "Print services" to "printer"))
     addAll(group("Developer", "settings/Developer",
         "USB debugging" to "adb", "Wireless debugging" to "adb wifi", "Static ADB port" to "5555 tcpip", "Keep ADB authorizations" to "",
-        "Developer options" to "", "Stay awake" to "screen on charging", "Show taps" to "touches", "Pointer location" to "", "Don't keep activities" to ""))
+        "Developer options" to "", "Stay awake" to "screen on charging", "Pointer location" to "", "Don't keep activities" to ""))
     addAll(group("Lock screen", "settings/LockScreen",
         "Screen lock type" to "pin pattern password", "Lock after screen turns off" to "timeout", "Always On Display" to "aod ambient",
         "Wake for notifications" to "", "Tap to check phone" to "", "Double-tap to check phone" to "", "Open camera with power button" to "",
@@ -67,7 +73,7 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         "Languages" to "language locale", "Set time automatically" to "date", "Date" to "day", "Time" to "clock", "Time zone" to "timezone gmt", "Time format" to "24-hour 12-hour",
         "Keyboard" to "ime input", "Spell checker" to "", "Pointer speed" to "mouse touchpad", "Autofill and passwords" to "", "Reset options" to "factory"))
     addAll(group("Developer", "settings/Developer",
-        "Automatic system updates" to "ota", "WebView implementation" to "chrome", "Default USB configuration" to "mtp ptp file transfer",
+        "Automatic system updates" to "ota", "WebView implementation" to "chrome",
         "Logger buffer size" to "logcat", "Show key presses" to "", "Show touchpad input" to "", "Show layout bounds" to "",
         "Force right-to-left layout" to "rtl", "Show surface updates" to "", "Simulate secondary display" to "overlay",
         "Smallest width" to "minimum width dpi density", "Simulate display cutout" to "notch", "Transparent navigation bar" to "",
@@ -82,10 +88,10 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         "Browser" to "web", "Phone" to "dialer calls", "SMS" to "messages", "Home screen" to "launcher",
         "Digital assistant" to "assist", "Caller ID and spam" to "call screening", "Wallet" to "payments nfc",
         "Emergency app" to "", "Notes" to ""))
-    addAll(group("Opening links", "settings/Links", "Open supported links" to "app links domains verified", "Links by app" to "", "Links by link" to "domain"))
+    addAll(group("Opening links", "settings/Links", "Open supported links" to "app links domains verified", "By app" to "links", "By link" to "links domain"))
     addAll(group("USB", "settings/Usb", "Use USB for" to "file transfer mtp ptp midi tethering", "Default USB configuration" to "usb mode",
         "USB debugging" to "adb", "Disable USB audio routing" to "dac headphones"))
-    addAll(group("Performance", "settings/Performance", "Memory usage" to "ram", "Running services" to "processes"))
+    addAll(group("Performance", "settings/Performance", "Memory" to "ram usage", "Using the most memory" to "ram apps", "Running services" to "processes"))
     addAll(group("About", "settings/About",
         "Device name" to "rename", "Model" to "", "Android version" to "", "Build number" to "", "Kernel" to "", "Baseband" to "",
         "Processor" to "soc cpu", "Memory" to "ram", "Storage" to "", "Serial number" to "", "Up time" to "uptime"))
