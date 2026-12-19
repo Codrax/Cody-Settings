@@ -179,7 +179,6 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                             }
                         }
                     }
-                    item(key = "experimental") { Hint(tr("Experimental: not yet checked on a phone with NFC")) }
                 }
                 item(key = "link") {
                     Spacer(Modifier.size(12.dp))
@@ -245,7 +244,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     snap?.reader?.let { v ->
                         SwitchRow(
                             title = tr("Read NFC tags"),
-                            summary = tr("Let the phone read tags and cards, not only pay · experimental"),
+                            summary = tr("Let the phone read tags and cards, not only pay"),
                             icon = Icons.Rounded.Contactless,
                             checked = v,
                             onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "reader ${if (v) "on" else "off"}"),
@@ -254,7 +253,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     snap?.powerSave?.let { v ->
                         SwitchRow(
                             title = tr("NFC power saving"),
-                            summary = tr("Stops looking for tags to save battery · experimental"),
+                            summary = tr("Stops looking for tags to save battery"),
                             icon = Icons.Rounded.BatterySaver,
                             checked = v,
                             onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "powersave ${if (v) "on" else "off"}"),

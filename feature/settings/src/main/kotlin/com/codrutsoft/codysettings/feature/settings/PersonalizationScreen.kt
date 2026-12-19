@@ -170,7 +170,6 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                             options = listOf("" to tr("Default")) + fonts.map { it to it.removePrefix("com.android.theme.font.").replaceFirstChar { c -> c.uppercase() } },
                             selected = t.optString(P + "font"),
                             icon = Icons.Rounded.FontDownload,
-                            summary = "experimental",
                             onSelect = { v -> save { if (v.isEmpty()) remove(P + "font") else put(P + "font", v) } }, adb = shellAdb("settings get secure $THEME_KEY", "settings put secure $THEME_KEY '$t'"),
                         )
                     }

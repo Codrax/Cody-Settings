@@ -240,7 +240,7 @@ private fun CodecGroup(codec: CodecState, onChange: (JSONObject) -> Unit) {
     val cur = codec.current
     val caps = codec.selectable.firstOrNull { it.type == cur.type }
     fun bits(mask: Int?, all: List<Pair<Int, String>>) = all.filter { mask == null || (mask and it.first) != 0 || it.first == 0 }
-    SectionHeader(tr("Audio codec · experimental"))
+    SectionHeader(tr("Audio codec"))
     SettingsGroup {
         ChoiceRow(
             title = tr("Codec"),

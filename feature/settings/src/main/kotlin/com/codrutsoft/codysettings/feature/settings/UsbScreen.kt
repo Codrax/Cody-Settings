@@ -123,7 +123,7 @@ internal fun UsbScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     SwitchRow(tr("Disable USB audio routing"), s.audioRoutingOff,
                         { on -> run("settings put secure usb_audio_automatic_routing_disabled ${if (on) 1 else 0}", null) },
-                        summary = tr("Don't send sound to USB headphones and DACs automatically · experimental"), icon = Icons.Rounded.Headphones,
+                        summary = tr("Don't send sound to USB headphones and DACs automatically"), icon = Icons.Rounded.Headphones,
                         adb = settingsAdb("secure", "usb_audio_automatic_routing_disabled", if (s.audioRoutingOff) "1" else "0"))
                 }
             }

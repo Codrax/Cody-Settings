@@ -136,7 +136,7 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                         SettingsGroup {
                             SwitchRow(
                                 title = tr("Remember Wi-Fi and Bluetooth"),
-                                summary = tr("If you turn them back on in flight mode, they stay on next time · experimental"),
+                                summary = tr("If you turn them back on in flight mode, they stay on next time"),
                                 icon = Icons.Rounded.Memory,
                                 checked = remember,
                                 onCheckedChange = { v -> put(REMEMBER, if (v) "1" else "0") }, adb = settingsAdb("global", REMEMBER, if (remember) "1" else "0"),

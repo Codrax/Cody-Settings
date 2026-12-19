@@ -33,7 +33,6 @@ import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
  * On/off switches shown next to some Settings rows, run through Shizuku.
  * Commands and the Settings.Global keys were checked on Android 17 (emulator):
  * each command flips its key, and the key reads back 1/0.
- * NFC couldn't be checked there (no NFC hardware), so it's marked experimental.
  * Hotspot has no shell command, so [TetherMain] (run in the shell process) calls the tethering
  * service directly; `$TETHER` is replaced by the command that starts it. Checked on Android 17.
  */
@@ -44,13 +43,12 @@ internal enum class QuickToggle(
     val on: String,
     val off: String,
     val feature: String? = null,
-    val experimental: Boolean = false,
 ) {
     Wifi(tr("Wi-Fi"), Settings.Global.WIFI_ON, "cmd wifi set-wifi-enabled enabled", "cmd wifi set-wifi-enabled disabled", PackageManager.FEATURE_WIFI),
     MobileData(tr("Mobile data"), "mobile_data", "svc data enable", "svc data disable", PackageManager.FEATURE_TELEPHONY_DATA),
     Bluetooth(tr("Bluetooth"), Settings.Global.BLUETOOTH_ON, "cmd bluetooth_manager enable", "cmd bluetooth_manager disable", PackageManager.FEATURE_BLUETOOTH),
     // Straight to the NFC service: `svc nfc` gets killed (exit 137) on some phones.
-    Nfc("NFC", null, "\$NFC enable", "\$NFC disable", PackageManager.FEATURE_NFC, experimental = true),
+    Nfc("NFC", null, "\$NFC enable", "\$NFC disable", PackageManager.FEATURE_NFC),
     FlightMode(tr("Flight mode"), Settings.Global.AIRPLANE_MODE_ON, "cmd connectivity airplane-mode enable", "cmd connectivity airplane-mode disable"),
     Hotspot(tr("Hotspot"), null, "\$TETHER start", "\$TETHER stop", PackageManager.FEATURE_WIFI),
     ;

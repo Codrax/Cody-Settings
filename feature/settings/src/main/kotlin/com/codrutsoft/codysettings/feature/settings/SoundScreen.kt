@@ -335,7 +335,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                         NavigationRow(title = if (perSim) tr("Ringtone · SIM 1") else tr("Ringtone"), summary = toneName(RingtoneManager.TYPE_RINGTONE), icon = Icons.Rounded.RingVolume, onClick = { pick(RingtoneManager.TYPE_RINGTONE, tr("Ringtone")) })
                         extraTones.filter { it.first.startsWith("ringtone") }.forEach { (k, v) ->
                             NavigationRow(
-                                title = tr("Ringtone · SIM %1\$s", k.takeLastWhile { it.isDigit() }), summary = uriName(v?.let(Uri::parse)) + tr(" · experimental"),
+                                title = tr("Ringtone · SIM %1\$s", k.takeLastWhile { it.isDigit() }), summary = uriName(v?.let(Uri::parse)),
                                 icon = Icons.Rounded.RingVolume,
                                 onClick = { pick(RingtoneManager.TYPE_RINGTONE, tr("Ringtone"), k, v?.let(Uri::parse)) },
                             )
@@ -343,7 +343,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                         NavigationRow(title = if (perSim) tr("Notification sound · SIM 1") else tr("Notification sound"), summary = toneName(RingtoneManager.TYPE_NOTIFICATION), icon = Icons.Rounded.Notifications, onClick = { pick(RingtoneManager.TYPE_NOTIFICATION, tr("Notification sound")) })
                         extraTones.filter { it.first.startsWith("notification_sound") }.forEach { (k, v) ->
                             NavigationRow(
-                                title = tr("Notification sound · SIM %1\$s", k.takeLastWhile { it.isDigit() }), summary = uriName(v?.let(Uri::parse)) + tr(" · experimental"),
+                                title = tr("Notification sound · SIM %1\$s", k.takeLastWhile { it.isDigit() }), summary = uriName(v?.let(Uri::parse)),
                                 icon = Icons.Rounded.Notifications,
                                 onClick = { pick(RingtoneManager.TYPE_NOTIFICATION, tr("Notification sound"), k, v?.let(Uri::parse)) },
                             )

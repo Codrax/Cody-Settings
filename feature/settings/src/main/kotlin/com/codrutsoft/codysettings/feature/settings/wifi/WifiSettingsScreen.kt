@@ -138,7 +138,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             SwitchRow(
                                 title = option.title,
                                 // A key this phone never wrote may not do anything here.
-                                summary = if (option.globalKey != null && !v.present) "${option.summary} · experimental" else option.summary,
+                                summary = option.summary,
                                 icon = advancedIcon(option),
                                 checked = v.on,
                                 onCheckedChange = { on -> change(option.title) { c -> WifiRepository.setAdvanced(c, option, on) } }, adb = option.globalKey?.let { settingsAdb("global", it, if (option.inverted != v.on) "1" else "0") } ?: helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "adv-set ${option.id} ${if (v.on) "on" else "off"}"),

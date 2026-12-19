@@ -360,8 +360,7 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
                 }
                 item {
                     Text(
-                        tr("Arrow = opens %1\$s's own page; the summary says where to tap. These pages are experimental: ", selected.label) +
-                            tr("they couldn't be checked on a real %1\$s phone yet.", selected.label),
+                        tr("Arrow = opens %1\$s's own page; the summary says where to tap.", selected.label),
                         Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
@@ -445,7 +444,7 @@ private fun VendorRow(item: VendorItem) {
     when (item) {
         is VendorItem.Link -> NavigationRow(
             title = item.title,
-            summary = item.summary + tr(" · experimental"),
+            summary = item.summary,
             icon = item.icon,
             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
             onClick = { open(context, item.targets) },
@@ -502,7 +501,7 @@ private fun SettingRow(item: VendorItem.Toggle) {
         NavigationRow(
             title = item.title,
             summary = (if (isChoice && value != null) item.format(value) + " · " else "") +
-                item.summary + tr(" · experimental") + if (noShell) tr(" · needs Shizuku") else "",
+                item.summary + if (noShell) tr(" · needs Shizuku") else "",
             icon = item.icon,
             enabled = s != null,
             showChevron = false,
