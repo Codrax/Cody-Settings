@@ -97,6 +97,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                             title = "USB debugging", summary = "ADB over a USB cable", icon = Icons.Rounded.Usb,
                             checked = m["usb"] == "1",
                             onCheckedChange = { on -> if (on) run("USB debugging", "settings put global adb_enabled 1") else confirmUsbOff = true },
+                            optimistic = false,
                         )
                         val tls = m["tls"]?.toIntOrNull()?.takeIf { it > 0 }
                         val ip = m["ip"].orEmpty()

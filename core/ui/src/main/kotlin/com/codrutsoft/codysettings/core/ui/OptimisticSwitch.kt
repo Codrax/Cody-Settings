@@ -67,12 +67,14 @@ internal fun SwitchWithSpinner(
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean,
     showSpinner: Boolean = true,
+    /** False: don't move until the real value changes (the caller asks first). */
+    optimistic: Boolean = true,
 ) {
     Switch(
         checked = pending.value ?: checked,
         enabled = enabled,
         onCheckedChange = {
-            pending.value = it
+            if (optimistic) pending.value = it
             onCheckedChange(it)
         },
         thumbContent = if (showSpinner && pending.value != null) {

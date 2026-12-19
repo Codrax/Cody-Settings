@@ -157,9 +157,12 @@ fun SwitchRow(
     /** A package whose app icon replaces [icon]. */
     appIcon: String? = null,
     adb: AdbCommand? = null,
+    /** False for switches that ask first: they move only once the change is confirmed and made. */
+    optimistic: Boolean = true,
 ) {
     // The switch itself can be tapped or dragged; tapping the row toggles it too.
     val pending = rememberPending(checked)
+    val change: (Boolean) -> Unit = { next -> if (optimistic) pending.value = next; onCheckedChange(next) }
     NavigationRow(
         title = title,
         summary = summary,
@@ -170,12 +173,8 @@ fun SwitchRow(
         appIcon = appIcon,
         adb = adb,
         showChevron = false,
-        trailing = { SwitchWithSpinner(checked, pending, onCheckedChange, enabled, showSpinner = false) },
-        onClick = {
-            val next = !(pending.value ?: checked)
-            pending.value = next
-            onCheckedChange(next)
-        },
+        trailing = { SwitchWithSpinner(checked, pending, onCheckedChange, enabled, showSpinner = false, optimistic = optimistic) },
+        onClick = { change(!(pending.value ?: checked)) },
     )
 }
 

@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings
 
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.foundation.layout.PaddingValues
@@ -134,11 +136,12 @@ private fun SetupStep(
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
-        color = if (done) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = if (done) doneColor() else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(if (done) Icons.Rounded.CheckCircle else icon, contentDescription = null, Modifier.size(28.dp))
+                Icon(if (done) Icons.Rounded.CheckCircle else icon, contentDescription = null, Modifier.size(28.dp), tint = if (done) MaterialTheme.colorScheme.primary else LocalContentColor.current)
                 Column(Modifier.weight(1f)) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
                     Text(status, style = MaterialTheme.typography.bodySmall)
@@ -170,11 +173,12 @@ private fun AccessStep(shizuku: ShizukuState) {
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
-        color = if (done) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = if (done) doneColor() else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(if (done) Icons.Rounded.CheckCircle else Icons.Rounded.Bolt, contentDescription = null, Modifier.size(28.dp))
+                Icon(if (done) Icons.Rounded.CheckCircle else Icons.Rounded.Bolt, contentDescription = null, Modifier.size(28.dp), tint = if (done) MaterialTheme.colorScheme.primary else LocalContentColor.current)
                 Column(Modifier.weight(1f)) {
                     Text("Shell access", style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -220,3 +224,12 @@ private fun AccessStep(shizuku: ShizukuState) {
         }
     }
 }
+
+
+/**
+ * A finished step: the panel colour tinted with the accent. Android 17's dark "primary container" is a light colour,
+ * which made finished panels glare in dark mode.
+ */
+@Composable
+private fun doneColor() = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+    .compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)

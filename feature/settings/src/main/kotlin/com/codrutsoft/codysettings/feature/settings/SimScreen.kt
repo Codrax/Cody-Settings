@@ -132,7 +132,7 @@ internal fun SimScreen(onBack: () -> Unit) {
                             icon = Icons.Rounded.SimCard, showChevron = false, trailing = { Icon(Icons.Rounded.Edit, null) },
                             onClick = { renaming = sim })
                         SwitchRow("Use this SIM", sim.on, { on -> if (on) run("power ${sim.id} 1", "${label(sim)} on") else turningOff = sim },
-                            summary = "Turns the SIM's calls, messages and data on or off · experimental", icon = Icons.Rounded.SimCard)
+                            summary = "Turns the SIM's calls, messages and data on or off · experimental", icon = Icons.Rounded.SimCard, optimistic = false)
                         SwitchRow("Roaming", sim.roaming, { on -> run("roaming ${sim.id} ${if (on) 1 else 0}", "Roaming ${if (on) "on" else "off"}") },
                             summary = "Mobile data abroad · experimental", icon = Icons.Rounded.Public)
                         if (sim.backupCall != null && active.size > 1) SwitchRow(

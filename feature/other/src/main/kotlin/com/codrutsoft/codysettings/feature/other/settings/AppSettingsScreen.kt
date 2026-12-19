@@ -153,6 +153,7 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         iconTone = IconTone.Tertiary,
                         checked = settings.allowSystemRemoval,
                         onCheckedChange = { if (it) confirmRemoval = true else prefs.setAllowSystemRemoval(false) },
+                        optimistic = false,
                     )
                     if (confirmRemoval) androidx.compose.material3.AlertDialog(
                         onDismissRequest = { confirmRemoval = false },
