@@ -67,6 +67,22 @@ internal fun UsbScreen(onBack: () -> Unit) {
         loaded = true
     }
     LaunchedEffect(reloadKey()) { read() }
+    // Plugging or unplugging a cable: read again, and once more after Android has settled the USB mode.
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: android.content.Intent) {
+                if (isInitialStickyBroadcast) return
+                scope.launch { read(); kotlinx.coroutines.delay(1_500); read() }
+            }
+        }
+        val filter = android.content.IntentFilter().apply {
+            addAction("android.hardware.usb.action.USB_STATE")
+            addAction(android.content.Intent.ACTION_POWER_CONNECTED)
+            addAction(android.content.Intent.ACTION_POWER_DISCONNECTED)
+        }
+        androidx.core.content.ContextCompat.registerReceiver(context, receiver, filter, androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
+    }
     fun run(cmd: String, done: String?) = scope.launch {
         val r = ShizukuShell.run(cmd)
         if (!r.ok) Toast.makeText(context, "Couldn't: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
