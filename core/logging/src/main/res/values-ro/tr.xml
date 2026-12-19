@@ -133,6 +133,7 @@
     <string name="t_ef0785f07de355c0" formatted="false">Imaginea de fundal și stilul Android</string>
     <string name="t_4481f5525a7a394a" formatted="false">Animații</string>
     <string name="t_2cb5efa6501ffeb5" formatted="false">Animații • TalkBack • Vedere • Auz</string>
+    <string name="t_4b29511c5e1ff20d" formatted="false">Animații, în Accesibilitate</string>
     <string name="t_a22ae4346ddbe716" formatted="false">Scară durată Animator</string>
     <string name="t_36633e1c02334749" formatted="false">Orice aplicație poate fi mutată pe un card SD</string>
     <string name="t_3852679b53bdc1a7" formatted="false">Oricine</string>
@@ -152,7 +153,7 @@
     <string name="t_c1e21188f51181e2" formatted="false">Aplicațiile își actualizează datele în fundal</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">Arhivează</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">Arhivată</string>
-    <string name="t_4900ef0d05454c22" formatted="false">Săgeată = deschide pagina proprie %1$s; rezumatul spune unde să atingi. Aceste pagini sunt experimentale:</string>
+    <string name="t_7a5b2f33eb21f2a3" formatted="false">Săgeată = deschide pagina proprie %1$s; rezumatul spune unde să atingi.</string>
     <string name="t_94c650bef124bd01" formatted="false">Crescător</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">Întreabă de fiecare dată</string>
     <string name="t_18359bc938407d01" formatted="false">Se cere root…</string>
@@ -162,7 +163,6 @@
     <string name="t_fe73130fe5e7102b" formatted="false">Cel mult 3 procese</string>
     <string name="t_4468ccd30633915e" formatted="false">Cel mult 4 procese</string>
     <string name="t_55b15d18fc728253" formatted="false">Codec audio</string>
-    <string name="t_f4746630eccad70c" formatted="false">Codec audio · experimental</string>
     <string name="t_cd74129b650f94d1" formatted="false">Dispozitiv audio</string>
     <string name="t_54c5b5caadcd7f3b" formatted="false">Tip dispozitiv audio</string>
     <string name="t_cf3e90c1de6e1854" formatted="false">Receptor audio</string>
@@ -215,6 +215,7 @@
     <string name="t_a4674c75387bd1d9" formatted="false">Tethering Bluetooth</string>
     <string name="t_b6c13789a500d141" formatted="false">Bluetooth pornește din nou a doua zi după ce îl oprești</string>
     <string name="t_f57193adefe06ddf" formatted="false">Tip Bluetooth</string>
+    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Setări Bluetooth</string>
     <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › Setări avansate</string>
     <string name="t_143467decad1166" formatted="false">Senzori corporali</string>
     <string name="t_1bd530282d9c639d" formatted="false">Amplificat</string>
@@ -238,7 +239,7 @@
     <string name="t_8552c474e05fa97e" formatted="false">ID apelant și spam</string>
     <string name="t_7eccd0221b518f3" formatted="false">ID apelant și spam</string>
     <string name="t_b09705a10f6e70ce" formatted="false">Apeluri</string>
-    <string name="t_ab6ff3d884a3df41" formatted="false">Apeluri și mesaje prin datele mobile ale celuilalt SIM când acesta nu are semnal · experimental</string>
+    <string name="t_23639dc0754d3706" formatted="false">Apeluri și mesaje prin datele mobile ale celuilalt SIM când acesta nu are semnal</string>
     <string name="t_642b6fd1ca2a922e" formatted="false">Apelurile și datele mobile se opresc mereu. Modificările se aplică data viitoare când pornește modul avion.</string>
     <string name="t_b2a08eb82d028080" formatted="false">Apelurile folosesc %1$s</string>
     <string name="t_54d1b2a64667e32e" formatted="false">Cameră foto</string>
@@ -315,6 +316,8 @@
     <string name="t_4453b1d430a67626" formatted="false">Copiat %1$s %2$s</string>
     <string name="t_76c095e5df42ce00" formatted="false">Copiat: %1$s</string>
     <string name="t_3687049d1af562c4" formatted="false">Copiază</string>
+    <string name="t_6567a07c1ac72ac4" formatted="false">Copiază comanda adb get</string>
+    <string name="t_39e45087b9827b40" formatted="false">Copiază comanda adb set</string>
     <string name="t_94c3d4e05ad03667" formatted="false">Copiază numele</string>
     <string name="t_b0eedf6481b687e7" formatted="false">Copiază numele pachetului</string>
     <string name="t_5c6d2bc86928607c" formatted="false">Copiază numele pachetelor</string>
@@ -436,7 +439,7 @@
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos și egalizator</string>
     <string name="t_f4917b9dc5844610" formatted="false">Nu uita computerele după 7 zile fără conectare</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">Nu păstra activitățile</string>
-    <string name="t_3586345c5af88be8" formatted="false">Nu trimite automat sunetul la căști USB și DAC-uri · experimental</string>
+    <string name="t_9863f9ac0e88f2df" formatted="false">Nu trimite automat sunetul la căști USB și DAC-uri</string>
     <string name="t_379fc73608ab971" formatted="false">Gata</string>
     <string name="t_9f6eca147b6a5" formatted="false">Atinge de două ori pentru a verifica telefonul</string>
     <string name="t_97a92e0e206c2a45" formatted="false">Trage pentru a muta</string>
@@ -472,7 +475,6 @@
     <string name="t_43b124b5dcec3779" formatted="false">Excelent</string>
     <string name="t_83b2a3249e9a6835" formatted="false">Doar excelent</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">Extinde</string>
-    <string name="t_e9122cd6a407b632" formatted="false">Experimental: încă neverificat pe un telefon cu NFC</string>
     <string name="t_79f09ec1e893daa9" formatted="false">Exportă APK</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">Exportă APK-uri</string>
     <string name="t_7db4102f62721412" formatted="false">Exportată</string>
@@ -592,7 +594,7 @@
     <string name="t_68d4dd16d9106d0" formatted="false">Pictogramă</string>
     <string name="t_2de0c4be00fb733c" formatted="false">Identifică apelanții, blochează spamul</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">Dacă Shizuku a fost pornit prin ADB, se oprește și el, iar aplicația pierde accesul până îl pornești din nou.</string>
-    <string name="t_319d5729fda244c9" formatted="false">Dacă le repornești în modul avion, rămân pornite data viitoare · experimental</string>
+    <string name="t_40dfeabdb1d00e3e" formatted="false">Dacă le repornești în modul avion, rămân pornite data viitoare</string>
     <string name="t_ae56d901a6e6890a" formatted="false">Ignoră Economizorul de date pentru această aplicație</string>
     <string name="t_be82e32b3854169a" formatted="false">Imagine…</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">Imediat</string>
@@ -656,7 +658,7 @@
     <string name="t_4b3c326f792309e3" formatted="false">Permite dispozitivului să le citească (ex. un kit auto)</string>
     <string name="t_f2d9c07a88dcbfb7" formatted="false">Permite dispozitivului să folosească SIM-ul acestui telefon</string>
     <string name="t_1f4a11c0f597f004" formatted="false">Lasă modemul să gestioneze traficul hotspot; dezactivează dacă tethering-ul se comportă ciudat</string>
-    <string name="t_7f0073bb0a8e1a62" formatted="false">Permite telefonului să citească etichete și carduri, nu doar să plătească · experimental</string>
+    <string name="t_f64fc4e940e04671" formatted="false">Permite telefonului să citească etichete și carduri, nu doar să plătească</string>
     <string name="t_3b0ab4b52326316f" formatted="false">Luminos</string>
     <string name="t_cfde2f84317758ff" formatted="false">Aprinde ecranul când sosește o notificare</string>
     <string name="t_f0c7dd4694b89047" formatted="false">Limitează cât de des pot căuta aplicațiile; dezactivat le lasă să caute oricât cer</string>
@@ -713,7 +715,7 @@
     <string name="t_c6ff9391c795c632" formatted="false">Oglindește ecranele ca pentru arabă sau ebraică · redeschide aplicațiile</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">Diverse</string>
     <string name="t_f2c36116e2e60835" formatted="false">Date mobile</string>
-    <string name="t_f715e7293e4f6da1" formatted="false">Date mobile în străinătate · experimental</string>
+    <string name="t_f184e895c820fa6" formatted="false">Date mobile în străinătate</string>
     <string name="t_7de5ad5d335afec" formatted="false">Date mobile mereu active</string>
     <string name="t_74be5d99dd9013ba" formatted="false">Datele mobile folosesc %1$s</string>
     <string name="t_897003a37f2f58fb" formatted="false">Date mobile · %1$s</string>
@@ -747,6 +749,7 @@
     <string name="t_df0274984fec0e53" formatted="false">Setări NFC</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">Jurnal detaliat NFC al producătorului</string>
     <string name="t_9732e1a76996f16e" formatted="false">NFC • Plăți contactless</string>
+    <string name="t_6038a95f63c122e4" formatted="false">NFC › Setări NFC</string>
     <string name="t_ef49aec68fd1dc66" formatted="false">Nume</string>
     <string name="t_23b871f8dd020720" formatted="false">Numele pe care îl raportează</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">Biblioteci native</string>
@@ -1009,6 +1012,7 @@
     <string name="t_e8f8075b5379028f" formatted="false">Roșu · verificare eșuată</string>
     <string name="t_7b7163270e57e8b4" formatted="false">Reîmprospătează</string>
     <string name="t_e417446e59bc804e" formatted="false">Rată de reîmprospătare</string>
+    <string name="t_b6cbd4f92ebaf5d8" formatted="false">Similare</string>
     <string name="t_763aa38f2c8c971" formatted="false">Pachete asociate</string>
     <string name="t_d5b6130b4937488c" formatted="false">Reîncarcă</string>
     <string name="t_33d673fed80bedaf" formatted="false">Ține minte Wi-Fi și Bluetooth</string>
@@ -1231,7 +1235,7 @@
     <string name="t_4257bcdc419104fc" formatted="false">Rămâi conectat la acest VPN tot timpul</string>
     <string name="t_2c119be2d887898d" formatted="false">Oprește încărcarea înainte de plin, pentru a păstra bateria sănătoasă</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">Oprită</string>
-    <string name="t_aa5704d67829292d" formatted="false">Nu mai caută etichete pentru a economisi bateria · experimental</string>
+    <string name="t_5312327b83e62c92" formatted="false">Nu mai caută etichete pentru a economisi bateria</string>
     <string name="t_f49525241bba3b06" formatted="false">Stocare</string>
     <string name="t_5dbb7bd82bb4b0" formatted="false">Transmite jurnalul HCI snoop printr-un socket (pentru instrumente de captură live)</string>
     <string name="t_442c8e1547a3c3f" formatted="false">Mod strict</string>
@@ -1341,7 +1345,7 @@
     <string name="t_ca83f55107cedc77" formatted="false">Se dezactivează la</string>
     <string name="t_89b56a7e94cd4828" formatted="false">Se activează și se dezactivează singur</string>
     <string name="t_8a82d425b3a566c1" formatted="false">Se activează la</string>
-    <string name="t_4c28ac9daebff04b" formatted="false">Activează sau dezactivează apelurile, mesajele și datele SIM-ului · experimental</string>
+    <string name="t_8bfc1a52bddcf60" formatted="false">Activează sau dezactivează apelurile, mesajele și datele SIM-ului</string>
     <string name="t_d2223afb7d6b100d" formatted="false">Tip</string>
     <string name="t_644291121f567753" formatted="false">Tastează pentru a căuta. Folosește etichetele pentru a alege unde se caută.</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD evaluează această aplicație %1$s: eliminarea ei poate strica telefonul.</string>
@@ -1384,7 +1388,7 @@
     <string name="t_7c75da7a46bd127f" formatted="false">Folosește setarea prestabilită a limbii</string>
     <string name="t_f5f67dc4e7b7c3c2" formatted="false">Folosește date mobile în rețelele altor țări (se pot aplica taxe)</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">Folosește root</string>
-    <string name="t_25ab7b91fc0cec42" formatted="false">Folosește datele mobile ale celuilalt SIM când sunt mai bune · experimental</string>
+    <string name="t_c6e801607e9b5d11" formatted="false">Folosește datele mobile ale celuilalt SIM când sunt mai bune</string>
     <string name="t_153515f5adb3c26f" formatted="false">Folosește acest SIM</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">Folosit</string>
     <string name="t_6ad8beb283a3662b" formatted="false">Folosit când conectezi USB cu telefonul deblocat</string>
@@ -1481,6 +1485,5 @@
     <string name="t_6caad81928f00600" formatted="false">pe SIM sau pe cipul securizat</string>
     <string name="t_4606b0f76c852195" formatted="false">recepție %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">trimitere %1$s Mbps</string>
-    <string name="t_13ba7b8736bc605e" formatted="false">nu au putut fi verificate încă pe un telefon %1$s real.</string>
     <string name="t_5f15ad7e7d7f932c" formatted="false">…și încă %1$s. Detalii în Altele › Jurnale.</string>
 </resources>

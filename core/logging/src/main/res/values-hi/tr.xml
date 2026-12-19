@@ -6,7 +6,6 @@
     <string name="t_c737fa5ec73e0077" formatted="false"> · बातचीत</string>
     <string name="t_4198fe01ff76beb7" formatted="false"> · डीबग</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · बंद</string>
-    <string name="t_4d72fc0dbb705356" formatted="false"> · प्रयोग के तौर पर</string>
     <string name="t_367d412c35471436" formatted="false"> · मेमोरी कम है</string>
     <string name="t_9824d983b2acf326" formatted="false"> · Shizuku ज़रूरी है</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · root ज़रूरी है</string>
@@ -135,6 +134,7 @@
     <string name="t_ef0785f07de355c0" formatted="false">Android का वॉलपेपर और स्टाइल</string>
     <string name="t_4481f5525a7a394a" formatted="false">ऐनिमेशन</string>
     <string name="t_2cb5efa6501ffeb5" formatted="false">ऐनिमेशन • TalkBack • देखना • सुनना</string>
+    <string name="t_4b29511c5e1ff20d" formatted="false">ऐनिमेशन, सुलभता में</string>
     <string name="t_a22ae4346ddbe716" formatted="false">ऐनिमेटर अवधि स्केल</string>
     <string name="t_36633e1c02334749" formatted="false">कोई भी ऐप SD कार्ड पर ले जाया जा सकता है</string>
     <string name="t_3852679b53bdc1a7" formatted="false">कोई भी</string>
@@ -154,7 +154,7 @@
     <string name="t_c1e21188f51181e2" formatted="false">ऐप्स बैकग्राउंड में अपना डेटा अपडेट करते हैं</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">संग्रहित करें</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">संग्रहित</string>
-    <string name="t_4900ef0d05454c22" formatted="false">तीर = %1$s का अपना पेज खोलता है; सारांश बताता है कहाँ टैप करें। ये पेज प्रयोग के तौर पर हैं:</string>
+    <string name="t_7a5b2f33eb21f2a3" formatted="false">तीर = %1$s का अपना पेज खोलता है; सारांश बताता है कहाँ टैप करें।</string>
     <string name="t_94c650bef124bd01" formatted="false">बढ़ते क्रम में</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">हर बार पूछें</string>
     <string name="t_18359bc938407d01" formatted="false">root माँगा जा रहा है…</string>
@@ -165,7 +165,6 @@
     <string name="t_4468ccd30633915e" formatted="false">ज़्यादा से ज़्यादा 4 प्रोसेस</string>
     <string name="t_8e6bd98452e6bb9" formatted="false">ऑडियो</string>
     <string name="t_55b15d18fc728253" formatted="false">ऑडियो कोडेक</string>
-    <string name="t_f4746630eccad70c" formatted="false">ऑडियो कोडेक · प्रयोग के तौर पर</string>
     <string name="t_cd74129b650f94d1" formatted="false">ऑडियो डिवाइस</string>
     <string name="t_54c5b5caadcd7f3b" formatted="false">ऑडियो डिवाइस का टाइप</string>
     <string name="t_cf3e90c1de6e1854" formatted="false">ऑडियो सिंक</string>
@@ -220,6 +219,7 @@
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth टेदरिंग</string>
     <string name="t_b6c13789a500d141" formatted="false">बंद करने के अगले दिन Bluetooth फिर से चालू हो जाता है</string>
     <string name="t_f57193adefe06ddf" formatted="false">Bluetooth टाइप</string>
+    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Bluetooth सेटिंग</string>
     <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › बेहतर सेटिंग्स</string>
     <string name="t_143467decad1166" formatted="false">शरीर के सेंसर</string>
     <string name="t_1bd530282d9c639d" formatted="false">बूस्टेड</string>
@@ -247,7 +247,7 @@
     <string name="t_8552c474e05fa97e" formatted="false">कॉलर आईडी और स्पैम</string>
     <string name="t_7eccd0221b518f3" formatted="false">कॉलर आईडी और स्पैम</string>
     <string name="t_b09705a10f6e70ce" formatted="false">कॉल</string>
-    <string name="t_ab6ff3d884a3df41" formatted="false">जब इस सिम में सिग्नल न हो, तो दूसरे सिम के मोबाइल डेटा से कॉल और मैसेज · प्रयोग के तौर पर</string>
+    <string name="t_23639dc0754d3706" formatted="false">जब इस सिम में सिग्नल न हो, तो दूसरे सिम के मोबाइल डेटा से कॉल और मैसेज</string>
     <string name="t_642b6fd1ca2a922e" formatted="false">कॉल और मोबाइल डेटा हमेशा बंद होते हैं। बदलाव अगली बार हवाई जहाज़ मोड चालू होने पर लागू होंगे।</string>
     <string name="t_b2a08eb82d028080" formatted="false">कॉल %1$s से होती हैं</string>
     <string name="t_54d1b2a64667e32e" formatted="false">कैमरा</string>
@@ -325,6 +325,8 @@
     <string name="t_4453b1d430a67626" formatted="false">%1$s %2$s कॉपी हो गया</string>
     <string name="t_76c095e5df42ce00" formatted="false">कॉपी हो गया: %1$s</string>
     <string name="t_3687049d1af562c4" formatted="false">कॉपी करें</string>
+    <string name="t_6567a07c1ac72ac4" formatted="false">adb get कमांड कॉपी करें</string>
+    <string name="t_39e45087b9827b40" formatted="false">adb set कमांड कॉपी करें</string>
     <string name="t_94c3d4e05ad03667" formatted="false">नाम कॉपी करें</string>
     <string name="t_b0eedf6481b687e7" formatted="false">पैकेज का नाम कॉपी करें</string>
     <string name="t_5c6d2bc86928607c" formatted="false">पैकेज के नाम कॉपी करें</string>
@@ -446,7 +448,7 @@
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos और इक्वलाइज़र</string>
     <string name="t_f4917b9dc5844610" formatted="false">7 दिन तक कनेक्ट न होने पर भी कंप्यूटर न भूलें</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">गतिविधियों को न रखें</string>
-    <string name="t_3586345c5af88be8" formatted="false">USB हेडफ़ोन और DAC पर आवाज़ अपने-आप न भेजें · प्रयोग के तौर पर</string>
+    <string name="t_9863f9ac0e88f2df" formatted="false">USB हेडफ़ोन और DAC पर आवाज़ अपने-आप न भेजें</string>
     <string name="t_379fc73608ab971" formatted="false">हो गया</string>
     <string name="t_9f6eca147b6a5" formatted="false">फ़ोन देखने के लिए दो बार टैप करें</string>
     <string name="t_97a92e0e206c2a45" formatted="false">हटाने के लिए खींचें</string>
@@ -484,7 +486,6 @@
     <string name="t_43b124b5dcec3779" formatted="false">बहुत बढ़िया</string>
     <string name="t_83b2a3249e9a6835" formatted="false">सिर्फ़ बहुत बढ़िया</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">बड़ा करें</string>
-    <string name="t_e9122cd6a407b632" formatted="false">प्रयोग के तौर पर: अभी NFC वाले फ़ोन पर जाँचा नहीं गया</string>
     <string name="t_79f09ec1e893daa9" formatted="false">APK एक्सपोर्ट करें</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">APK एक्सपोर्ट करें</string>
     <string name="t_7db4102f62721412" formatted="false">एक्सपोर्ट किया गया</string>
@@ -610,7 +611,7 @@
     <string name="t_68d4dd16d9106d0" formatted="false">आइकॉन</string>
     <string name="t_2de0c4be00fb733c" formatted="false">कॉल करने वालों की पहचान करता है, स्पैम ब्लॉक करता है</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">अगर Shizuku ADB से शुरू किया गया था, तो वह भी बंद हो जाता है, और यह ऐप तब तक ऐक्सेस खो देता है जब तक आप उसे फिर शुरू न करें।</string>
-    <string name="t_319d5729fda244c9" formatted="false">अगर आप इन्हें हवाई जहाज़ मोड में फिर चालू करते हैं, तो अगली बार ये चालू रहेंगे · प्रयोग के तौर पर</string>
+    <string name="t_40dfeabdb1d00e3e" formatted="false">अगर आप इन्हें हवाई जहाज़ मोड में फिर चालू करते हैं, तो अगली बार ये चालू रहेंगे</string>
     <string name="t_ae56d901a6e6890a" formatted="false">इस ऐप के लिए डेटा सेवर को अनदेखा करें</string>
     <string name="t_be82e32b3854169a" formatted="false">इमेज…</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">तुरंत</string>
@@ -639,6 +640,7 @@
     <string name="t_4888076dbc34d512" formatted="false">इंटरनेट › मोबाइल डेटा</string>
     <string name="t_86b926bc4c9714ec" formatted="false">इंटरनेट › निजी DNS</string>
     <string name="t_ef8a849a9d2fdb8c" formatted="false">इंटरनेट › VPN</string>
+    <string name="t_25cb714c725a0b76" formatted="false">इंटरनेट › Wi-Fi</string>
     <string name="t_8d0a6d704677903d" formatted="false">इंटरनेट › Wi-Fi › Wi-Fi सेटिंग्स</string>
     <string name="t_1fa8f60b5865e873" formatted="false">नाम अमान्य है</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">इसका पेयर हट गया है और कनेक्ट करने के लिए फिर से पेयर करना होगा।</string>
@@ -679,7 +681,7 @@
     <string name="t_4b3c326f792309e3" formatted="false">डिवाइस को इन्हें पढ़ने दें (जैसे कार किट)</string>
     <string name="t_f2d9c07a88dcbfb7" formatted="false">डिवाइस को इस फ़ोन का सिम इस्तेमाल करने दें</string>
     <string name="t_1f4a11c0f597f004" formatted="false">हॉटस्पॉट ट्रैफ़िक मॉडेम को संभालने दें; टेदरिंग ठीक से न चले तो बंद करें</string>
-    <string name="t_7f0073bb0a8e1a62" formatted="false">फ़ोन को सिर्फ़ पेमेंट नहीं, टैग और कार्ड भी पढ़ने दें · प्रयोग के तौर पर</string>
+    <string name="t_f64fc4e940e04671" formatted="false">फ़ोन को सिर्फ़ पेमेंट नहीं, टैग और कार्ड भी पढ़ने दें</string>
     <string name="t_3b0ab4b52326316f" formatted="false">हल्का</string>
     <string name="t_cfde2f84317758ff" formatted="false">सूचना आने पर स्क्रीन जलाएँ</string>
     <string name="t_f0c7dd4694b89047" formatted="false">ऐप्स कितनी बार स्कैन कर सकते हैं इसकी सीमा; बंद होने पर वे जितना चाहें स्कैन कर सकते हैं</string>
@@ -739,7 +741,7 @@
     <string name="t_c6ff9391c795c632" formatted="false">अरबी या हिब्रू की तरह स्क्रीन उलटें · ऐप्स फिर से खोलें</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">अन्य</string>
     <string name="t_f2c36116e2e60835" formatted="false">मोबाइल डेटा</string>
-    <string name="t_f715e7293e4f6da1" formatted="false">विदेश में मोबाइल डेटा · प्रयोग के तौर पर</string>
+    <string name="t_f184e895c820fa6" formatted="false">विदेश में मोबाइल डेटा</string>
     <string name="t_7de5ad5d335afec" formatted="false">मोबाइल डेटा हमेशा चालू</string>
     <string name="t_74be5d99dd9013ba" formatted="false">मोबाइल डेटा %1$s से चलता है</string>
     <string name="t_897003a37f2f58fb" formatted="false">मोबाइल डेटा · %1$s</string>
@@ -775,6 +777,7 @@
     <string name="t_df0274984fec0e53" formatted="false">NFC सेटिंग्स</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">NFC का विस्तृत वेंडर लॉग</string>
     <string name="t_9732e1a76996f16e" formatted="false">NFC • कॉन्टैक्टलेस पेमेंट</string>
+    <string name="t_6038a95f63c122e4" formatted="false">NFC › NFC सेटिंग</string>
     <string name="t_ef49aec68fd1dc66" formatted="false">नाम</string>
     <string name="t_23b871f8dd020720" formatted="false">बताया गया नाम</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">नेटिव लाइब्रेरी</string>
@@ -1041,6 +1044,7 @@
     <string name="t_e8f8075b5379028f" formatted="false">लाल · जाँच नाकाम</string>
     <string name="t_7b7163270e57e8b4" formatted="false">रीफ़्रेश करें</string>
     <string name="t_e417446e59bc804e" formatted="false">रीफ़्रेश रेट</string>
+    <string name="t_b6cbd4f92ebaf5d8" formatted="false">संबंधित</string>
     <string name="t_763aa38f2c8c971" formatted="false">संबंधित पैकेज</string>
     <string name="t_d5b6130b4937488c" formatted="false">फिर से लोड करें</string>
     <string name="t_33d673fed80bedaf" formatted="false">Wi-Fi और Bluetooth याद रखें</string>
@@ -1098,6 +1102,7 @@
     <string name="t_b291a0d3664751aa" formatted="false">बैकग्राउंड में खुलकर चलता है। ज़्यादा बैटरी लग सकती है।</string>
     <string name="t_9acdd54854c741cb" formatted="false">रनटाइम</string>
     <string name="t_5b8eec17b527f72c" formatted="false">रनटाइम · %2$s में से %1$s की अनुमति</string>
+    <string name="t_97e4de19fa493074" formatted="false">सिम</string>
     <string name="t_f176cf804c145007" formatted="false">सिम %1$s</string>
     <string name="t_acfb5965804ed676" formatted="false">सिम ऐक्सेस</string>
     <string name="t_36059b190ff5fd41" formatted="false">सिम कार्ड लॉक</string>
@@ -1268,7 +1273,7 @@
     <string name="t_5c73b6a46de9972d" formatted="false">स्टीरियो</string>
     <string name="t_2c119be2d887898d" formatted="false">बैटरी को सेहतमंद रखने के लिए पूरी होने से पहले चार्जिंग रोकें</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">रुका हुआ</string>
-    <string name="t_aa5704d67829292d" formatted="false">बैटरी बचाने के लिए टैग खोजना बंद कर देता है · प्रयोग के तौर पर</string>
+    <string name="t_5312327b83e62c92" formatted="false">बैटरी बचाने के लिए टैग खोजना बंद कर देता है</string>
     <string name="t_f49525241bba3b06" formatted="false">स्टोरेज</string>
     <string name="t_5dbb7bd82bb4b0" formatted="false">HCI snoop लॉग को सॉकेट पर स्ट्रीम करें (लाइव कैप्चर टूल के लिए)</string>
     <string name="t_442c8e1547a3c3f" formatted="false">स्ट्रिक्ट मोड</string>
@@ -1380,7 +1385,7 @@
     <string name="t_ca83f55107cedc77" formatted="false">बंद होने का समय</string>
     <string name="t_89b56a7e94cd4828" formatted="false">अपने-आप चालू और बंद होता है</string>
     <string name="t_8a82d425b3a566c1" formatted="false">चालू होने का समय</string>
-    <string name="t_4c28ac9daebff04b" formatted="false">SIM के कॉल, मैसेज और डेटा चालू या बंद करता है · प्रयोग के तौर पर</string>
+    <string name="t_8bfc1a52bddcf60" formatted="false">SIM के कॉल, मैसेज और डेटा चालू या बंद करता है</string>
     <string name="t_d2223afb7d6b100d" formatted="false">टाइप</string>
     <string name="t_644291121f567753" formatted="false">खोजने के लिए टाइप करें। क्या खोजा जाए, यह चुनने के लिए पिल इस्तेमाल करें।</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD इस ऐप्लिकेशन को %1$s रेट करता है: इसे हटाने से आपका फ़ोन खराब हो सकता है।</string>
@@ -1423,7 +1428,7 @@
     <string name="t_7c75da7a46bd127f" formatted="false">भाषा का डिफ़ॉल्ट इस्तेमाल करें</string>
     <string name="t_f5f67dc4e7b7c3c2" formatted="false">दूसरे देशों के नेटवर्क में मोबाइल डेटा इस्तेमाल करें (शुल्क लग सकता है)</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">root इस्तेमाल करें</string>
-    <string name="t_25ab7b91fc0cec42" formatted="false">दूसरे SIM का मोबाइल डेटा बेहतर होने पर उसे इस्तेमाल करें · प्रयोग के तौर पर</string>
+    <string name="t_c6e801607e9b5d11" formatted="false">दूसरे SIM का मोबाइल डेटा बेहतर होने पर उसे इस्तेमाल करें</string>
     <string name="t_153515f5adb3c26f" formatted="false">यह SIM इस्तेमाल करें</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">इस्तेमाल किया गया</string>
     <string name="t_6ad8beb283a3662b" formatted="false">फ़ोन अनलॉक होने पर USB कनेक्ट करते समय इस्तेमाल होता है</string>
@@ -1521,6 +1526,5 @@
     <string name="t_6caad81928f00600" formatted="false">SIM या सुरक्षित चिप पर</string>
     <string name="t_4606b0f76c852195" formatted="false">पाएं %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">भेजें %1$s Mbps</string>
-    <string name="t_13ba7b8736bc605e" formatted="false">उन्हें अभी तक असली %1$s फ़ोन पर जांचा नहीं जा सका।</string>
     <string name="t_5f15ad7e7d7f932c" formatted="false">…और %1$s ज़्यादा। जानकारी अन्य › लॉग में है।</string>
 </resources>

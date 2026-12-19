@@ -9,7 +9,6 @@
     <string name="t_4198fe01ff76beb7" formatted="false"> · debug</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · disabled</string>
     <string name="t_dbf86b5804a9309e" formatted="false"> · eSIM</string>
-    <string name="t_4d72fc0dbb705356" formatted="false"> · experimental</string>
     <string name="t_367d412c35471436" formatted="false"> · low on memory</string>
     <string name="t_9824d983b2acf326" formatted="false"> · needs Shizuku</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · needs root</string>
@@ -180,6 +179,7 @@
     <string name="t_ef0785f07de355c0" formatted="false">Android\'s wallpaper and style</string>
     <string name="t_4481f5525a7a394a" formatted="false">Animations</string>
     <string name="t_2cb5efa6501ffeb5" formatted="false">Animations • TalkBack • Vision • Hearing</string>
+    <string name="t_4b29511c5e1ff20d" formatted="false">Animations, in Accessibility</string>
     <string name="t_a22ae4346ddbe716" formatted="false">Animator duration scale</string>
     <string name="t_36633e1c02334749" formatted="false">Any app can be moved to an SD card</string>
     <string name="t_3852679b53bdc1a7" formatted="false">Anyone</string>
@@ -199,7 +199,7 @@
     <string name="t_c1e21188f51181e2" formatted="false">Apps update their data in the background</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">Archive</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">Archived</string>
-    <string name="t_4900ef0d05454c22" formatted="false">Arrow = opens %1$s\'s own page; the summary says where to tap. These pages are experimental: </string>
+    <string name="t_7a5b2f33eb21f2a3" formatted="false">Arrow = opens %1$s\'s own page; the summary says where to tap.</string>
     <string name="t_94c650bef124bd01" formatted="false">Ascending</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">Ask every time</string>
     <string name="t_18359bc938407d01" formatted="false">Asking for root…</string>
@@ -210,7 +210,6 @@
     <string name="t_4468ccd30633915e" formatted="false">At most 4 processes</string>
     <string name="t_8e6bd98452e6bb9" formatted="false">Audio</string>
     <string name="t_55b15d18fc728253" formatted="false">Audio codec</string>
-    <string name="t_f4746630eccad70c" formatted="false">Audio codec · experimental</string>
     <string name="t_cd74129b650f94d1" formatted="false">Audio device</string>
     <string name="t_54c5b5caadcd7f3b" formatted="false">Audio device type</string>
     <string name="t_cf3e90c1de6e1854" formatted="false">Audio sink</string>
@@ -266,6 +265,7 @@
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth tethering</string>
     <string name="t_b6c13789a500d141" formatted="false">Bluetooth turns back on the next day after you turn it off</string>
     <string name="t_f57193adefe06ddf" formatted="false">Bluetooth type</string>
+    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Bluetooth settings</string>
     <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › Advanced settings</string>
     <string name="t_143467decad1166" formatted="false">Body sensors</string>
     <string name="t_1bd530282d9c639d" formatted="false">Boosted</string>
@@ -293,7 +293,7 @@
     <string name="t_8552c474e05fa97e" formatted="false">Caller ID &amp; spam</string>
     <string name="t_7eccd0221b518f3" formatted="false">Caller ID and spam</string>
     <string name="t_b09705a10f6e70ce" formatted="false">Calls</string>
-    <string name="t_ab6ff3d884a3df41" formatted="false">Calls and messages over the other SIM\'s mobile data when this one has no signal · experimental</string>
+    <string name="t_23639dc0754d3706" formatted="false">Calls and messages over the other SIM\'s mobile data when this one has no signal</string>
     <string name="t_642b6fd1ca2a922e" formatted="false">Calls and mobile data always turn off. Changes apply the next time flight mode turns on.</string>
     <string name="t_b2a08eb82d028080" formatted="false">Calls use %1$s</string>
     <string name="t_54d1b2a64667e32e" formatted="false">Camera</string>
@@ -380,6 +380,8 @@
     <string name="t_4453b1d430a67626" formatted="false">Copied %1$s %2$s</string>
     <string name="t_76c095e5df42ce00" formatted="false">Copied: %1$s</string>
     <string name="t_3687049d1af562c4" formatted="false">Copy</string>
+    <string name="t_6567a07c1ac72ac4" formatted="false">Copy adb get command</string>
+    <string name="t_39e45087b9827b40" formatted="false">Copy adb set command</string>
     <string name="t_94c3d4e05ad03667" formatted="false">Copy name</string>
     <string name="t_b0eedf6481b687e7" formatted="false">Copy package name</string>
     <string name="t_5c6d2bc86928607c" formatted="false">Copy package names</string>
@@ -505,7 +507,7 @@
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos and equalizer</string>
     <string name="t_f4917b9dc5844610" formatted="false">Don\'t forget computers after 7 days without connecting</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">Don\'t keep activities</string>
-    <string name="t_3586345c5af88be8" formatted="false">Don\'t send sound to USB headphones and DACs automatically · experimental</string>
+    <string name="t_9863f9ac0e88f2df" formatted="false">Don\'t send sound to USB headphones and DACs automatically</string>
     <string name="t_379fc73608ab971" formatted="false">Done</string>
     <string name="t_9f6eca147b6a5" formatted="false">Double-tap to check phone</string>
     <string name="t_97a92e0e206c2a45" formatted="false">Drag to move</string>
@@ -544,7 +546,6 @@
     <string name="t_43b124b5dcec3779" formatted="false">Excellent</string>
     <string name="t_83b2a3249e9a6835" formatted="false">Excellent only</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">Expand</string>
-    <string name="t_e9122cd6a407b632" formatted="false">Experimental: not yet checked on a phone with NFC</string>
     <string name="t_5f45b0a663a21651" formatted="false">Expert</string>
     <string name="t_79f09ec1e893daa9" formatted="false">Export APK</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">Export APKs</string>
@@ -627,7 +628,6 @@
     <string name="t_c54b96bd8324ed28" formatted="false">HCI snoop log</string>
     <string name="t_3b4c2ba4a5c1cc1" formatted="false">HCI snoop log socket</string>
     <string name="t_e0b213257114529f" formatted="false">HH:mm</string>
-    <string name="t_f45f5c429ebe772c" formatted="false">HSPA+</string>
     <string name="t_9d9a37a0ab09412e" formatted="false">Had internet before</string>
     <string name="t_e28977e43218f982" formatted="false">Hands-free</string>
     <string name="t_5f3695b0c5a3229e" formatted="false">Hands-free audio gateway</string>
@@ -682,7 +682,7 @@
     <string name="t_68d4dd16d9106d0" formatted="false">Icon</string>
     <string name="t_2de0c4be00fb733c" formatted="false">Identifies callers, blocks spam</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">If Shizuku was started through ADB, it stops too, and this app loses access until you start it again.</string>
-    <string name="t_319d5729fda244c9" formatted="false">If you turn them back on in flight mode, they stay on next time · experimental</string>
+    <string name="t_40dfeabdb1d00e3e" formatted="false">If you turn them back on in flight mode, they stay on next time</string>
     <string name="t_ae56d901a6e6890a" formatted="false">Ignore Data Saver for this app</string>
     <string name="t_be82e32b3854169a" formatted="false">Image…</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">Immediately</string>
@@ -712,6 +712,7 @@
     <string name="t_4888076dbc34d512" formatted="false">Internet › Mobile data</string>
     <string name="t_86b926bc4c9714ec" formatted="false">Internet › Private DNS</string>
     <string name="t_ef8a849a9d2fdb8c" formatted="false">Internet › VPN</string>
+    <string name="t_25cb714c725a0b76" formatted="false">Internet › Wi-Fi</string>
     <string name="t_8d0a6d704677903d" formatted="false">Internet › Wi-Fi › Wi-Fi settings</string>
     <string name="t_1fa8f60b5865e873" formatted="false">Invalid name</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">It\'s unpaired and has to be paired again to connect.</string>
@@ -752,7 +753,7 @@
     <string name="t_4b3c326f792309e3" formatted="false">Let the device read them (e.g. a car kit)</string>
     <string name="t_f2d9c07a88dcbfb7" formatted="false">Let the device use this phone\'s SIM</string>
     <string name="t_1f4a11c0f597f004" formatted="false">Let the modem handle hotspot traffic; turn off if tethering misbehaves</string>
-    <string name="t_7f0073bb0a8e1a62" formatted="false">Let the phone read tags and cards, not only pay · experimental</string>
+    <string name="t_f64fc4e940e04671" formatted="false">Let the phone read tags and cards, not only pay</string>
     <string name="t_3b0ab4b52326316f" formatted="false">Light</string>
     <string name="t_cfde2f84317758ff" formatted="false">Light up the screen when a notification arrives</string>
     <string name="t_f0c7dd4694b89047" formatted="false">Limit how often apps can scan; off lets them scan as often as they ask</string>
@@ -819,7 +820,7 @@
     <string name="t_c6ff9391c795c632" formatted="false">Mirror screens as for Arabic or Hebrew · reopen apps</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">Miscellaneous</string>
     <string name="t_f2c36116e2e60835" formatted="false">Mobile data</string>
-    <string name="t_f715e7293e4f6da1" formatted="false">Mobile data abroad · experimental</string>
+    <string name="t_f184e895c820fa6" formatted="false">Mobile data abroad</string>
     <string name="t_7de5ad5d335afec" formatted="false">Mobile data always active</string>
     <string name="t_74be5d99dd9013ba" formatted="false">Mobile data uses %1$s</string>
     <string name="t_897003a37f2f58fb" formatted="false">Mobile data · %1$s</string>
@@ -858,6 +859,7 @@
     <string name="t_df0274984fec0e53" formatted="false">NFC settings</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">NFC verbose vendor log</string>
     <string name="t_9732e1a76996f16e" formatted="false">NFC • Contactless payments</string>
+    <string name="t_6038a95f63c122e4" formatted="false">NFC › NFC settings</string>
     <string name="t_ef49aec68fd1dc66" formatted="false">Name</string>
     <string name="t_23b871f8dd020720" formatted="false">Name it reports</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">Native libraries</string>
@@ -1053,7 +1055,6 @@
     <string name="t_a12e2373150a5c65" formatted="false">Performance</string>
     <string name="t_c5fb00b25c7f5a02" formatted="false">Permission</string>
     <string name="t_38eba61abf25c565" formatted="false">Permission %1$s</string>
-    <string name="t_ec4ac86061b349b9" formatted="false">Permission Denial</string>
     <string name="t_d9f98b1e0625d3a5" formatted="false">Permission denied</string>
     <string name="t_d25b43a71e2c55a5" formatted="false">Permission manager</string>
     <string name="t_c1a3487f56f7d933" formatted="false">Permission: %1$s</string>
@@ -1130,6 +1131,7 @@
     <string name="t_e8f8075b5379028f" formatted="false">Red · failed verification</string>
     <string name="t_7b7163270e57e8b4" formatted="false">Refresh</string>
     <string name="t_e417446e59bc804e" formatted="false">Refresh rate</string>
+    <string name="t_b6cbd4f92ebaf5d8" formatted="false">Related</string>
     <string name="t_763aa38f2c8c971" formatted="false">Related packages</string>
     <string name="t_d5b6130b4937488c" formatted="false">Reload</string>
     <string name="t_33d673fed80bedaf" formatted="false">Remember Wi-Fi and Bluetooth</string>
@@ -1189,6 +1191,7 @@
     <string name="t_9acdd54854c741cb" formatted="false">Runtime</string>
     <string name="t_5b8eec17b527f72c" formatted="false">Runtime · %1$s of %2$s allowed</string>
     <string name="t_eeb6c66edd8b8cbd" formatted="false">SELinux</string>
+    <string name="t_97e4de19fa493074" formatted="false">SIM</string>
     <string name="t_f176cf804c145007" formatted="false">SIM %1$s</string>
     <string name="t_acfb5965804ed676" formatted="false">SIM access</string>
     <string name="t_36059b190ff5fd41" formatted="false">SIM card lock</string>
@@ -1363,7 +1366,7 @@
     <string name="t_5c73b6a46de9972d" formatted="false">Stereo</string>
     <string name="t_2c119be2d887898d" formatted="false">Stop charging before full, to keep the battery healthy</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">Stopped</string>
-    <string name="t_aa5704d67829292d" formatted="false">Stops looking for tags to save battery · experimental</string>
+    <string name="t_5312327b83e62c92" formatted="false">Stops looking for tags to save battery</string>
     <string name="t_f49525241bba3b06" formatted="false">Storage</string>
     <string name="t_5dbb7bd82bb4b0" formatted="false">Stream the HCI snoop log over a socket (for live capture tools)</string>
     <string name="t_442c8e1547a3c3f" formatted="false">Strict mode</string>
@@ -1475,7 +1478,7 @@
     <string name="t_ca83f55107cedc77" formatted="false">Turns off at</string>
     <string name="t_89b56a7e94cd4828" formatted="false">Turns on and off by itself</string>
     <string name="t_8a82d425b3a566c1" formatted="false">Turns on at</string>
-    <string name="t_4c28ac9daebff04b" formatted="false">Turns the SIM\'s calls, messages and data on or off · experimental</string>
+    <string name="t_8bfc1a52bddcf60" formatted="false">Turns the SIM\'s calls, messages and data on or off</string>
     <string name="t_d2223afb7d6b100d" formatted="false">Type</string>
     <string name="t_644291121f567753" formatted="false">Type to search. Use the pills to choose what\'s searched.</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD rates this app %1$s: removing it can break your phone.</string>
@@ -1520,7 +1523,7 @@
     <string name="t_7c75da7a46bd127f" formatted="false">Use language default</string>
     <string name="t_f5f67dc4e7b7c3c2" formatted="false">Use mobile data in other countries\' networks (charges may apply)</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">Use root</string>
-    <string name="t_25ab7b91fc0cec42" formatted="false">Use the other SIM\'s mobile data when it\'s better · experimental</string>
+    <string name="t_c6e801607e9b5d11" formatted="false">Use the other SIM\'s mobile data when it\'s better</string>
     <string name="t_153515f5adb3c26f" formatted="false">Use this SIM</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">Used </string>
     <string name="t_6ad8beb283a3662b" formatted="false">Used when you connect USB with the phone unlocked</string>
@@ -1631,7 +1634,6 @@
     <string name="t_6caad81928f00600" formatted="false">on the SIM or secure chip</string>
     <string name="t_4606b0f76c852195" formatted="false">receive %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">send %1$s Mbps</string>
-    <string name="t_13ba7b8736bc605e" formatted="false">they couldn\'t be checked on a real %1$s phone yet.</string>
     <string name="t_be64d1409509e2c6" formatted="false">vivo · iQOO</string>
     <string name="t_5f15ad7e7d7f932c" formatted="false">…and %1$s more. Details are in Other › Logs.</string>
 </resources>

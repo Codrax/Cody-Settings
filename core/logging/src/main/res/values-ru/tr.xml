@@ -7,7 +7,6 @@
     <string name="t_c737fa5ec73e0077" formatted="false"> · разговор</string>
     <string name="t_4198fe01ff76beb7" formatted="false"> · отладка</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · отключено</string>
-    <string name="t_4d72fc0dbb705356" formatted="false"> · экспериментально</string>
     <string name="t_367d412c35471436" formatted="false"> · мало памяти</string>
     <string name="t_9824d983b2acf326" formatted="false"> · требуется Shizuku</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · требуется root</string>
@@ -142,6 +141,7 @@
     <string name="t_ef0785f07de355c0" formatted="false">Обои и стиль Android</string>
     <string name="t_4481f5525a7a394a" formatted="false">Анимации</string>
     <string name="t_2cb5efa6501ffeb5" formatted="false">Анимации • TalkBack • Зрение • Слух</string>
+    <string name="t_4b29511c5e1ff20d" formatted="false">Анимация, в Спец. возможностях</string>
     <string name="t_a22ae4346ddbe716" formatted="false">Длительность анимации</string>
     <string name="t_36633e1c02334749" formatted="false">Любое приложение можно перенести на SD-карту</string>
     <string name="t_3852679b53bdc1a7" formatted="false">Все</string>
@@ -161,7 +161,7 @@
     <string name="t_c1e21188f51181e2" formatted="false">Приложения обновляют данные в фоне</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">Архивировать</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">В архиве</string>
-    <string name="t_4900ef0d05454c22" formatted="false">Стрелка = открывает собственную страницу %1$s; в описании указано, куда нажать. Эти страницы экспериментальные:</string>
+    <string name="t_7a5b2f33eb21f2a3" formatted="false">Стрелка = открывает собственную страницу %1$s; в описании указано, куда нажать.</string>
     <string name="t_94c650bef124bd01" formatted="false">По возрастанию</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">Всегда спрашивать</string>
     <string name="t_18359bc938407d01" formatted="false">Запрос root…</string>
@@ -172,7 +172,6 @@
     <string name="t_4468ccd30633915e" formatted="false">Не более 4 процессов</string>
     <string name="t_8e6bd98452e6bb9" formatted="false">Аудио</string>
     <string name="t_55b15d18fc728253" formatted="false">Аудиокодек</string>
-    <string name="t_f4746630eccad70c" formatted="false">Аудиокодек · экспериментально</string>
     <string name="t_cd74129b650f94d1" formatted="false">Аудиоустройство</string>
     <string name="t_54c5b5caadcd7f3b" formatted="false">Тип аудиоустройства</string>
     <string name="t_cf3e90c1de6e1854" formatted="false">Приёмник аудио</string>
@@ -227,6 +226,7 @@
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth-модем</string>
     <string name="t_b6c13789a500d141" formatted="false">Bluetooth снова включится на следующий день после выключения</string>
     <string name="t_f57193adefe06ddf" formatted="false">Тип Bluetooth</string>
+    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Настройки Bluetooth</string>
     <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › Дополнительные настройки</string>
     <string name="t_143467decad1166" formatted="false">Нательные датчики</string>
     <string name="t_1bd530282d9c639d" formatted="false">Насыщенные</string>
@@ -254,7 +254,7 @@
     <string name="t_8552c474e05fa97e" formatted="false">Определитель номера и спам</string>
     <string name="t_7eccd0221b518f3" formatted="false">Определитель номера и спам</string>
     <string name="t_b09705a10f6e70ce" formatted="false">Звонки</string>
-    <string name="t_ab6ff3d884a3df41" formatted="false">Звонки и сообщения через мобильный интернет другой SIM, когда у этой нет сети · экспериментально</string>
+    <string name="t_23639dc0754d3706" formatted="false">Звонки и сообщения через мобильный интернет другой SIM, когда у этой нет сети</string>
     <string name="t_642b6fd1ca2a922e" formatted="false">Звонки и мобильный интернет всегда выключаются. Изменения применятся при следующем включении режима полёта.</string>
     <string name="t_b2a08eb82d028080" formatted="false">Звонки через %1$s</string>
     <string name="t_54d1b2a64667e32e" formatted="false">Камера</string>
@@ -332,6 +332,8 @@
     <string name="t_4453b1d430a67626" formatted="false">Скопировано: %1$s %2$s</string>
     <string name="t_76c095e5df42ce00" formatted="false">Скопировано: %1$s</string>
     <string name="t_3687049d1af562c4" formatted="false">Копировать</string>
+    <string name="t_6567a07c1ac72ac4" formatted="false">Копировать команду adb get</string>
+    <string name="t_39e45087b9827b40" formatted="false">Копировать команду adb set</string>
     <string name="t_94c3d4e05ad03667" formatted="false">Копировать имя</string>
     <string name="t_b0eedf6481b687e7" formatted="false">Копировать имя пакета</string>
     <string name="t_5c6d2bc86928607c" formatted="false">Копировать имена пакетов</string>
@@ -453,7 +455,7 @@
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos и эквалайзер</string>
     <string name="t_f4917b9dc5844610" formatted="false">Не забывать компьютеры после 7 дней без подключения</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">Не сохранять действия</string>
-    <string name="t_3586345c5af88be8" formatted="false">Не отправлять звук автоматически на USB-наушники и ЦАП · экспериментально</string>
+    <string name="t_9863f9ac0e88f2df" formatted="false">Не отправлять звук автоматически на USB-наушники и ЦАП</string>
     <string name="t_379fc73608ab971" formatted="false">Готово</string>
     <string name="t_9f6eca147b6a5" formatted="false">Двойное касание для проверки телефона</string>
     <string name="t_97a92e0e206c2a45" formatted="false">Перетащите, чтобы переместить</string>
@@ -491,7 +493,6 @@
     <string name="t_43b124b5dcec3779" formatted="false">Отличный</string>
     <string name="t_83b2a3249e9a6835" formatted="false">Только отличный</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">Развернуть</string>
-    <string name="t_e9122cd6a407b632" formatted="false">Экспериментально: ещё не проверено на телефоне с NFC</string>
     <string name="t_79f09ec1e893daa9" formatted="false">Экспорт APK</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">Экспорт APK</string>
     <string name="t_7db4102f62721412" formatted="false">Экспортируемые</string>
@@ -617,7 +618,7 @@
     <string name="t_68d4dd16d9106d0" formatted="false">Значок</string>
     <string name="t_2de0c4be00fb733c" formatted="false">Определяет абонентов, блокирует спам</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">Если Shizuku был запущен через ADB, он тоже остановится, и приложение потеряет доступ, пока вы его снова не запустите.</string>
-    <string name="t_319d5729fda244c9" formatted="false">Если включить их в режиме полёта, в следующий раз они останутся включёнными · экспериментально</string>
+    <string name="t_40dfeabdb1d00e3e" formatted="false">Если включить их в режиме полёта, в следующий раз они останутся включёнными</string>
     <string name="t_ae56d901a6e6890a" formatted="false">Игнорировать экономию трафика для этого приложения</string>
     <string name="t_be82e32b3854169a" formatted="false">Изображение…</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">Сразу</string>
@@ -646,6 +647,7 @@
     <string name="t_4888076dbc34d512" formatted="false">Интернет › Мобильный интернет</string>
     <string name="t_86b926bc4c9714ec" formatted="false">Интернет › Персональный DNS</string>
     <string name="t_ef8a849a9d2fdb8c" formatted="false">Интернет › VPN</string>
+    <string name="t_25cb714c725a0b76" formatted="false">Интернет › Wi-Fi</string>
     <string name="t_8d0a6d704677903d" formatted="false">Интернет › Wi-Fi › Настройки Wi-Fi</string>
     <string name="t_1fa8f60b5865e873" formatted="false">Недопустимое имя</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">Сопряжение снято; для подключения нужно выполнить его снова.</string>
@@ -685,7 +687,7 @@
     <string name="t_4b3c326f792309e3" formatted="false">Разрешить устройству читать их (например, автокомплекту)</string>
     <string name="t_f2d9c07a88dcbfb7" formatted="false">Разрешить устройству использовать SIM этого телефона</string>
     <string name="t_1f4a11c0f597f004" formatted="false">Пусть трафик точки доступа обрабатывает модем; отключите, если режим модема работает плохо</string>
-    <string name="t_7f0073bb0a8e1a62" formatted="false">Разрешить телефону читать метки и карты, а не только платить · экспериментально</string>
+    <string name="t_f64fc4e940e04671" formatted="false">Разрешить телефону читать метки и карты, а не только платить</string>
     <string name="t_3b0ab4b52326316f" formatted="false">Светлая</string>
     <string name="t_cfde2f84317758ff" formatted="false">Включать экран при получении уведомления</string>
     <string name="t_f0c7dd4694b89047" formatted="false">Ограничить частоту поиска для приложений; если выключено, они ищут так часто, как просят</string>
@@ -745,7 +747,7 @@
     <string name="t_c6ff9391c795c632" formatted="false">Отзеркалить экраны, как для арабского или иврита · перезапустите приложения</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">Разное</string>
     <string name="t_f2c36116e2e60835" formatted="false">Мобильный интернет</string>
-    <string name="t_f715e7293e4f6da1" formatted="false">Мобильный интернет за границей · экспериментально</string>
+    <string name="t_f184e895c820fa6" formatted="false">Мобильный интернет за границей</string>
     <string name="t_7de5ad5d335afec" formatted="false">Мобильный интернет всегда включён</string>
     <string name="t_74be5d99dd9013ba" formatted="false">Мобильный интернет через %1$s</string>
     <string name="t_897003a37f2f58fb" formatted="false">Мобильный интернет · %1$s</string>
@@ -781,6 +783,7 @@
     <string name="t_df0274984fec0e53" formatted="false">Настройки NFC</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">Подробный журнал NFC производителя</string>
     <string name="t_9732e1a76996f16e" formatted="false">NFC • Бесконтактные платежи</string>
+    <string name="t_6038a95f63c122e4" formatted="false">NFC › Настройки NFC</string>
     <string name="t_ef49aec68fd1dc66" formatted="false">Имя</string>
     <string name="t_23b871f8dd020720" formatted="false">Сообщаемое имя</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">Нативные библиотеки</string>
@@ -1047,6 +1050,7 @@
     <string name="t_e8f8075b5379028f" formatted="false">Красный · проверка не пройдена</string>
     <string name="t_7b7163270e57e8b4" formatted="false">Обновить</string>
     <string name="t_e417446e59bc804e" formatted="false">Частота обновления</string>
+    <string name="t_b6cbd4f92ebaf5d8" formatted="false">Похожие</string>
     <string name="t_763aa38f2c8c971" formatted="false">Связанные пакеты</string>
     <string name="t_d5b6130b4937488c" formatted="false">Перезагрузить</string>
     <string name="t_33d673fed80bedaf" formatted="false">Запоминать Wi-Fi и Bluetooth</string>
@@ -1273,7 +1277,7 @@
     <string name="t_5c73b6a46de9972d" formatted="false">Стерео</string>
     <string name="t_2c119be2d887898d" formatted="false">Останавливать зарядку до 100 %, чтобы беречь батарею</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">Остановлено</string>
-    <string name="t_aa5704d67829292d" formatted="false">Перестаёт искать метки ради экономии заряда · экспериментально</string>
+    <string name="t_5312327b83e62c92" formatted="false">Перестаёт искать метки ради экономии заряда</string>
     <string name="t_f49525241bba3b06" formatted="false">Хранилище</string>
     <string name="t_5dbb7bd82bb4b0" formatted="false">Передавать журнал HCI snoop через сокет (для инструментов захвата в реальном времени)</string>
     <string name="t_442c8e1547a3c3f" formatted="false">Строгий режим</string>
@@ -1385,7 +1389,7 @@
     <string name="t_ca83f55107cedc77" formatted="false">Выключается в</string>
     <string name="t_89b56a7e94cd4828" formatted="false">Включается и выключается сам</string>
     <string name="t_8a82d425b3a566c1" formatted="false">Включается в</string>
-    <string name="t_4c28ac9daebff04b" formatted="false">Включает или отключает звонки, сообщения и данные SIM · экспериментально</string>
+    <string name="t_8bfc1a52bddcf60" formatted="false">Включает или отключает звонки, сообщения и данные SIM</string>
     <string name="t_d2223afb7d6b100d" formatted="false">Тип</string>
     <string name="t_644291121f567753" formatted="false">Введите запрос. Значками выберите, где искать.</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD оценивает это приложение как %1$s: его удаление может сломать телефон.</string>
@@ -1428,7 +1432,7 @@
     <string name="t_7c75da7a46bd127f" formatted="false">По умолчанию для языка</string>
     <string name="t_f5f67dc4e7b7c3c2" formatted="false">Использовать мобильный интернет в сетях других стран (может взиматься плата)</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">Использовать root</string>
-    <string name="t_25ab7b91fc0cec42" formatted="false">Использовать мобильный интернет другой SIM, когда он лучше · экспериментально</string>
+    <string name="t_c6e801607e9b5d11" formatted="false">Использовать мобильный интернет другой SIM, когда он лучше</string>
     <string name="t_153515f5adb3c26f" formatted="false">Использовать эту SIM</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">Использовано</string>
     <string name="t_6ad8beb283a3662b" formatted="false">Используется при подключении USB на разблокированном телефоне</string>
@@ -1526,6 +1530,5 @@
     <string name="t_6caad81928f00600" formatted="false">на SIM-карте или в защищённом чипе</string>
     <string name="t_4606b0f76c852195" formatted="false">приём %1$s Мбит/с</string>
     <string name="t_ef86a7081c5997d0" formatted="false">отправка %1$s Мбит/с</string>
-    <string name="t_13ba7b8736bc605e" formatted="false">их ещё не удалось проверить на настоящем телефоне %1$s.</string>
     <string name="t_5f15ad7e7d7f932c" formatted="false">…и ещё %1$s. Подробности в Другое › Журналы.</string>
 </resources>

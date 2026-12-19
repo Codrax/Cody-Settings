@@ -131,6 +131,7 @@ def is_ui(parts, before, after, call=''):
     if any('quote(' in p[1] or 'Shell.' in p[1] for p in parts if p[0] == 'e'): return False
     if '\\$' in t or '%' in t: return False
     if re.search(r'^\s*!?in\b', after): return False
+    if re.search(r'\bin\s+(listOf|setOf|arrayOf)\([^)]*$', before): return False  # compared with Android's own names
     # Shell-like: templates with only lowercase words around them ("$tool uninstall $pkg").
     if any(p[0] == 'e' for p in parts) and not re.search(r'[A-Z]', t) and len(re.findall(r'[a-z]+', t)) <= 3 and not re.search(r'[.,:!?…]', t):
         return False

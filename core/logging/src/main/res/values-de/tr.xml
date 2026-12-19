@@ -6,7 +6,6 @@
     <string name="t_c737fa5ec73e0077" formatted="false"> · Unterhaltung</string>
     <string name="t_4198fe01ff76beb7" formatted="false"> · Debug</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · deaktiviert</string>
-    <string name="t_4d72fc0dbb705356" formatted="false"> · experimentell</string>
     <string name="t_367d412c35471436" formatted="false"> · wenig Speicher</string>
     <string name="t_9824d983b2acf326" formatted="false"> · benötigt Shizuku</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · benötigt Root</string>
@@ -135,6 +134,7 @@
     <string name="t_ef0785f07de355c0" formatted="false">Androids Hintergrund und Stil</string>
     <string name="t_4481f5525a7a394a" formatted="false">Animationen</string>
     <string name="t_2cb5efa6501ffeb5" formatted="false">Animationen • TalkBack • Sehen • Hören</string>
+    <string name="t_4b29511c5e1ff20d" formatted="false">Animationen, unter Bedienungshilfen</string>
     <string name="t_a22ae4346ddbe716" formatted="false">Animationsdauer</string>
     <string name="t_36633e1c02334749" formatted="false">Jede App kann auf eine SD-Karte verschoben werden</string>
     <string name="t_3852679b53bdc1a7" formatted="false">Alle</string>
@@ -152,7 +152,7 @@
     <string name="t_c1e21188f51181e2" formatted="false">Apps aktualisieren ihre Daten im Hintergrund</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">Archivieren</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">Archiviert</string>
-    <string name="t_4900ef0d05454c22" formatted="false">Pfeil = öffnet die eigene Seite von %1$s; die Zusammenfassung sagt, wo du tippen musst. Diese Seiten sind experimentell:</string>
+    <string name="t_7a5b2f33eb21f2a3" formatted="false">Pfeil = öffnet die eigene Seite von %1$s; die Zusammenfassung sagt, wo du tippen musst.</string>
     <string name="t_94c650bef124bd01" formatted="false">Aufsteigend</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">Jedes Mal fragen</string>
     <string name="t_18359bc938407d01" formatted="false">Root wird angefragt…</string>
@@ -162,7 +162,6 @@
     <string name="t_fe73130fe5e7102b" formatted="false">Höchstens 3 Prozesse</string>
     <string name="t_4468ccd30633915e" formatted="false">Höchstens 4 Prozesse</string>
     <string name="t_55b15d18fc728253" formatted="false">Audio-Codec</string>
-    <string name="t_f4746630eccad70c" formatted="false">Audio-Codec · experimentell</string>
     <string name="t_cd74129b650f94d1" formatted="false">Audiogerät</string>
     <string name="t_54c5b5caadcd7f3b" formatted="false">Audiogerätetyp</string>
     <string name="t_cf3e90c1de6e1854" formatted="false">Audioempfänger</string>
@@ -214,6 +213,7 @@
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth-Tethering</string>
     <string name="t_b6c13789a500d141" formatted="false">Bluetooth schaltet sich am nächsten Tag wieder ein, nachdem du es ausgeschaltet hast</string>
     <string name="t_f57193adefe06ddf" formatted="false">Bluetooth-Typ</string>
+    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Bluetooth-Einstellungen</string>
     <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › Erweiterte Einstellungen</string>
     <string name="t_143467decad1166" formatted="false">Körpersensoren</string>
     <string name="t_1bd530282d9c639d" formatted="false">Verstärkt</string>
@@ -237,7 +237,7 @@
     <string name="t_8552c474e05fa97e" formatted="false">Anrufer-ID und Spam</string>
     <string name="t_7eccd0221b518f3" formatted="false">Anrufer-ID und Spam</string>
     <string name="t_b09705a10f6e70ce" formatted="false">Anrufe</string>
-    <string name="t_ab6ff3d884a3df41" formatted="false">Anrufe und Nachrichten über die mobilen Daten der anderen SIM, wenn diese keinen Empfang hat · experimentell</string>
+    <string name="t_23639dc0754d3706" formatted="false">Anrufe und Nachrichten über die mobilen Daten der anderen SIM, wenn diese keinen Empfang hat</string>
     <string name="t_642b6fd1ca2a922e" formatted="false">Anrufe und mobile Daten werden immer ausgeschaltet. Änderungen gelten beim nächsten Einschalten des Flugmodus.</string>
     <string name="t_b2a08eb82d028080" formatted="false">Anrufe nutzen %1$s</string>
     <string name="t_54d1b2a64667e32e" formatted="false">Kamera</string>
@@ -314,6 +314,8 @@
     <string name="t_4453b1d430a67626" formatted="false">%1$s %2$s kopiert</string>
     <string name="t_76c095e5df42ce00" formatted="false">Kopiert: %1$s</string>
     <string name="t_3687049d1af562c4" formatted="false">Kopieren</string>
+    <string name="t_6567a07c1ac72ac4" formatted="false">adb-get-Befehl kopieren</string>
+    <string name="t_39e45087b9827b40" formatted="false">adb-set-Befehl kopieren</string>
     <string name="t_94c3d4e05ad03667" formatted="false">Namen kopieren</string>
     <string name="t_b0eedf6481b687e7" formatted="false">Paketnamen kopieren</string>
     <string name="t_5c6d2bc86928607c" formatted="false">Paketnamen kopieren</string>
@@ -431,7 +433,7 @@
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos und Equalizer</string>
     <string name="t_f4917b9dc5844610" formatted="false">Computer nach 7 Tagen ohne Verbindung nicht vergessen</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">Aktivitäten nicht speichern</string>
-    <string name="t_3586345c5af88be8" formatted="false">Ton nicht automatisch an USB-Kopfhörer und DACs senden · experimentell</string>
+    <string name="t_9863f9ac0e88f2df" formatted="false">Ton nicht automatisch an USB-Kopfhörer und DACs senden</string>
     <string name="t_379fc73608ab971" formatted="false">Fertig</string>
     <string name="t_9f6eca147b6a5" formatted="false">Doppeltippen, um auf das Telefon zu sehen</string>
     <string name="t_97a92e0e206c2a45" formatted="false">Ziehen zum Verschieben</string>
@@ -468,7 +470,6 @@
     <string name="t_43b124b5dcec3779" formatted="false">Ausgezeichnet</string>
     <string name="t_83b2a3249e9a6835" formatted="false">Nur ausgezeichnet</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">Ausklappen</string>
-    <string name="t_e9122cd6a407b632" formatted="false">Experimentell: noch nicht auf einem Telefon mit NFC geprüft</string>
     <string name="t_79f09ec1e893daa9" formatted="false">APK exportieren</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">APKs exportieren</string>
     <string name="t_7db4102f62721412" formatted="false">Exportiert</string>
@@ -587,7 +588,7 @@
     <string name="t_68d4dd16d9106d0" formatted="false">Symbol</string>
     <string name="t_2de0c4be00fb733c" formatted="false">Erkennt Anrufer, blockiert Spam</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">Wurde Shizuku über ADB gestartet, stoppt es ebenfalls, und diese App verliert den Zugriff, bis du es wieder startest.</string>
-    <string name="t_319d5729fda244c9" formatted="false">Wenn du sie im Flugmodus wieder einschaltest, bleiben sie beim nächsten Mal an · experimentell</string>
+    <string name="t_40dfeabdb1d00e3e" formatted="false">Wenn du sie im Flugmodus wieder einschaltest, bleiben sie beim nächsten Mal an</string>
     <string name="t_ae56d901a6e6890a" formatted="false">Datensparmodus für diese App ignorieren</string>
     <string name="t_be82e32b3854169a" formatted="false">Bild…</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">Sofort</string>
@@ -613,6 +614,7 @@
     <string name="t_514cb15ba56b53cd" formatted="false">Internet › Kabel</string>
     <string name="t_4888076dbc34d512" formatted="false">Internet › Mobile Daten</string>
     <string name="t_86b926bc4c9714ec" formatted="false">Internet › Privates DNS</string>
+    <string name="t_25cb714c725a0b76" formatted="false">Internet › WLAN</string>
     <string name="t_8d0a6d704677903d" formatted="false">Internet › WLAN › WLAN-Einstellungen</string>
     <string name="t_1fa8f60b5865e873" formatted="false">Ungültiger Name</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">Die Kopplung ist aufgehoben; es muss erneut gekoppelt werden, um sich zu verbinden.</string>
@@ -650,7 +652,7 @@
     <string name="t_4b3c326f792309e3" formatted="false">Gerät sie lesen lassen (z. B. ein Autoset)</string>
     <string name="t_f2d9c07a88dcbfb7" formatted="false">Gerät die SIM dieses Telefons nutzen lassen</string>
     <string name="t_1f4a11c0f597f004" formatted="false">Modem den Hotspot-Verkehr übernehmen lassen; ausschalten, wenn Tethering Probleme macht</string>
-    <string name="t_7f0073bb0a8e1a62" formatted="false">Telefon Tags und Karten lesen lassen, nicht nur bezahlen · experimentell</string>
+    <string name="t_f64fc4e940e04671" formatted="false">Telefon Tags und Karten lesen lassen, nicht nur bezahlen</string>
     <string name="t_3b0ab4b52326316f" formatted="false">Hell</string>
     <string name="t_cfde2f84317758ff" formatted="false">Bildschirm einschalten, wenn eine Benachrichtigung eingeht</string>
     <string name="t_f0c7dd4694b89047" formatted="false">Begrenzen, wie oft Apps suchen dürfen; aus lässt sie so oft suchen, wie sie wollen</string>
@@ -708,7 +710,7 @@
     <string name="t_c6ff9391c795c632" formatted="false">Bildschirme spiegeln wie für Arabisch oder Hebräisch · Apps neu öffnen</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">Sonstiges</string>
     <string name="t_f2c36116e2e60835" formatted="false">Mobile Daten</string>
-    <string name="t_f715e7293e4f6da1" formatted="false">Mobile Daten im Ausland · experimentell</string>
+    <string name="t_f184e895c820fa6" formatted="false">Mobile Daten im Ausland</string>
     <string name="t_7de5ad5d335afec" formatted="false">Mobile Daten immer aktiv</string>
     <string name="t_74be5d99dd9013ba" formatted="false">Mobile Daten nutzen %1$s</string>
     <string name="t_897003a37f2f58fb" formatted="false">Mobile Daten · %1$s</string>
@@ -744,6 +746,7 @@
     <string name="t_df0274984fec0e53" formatted="false">NFC-Einstellungen</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">Ausführliches NFC-Herstellerprotokoll</string>
     <string name="t_9732e1a76996f16e" formatted="false">NFC • Kontaktlose Zahlungen</string>
+    <string name="t_6038a95f63c122e4" formatted="false">NFC › NFC-Einstellungen</string>
     <string name="t_23b871f8dd020720" formatted="false">Gemeldeter Name</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">Native Bibliotheken</string>
     <string name="t_6be9a291653c4f76" formatted="false">Natürlich</string>
@@ -1004,6 +1007,7 @@
     <string name="t_e8f8075b5379028f" formatted="false">Rot · Überprüfung fehlgeschlagen</string>
     <string name="t_7b7163270e57e8b4" formatted="false">Aktualisieren</string>
     <string name="t_e417446e59bc804e" formatted="false">Bildwiederholrate</string>
+    <string name="t_b6cbd4f92ebaf5d8" formatted="false">Ähnlich</string>
     <string name="t_763aa38f2c8c971" formatted="false">Zugehörige Pakete</string>
     <string name="t_d5b6130b4937488c" formatted="false">Neu laden</string>
     <string name="t_33d673fed80bedaf" formatted="false">WLAN und Bluetooth merken</string>
@@ -1225,7 +1229,7 @@
     <string name="t_4257bcdc419104fc" formatted="false">Immer mit diesem VPN verbunden bleiben</string>
     <string name="t_2c119be2d887898d" formatted="false">Laden vor voll stoppen, um den Akku zu schonen</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">Gestoppt</string>
-    <string name="t_aa5704d67829292d" formatted="false">Sucht nicht mehr nach Tags, um Akku zu sparen · experimentell</string>
+    <string name="t_5312327b83e62c92" formatted="false">Sucht nicht mehr nach Tags, um Akku zu sparen</string>
     <string name="t_f49525241bba3b06" formatted="false">Speicher</string>
     <string name="t_5dbb7bd82bb4b0" formatted="false">HCI-Snoop-Protokoll über einen Socket streamen (für Live-Mitschnitt-Tools)</string>
     <string name="t_442c8e1547a3c3f" formatted="false">Strikter Modus</string>
@@ -1334,7 +1338,7 @@
     <string name="t_ca83f55107cedc77" formatted="false">Schaltet sich aus um</string>
     <string name="t_89b56a7e94cd4828" formatted="false">Schaltet sich selbst ein und aus</string>
     <string name="t_8a82d425b3a566c1" formatted="false">Schaltet sich ein um</string>
-    <string name="t_4c28ac9daebff04b" formatted="false">Schaltet Anrufe, Nachrichten und Daten der SIM ein oder aus · experimentell</string>
+    <string name="t_8bfc1a52bddcf60" formatted="false">Schaltet Anrufe, Nachrichten und Daten der SIM ein oder aus</string>
     <string name="t_d2223afb7d6b100d" formatted="false">Typ</string>
     <string name="t_644291121f567753" formatted="false">Tippe zum Suchen. Wähle mit den Pillen, was durchsucht wird.</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD stuft diese App als %1$s ein: Das Entfernen kann dein Telefon beschädigen.</string>
@@ -1377,7 +1381,7 @@
     <string name="t_7c75da7a46bd127f" formatted="false">Sprachstandard verwenden</string>
     <string name="t_f5f67dc4e7b7c3c2" formatted="false">Mobile Daten in Netzen anderer Länder nutzen (Kosten möglich)</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">Root verwenden</string>
-    <string name="t_25ab7b91fc0cec42" formatted="false">Mobile Daten der anderen SIM nutzen, wenn sie besser sind · experimentell</string>
+    <string name="t_c6e801607e9b5d11" formatted="false">Mobile Daten der anderen SIM nutzen, wenn sie besser sind</string>
     <string name="t_153515f5adb3c26f" formatted="false">Diese SIM verwenden</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">Genutzt</string>
     <string name="t_6ad8beb283a3662b" formatted="false">Wird verwendet, wenn du USB bei entsperrtem Telefon anschließt</string>
@@ -1474,6 +1478,5 @@
     <string name="t_6caad81928f00600" formatted="false">auf der SIM oder dem Sicherheitschip</string>
     <string name="t_4606b0f76c852195" formatted="false">Empfang %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">Senden %1$s Mbps</string>
-    <string name="t_13ba7b8736bc605e" formatted="false">sie konnten noch nicht auf einem echten %1$s-Telefon geprüft werden.</string>
     <string name="t_5f15ad7e7d7f932c" formatted="false">…und %1$s weitere. Details unter Sonstiges › Protokolle.</string>
 </resources>

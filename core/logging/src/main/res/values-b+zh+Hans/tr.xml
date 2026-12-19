@@ -6,7 +6,6 @@
     <string name="t_c737fa5ec73e0077" formatted="false"> · 对话</string>
     <string name="t_4198fe01ff76beb7" formatted="false"> · 调试</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · 已停用</string>
-    <string name="t_4d72fc0dbb705356" formatted="false"> · 实验性</string>
     <string name="t_367d412c35471436" formatted="false"> · 内存不足</string>
     <string name="t_9824d983b2acf326" formatted="false"> · 需要 Shizuku</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · 需要 root</string>
@@ -135,6 +134,7 @@
     <string name="t_ef0785f07de355c0" formatted="false">Android 的壁纸和样式</string>
     <string name="t_4481f5525a7a394a" formatted="false">动画</string>
     <string name="t_2cb5efa6501ffeb5" formatted="false">动画 • TalkBack • 视觉 • 听觉</string>
+    <string name="t_4b29511c5e1ff20d" formatted="false">动画（在无障碍设置中）</string>
     <string name="t_a22ae4346ddbe716" formatted="false">Animator 时长缩放</string>
     <string name="t_36633e1c02334749" formatted="false">任何应用都可以移到 SD 卡</string>
     <string name="t_3852679b53bdc1a7" formatted="false">所有人</string>
@@ -154,7 +154,7 @@
     <string name="t_c1e21188f51181e2" formatted="false">应用在后台更新数据</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">归档</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">已归档</string>
-    <string name="t_4900ef0d05454c22" formatted="false">箭头 = 打开 %1$s 自己的页面；摘要说明点按位置。这些页面是实验性的：</string>
+    <string name="t_7a5b2f33eb21f2a3" formatted="false">箭头 = 打开 %1$s 自己的页面；摘要说明点按位置。</string>
     <string name="t_94c650bef124bd01" formatted="false">升序</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">每次都询问</string>
     <string name="t_18359bc938407d01" formatted="false">正在请求 root…</string>
@@ -165,7 +165,6 @@
     <string name="t_4468ccd30633915e" formatted="false">最多 4 个进程</string>
     <string name="t_8e6bd98452e6bb9" formatted="false">音频</string>
     <string name="t_55b15d18fc728253" formatted="false">音频编解码器</string>
-    <string name="t_f4746630eccad70c" formatted="false">音频编解码器 · 实验性</string>
     <string name="t_cd74129b650f94d1" formatted="false">音频设备</string>
     <string name="t_54c5b5caadcd7f3b" formatted="false">音频设备类型</string>
     <string name="t_cf3e90c1de6e1854" formatted="false">音频接收端</string>
@@ -221,6 +220,7 @@
     <string name="t_a4674c75387bd1d9" formatted="false">蓝牙网络共享</string>
     <string name="t_b6c13789a500d141" formatted="false">关闭蓝牙后，第二天会重新开启</string>
     <string name="t_f57193adefe06ddf" formatted="false">蓝牙类型</string>
+    <string name="t_a7be51133c8e5e20" formatted="false">蓝牙 › 蓝牙设置</string>
     <string name="t_774e8dd575f9b9f5" formatted="false">蓝牙 › ⋮ › 高级设置</string>
     <string name="t_143467decad1166" formatted="false">身体传感器</string>
     <string name="t_1bd530282d9c639d" formatted="false">增强</string>
@@ -248,7 +248,7 @@
     <string name="t_8552c474e05fa97e" formatted="false">来电显示和骚扰电话</string>
     <string name="t_7eccd0221b518f3" formatted="false">来电显示和骚扰电话</string>
     <string name="t_b09705a10f6e70ce" formatted="false">通话</string>
-    <string name="t_ab6ff3d884a3df41" formatted="false">当此 SIM 卡无信号时，通过另一张 SIM 卡的移动数据进行通话和短信 · 实验性</string>
+    <string name="t_23639dc0754d3706" formatted="false">当此 SIM 卡无信号时，通过另一张 SIM 卡的移动数据进行通话和短信</string>
     <string name="t_642b6fd1ca2a922e" formatted="false">通话和移动数据始终会关闭。更改将在下次开启飞行模式时生效。</string>
     <string name="t_b2a08eb82d028080" formatted="false">通话使用 %1$s</string>
     <string name="t_54d1b2a64667e32e" formatted="false">相机</string>
@@ -326,6 +326,8 @@
     <string name="t_4453b1d430a67626" formatted="false">已复制 %1$s %2$s</string>
     <string name="t_76c095e5df42ce00" formatted="false">已复制：%1$s</string>
     <string name="t_3687049d1af562c4" formatted="false">复制</string>
+    <string name="t_6567a07c1ac72ac4" formatted="false">复制 adb get 命令</string>
+    <string name="t_39e45087b9827b40" formatted="false">复制 adb set 命令</string>
     <string name="t_94c3d4e05ad03667" formatted="false">复制名称</string>
     <string name="t_b0eedf6481b687e7" formatted="false">复制软件包名称</string>
     <string name="t_5c6d2bc86928607c" formatted="false">复制软件包名称</string>
@@ -447,7 +449,7 @@
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos 和均衡器</string>
     <string name="t_f4917b9dc5844610" formatted="false">7 天未连接也不忘记电脑</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">不保留活动</string>
-    <string name="t_3586345c5af88be8" formatted="false">不自动将声音发送到 USB 耳机和 DAC · 实验性</string>
+    <string name="t_9863f9ac0e88f2df" formatted="false">不自动将声音发送到 USB 耳机和 DAC</string>
     <string name="t_379fc73608ab971" formatted="false">完成</string>
     <string name="t_9f6eca147b6a5" formatted="false">点按两次即可查看手机</string>
     <string name="t_97a92e0e206c2a45" formatted="false">拖动以移动</string>
@@ -486,7 +488,6 @@
     <string name="t_43b124b5dcec3779" formatted="false">极好</string>
     <string name="t_83b2a3249e9a6835" formatted="false">仅极好</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">展开</string>
-    <string name="t_e9122cd6a407b632" formatted="false">实验性：尚未在带 NFC 的手机上验证</string>
     <string name="t_79f09ec1e893daa9" formatted="false">导出 APK</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">导出 APK</string>
     <string name="t_7db4102f62721412" formatted="false">已导出</string>
@@ -612,7 +613,7 @@
     <string name="t_68d4dd16d9106d0" formatted="false">图标</string>
     <string name="t_2de0c4be00fb733c" formatted="false">识别来电者，拦截骚扰电话</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">如果 Shizuku 是通过 ADB 启动的，它也会停止，并且在你重新启动它之前此应用将失去访问权限。</string>
-    <string name="t_319d5729fda244c9" formatted="false">如果在飞行模式下重新开启，下次会保持开启 · 实验性</string>
+    <string name="t_40dfeabdb1d00e3e" formatted="false">如果在飞行模式下重新开启，下次会保持开启</string>
     <string name="t_ae56d901a6e6890a" formatted="false">为此应用忽略流量节省程序</string>
     <string name="t_be82e32b3854169a" formatted="false">图片…</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">立即</string>
@@ -641,6 +642,7 @@
     <string name="t_4888076dbc34d512" formatted="false">互联网 › 移动数据</string>
     <string name="t_86b926bc4c9714ec" formatted="false">互联网 › 私人 DNS</string>
     <string name="t_ef8a849a9d2fdb8c" formatted="false">互联网 › VPN</string>
+    <string name="t_25cb714c725a0b76" formatted="false">互联网 › WLAN</string>
     <string name="t_8d0a6d704677903d" formatted="false">互联网 › WLAN › WLAN 设置</string>
     <string name="t_1fa8f60b5865e873" formatted="false">名称无效</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">已取消配对，需要重新配对才能连接。</string>
@@ -681,7 +683,7 @@
     <string name="t_4b3c326f792309e3" formatted="false">允许设备读取它们（例如车载套件）</string>
     <string name="t_f2d9c07a88dcbfb7" formatted="false">允许设备使用此手机的 SIM 卡</string>
     <string name="t_1f4a11c0f597f004" formatted="false">让调制解调器处理热点流量；如果网络共享异常请关闭</string>
-    <string name="t_7f0073bb0a8e1a62" formatted="false">让手机读取标签和卡片，而不只是付款 · 实验性</string>
+    <string name="t_f64fc4e940e04671" formatted="false">让手机读取标签和卡片，而不只是付款</string>
     <string name="t_3b0ab4b52326316f" formatted="false">浅色</string>
     <string name="t_cfde2f84317758ff" formatted="false">收到通知时点亮屏幕</string>
     <string name="t_f0c7dd4694b89047" formatted="false">限制应用扫描的频率；关闭后应用可随意扫描</string>
@@ -742,7 +744,7 @@
     <string name="t_c6ff9391c795c632" formatted="false">像阿拉伯语或希伯来语那样镜像屏幕 · 重新打开应用</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">其他</string>
     <string name="t_f2c36116e2e60835" formatted="false">移动数据</string>
-    <string name="t_f715e7293e4f6da1" formatted="false">在国外使用移动数据 · 实验性</string>
+    <string name="t_f184e895c820fa6" formatted="false">在国外使用移动数据</string>
     <string name="t_7de5ad5d335afec" formatted="false">始终开启移动数据</string>
     <string name="t_74be5d99dd9013ba" formatted="false">移动数据使用 %1$s</string>
     <string name="t_897003a37f2f58fb" formatted="false">移动数据 · %1$s</string>
@@ -778,6 +780,7 @@
     <string name="t_df0274984fec0e53" formatted="false">NFC 设置</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">NFC 详细厂商日志</string>
     <string name="t_9732e1a76996f16e" formatted="false">NFC • 非接触式付款</string>
+    <string name="t_6038a95f63c122e4" formatted="false">NFC › NFC 设置</string>
     <string name="t_ef49aec68fd1dc66" formatted="false">名称</string>
     <string name="t_23b871f8dd020720" formatted="false">报告的名称</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">原生库</string>
@@ -1044,6 +1047,7 @@
     <string name="t_e8f8075b5379028f" formatted="false">红色 · 验证失败</string>
     <string name="t_7b7163270e57e8b4" formatted="false">刷新</string>
     <string name="t_e417446e59bc804e" formatted="false">刷新率</string>
+    <string name="t_b6cbd4f92ebaf5d8" formatted="false">相关</string>
     <string name="t_763aa38f2c8c971" formatted="false">相关软件包</string>
     <string name="t_d5b6130b4937488c" formatted="false">重新加载</string>
     <string name="t_33d673fed80bedaf" formatted="false">记住 WLAN 和蓝牙</string>
@@ -1270,7 +1274,7 @@
     <string name="t_5c73b6a46de9972d" formatted="false">立体声</string>
     <string name="t_2c119be2d887898d" formatted="false">在充满前停止充电，以保护电池健康</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">已停止</string>
-    <string name="t_aa5704d67829292d" formatted="false">停止搜索标签以节省电量 · 实验性</string>
+    <string name="t_5312327b83e62c92" formatted="false">停止搜索标签以节省电量</string>
     <string name="t_f49525241bba3b06" formatted="false">存储</string>
     <string name="t_5dbb7bd82bb4b0" formatted="false">通过套接字传输 HCI 信息收集日志（用于实时捕获工具）</string>
     <string name="t_442c8e1547a3c3f" formatted="false">严格模式</string>
@@ -1382,7 +1386,7 @@
     <string name="t_ca83f55107cedc77" formatted="false">关闭时间</string>
     <string name="t_89b56a7e94cd4828" formatted="false">自动开启和关闭</string>
     <string name="t_8a82d425b3a566c1" formatted="false">开启时间</string>
-    <string name="t_4c28ac9daebff04b" formatted="false">开启或关闭 SIM 卡的通话、短信和数据 · 实验性</string>
+    <string name="t_8bfc1a52bddcf60" formatted="false">开启或关闭 SIM 卡的通话、短信和数据</string>
     <string name="t_d2223afb7d6b100d" formatted="false">类型</string>
     <string name="t_644291121f567753" formatted="false">输入以搜索。使用标签选择搜索范围。</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD 将此应用评为 %1$s：移除它可能会损坏手机。</string>
@@ -1425,7 +1429,7 @@
     <string name="t_7c75da7a46bd127f" formatted="false">使用语言默认设置</string>
     <string name="t_f5f67dc4e7b7c3c2" formatted="false">在其他国家/地区的网络中使用移动数据（可能会产生费用）</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">使用 root</string>
-    <string name="t_25ab7b91fc0cec42" formatted="false">当另一张 SIM 卡的移动数据更好时使用它 · 实验性</string>
+    <string name="t_c6e801607e9b5d11" formatted="false">当另一张 SIM 卡的移动数据更好时使用它</string>
     <string name="t_153515f5adb3c26f" formatted="false">使用此 SIM 卡</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">已使用</string>
     <string name="t_6ad8beb283a3662b" formatted="false">在手机解锁时连接 USB 时使用</string>
@@ -1525,6 +1529,5 @@
     <string name="t_6caad81928f00600" formatted="false">在 SIM 卡或安全芯片上</string>
     <string name="t_4606b0f76c852195" formatted="false">接收 %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">发送 %1$s Mbps</string>
-    <string name="t_13ba7b8736bc605e" formatted="false">它们尚未在真实的 %1$s 手机上验证过。</string>
     <string name="t_5f15ad7e7d7f932c" formatted="false">…还有 %1$s 个。详情请见 其他 › 日志。</string>
 </resources>
