@@ -56,7 +56,7 @@ internal enum class SettingsCategory(
     Nfc("NFC", tr("NFC • Contactless payments"), Icons.Rounded.Nfc, Color(0xFF22A89A), 0, toggle = QuickToggle.Nfc),
     Hotspot(tr("Hotspot"), tr("Mobile hotspot • Tethering"), Icons.Rounded.WifiTethering, Color(0xFF1E9E8F), 0, toggle = QuickToggle.Hotspot),
     FlightMode(tr("Flight mode"), tr("Turn off calls, messages and data"), Icons.Rounded.AirplanemodeActive, Color(0xFF5C6BC0), 0, toggle = QuickToggle.FlightMode),
-    Usb("USB", tr("USB mode • Default USB configuration • USB debugging"), Icons.Rounded.Usb, Color(0xFF607D8B), 0),
+    Usb("USB", tr("USB mode • Default USB configuration"), Icons.Rounded.Usb, Color(0xFF607D8B), 0),
     Sim(
         "SIM", tr("SIM cards • Preferred SIM • Roaming"), Icons.Rounded.SimCard, Color(0xFF43A85B), 0,
     ),

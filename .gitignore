@@ -15,3 +15,15 @@
 local.properties
 build/
 .kotlin/
+/.idea/deploymentTargetSelector.xml
+__pycache__/
+
+# Private: signing keys and their passwords, API keys, device-specific IDE state
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+google-services.json
+.env
+*.apk
+*.aab

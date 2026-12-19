@@ -1391,7 +1391,7 @@
     <string name="t_644291121f567753" formatted="false">输入以搜索。使用标签选择搜索范围。</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD 将此应用评为 %1$s：移除它可能会损坏手机。</string>
     <string name="t_393b87b817528a31" formatted="false">USB 调试</string>
-    <string name="t_7d34a1e7bf2fde33" formatted="false">USB 模式 • 默认 USB 配置 • USB 调试</string>
+    <string name="t_d2496a6f0ef6381d" formatted="false">USB 模式 • 默认 USB 配置</string>
     <string name="t_3c573223d15e210d" formatted="false">USB 网络共享</string>
     <string name="t_557c1506407173c3" formatted="false">USB、蓝牙和以太网网络共享</string>
     <string name="t_78798a61ce1036c5" formatted="false">超宽带 (UWB)</string>

@@ -1388,7 +1388,7 @@
     <string name="t_644291121f567753" formatted="false">入力して検索。タグで検索対象を選べます。</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD はこのアプリを %1$s と評価しています。削除するとスマホが壊れる可能性があります。</string>
     <string name="t_393b87b817528a31" formatted="false">USB デバッグ</string>
-    <string name="t_7d34a1e7bf2fde33" formatted="false">USB モード • デフォルトの USB 設定 • USB デバッグ</string>
+    <string name="t_d2496a6f0ef6381d" formatted="false">USB モード • デフォルトの USB 設定</string>
     <string name="t_3c573223d15e210d" formatted="false">USB テザリング</string>
     <string name="t_557c1506407173c3" formatted="false">USB、Bluetooth、イーサネット テザリング</string>
     <string name="t_78798a61ce1036c5" formatted="false">超広帯域無線（UWB）</string>
