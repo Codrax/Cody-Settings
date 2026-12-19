@@ -92,7 +92,7 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         tr("Emergency app") to "", tr("Notes") to ""))
     addAll(group(tr("Opening links"), "settings/Links", tr("Open supported links") to "app links domains verified", tr("By app") to "links", tr("By link") to "links domain"))
     addAll(group("USB", "settings/Usb", tr("Use USB for") to "file transfer mtp ptp midi tethering", tr("Default USB configuration") to "usb mode",
-        tr("USB debugging") to "adb", tr("Disable USB audio routing") to "dac headphones"))
+        tr("Disable USB audio routing") to "dac headphones"))
     addAll(group(tr("Performance"), "settings/Performance", tr("Memory") to "ram usage", tr("Using the most memory") to "ram apps", tr("Running services") to "processes"))
     addAll(group(tr("About"), "settings/About",
         tr("Device name") to "rename", tr("Model") to "", tr("Android version") to "", tr("Build number") to "", tr("Kernel") to "", tr("Baseband") to "",

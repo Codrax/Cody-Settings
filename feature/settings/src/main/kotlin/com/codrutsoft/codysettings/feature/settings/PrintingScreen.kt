@@ -83,7 +83,7 @@ internal fun PrintingScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = tr("Printing"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SectionHeader(tr("Print services"))
                 if (services.isEmpty()) Hint(tr("No print services installed"))

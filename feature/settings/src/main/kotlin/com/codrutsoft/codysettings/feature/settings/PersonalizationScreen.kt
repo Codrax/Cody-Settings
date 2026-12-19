@@ -111,7 +111,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
     val currentColor = theme?.optString(P + "system_palette")?.removePrefix("#")?.toLongOrNull(16)?.let { it or 0xFF000000 }
 
     ScreenScaffold(title = tr("Personalization"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SectionHeader(tr("Wallpaper"))
                 SettingsGroup {

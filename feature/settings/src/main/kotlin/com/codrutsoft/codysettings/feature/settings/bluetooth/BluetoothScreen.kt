@@ -207,7 +207,7 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
             },
             topPadding = padding.calculateTopPadding(),
         ) {
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp),
         ) {

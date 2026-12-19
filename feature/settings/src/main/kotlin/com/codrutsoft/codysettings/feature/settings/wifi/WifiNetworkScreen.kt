@@ -259,7 +259,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
         compactTitle = true,
         bottomBar = { FloatingActionBar(actions) },
     ) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 120.dp),
         ) {

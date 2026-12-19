@@ -76,7 +76,7 @@ fun LogsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         },
     ) { padding ->
-        LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item {
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),

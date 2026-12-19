@@ -176,7 +176,7 @@ internal fun rememberRun(after: suspend () -> Unit = {}): (String) -> Unit {
 @Composable
 private fun PageList(title: String, onBack: () -> Unit, content: LazyListScope.() -> Unit) {
     ScreenScaffold(title = title, onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
             content = content,
@@ -398,6 +398,7 @@ internal fun AdvancedSettingsScreen(onBack: () -> Unit) {
                 }
             }
         }
+        relatedLinks(RelatedLink(tr("Remove animations"), tr("Animations, in Accessibility"), "settings/Accessibility"))
     }
 }
 

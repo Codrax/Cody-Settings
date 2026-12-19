@@ -100,7 +100,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
     }
 
     ScreenScaffold(title = tr("Bluetooth settings"), onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
@@ -289,7 +289,7 @@ internal fun BluetoothHistoryScreen(onBack: () -> Unit) {
         if (h == null) failed = true else entries = h
     }
     ScreenScaffold(title = tr("Bluetooth control history"), onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {

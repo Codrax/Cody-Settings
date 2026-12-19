@@ -154,7 +154,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
     val kDefault = remember { sysInt("config_nightDisplayColorTemperatureDefault", "integer") ?: 2850 }
 
     ScreenScaffold(title = tr("Display"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ThemeCard(tr("Light"), dark = false, selected = !darkNow, Modifier.weight(1f)) { run(tr("Theme"), "cmd uimode night no") }

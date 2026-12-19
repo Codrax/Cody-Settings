@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.feature.settings.relatedLinks
+import com.codrutsoft.codysettings.feature.settings.RelatedLink
 import com.codrutsoft.codysettings.core.ui.helperAdb
 import com.codrutsoft.codysettings.core.ui.settingsAdb
 
@@ -70,7 +72,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = tr("Wi-Fi settings"), onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
@@ -145,6 +147,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                     }
                 }
             }
+            relatedLinks(RelatedLink(tr("Wireless debugging"), tr("Developer"), "settings/Developer"))
         }
     }
 }

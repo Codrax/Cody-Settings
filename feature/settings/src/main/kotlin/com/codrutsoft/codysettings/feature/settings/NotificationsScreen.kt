@@ -102,7 +102,7 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
     LaunchedEffect(reloadKey()) { readAssistant() }
 
     ScreenScaffold(title = tr("Notifications"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
                     LinkRow(tr("App notifications"), tr("Turn notifications on or off for each app"), Icons.Rounded.Apps, listOf("android.settings.ALL_APPS_NOTIFICATION_SETTINGS", Settings.ACTION_SETTINGS))
@@ -222,7 +222,7 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = tr("Do not disturb"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
                     SwitchRow(

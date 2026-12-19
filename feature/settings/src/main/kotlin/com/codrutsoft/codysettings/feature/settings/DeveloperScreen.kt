@@ -87,7 +87,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
     var editingWidth by remember { mutableStateOf(false) }
     if (editingWidth) MinWidthDialog(dev, onDismiss = { editingWidth = false }, run = runDev)
     ScreenScaffold(title = tr("Developer"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val m = v
             if (!loaded) item { ShellLoading() }
             if (loaded && m == null) item { Hint(tr("Needs Shizuku (or root)")) }

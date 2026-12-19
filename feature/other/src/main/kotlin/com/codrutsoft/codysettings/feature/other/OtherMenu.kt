@@ -26,7 +26,7 @@ import com.codrutsoft.codysettings.feature.other.about.appVersion
 internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifier) {
     val version = appVersion(LocalContext.current)
     ScreenScaffold(title = tr("Other"), modifier = modifier) { padding ->
-        LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item { OtherHero(version.name) }
             item { SectionHeader(tr("Tools")) }
             item {

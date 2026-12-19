@@ -214,7 +214,7 @@ private fun SettingsMenu(onOpen: (SettingsCategory) -> Unit) {
     val groups = SettingsCategory.entries.groupBy { it.group }.toSortedMap().values.toList()
     val toggles by rememberToggleStates()
     ScreenScaffold(title = tr("Settings")) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -431,7 +431,7 @@ internal fun openSystemPage(context: android.content.Context, actions: List<Stri
 private fun CategoryPage(category: SettingsCategory, items: List<SubItem>, onBack: () -> Unit, onOpen: (SubItem) -> Unit) {
     val toggles by rememberToggleStates()
     ScreenScaffold(title = category.title, onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 24.dp),
         ) {

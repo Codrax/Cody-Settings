@@ -96,7 +96,7 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val shizuku by ShizukuManager.state.collectAsState()
 
     ScreenScaffold(title = tr("About"), onBack = onBack, modifier = modifier) { padding ->
-        LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item {
                 Column(
                     Modifier.fillMaxWidth().padding(vertical = 16.dp),

@@ -50,7 +50,7 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val dark = settings.isDark()
 
     ScreenScaffold(title = tr("Settings"), onBack = onBack, modifier = modifier) { padding ->
-        LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item { SectionHeader(tr("Theme")) }
             item {
                 SettingsGroup {

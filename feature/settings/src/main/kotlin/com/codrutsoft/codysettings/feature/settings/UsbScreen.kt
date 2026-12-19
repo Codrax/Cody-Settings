@@ -121,14 +121,13 @@ internal fun UsbScreen(onBack: () -> Unit) {
             item {
                 SectionHeader(tr("More"))
                 SettingsGroup {
-                    SwitchRow(tr("USB debugging"), s.debugging, { on -> run("settings put global adb_enabled ${if (on) 1 else 0}", null) },
-                        summary = tr("ADB over a USB cable"), icon = Icons.Rounded.BugReport, adb = settingsAdb("global", "adb_enabled", if (s.debugging) "1" else "0"))
                     SwitchRow(tr("Disable USB audio routing"), s.audioRoutingOff,
                         { on -> run("settings put secure usb_audio_automatic_routing_disabled ${if (on) 1 else 0}", null) },
                         summary = tr("Don't send sound to USB headphones and DACs automatically · experimental"), icon = Icons.Rounded.Headphones,
                         adb = settingsAdb("secure", "usb_audio_automatic_routing_disabled", if (s.audioRoutingOff) "1" else "0"))
                 }
             }
+            relatedLinks(RelatedLink(tr("USB debugging"), tr("Developer"), "settings/Developer"))
         }
     }
     if (confirmTethering != null) UsbTetheringWarning(

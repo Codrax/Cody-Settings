@@ -323,7 +323,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     fun toneName(type: Int): String = uriName(RingtoneManager.getActualDefaultRingtoneUri(context, type))
 
     ScreenScaffold(title = tr("Sounds and vibration"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 RingerSelector(modes, mode) { m -> scope.launch { runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${m.command}") } }
             }
@@ -429,7 +429,7 @@ private fun IntensityRow(s: SoundState, write: (Key, String) -> Unit, i: Intensi
 internal fun NotificationVibrationScreen(onBack: () -> Unit) {
     val (s, write) = rememberSoundState()
     ScreenScaffold(title = tr("Notification vibration"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             if (!s.loaded) item { ShellLoading() }
             if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root)")) }
             if (s.values != null) item {
@@ -451,7 +451,7 @@ internal fun NotificationVibrationScreen(onBack: () -> Unit) {
 internal fun SystemVibrationScreen(onBack: () -> Unit) {
     val (s, write) = rememberSoundState()
     ScreenScaffold(title = tr("System vibration"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             if (!s.loaded) item { ShellLoading() }
             if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root)")) }
             if (s.values != null) item {

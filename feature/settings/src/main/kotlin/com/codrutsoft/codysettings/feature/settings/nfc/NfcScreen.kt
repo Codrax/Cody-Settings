@@ -114,7 +114,7 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             onRefresh = { scope.launch { pulled = true; NfcRepository.refresh(context); pulled = false } },
             topPadding = padding.calculateTopPadding(),
         ) {
-            LazyColumn(
+            com.codrutsoft.codysettings.core.ui.PageColumn(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
             ) {
@@ -226,7 +226,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
     val rootNote = tr(" · needs root")
 
     ScreenScaffold(title = tr("NFC settings"), onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {

@@ -31,7 +31,7 @@ fun QuickTilesScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val enabled = remember { mutableStateMapOf<QuickTile, Boolean>().apply { QuickTile.entries.forEach { put(it, it.isEnabled(context)) } } }
     ScreenScaffold(title = tr("Quick Settings tiles"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item { Hint(tr("Turn a tile on, then tap Add, or add it yourself from the Quick Settings edit (pencil) panel.")) }
             item {
                 SettingsGroup {

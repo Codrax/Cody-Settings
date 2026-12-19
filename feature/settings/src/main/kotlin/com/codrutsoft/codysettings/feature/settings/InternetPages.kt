@@ -122,7 +122,7 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
     }
 
     ScreenScaffold(title = tr("Cable"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val s = state
             if (!loaded) item { ShellLoading() }
             if (loaded && s == null) item { Hint(shellNeeded()) }
@@ -210,7 +210,7 @@ internal fun VpnScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = "VPN", onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
                     NavigationRow(
@@ -298,7 +298,7 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = tr("Private DNS"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val m = mode
             if (!loaded) item { ShellLoading() }
             if (loaded && m == null) item { Hint(shellNeeded()) }

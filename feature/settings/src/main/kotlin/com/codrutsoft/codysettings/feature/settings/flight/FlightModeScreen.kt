@@ -93,7 +93,7 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = tr("Flight mode"), onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {

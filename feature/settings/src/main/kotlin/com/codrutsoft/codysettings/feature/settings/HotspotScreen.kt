@@ -65,7 +65,7 @@ internal fun HotspotScreen(onBack: () -> Unit) {
         }
     }
     ScreenScaffold(title = tr("Hotspot"), onBack = onBack) { padding ->
-        LazyColumn(
+        com.codrutsoft.codysettings.core.ui.PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {

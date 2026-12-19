@@ -157,7 +157,7 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
     }
 
     ScreenScaffold(title = tr("Mobile data"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item { SettingsGroup { ToggleRow(QuickToggle.MobileData, on, tr("Enabled")) } }
             if (info.isNotEmpty()) item {
                 SectionHeader(tr("Now"))

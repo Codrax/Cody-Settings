@@ -64,7 +64,7 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
     LaunchedEffect(reloadKey()) { while (true) { read(); delay(5_000) } }
 
     ScreenScaffold(title = tr("Bluetooth tethering"), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             error?.let { item { Hint(it) } }
             state?.let { s ->
                 item {
