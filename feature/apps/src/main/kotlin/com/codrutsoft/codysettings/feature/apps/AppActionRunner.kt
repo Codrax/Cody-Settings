@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.preferences.AppPreferences
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.Context
@@ -20,11 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -90,7 +91,7 @@ internal class AppActionRunner(private val scope: CoroutineScope, private val co
     private fun execute(action: AppAction, targets: List<AppEntry>) {
         scope.launch {
             running = action
-            val allowSystem = com.codrutsoft.codysettings.core.preferences.AppPreferences.get(context).settings.value.allowSystemRemoval
+            val allowSystem = AppPreferences.get(context).settings.value.allowSystemRemoval
             val results = AppActions.run(action, targets, context.packageName, if (allowSystem) AppActions.systemRemoverCommand(context) else null)
             running = null
             val failed = results.filterNot { it.ok }

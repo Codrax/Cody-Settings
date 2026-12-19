@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.other
 
+import com.codrutsoft.codysettings.feature.other.advanced.AdvancedScreen
+import android.os.Process
+import com.codrutsoft.codysettings.feature.settings.tiles.QuickTilesScreen
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.NavRequest
@@ -8,14 +13,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import com.codrutsoft.codysettings.feature.files.FileManagerScreen
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.codrutsoft.codysettings.core.logging.AppLog
 import com.codrutsoft.codysettings.core.ui.PageStack
-import com.codrutsoft.codysettings.core.ui.PlaceholderScreen
 import com.codrutsoft.codysettings.feature.other.about.AboutScreen
 import com.codrutsoft.codysettings.feature.other.logs.LogsScreen
 import com.codrutsoft.codysettings.feature.other.settings.AppSettingsScreen
@@ -47,14 +49,14 @@ fun OtherScreen(modifier: Modifier = Modifier) {
     PageStack(stack = stack, onBack = back, modifier = modifier, tab = "other") { page ->
         when (OtherPage.valueOf(page)) {
             OtherPage.Menu -> OtherMenu(onOpen = open)
-            OtherPage.Advanced -> com.codrutsoft.codysettings.feature.other.advanced.AdvancedScreen(onBack = back)
+            OtherPage.Advanced -> AdvancedScreen(onBack = back)
             OtherPage.Files -> FileManagerScreen(
                 title = tr("Files"),
                 rootPath = "/",
-                homePath = "/storage/emulated/${android.os.Process.myUid() / 100_000}",
+                homePath = "/storage/emulated/${Process.myUid() / 100_000}",
                 onBack = back,
             )
-            OtherPage.Tiles -> com.codrutsoft.codysettings.feature.settings.tiles.QuickTilesScreen(onBack = back)
+            OtherPage.Tiles -> QuickTilesScreen(onBack = back)
             OtherPage.AppSettings -> AppSettingsScreen(onBack = back)
             OtherPage.Logs -> LogsScreen(onBack = back)
             OtherPage.About -> AboutScreen(onBack = back)

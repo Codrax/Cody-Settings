@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,7 +42,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -65,12 +69,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -143,7 +145,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
     }
 
     ScreenScaffold(
-        title = if (selecting) "${selected.size} selected" else tr("Wi-Fi"),
+        title = if (selecting) tr("%1\$s selected", selected.size) else tr("Wi-Fi"),
         onBack = { if (selecting) selected = emptySet() else onBack() },
         actions = {
             // A spinner in place of the button while networks are being scanned.
@@ -193,7 +195,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
             },
             topPadding = padding.calculateTopPadding(),
         ) {
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp),
         ) {
@@ -207,16 +209,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                     NavigationRow(title = tr("Add network"), icon = Icons.Rounded.Add, showChevron = false, onClick = { adding = true })
                 }
             }
-            error?.let { message ->
-                item(key = "error") {
-                    Text(message, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(horizontal = 32.dp, vertical = 12.dp))
-                }
-            }
-            if (snap == null && error == null) {
-                item(key = "loading") {
-                    Text(tr("Loading…"), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(32.dp))
-                }
-            }
+            error?.let { loadFailed(it) }
             if (snap != null) {
                 snap.connected?.let { net ->
                     item(key = "connected") {
@@ -228,7 +221,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                                     {
                                         scope.launch {
                                             val r = WifiRepository.signIn(context, id)
-                                            if (!r.ok) Toast.makeText(context, tr("Couldn't open the sign-in page: %1\$s", r.message), Toast.LENGTH_LONG).show()
+                                            if (!r.ok) Toast.makeText(context, tr("Couldn't open the sign-in page"), Toast.LENGTH_LONG).show()
                                         }
                                     }
                                 },
@@ -236,36 +229,41 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                         }
                     }
                 }
-                item(key = "nearbyHeader") {
-                    GroupHeader(tr("Nearby"), snap.nearby.size, nearbyOpen) { nearbyOpen = !nearbyOpen }
+            }
+            val nearby = snap?.nearby.orEmpty()
+            val saved = snap?.saved.orEmpty()
+            val loading = snap == null && error == null
+            item(key = "nearbyHeader") { GroupHeader(tr("Nearby"), nearby.size, nearbyOpen) { nearbyOpen = !nearbyOpen } }
+            if (nearbyOpen) {
+                when {
+                    !wifiOn -> item(key = "off") { Hint(tr("Turn on Wi-Fi to see networks nearby")) }
+                    loading || (snap != null && nearby.isEmpty() && hidden == 0 && scanning) ->
+                        item(key = "nearbyLoading") { ListLoading(if (loading) tr("Loading…") else tr("Looking for networks…")) }
+                    snap != null && nearby.isEmpty() ->
+                        item(key = "none") { Hint(if (hidden > 0) tr("No networks with a %1\$s signal", filter.label.lowercase()) else tr("No networks found yet")) }
                 }
-                if (nearbyOpen) {
-                    if (!wifiOn) item(key = "off") { Hint(tr("Turn on Wi-Fi to see networks nearby")) }
-                    else if (snap.nearby.isEmpty()) item(key = "none") { Hint(if (hidden > 0) tr("No networks with a %1\$s signal", filter.label.lowercase()) else tr("No networks found yet")) }
-                    itemsIndexed(snap.nearby, key = { _, n -> "n:" + n.key }) { i, net ->
-                        GroupedItem(i, snap.nearby.size) { NetworkRow(net, snap.connection, onClick = { onOpenNetwork(net.key) }) }
-                    }
+                if (snap != null) itemsIndexed(nearby, key = { _, n -> "n:" + n.key }) { i, net ->
+                    GroupedItem(i, nearby.size) { NetworkRow(net, snap.connection, onClick = { onOpenNetwork(net.key) }) }
                 }
-                item(key = "savedHeader") {
-                    GroupHeader(tr("Saved"), snap.saved.size, savedOpen) { savedOpen = !savedOpen }
-                }
-                if (nearbyOpen && hidden > 0) item(key = "hidden") { Hint("$hidden weaker ${if (hidden == 1) "network" else "networks"} hidden (sort menu)") }
-                if (savedOpen) {
-                    if (snap.saved.isEmpty()) item(key = "noSaved") { Hint(tr("No saved networks")) }
-                    itemsIndexed(snap.saved, key = { _, n -> "s:" + n.key + n.saved?.id }) { i, net ->
-                        val id = net.saved!!.id
-                        val isSelected = id in selected
-                        GroupedItem(
-                            i, snap.saved.size,
-                            color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
-                        ) {
-                            NetworkRow(
-                                net, snap.connection,
-                                onClick = { if (selecting) toggle(id) else onOpenNetwork(net.key) },
-                                selected = isSelected,
-                                onSelect = { toggle(id) },
-                            )
-                        }
+                if (hidden > 0) item(key = "hidden") { Hint(tr("Weaker networks hidden: %1\$s (sort menu)", hidden)) }
+            }
+            item(key = "savedHeader") { GroupHeader(tr("Saved"), saved.size, savedOpen) { savedOpen = !savedOpen } }
+            if (savedOpen) {
+                if (loading) item(key = "savedLoading") { ListLoading() }
+                else if (snap != null && saved.isEmpty()) item(key = "noSaved") { Hint(tr("No saved networks")) }
+                if (snap != null) itemsIndexed(saved, key = { _, n -> "s:" + n.key + n.saved?.id }) { i, net ->
+                    val id = net.saved!!.id
+                    val isSelected = id in selected
+                    GroupedItem(
+                        i, saved.size,
+                        color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+                    ) {
+                        NetworkRow(
+                            net, snap.connection,
+                            onClick = { if (selecting) toggle(id) else onOpenNetwork(net.key) },
+                            selected = isSelected,
+                            onSelect = { toggle(id) },
+                        )
                     }
                 }
             }
@@ -289,7 +287,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
         val n = selected.size
         AlertDialog(
             onDismissRequest = { confirmForget = false },
-            title = { Text("Forget $n ${if (n == 1) "network" else "networks"}?") },
+            title = { Text(if (n == 1) tr("Forget 1 network?") else tr("Forget %1\$s networks?", n)) },
             text = { Text(tr("Their passwords and settings are removed from this phone.")) },
             confirmButton = {
                 TextButton(onClick = {
@@ -313,8 +311,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
             scope.launch {
                 val r = WifiRepository.add(context, json.put("connect", connect))
                 Toast.makeText(
-                    context,
-                    if (r.ok) (if (connect) tr("Connecting…") else tr("Saved")) else tr("Couldn't add it: %1\$s", r.message),
+                    context, if (r.ok) (if (connect) tr("Connecting…") else tr("Saved")) else tr("Couldn't add it"),
                     Toast.LENGTH_SHORT,
                 ).show()
                 WifiRepository.refresh(context)

@@ -1,9 +1,15 @@
 package com.codrutsoft.codysettings.feature.other.advanced
 
+import androidx.compose.ui.focus.FocusRequester
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
-import com.codrutsoft.codysettings.core.ui.searchStarts
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -13,12 +19,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -29,7 +33,6 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,12 +45,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
@@ -166,7 +167,7 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
     val history = remember { mutableStateListOf<Change>() }
     var editing by remember { mutableStateOf<Entry?>(null) }
     var adding by remember { mutableStateOf(false) }
-    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val listState = rememberLazyListState()
 
     suspend fun reload() { loading = true; all = readAll(); loading = false }
     LaunchedEffect(warned) { if (warned) reload() }
@@ -175,7 +176,7 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
         val cmd = if (newValue == null) deleteCommand(e) ?: putCommand(e, "") else putCommand(e, newValue)
         scope.launch {
             val r = ShizukuShell.run(cmd)
-            if (!r.ok) Toast.makeText(context, "Failed: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             else {
                 if (record) history += Change(e, e.value)
                 // Update just this row; a full re-read is slow.
@@ -239,9 +240,9 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
             }) { Icon(Icons.AutoMirrored.Rounded.Undo, tr("Undo")) }
         },
     ) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 32.dp)) {
             if (searching) item {
-                val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+                val focus = remember { FocusRequester() }
                 LaunchedEffect(Unit) { focus.requestFocus() }
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).focusRequester(focus),
@@ -256,12 +257,8 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            if (loading && all == null) item {
-                Row(Modifier.fillMaxWidth().padding(32.dp), horizontalArrangement = Arrangement.Center) { CircularProgressIndicator() }
-            }
-            if (!loading && all == null) item {
-                Text(tr("Needs Shizuku (or root)"), Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            if (loading && all == null) item { ListLoading() }
+            if (!loading && all == null) loadFailed()
             shown.forEach { (group, entries) ->
                 // Searching opens every group; otherwise tap a header to open it.
                 val expanded = query.isNotBlank() || group in open

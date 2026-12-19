@@ -1,5 +1,9 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.ui.helperAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
@@ -14,7 +18,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Message
 import androidx.compose.material.icons.rounded.Battery5Bar
@@ -46,11 +49,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -118,7 +119,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
         scope.launch {
             busy = true
             val r = action(context)
-            if (!r.ok) Toast.makeText(context, "$label: ${r.message.ifBlank { "didn't work" }}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
             if (refresh) {
                 BluetoothRepository.refresh(context)
                 details = BluetoothRepository.details(context, address)
@@ -154,7 +155,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
             )
         },
     ) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 120.dp),
         ) {
@@ -194,21 +195,21 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                                 summary = if (p.connected) tr("Connected") else null,
                                 icon = profileIcon(p.name),
                                 checked = p.allowed,
-                                onCheckedChange = { on -> act(p.label) { BluetoothRepository.setPolicy(it, address, p.id, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "policy $address ${p.id} ${if (p.allowed) "on" else "off"}"),
+                                onCheckedChange = { on -> act(p.label) { BluetoothRepository.setPolicy(it, address, p.id, on) } }, adb = helperAdb(BluetoothMain::class.java, null, "policy $address ${p.id} ${if (p.allowed) "on" else "off"}"),
                             )
                         }
                         // 0 = the device never asked for it, so there's nothing to switch.
                         if (device.pbap != 0) SwitchRow(
                             title = tr("Contacts and call history"), summary = tr("Let the device read them (e.g. a car kit)"), icon = Icons.Rounded.Contacts,
-                            checked = device.pbap == 1, onCheckedChange = { on -> act(tr("Contacts")) { BluetoothRepository.setAccess(it, address, "pbap", on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "access $address pbap ${if (device.pbap == 1) "on" else "off"}"),
+                            checked = device.pbap == 1, onCheckedChange = { on -> act(tr("Contacts")) { BluetoothRepository.setAccess(it, address, "pbap", on) } }, adb = helperAdb(BluetoothMain::class.java, null, "access $address pbap ${if (device.pbap == 1) "on" else "off"}"),
                         )
                         if (device.map != 0) SwitchRow(
                             title = tr("Text messages access"), summary = tr("Let the device read and send messages"), icon = Icons.AutoMirrored.Rounded.Message,
-                            checked = device.map == 1, onCheckedChange = { on -> act(tr("Messages")) { BluetoothRepository.setAccess(it, address, "map", on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "access $address map ${if (device.map == 1) "on" else "off"}"),
+                            checked = device.map == 1, onCheckedChange = { on -> act(tr("Messages")) { BluetoothRepository.setAccess(it, address, "map", on) } }, adb = helperAdb(BluetoothMain::class.java, null, "access $address map ${if (device.map == 1) "on" else "off"}"),
                         )
                         if (device.sim != 0) SwitchRow(
                             title = tr("SIM access"), summary = tr("Let the device use this phone's SIM"), icon = Icons.Rounded.SimCard,
-                            checked = device.sim == 1, onCheckedChange = { on -> act(tr("SIM access")) { BluetoothRepository.setAccess(it, address, "sim", on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "access $address sim ${if (device.sim == 1) "on" else "off"}"),
+                            checked = device.sim == 1, onCheckedChange = { on -> act(tr("SIM access")) { BluetoothRepository.setAccess(it, address, "sim", on) } }, adb = helperAdb(BluetoothMain::class.java, null, "access $address sim ${if (device.sim == 1) "on" else "off"}"),
                         )
                     }
                 }
@@ -227,7 +228,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                             icon = Icons.Rounded.Speaker,
                             options = options.filter { it.first != null }.map { it.first!! to it.second },
                             selected = device.category,
-                            onSelect = { c -> act(tr("Audio device type")) { BluetoothRepository.setCategory(it, address, c) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "category $address ${device.category}"),
+                            onSelect = { c -> act(tr("Audio device type")) { BluetoothRepository.setCategory(it, address, c) } }, adb = helperAdb(BluetoothMain::class.java, null, "category $address ${device.category}"),
                         )
                     }
                 }
@@ -287,7 +288,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                     confirmForget = false
                     scope.launch {
                         val r = BluetoothRepository.unpair(context, address)
-                        Toast.makeText(context, if (r.ok) tr("Forgotten") else tr("Couldn't forget it: %1\$s", r.message), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, if (r.ok) tr("Forgotten") else tr("Couldn't forget it"), Toast.LENGTH_SHORT).show()
                         BluetoothRepository.refresh(context)
                         if (r.ok) onBack()
                     }

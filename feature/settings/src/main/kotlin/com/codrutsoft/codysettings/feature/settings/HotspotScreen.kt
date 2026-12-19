@@ -1,4 +1,11 @@
 package com.codrutsoft.codysettings.feature.settings
+import android.util.Base64
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import com.codrutsoft.codysettings.feature.settings.shell.WifiMain
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.helperAdb
 
 
@@ -9,7 +16,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.WifiTethering
@@ -29,14 +35,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SwitchRow
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import com.codrutsoft.codysettings.feature.settings.wifi.WifiRepository
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -60,19 +63,19 @@ internal fun HotspotScreen(onBack: () -> Unit) {
     fun save(changes: JSONObject) {
         scope.launch {
             val r = WifiRepository.setHotspotConfig(context, changes)
-            Toast.makeText(context, if (r.ok) tr("Saved") else "Couldn't save: ${r.message.removePrefix("error: ")}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, if (r.ok) tr("Saved") else tr("Couldn't save"), Toast.LENGTH_SHORT).show()
             config = WifiRepository.hotspotConfig(context)
         }
     }
     ScreenScaffold(title = tr("Hotspot"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             item { SettingsGroup { ToggleRow(QuickToggle.Hotspot, toggles[QuickToggle.Hotspot] == true, tr("Enabled")) } }
             val c = config
-            if (!loaded) item { ShellLoading() }
-            if (loaded && c == null) item { Hint(tr("Needs Shizuku (or root) to change the hotspot here")) }
+            if (!loaded) loadingSkeleton(4, 3)
+            if (loaded && c == null) loadFailed()
             if (c != null) {
                 val security = c.optInt("security", 1)
                 item {
@@ -176,5 +179,5 @@ internal fun HotspotScreen(onBack: () -> Unit) {
 }
 
 /** A hotspot setting through the Wi-Fi helper: apset takes the change as Base64 JSON. */
-private fun apAdb(change: JSONObject) = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, "apget",
-    "apset " + android.util.Base64.encodeToString(change.toString().toByteArray(), android.util.Base64.NO_WRAP))
+private fun apAdb(change: JSONObject) = helperAdb(WifiMain::class.java, "apget",
+    "apset " + Base64.encodeToString(change.toString().toByteArray(), Base64.NO_WRAP))

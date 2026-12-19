@@ -1,12 +1,19 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.AdbCommand
+import com.codrutsoft.codysettings.core.ui.AdbMenuItems
+import com.codrutsoft.codysettings.core.ui.AppIcon
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.foundation.layout.Spacer
+import com.codrutsoft.codysettings.core.ui.adbCommandsOn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHighlight
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.clickable
 import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
@@ -22,12 +29,9 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -105,11 +109,11 @@ internal fun <T> ChoiceRow(
     enabled: Boolean = true,
     /** For app pickers: the package of each option, so its icon shows in the menu and, when picked, on the row. */
     optionApp: ((T) -> String?)? = null,
-    adb: com.codrutsoft.codysettings.core.ui.AdbCommand? = null,
+    adb: AdbCommand? = null,
 ) {
     var open by remember { mutableStateOf(false) }
     var adbMenu by remember { mutableStateOf(false) }
-    val showAdb = adb != null && com.codrutsoft.codysettings.core.ui.adbCommandsOn()
+    val showAdb = adb != null && adbCommandsOn()
     val selectedApp = optionApp?.invoke(selected)?.takeIf { it.isNotBlank() }
     val value = options.firstOrNull { it.first == selected }?.second ?: selected.toString()
     Box {
@@ -120,7 +124,7 @@ internal fun <T> ChoiceRow(
                 onLongClick = if (showAdb) ({ adbMenu = true }) else null,
             ),
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            leadingContent = if (selectedApp != null) { { com.codrutsoft.codysettings.core.ui.AppIcon(selectedApp, 40.dp, dimmed = !enabled) } }
+            leadingContent = if (selectedApp != null) { { AppIcon(selectedApp, 40.dp, dimmed = !enabled) } }
                 else icon?.let { { TonalIcon(it) } },
             headlineContent = { Text(title, color = if (enabled) Color.Unspecified else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)) },
             supportingContent = {
@@ -132,17 +136,17 @@ internal fun <T> ChoiceRow(
             trailingContent = { Icon(Icons.Rounded.ArrowDropDown, null) },
         )
         if (showAdb) DropdownMenu(expanded = adbMenu, onDismissRequest = { adbMenu = false }) {
-            com.codrutsoft.codysettings.core.ui.AdbMenuItems(adb!!) { adbMenu = false }
+            AdbMenuItems(adb!!) { adbMenu = false }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, offset = androidx.compose.ui.unit.DpOffset(72.dp, 0.dp)) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, offset = DpOffset(72.dp, 0.dp)) {
             options.forEach { (v, label) ->
                 DropdownMenuItem(
                     text = { Text(label) },
                     leadingIcon = optionApp?.let { f ->
                         {
                             val pkg = f(v)?.takeIf { it.isNotBlank() }
-                            if (pkg != null) com.codrutsoft.codysettings.core.ui.AppIcon(pkg, 28.dp)
-                            else androidx.compose.foundation.layout.Spacer(Modifier.size(28.dp))
+                            if (pkg != null) AppIcon(pkg, 28.dp)
+                            else Spacer(Modifier.size(28.dp))
                         }
                     },
                     trailingIcon = { if (v == selected) Icon(Icons.Rounded.Check, null) },

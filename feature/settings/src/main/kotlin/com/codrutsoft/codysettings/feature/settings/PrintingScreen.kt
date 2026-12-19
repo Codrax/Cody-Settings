@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.LoadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.ComponentName
@@ -13,7 +18,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Print
@@ -23,11 +27,9 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -77,13 +79,13 @@ internal fun PrintingScreen(onBack: () -> Unit) {
         scope.launch {
             val value = next.joinToString(":")
             val r = ShizukuShell.run(if (value.isEmpty()) "settings delete secure $DISABLED" else "settings put secure $DISABLED '$value'")
-            if (!r.ok) Toast.makeText(context, tr("Couldn't change it: %1\$s", r.message), Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             disabled = readDisabled()
         }
     }
 
     ScreenScaffold(title = tr("Printing"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SectionHeader(tr("Print services"))
                 if (services.isEmpty()) Hint(tr("No print services installed"))
@@ -102,8 +104,8 @@ internal fun PrintingScreen(onBack: () -> Unit) {
                         )
                     }
                 }
-                if (!loaded) ShellLoading()
-                if (loaded && disabled == null) Hint(tr("Needs Shizuku (or root) to turn services on or off"))
+                if (!loaded) ListLoading()
+                if (loaded && disabled == null) LoadFailed()
             }
             item {
                 Spacer(Modifier.size(12.dp))

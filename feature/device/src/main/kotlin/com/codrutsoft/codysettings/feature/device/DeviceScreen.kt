@@ -1,5 +1,12 @@
 package com.codrutsoft.codysettings.feature.device
 
+import com.codrutsoft.codysettings.core.ui.AdbMenuItems
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.material3.Switch
+import com.codrutsoft.codysettings.core.ui.adbCommandsOn
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.ComponentName
@@ -11,8 +18,6 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -50,12 +55,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,11 +73,10 @@ import com.codrutsoft.codysettings.core.ui.NavigationRow
 import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
-import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.core.ui.resumeCount
 import kotlinx.coroutines.launch
 
-// ---------------------------------------------------------------- what each vendor offers
+// What each vendor offers
 
 /** Where a vendor item leads. Tried in order; the first page that exists opens. */
 private sealed interface Target {
@@ -160,7 +162,7 @@ private fun sections(v: Vendor): List<VendorSection> = when (v) {
                 format = { v -> v.toIntOrNull()?.let { mb -> if (mb == 0) tr("Off") else if (mb % 1024 == 0) tr("%1\$s GB", mb / 1024) else tr("%1\$s MB", mb) } ?: v }),
             VendorItem.Toggle(tr("Battery protection"), tr("Stop charging before full, to keep the battery healthy"), Icons.Rounded.BatteryChargingFull,
                 "global", "protect_battery", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
-            // Key names not yet checked on a phone: each row is a switch only if the phone has the key, otherwise a link.
+            // Each row is a switch when the phone has the key, otherwise a link to the maker's page.
             VendorItem.Toggle(tr("Fast charging"), tr("Charge faster with a fast charger"), Icons.Rounded.BatteryChargingFull,
                 "system", "adaptive_fast_charging", listOf(Target.Component("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"), Target.App("com.samsung.android.lool"))),
             VendorItem.Toggle(tr("Super fast charging"), tr("With a Super Fast Charging (PD) charger"), Icons.Rounded.BatteryChargingFull,
@@ -194,7 +196,7 @@ private fun sections(v: Vendor): List<VendorSection> = when (v) {
         )),
         VendorSection(tr("Connections"), listOf(
             link(tr("Block pairing requests"), tr("Bluetooth › ⋮ › Advanced settings"), Icons.Rounded.Block, Target.Action(Settings.ACTION_BLUETOOTH_SETTINGS)),
-            // One UI's SIM manager (the S23 answers this action with it); the option itself isn't a key the shell can change.
+            // One UI's SIM manager; the option itself isn't a key the shell can change.
             link(tr("Dual SIM always on"), tr("In One UI's SIM manager: take calls on one SIM while the other is busy"),
                 Icons.Rounded.SimCard, Target.Action(Settings.ACTION_MANAGE_ALL_SIM_PROFILES_SETTINGS)),
         )),
@@ -302,7 +304,7 @@ private fun open(context: Context, targets: List<Target>) {
     Toast.makeText(context, tr("This phone has no such page"), Toast.LENGTH_SHORT).show()
 }
 
-// ---------------------------------------------------------------- screen
+// Screen
 
 /** The Vendor tab: settings only one phone maker has. Opens on this phone's maker; others can be looked at too. */
 @Composable
@@ -454,7 +456,7 @@ private fun VendorRow(item: VendorItem) {
 }
 
 /** A vendor setting this phone has: switch or choice; long-press for "View page". Falls back to a link when the key is missing. */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SettingRow(item: VendorItem.Toggle) {
     val context = LocalContext.current
@@ -483,7 +485,7 @@ private fun SettingRow(item: VendorItem.Toggle) {
     LaunchedEffect(resumeCount()) { read() }
     fun write(v: String) = scope.launch {
         val r = ShizukuShell.run("settings put ${item.table} ${item.key} $v")
-        if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+        if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
         read()
     }
 
@@ -495,7 +497,7 @@ private fun SettingRow(item: VendorItem.Toggle) {
     }
     val value = s?.second
     val isChoice = item.listKey != null
-    val showAdb = com.codrutsoft.codysettings.core.ui.adbCommandsOn()
+    val showAdb = adbCommandsOn()
     Box {
         // The app's standard row, so the icon gets the same tonal circle as everywhere else.
         NavigationRow(
@@ -506,15 +508,15 @@ private fun SettingRow(item: VendorItem.Toggle) {
             enabled = s != null,
             showChevron = false,
             trailing = if (isChoice) null else {
-                { androidx.compose.material3.Switch(checked = value == "1", onCheckedChange = { write(if (it) "1" else "0") }, enabled = s != null) }
+                { Switch(checked = value == "1", onCheckedChange = { write(if (it) "1" else "0") }, enabled = s != null) }
             },
             onLongClick = if (item.targets.isNotEmpty() || showAdb) ({ menu = true }) else null,
             onClick = { if (isChoice) choosing = true else write(if (value == "1") "0" else "1") },
         )
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             if (item.targets.isNotEmpty()) DropdownMenuItem(text = { Text(tr("View page")) }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { menu = false; open(context, item.targets) })
-            if (showAdb) com.codrutsoft.codysettings.core.ui.AdbMenuItems(
-                com.codrutsoft.codysettings.core.ui.settingsAdb(item.table, item.key, value),
+            if (showAdb) AdbMenuItems(
+                settingsAdb(item.table, item.key, value),
             ) { menu = false }
         }
         DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {

@@ -139,7 +139,7 @@ object AppSettingsRepository {
         )
     }
 
-    // ----- writes -----
+    // writes
 
     suspend fun setRuntimePermission(pkg: String, permission: String, grant: Boolean): ShellResult =
         ShizukuShell.run("pm ${if (grant) "grant" else "revoke"} ${Shell.safe(pkg)} ${Shell.safe(permission)}")
@@ -188,7 +188,7 @@ object AppSettingsRepository {
     suspend fun setAllLinksSelected(pkg: String, on: Boolean) =
         ShizukuShell.run("pm set-app-links-user-selection --user ${Shell.userId} --package ${Shell.safe(pkg)} $on all")
 
-    // ----- parsing -----
+    // parsing
 
     private fun splitSections(text: String): Map<String, List<String>> {
         val map = LinkedHashMap<String, MutableList<String>>()

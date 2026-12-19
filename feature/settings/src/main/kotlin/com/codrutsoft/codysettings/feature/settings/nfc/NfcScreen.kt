@@ -1,5 +1,12 @@
 package com.codrutsoft.codysettings.feature.settings.nfc
 
+import com.codrutsoft.codysettings.feature.settings.shell.NfcMain
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.SkeletonCard
 import com.codrutsoft.codysettings.core.ui.shellAdb
 import com.codrutsoft.codysettings.core.ui.helperAdb
 import com.codrutsoft.codysettings.core.ui.settingsAdb
@@ -8,7 +15,6 @@ import com.codrutsoft.codysettings.core.ui.propAdb
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
-import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -18,7 +24,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Contactless
@@ -38,11 +43,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -64,7 +67,6 @@ import com.codrutsoft.codysettings.feature.settings.ToggleRow
 import com.codrutsoft.codysettings.feature.settings.openSystemPage
 import com.codrutsoft.codysettings.feature.settings.rememberToggleStates
 import com.codrutsoft.codysettings.feature.settings.wifi.GroupHeader
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 
 private fun appLabel(context: Context, pkg: String): String = runCatching {
@@ -85,7 +87,7 @@ private fun rememberChange(): (String, suspend (Context) -> ShellResult) -> Unit
     return { label, action ->
         scope.launch {
             val r = action(context)
-            if (!r.ok) Toast.makeText(context, "$label: ${r.message.removePrefix("error: ").ifBlank { "couldn't change it" }}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
             NfcRepository.refresh(context)
         }
     }
@@ -114,13 +116,14 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             onRefresh = { scope.launch { pulled = true; NfcRepository.refresh(context); pulled = false } },
             topPadding = padding.calculateTopPadding(),
         ) {
-            com.codrutsoft.codysettings.core.ui.PageColumn(
+            PageColumn(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
             ) {
                 item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.Nfc, on, tr("Enabled")) } }
-                error?.let { item(key = "error") { Hint(it) } }
+                error?.let { loadFailed(it) }
                 val snap = snapshot
+                if (snap == null && error == null) loadingSkeleton(2, 3)
                 if (snap != null) {
                     item(key = "payments") {
                         SectionHeader(tr("Contactless payments"))
@@ -216,6 +219,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snapshot by NfcRepository.snapshot.collectAsState()
+    val error by NfcRepository.error.collectAsState()
     val change = rememberChange()
     var props by remember { mutableStateOf<Map<String, String>?>(null) }
     LaunchedEffect(reloadKey()) {
@@ -225,12 +229,13 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
     val rootNote = tr(" · needs root")
 
     ScreenScaffold(title = tr("NFC settings"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             item(key = "general") {
                 val snap = snapshot
+                if (snap == null && error == null) { SkeletonCard(4); return@item }
                 SettingsGroup {
                     snap?.secure?.let { v ->
                         SwitchRow(
@@ -238,7 +243,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Payments and transit only work while the phone is unlocked"),
                             icon = Icons.Rounded.Lock,
                             checked = v,
-                            onCheckedChange = { on -> change(tr("Require unlock")) { NfcRepository.setSecure(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "secure ${if (v) "on" else "off"}"),
+                            onCheckedChange = { on -> change(tr("Require unlock")) { NfcRepository.setSecure(it, on) } }, adb = helperAdb(NfcMain::class.java, null, "secure ${if (v) "on" else "off"}"),
                         )
                     }
                     snap?.reader?.let { v ->
@@ -247,7 +252,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Let the phone read tags and cards, not only pay"),
                             icon = Icons.Rounded.Contactless,
                             checked = v,
-                            onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "reader ${if (v) "on" else "off"}"),
+                            onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } }, adb = helperAdb(NfcMain::class.java, null, "reader ${if (v) "on" else "off"}"),
                         )
                     }
                     snap?.powerSave?.let { v ->
@@ -256,7 +261,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Stops looking for tags to save battery"),
                             icon = Icons.Rounded.BatterySaver,
                             checked = v,
-                            onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "powersave ${if (v) "on" else "off"}"),
+                            onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } }, adb = helperAdb(NfcMain::class.java, null, "powersave ${if (v) "on" else "off"}"),
                         )
                     }
                     NavigationRow(
@@ -269,9 +274,10 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                 }
             }
             item(key = "advanced") {
-                SectionHeader(tr("Advanced"), loading = props == null)
+                SectionHeader(tr("Advanced"))
                 val values = props
-                if (values != null) SettingsGroup {
+                if (values == null) SkeletonCard(5)
+                else SettingsGroup {
                     NfcProperty.entries.forEach { p ->
                         val writable = ShizukuShell.usesSu
                         SwitchRow(
@@ -283,7 +289,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             onCheckedChange = { on ->
                                 scope.launch {
                                     val r = NfcProperty.write(p, on)
-                                    Toast.makeText(context, if (r.ok) tr("Restart the phone to apply") else "${p.title}: ${r.message}", Toast.LENGTH_LONG).show()
+                                    Toast.makeText(context, if (r.ok) tr("Restart the phone to apply") else tr("%1\$s: couldn't change it", p.title), Toast.LENGTH_LONG).show()
                                     props = NfcProperty.read()
                                 }
                             }, adb = propAdb(p.key, values[p.key]),

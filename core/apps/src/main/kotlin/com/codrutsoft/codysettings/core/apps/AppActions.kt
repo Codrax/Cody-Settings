@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.apps
 
+import android.content.Context
+import com.codrutsoft.codysettings.core.apps.shell.PkgMain
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.os.Build
@@ -62,10 +64,10 @@ object AppActions {
         }
     }
 
-    /** Command that runs [com.codrutsoft.codysettings.core.apps.shell.PkgMain] from this APK in the shell process. */
-    fun systemRemoverCommand(context: android.content.Context): String {
+    /** Command that runs [PkgMain] from this APK in the shell process. */
+    fun systemRemoverCommand(context: Context): String {
         val apk = context.applicationInfo.sourceDir.replace("'", "'\\''")
-        return "CLASSPATH='$apk' app_process /system/bin ${com.codrutsoft.codysettings.core.apps.shell.PkgMain::class.java.name}"
+        return "CLASSPATH='$apk' app_process /system/bin ${PkgMain::class.java.name}"
     }
 
     /** Plain-language versions of `pm` errors we know about. */

@@ -1,14 +1,21 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import android.util.Base64
+import com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain
+import androidx.compose.material3.Icon
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.ListLoading
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.SkeletonCard
 import com.codrutsoft.codysettings.core.ui.helperAdb
 import com.codrutsoft.codysettings.core.ui.propAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
-import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import android.content.Context
-import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -16,12 +23,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Audiotrack
-import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.BluetoothDisabled
 import androidx.compose.material.icons.rounded.BugReport
@@ -42,11 +47,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -90,8 +93,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
         scope.launch {
             val r = action(context)
             Toast.makeText(
-                context,
-                if (r.ok) note ?: "$label changed" else "$label: ${r.message.ifBlank { "couldn't change it" }}",
+                context, if (r.ok) note ?: tr("%1\$s changed", label) else tr("%1\$s: couldn't change it", label),
                 if (r.ok) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
             ).show()
             BluetoothRepository.refresh(context)
@@ -100,7 +102,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
     }
 
     ScreenScaffold(title = tr("Bluetooth settings"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
@@ -121,7 +123,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                             summary = tr("Bluetooth turns back on the next day after you turn it off"),
                             icon = Icons.Rounded.PowerSettingsNew,
                             checked = on,
-                            onCheckedChange = { v -> change(tr("Turn on automatically")) { BluetoothRepository.setAutoOn(it, v) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "autoon ${if (on) "on" else "off"}"),
+                            onCheckedChange = { v -> change(tr("Turn on automatically")) { BluetoothRepository.setAutoOn(it, v) } }, adb = helperAdb(BluetoothMain::class.java, null, "autoon ${if (on) "on" else "off"}"),
                         )
                     }
                     NavigationRow(
@@ -142,7 +144,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                 restarting = true
                                 val r = BluetoothRepository.restart()
                                 restarting = false
-                                Toast.makeText(context, if (r.ok) tr("Bluetooth restarted") else tr("Couldn't restart: %1\$s", r.message), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, if (r.ok) tr("Bluetooth restarted") else tr("Couldn't restart it"), Toast.LENGTH_SHORT).show()
                                 BluetoothRepository.refresh(context)
                             }
                         },
@@ -150,7 +152,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                 }
             }
 
-            item(key = "advancedHeader") { SectionHeader(tr("Advanced"), loading = props == null) }
+            item(key = "advancedHeader") { SectionHeader(tr("Advanced")); if (props == null) SkeletonCard(6) }
             val values = props
             if (values != null) {
                 item(key = "advanced") {
@@ -166,7 +168,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                 icon = Icons.Rounded.BugReport,
                                 options = snap.snoopModes.entries.sortedBy { it.value }.map { it.value to (labels[it.key] ?: it.key) },
                                 selected = snap.snoop,
-                                onSelect = { m -> change(tr("HCI snoop log"), tr("Restart Bluetooth to apply")) { BluetoothRepository.setSnoop(it, m) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "snoop ${snap.snoop}"),
+                                onSelect = { m -> change(tr("HCI snoop log"), tr("Restart Bluetooth to apply")) { BluetoothRepository.setSnoop(it, m) } }, adb = helperAdb(BluetoothMain::class.java, null, "snoop ${snap.snoop}"),
                             )
                         }
                         BtProperty.entries.forEach { p ->
@@ -201,7 +203,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                             title = tr("Developer options"),
                             summary = tr("Android's own page for these settings"),
                             icon = Icons.Rounded.DeveloperMode,
-                            trailing = { androidx.compose.material3.Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
+                            trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                             onClick = { openSystemPage(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), "Developer options") },
                         )
                     }
@@ -289,20 +291,20 @@ internal fun BluetoothHistoryScreen(onBack: () -> Unit) {
         if (h == null) failed = true else entries = h
     }
     ScreenScaffold(title = tr("Bluetooth control history"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             val list = entries
             when {
-                failed -> item { Hint(tr("Couldn't read the history (needs Shizuku or root)")) }
-                list == null -> item { Hint(tr("Loading…")) }
+                failed -> loadFailed()
+                list == null -> item { ListLoading() }
                 list.isEmpty() -> item { Hint(tr("No history yet")) }
                 else -> itemsIndexed(list) { i, e ->
                     GroupedItem(i, list.size) {
                         val turnedOn = e.action.startsWith("Enable", ignoreCase = true)
                         NavigationRow(
-                            title = if (turnedOn) tr("Turned on") else if (e.action.startsWith("Disable", true)) "Turned off" else e.action,
+                            title = if (turnedOn) tr("Turned on") else if (e.action.startsWith("Disable", true)) tr("Turned off") else e.action,
                             summary = listOf(e.time, e.reason.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }, e.app)
                                 .filter { it.isNotBlank() }.joinToString(" · "),
                             icon = if (turnedOn) Icons.Rounded.Bluetooth else Icons.Rounded.BluetoothDisabled,
@@ -316,5 +318,5 @@ internal fun BluetoothHistoryScreen(onBack: () -> Unit) {
 }
 
 /** A codec setting through the Bluetooth helper (Base64 JSON). */
-private fun codecAdb(change: JSONObject) = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null,
-    "codec " + android.util.Base64.encodeToString(change.toString().toByteArray(), android.util.Base64.NO_WRAP))
+private fun codecAdb(change: JSONObject) = helperAdb(BluetoothMain::class.java, null,
+    "codec " + Base64.encodeToString(change.toString().toByteArray(), Base64.NO_WRAP))

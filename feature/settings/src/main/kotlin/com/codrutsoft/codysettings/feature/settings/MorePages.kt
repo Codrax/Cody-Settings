@@ -1,11 +1,26 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import java.util.Date
+import android.text.format.DateFormat
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.material3.TimePicker
+import kotlinx.coroutines.delay
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.LoadFailed
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
-import com.codrutsoft.codysettings.core.ui.searchStarts
 import androidx.compose.material.icons.rounded.Event
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.clickable
@@ -34,7 +49,6 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.AdminPanelSettings
-import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.AppRegistration
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.BatteryChargingFull
@@ -42,7 +56,6 @@ import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.DataObject
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.DeveloperBoard
 import androidx.compose.material.icons.rounded.DevicesOther
@@ -78,7 +91,6 @@ import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material.icons.rounded.Wallet
-import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -88,33 +100,26 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
-import com.codrutsoft.codysettings.core.ui.AppNavigator
-import com.codrutsoft.codysettings.core.ui.NavRequest
 import com.codrutsoft.codysettings.core.ui.NavigationRow
 import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.feature.settings.wifi.Hint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.util.Locale
 import java.util.TimeZone
 
-// Every key below was checked on Android 17: it is a Settings.* constant (and most have a value on the emulator).
 // Lock screen
 private val LOCK_AFTER = SKey("secure", "lock_screen_lock_after_timeout")
 private val AOD = SKey("secure", "doze_always_on")
@@ -167,26 +172,16 @@ internal fun rememberRun(after: suspend () -> Unit = {}): (String) -> Unit {
     return { cmd ->
         scope.launch {
             val r = ShizukuShell.run(cmd)
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             after()
         }
     }
 }
 
-@Composable
-private fun PageList(title: String, onBack: () -> Unit, content: LazyListScope.() -> Unit) {
-    ScreenScaffold(title = title, onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
-            content = content,
-        )
-    }
-}
 
 private fun LazyListScope.needsShell(s: ShellKeys) {
-    if (!s.loaded) item { ShellLoading() }
-    if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings here")) }
+    if (!s.loaded) loadingSkeleton(4, 3)
+    if (s.loaded && s.values == null) loadFailed()
 }
 
 /* ---------------- Lock screen ---------------- */
@@ -334,11 +329,11 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
                 SystemLink("Add account", "Google, email, work…", Icons.Rounded.PersonAdd, Settings.ACTION_ADD_ACCOUNT)
                 SwitchRow(tr("Auto sync data"), autoSync, { v ->
                     runCatching { ContentResolver.setMasterSyncAutomatically(v); autoSync = v }
-                        .onFailure { Toast.makeText(context, tr("Couldn't change it: %1\$s", it.message), Toast.LENGTH_LONG).show() }
+                        .onFailure { Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show() }
                 }, summary = tr("Apps update their data in the background"), icon = Icons.Rounded.Sync)
             }
-            if (!accountsRead) ShellLoading()
-            else if (accounts == null) Hint(tr("Needs Shizuku (or root) to list accounts"))
+            if (!accountsRead) ListLoading()
+            else if (accounts == null) LoadFailed()
         }
         backup?.let { (enabled, transports) ->
             item {
@@ -362,7 +357,7 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
 }
 
 private fun accountTypeLabel(type: String) = when (type) {
-    "com.google" -> tr("Google")
+    "com.google" -> "Google"
     "com.osp.app.signin" -> tr("Samsung account")
     "com.microsoft.workaccount", "com.microsoft.office" -> tr("Microsoft")
     "com.whatsapp" -> tr("WhatsApp")
@@ -370,7 +365,7 @@ private fun accountTypeLabel(type: String) = when (type) {
 }
 
 private fun transportLabel(t: String) = when {
-    "gms" in t && "BackupTransportService" in t -> tr("Google")
+    "gms" in t && "BackupTransportService" in t -> "Google"
     "D2dTransport" in t -> tr("Google (phone to phone)")
     "LocalTransport" in t -> tr("On this phone (testing)")
     "restore" in t -> tr("Google restore")
@@ -379,8 +374,6 @@ private fun transportLabel(t: String) = when {
 }
 
 /* ---------------- Advanced ---------------- */
-
-private val SCALES = listOf(0f to tr("Off"), 0.5f to "0.5×", 1f to "1× (normal)", 1.5f to "1.5×", 2f to "2×", 5f to "5×", 10f to "10×")
 
 @Composable
 internal fun AdvancedSettingsScreen(onBack: () -> Unit) {
@@ -422,9 +415,9 @@ internal fun GeneralScreen(onBack: () -> Unit) {
     val run = rememberRun { s.read(); readImes() }
     // The clock shown on the rows; ticks every few seconds and after each change.
     var clock by remember { mutableStateOf(java.time.ZonedDateTime.now()) }
-    LaunchedEffect(Unit) { while (true) { clock = java.time.ZonedDateTime.now(); kotlinx.coroutines.delay(5_000) } }
+    LaunchedEffect(Unit) { while (true) { clock = java.time.ZonedDateTime.now(); delay(5_000) } }
     var picking by remember { mutableStateOf<String?>(null) }
-    val setClock = rememberRun { kotlinx.coroutines.delay(300); clock = java.time.ZonedDateTime.now(java.util.TimeZone.getDefault().toZoneId()) }
+    val setClock = rememberRun { delay(300); clock = java.time.ZonedDateTime.now(TimeZone.getDefault().toZoneId()) }
     when (picking) {
         "date" -> DateDialog(clock.toLocalDate(), { picking = null }) { d ->
             picking = null
@@ -437,7 +430,7 @@ internal fun GeneralScreen(onBack: () -> Unit) {
         "zone" -> ZoneDialog({ picking = null }) { id ->
             picking = null
             // Java caches the default zone: reset it so the rows show the new one.
-            java.util.TimeZone.setDefault(null)
+            TimeZone.setDefault(null)
             setClock("cmd alarm set-timezone $id")
         }
     }
@@ -464,7 +457,7 @@ internal fun GeneralScreen(onBack: () -> Unit) {
                         if (manualTime) "" else tr(" · turn off automatic time to change"), icon = Icons.Rounded.Event, showChevron = false, enabled = manualTime, onClick = { picking = "date" })
                     NavigationRow(tr("Time"), summary = clock.format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)) +
                         if (manualTime) "" else tr(" · turn off automatic time to change"), icon = Icons.Rounded.AccessTime, showChevron = false, enabled = manualTime, onClick = { picking = "time" })
-                    NavigationRow(tr("Time zone"), summary = zoneLabel(java.util.TimeZone.getDefault().id) +
+                    NavigationRow(tr("Time zone"), summary = zoneLabel(TimeZone.getDefault().id) +
                         if (manualZone) "" else tr(" · turn off automatic time zone to change"), icon = Icons.Rounded.Public, showChevron = false, enabled = manualZone, onClick = { picking = "zone" })
                 }
             }
@@ -523,7 +516,7 @@ internal fun AboutPhoneScreen(onBack: () -> Unit) {
         if (r.ok) props = r.output.lines().filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=').trim() }
     }
     var tick by remember { mutableIntStateOf(0) }
-    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000); tick++ } }
+    LaunchedEffect(Unit) { while (true) { delay(60_000); tick++ } }
     var renaming by remember { mutableStateOf(false) }
     val mem = remember { ActivityManager.MemoryInfo().also { context.getSystemService(ActivityManager::class.java).getMemoryInfo(it) } }
     val storage = remember { StatFs(Environment.getDataDirectory().path) }
@@ -619,19 +612,19 @@ internal val DEVELOPER_EXTRA_KEYS = listOf(DEV_ON, STAY_AWAKE, SHOW_TOUCHES, POI
 
 
 private fun zoneLabel(id: String): String {
-    val tz = java.util.TimeZone.getTimeZone(id)
+    val tz = TimeZone.getTimeZone(id)
     val off = tz.getOffset(System.currentTimeMillis()) / 60_000
     val sign = if (off < 0) "−" else "+"
     val gmt = "GMT$sign%d:%02d".format(kotlin.math.abs(off) / 60, kotlin.math.abs(off) % 60)
-    return "${id.substringAfterLast('/').replace('_', ' ')} · $gmt · ${tz.getDisplayName(tz.inDaylightTime(java.util.Date()), java.util.TimeZone.LONG)}"
+    return "${id.substringAfterLast('/').replace('_', ' ')} · $gmt · ${tz.getDisplayName(tz.inDaylightTime(Date()), TimeZone.LONG)}"
 }
 
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DateDialog(initial: java.time.LocalDate, onDismiss: () -> Unit, onPick: (java.time.LocalDate) -> Unit) {
     // The picker works in UTC midnight milliseconds.
-    val state = androidx.compose.material3.rememberDatePickerState(initial.atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli())
-    androidx.compose.material3.DatePickerDialog(
+    val state = rememberDatePickerState(initial.atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli())
+    DatePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(onClick = {
@@ -639,18 +632,18 @@ private fun DateDialog(initial: java.time.LocalDate, onDismiss: () -> Unit, onPi
             }) { Text(tr("Set")) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
-    ) { androidx.compose.material3.DatePicker(state) }
+    ) { DatePicker(state) }
 }
 
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ClockDialog(initial: java.time.LocalTime, onDismiss: () -> Unit, onPick: (java.time.LocalTime) -> Unit) {
     val context = LocalContext.current
-    val state = androidx.compose.material3.rememberTimePickerState(initial.hour, initial.minute, android.text.format.DateFormat.is24HourFormat(context))
+    val state = rememberTimePickerState(initial.hour, initial.minute, DateFormat.is24HourFormat(context))
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(tr("Time")) },
-        text = { androidx.compose.material3.TimePicker(state) },
+        text = { TimePicker(state) },
         confirmButton = { TextButton(onClick = { onPick(java.time.LocalTime.of(state.hour, state.minute)) }) { Text(tr("Set")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
@@ -661,10 +654,10 @@ private fun ClockDialog(initial: java.time.LocalTime, onDismiss: () -> Unit, onP
 private fun ZoneDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
     var query by remember { mutableStateOf("") }
     val all = remember {
-        java.util.TimeZone.getAvailableIDs().filter { '/' in it && !it.startsWith("Etc/") && !it.startsWith("SystemV/") }
-            .map { it to zoneLabel(it) }.sortedBy { java.util.TimeZone.getTimeZone(it.first).getOffset(System.currentTimeMillis()) }
+        TimeZone.getAvailableIDs().filter { '/' in it && !it.startsWith("Etc/") && !it.startsWith("SystemV/") }
+            .map { it to zoneLabel(it) }.sortedBy { TimeZone.getTimeZone(it.first).getOffset(System.currentTimeMillis()) }
     }
-    val current = java.util.TimeZone.getDefault().id
+    val current = TimeZone.getDefault().id
     val shown = all.filter { (id, label) -> query.isBlank() || id.searchHas(query.trim()) || label.searchHas(query.trim()) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -672,7 +665,7 @@ private fun ZoneDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
         text = {
             Column {
                 OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), placeholder = { Text(tr("City, region or GMT+2")) }, singleLine = true)
-                androidx.compose.foundation.lazy.LazyColumn(Modifier.padding(top = 8.dp).fillMaxWidth().height(380.dp)) {
+                LazyColumn(Modifier.padding(top = 8.dp).fillMaxWidth().height(380.dp)) {
                     items(shown.size) { i ->
                         val (id, label) = shown[i]
                         Column(Modifier.fillMaxWidth().clickable { onPick(id) }.padding(vertical = 10.dp)) {
@@ -692,5 +685,5 @@ private fun ZoneDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
 
 
 /** The app that owns an account type (its authenticator), for its icon. */
-internal fun accountApp(context: android.content.Context, type: String): String? =
+internal fun accountApp(context: Context, type: String): String? =
     runCatching { android.accounts.AccountManager.get(context).authenticatorTypes.firstOrNull { it.type == type }?.packageName }.getOrNull()

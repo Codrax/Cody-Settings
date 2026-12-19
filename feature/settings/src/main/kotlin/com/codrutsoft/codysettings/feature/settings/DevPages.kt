@@ -1,5 +1,18 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import androidx.compose.foundation.layout.fillMaxSize
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.PaddingValues
+import com.codrutsoft.codysettings.core.ui.SearchField
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material.icons.automirrored.rounded.FormatTextdirectionRToL
+import androidx.compose.material.icons.automirrored.rounded.Notes
+import androidx.compose.material.icons.automirrored.rounded.ViewQuilt
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 import com.codrutsoft.codysettings.core.ui.helperAdb
 import com.codrutsoft.codysettings.core.ui.AdbCommand
@@ -7,12 +20,10 @@ import com.codrutsoft.codysettings.core.ui.AdbCommand
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
-import com.codrutsoft.codysettings.core.ui.searchStarts
 import android.app.ActivityManager
 import android.content.Context
 import android.provider.Settings
 import android.text.format.Formatter
-import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,30 +44,23 @@ import androidx.compose.material.icons.rounded.ColorLens
 import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.CropFree
 import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.DesktopWindows
-import androidx.compose.material.icons.rounded.FormatTextdirectionRToL
 import androidx.compose.material.icons.rounded.GridOn
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material.icons.rounded.Notes
 import androidx.compose.material.icons.rounded.PhonelinkSetup
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Report
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SdCard
 import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Usb
-import androidx.compose.material.icons.rounded.ViewQuilt
 import androidx.compose.material.icons.rounded.Web
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material.icons.rounded.Window
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -67,14 +71,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
@@ -88,10 +89,8 @@ import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.feature.settings.shell.DevMain
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 
-// All checked on Android 17: the Settings.* constant's real value, or the command run as the shell.
 private val SHOW_TOUCHES_K = SKey("system", "show_touches")
 private val STAY_AWAKE_K = SKey("global", "stay_on_while_plugged_in")
 private val KEY_PRESSES = SKey("system", "show_key_presses")
@@ -146,9 +145,9 @@ internal fun AccessibilityScreen(onBack: () -> Unit) {
     val (s, write) = rememberShellKeys(listOf(WIN_SCALE, TRANS_SCALE, ANIM_SCALE))
     fun v(k: SKey) = s.values?.get(k)?.toFloatOrNull() ?: 1f
     val all = listOf(WIN_SCALE, TRANS_SCALE, ANIM_SCALE)
-    PageListPublic(tr("Accessibility"), onBack) {
-        if (!s.loaded) item { ShellLoading() }
-        if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings here")) }
+    PageList(tr("Accessibility"), onBack) {
+        if (!s.loaded) loadingSkeleton(4, 4)
+        if (s.loaded && s.values == null) loadFailed()
         if (s.values != null) item {
             SectionHeader(tr("Animations"))
             SettingsGroup {
@@ -179,7 +178,7 @@ internal fun LazyListScope.multiWindowItems(s: ShellKeys, write: (SKey, String) 
             SwitchRow(tr("Force activities to be resizable"), s.on(FORCE_RESIZABLE, false), flip(FORCE_RESIZABLE),
                 summary = tr("Every app can be resized for split screen and windows"), icon = Icons.Rounded.CropFree, adb = s.adb(FORCE_RESIZABLE))
             SwitchRow(tr("Multi-window for all apps"), s.on(NON_RESIZABLE_MW, false), flip(NON_RESIZABLE_MW),
-                summary = tr("Allow apps that don't support it in split screen"), icon = Icons.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
+                summary = tr("Allow apps that don't support it in split screen"), icon = Icons.AutoMirrored.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
             SwitchRow(tr("Freeform windows"), s.on(FREEFORM, false), flip(FREEFORM),
                 summary = tr("Floating, desktop-style windows · restart the phone after changing"), icon = Icons.Rounded.Window, adb = s.adb(FREEFORM))
         }
@@ -261,7 +260,7 @@ internal fun LazyListScope.developerMore(
             if (st.webviews.isNotEmpty()) ChoiceRow(tr("WebView implementation"), st.webviews.map { it to webViewLabel(it) }, st.webview,
                 { run("cmd webviewupdate set-webview-implementation $it") }, icon = Icons.Rounded.Web, optionApp = { it }, adb = shellAdb("dumpsys webviewupdate | grep 'Current WebView package'", "cmd webviewupdate set-webview-implementation ${st.webview}"))
             ChoiceRow(tr("Logger buffer size"), LOG_SIZES, LOG_SIZES.firstOrNull { (k, _) -> st.log?.startsWith(k.dropLast(1) + " ") == true && st.log!!.contains(if (k.endsWith("K")) "KiB" else "MiB") }?.first ?: "",
-                { run("logcat -G $it") }, summary = st.log?.let { tr("Now %1\$s per log · until restart", it) } ?: tr("Until restart"), icon = Icons.Rounded.Notes, adb = shellAdb("logcat -g", "logcat -G <size>"))
+                { run("logcat -G $it") }, summary = st.log?.let { tr("Now %1\$s per log · until restart", it) } ?: tr("Until restart"), icon = Icons.AutoMirrored.Rounded.Notes, adb = shellAdb("logcat -g", "logcat -G <size>"))
         }
     }
     item {
@@ -276,7 +275,7 @@ internal fun LazyListScope.developerMore(
         SettingsGroup {
             SwitchRow(tr("Show layout bounds"), prop("debug.layout"), { setProp("debug.layout", it) }, summary = tr("Outlines of every view, margins"), icon = Icons.Rounded.GridOn, adb = propPokeAdb("debug.layout", prop("debug.layout")))
             SwitchRow(tr("Force right-to-left layout"), s.on(FORCE_RTL, false), { v -> run("settings put global debug.force_rtl ${if (v) 1 else 0}; setprop debug.force_rtl ${if (v) 1 else 0}; $POKE") },
-                summary = tr("Mirror screens as for Arabic or Hebrew · reopen apps"), icon = Icons.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
+                summary = tr("Mirror screens as for Arabic or Hebrew · reopen apps"), icon = Icons.AutoMirrored.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
             SwitchRow(tr("Show surface updates"), false, { v -> run("service call SurfaceFlinger 1002 i32 ${if (v) 1 else 0}") },
                 summary = tr("Flash windows when they redraw · needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1002 i32 1"))
             ChoiceRow(tr("Simulate secondary display"), SECONDARY, s.values?.get(OVERLAY_DISPLAYS) ?: "",
@@ -397,9 +396,9 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
     ScreenScaffold(title = tr("Performance"), onBack = onBack, actions = {
         IconButton(onClick = { tick++; scope.launch { read() } }) { Icon(Icons.Rounded.Refresh, tr("Refresh")) }
     }) { padding ->
-        androidx.compose.foundation.lazy.LazyColumn(
+        LazyColumn(
             Modifier.padding(top = 0.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
+            contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             item {
                 SectionHeader(tr("Memory"))
@@ -434,14 +433,14 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
                 }
             }
             item {
-                SectionHeader(tr("Running services") + (services?.let { " · ${it.size}" } ?: ""), loading = loading)
-                com.codrutsoft.codysettings.core.ui.SearchField(query, { query = it })
+                SectionHeader(tr("Running services") + (services?.let { " · ${it.size}" } ?: ""))
+                SearchField(query, { query = it })
             }
             val q = query.trim()
             val shown = services.orEmpty().filter { q.isEmpty() || it.pkg.searchHas(q) || it.cls.searchHas(q) || appLabel(context, it.pkg)?.searchHas(q) == true }
                 .groupBy { it.pkg }.toList().sortedBy { (pkg, _) -> appLabel(context, pkg) ?: pkg }
-            if (services == null && loading) item { ShellLoading() }
-            if (services == null && !loading) item { Hint(tr("Needs Shizuku (or root) to list running services")) }
+            if (services == null && loading) item { ListLoading() }
+            if (services == null && !loading) loadFailed()
             items(shown, key = { it.first }) { (pkg, list) ->
                 SettingsGroup(Modifier.padding(vertical = 4.dp)) {
                     NavigationRow(appLabel(context, pkg) ?: pkg, summary = list.joinToString("\n") { it.cls.removePrefix(".") .substringAfterLast(".") } , icon = Icons.Rounded.SettingsApplications, appIcon = pkg,
@@ -459,10 +458,11 @@ private fun appLabel(context: Context, pkg: String): String? = labels.getOrPut(p
 
 /** [PageList] for other files. */
 @Composable
-internal fun PageListPublic(title: String, onBack: () -> Unit, content: LazyListScope.() -> Unit) {
+internal fun PageList(title: String, onBack: () -> Unit, content: LazyListScope.() -> Unit) {
     ScreenScaffold(title = title, onBack = onBack) { padding ->
-        androidx.compose.foundation.lazy.LazyColumn(
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
+        PageColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
             content = content,
         )
     }
@@ -472,17 +472,17 @@ internal fun PageListPublic(title: String, onBack: () -> Unit, content: LazyList
 /** Shown before USB tethering becomes the default USB configuration. */
 @Composable
 internal fun UsbTetheringWarning(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    androidx.compose.material3.AlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { androidx.compose.material3.Icon(Icons.Rounded.Usb, null) },
+        icon = { Icon(Icons.Rounded.Usb, null) },
         title = { Text(tr("Make USB tethering the default?")) },
         text = {
             Text(
                 "Android will switch the USB mode every time you lock and unlock the phone, even on a charger. Each switch restarts adb: Wireless debugging comes back on a new port and Shizuku stops until you start it again.",
             )
         },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = onConfirm) { Text(tr("Use USB tethering")) } },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(tr("Use USB tethering")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 

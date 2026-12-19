@@ -1,8 +1,15 @@
 package com.codrutsoft.codysettings.feature.other.settings
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.codrutsoft.codysettings.core.logging.tr
 
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.DeleteForever
@@ -10,7 +17,6 @@ import androidx.compose.material.icons.rounded.Tag
 import com.codrutsoft.codysettings.core.shizuku.ShizukuState
 import com.codrutsoft.codysettings.core.shizuku.RootStatus
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.RestartAlt
@@ -19,7 +25,6 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Interests
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -50,7 +55,7 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val dark = settings.isDark()
 
     ScreenScaffold(title = tr("Settings"), onBack = onBack, modifier = modifier) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item { SectionHeader(tr("Theme")) }
             item {
                 SettingsGroup {
@@ -157,21 +162,21 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         onCheckedChange = { if (it) confirmRemoval = true else prefs.setAllowSystemRemoval(false) },
                         optimistic = false,
                     )
-                    if (confirmRemoval) androidx.compose.material3.AlertDialog(
+                    if (confirmRemoval) AlertDialog(
                         onDismissRequest = { confirmRemoval = false },
-                        icon = { androidx.compose.material3.Icon(Icons.Rounded.Warning, null, tint = androidx.compose.material3.MaterialTheme.colorScheme.error) },
-                        title = { androidx.compose.material3.Text(tr("Remove system apps?")) },
+                        icon = { Icon(Icons.Rounded.Warning, null, tint = MaterialTheme.colorScheme.error) },
+                        title = { Text(tr("Remove system apps?")) },
                         text = {
-                            androidx.compose.material3.Text(
+                            Text(
                                 tr("Removing the wrong system app can break calls, the launcher, updates or the phone's start-up. Each app can be reinstalled later from Apps › Uninstalled, but its data is gone.\n\nIf the phone stops starting, a factory reset brings every app back."),
                             )
                         },
                         confirmButton = {
-                            androidx.compose.material3.TextButton(onClick = { confirmRemoval = false; prefs.setAllowSystemRemoval(true) }) {
-                                androidx.compose.material3.Text(tr("Allow"), color = androidx.compose.material3.MaterialTheme.colorScheme.error)
+                            TextButton(onClick = { confirmRemoval = false; prefs.setAllowSystemRemoval(true) }) {
+                                Text(tr("Allow"), color = MaterialTheme.colorScheme.error)
                             }
                         },
-                        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmRemoval = false }) { androidx.compose.material3.Text(tr("Cancel")) } },
+                        dismissButton = { TextButton(onClick = { confirmRemoval = false }) { Text(tr("Cancel")) } },
                     )
                 }
             }

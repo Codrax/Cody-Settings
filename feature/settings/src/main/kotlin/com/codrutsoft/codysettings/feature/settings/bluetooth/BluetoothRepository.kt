@@ -155,12 +155,12 @@ object BluetoothRepository {
 
     suspend fun refresh(context: Context) {
         if (!ShizukuShell.isAvailable) {
-            _error.value = tr("Needs Shizuku (or root) to list Bluetooth devices")
+            _error.value = tr("Couldn't read Bluetooth")
             return
         }
         val r = ShizukuShell.run(command(context, "dump"))
         if (!r.ok) {
-            _error.value = r.message.ifBlank { tr("Couldn't read Bluetooth") }
+            _error.value = tr("Couldn't read Bluetooth")
             return
         }
         runCatching { parse(JSONObject(r.output.trim().lines().last { it.startsWith("{") })) }
@@ -269,7 +269,7 @@ object BluetoothRepository {
             .reversed()
     }
 
-    // ---------------------------------------------------------------- discovery (inside the app)
+    // Discovery (inside the app)
 
     private var receiver: BroadcastReceiver? = null
 

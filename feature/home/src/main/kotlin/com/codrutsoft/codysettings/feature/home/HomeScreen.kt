@@ -1,5 +1,17 @@
 package com.codrutsoft.codysettings.feature.home
 
+import androidx.compose.material3.AlertDialog
+import com.codrutsoft.codysettings.core.preferences.AppPreferences
+import com.codrutsoft.codysettings.feature.settings.CommonSettingsGroup
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.runtime.remember
@@ -42,16 +54,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -80,7 +89,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
 private fun HomePage(onSearch: () -> Unit) {
     ScreenScaffold(title = tr("Cody Settings")) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
-            item { com.codrutsoft.codysettings.feature.settings.CommonSettingsGroup() }
+            item { CommonSettingsGroup() }
             item { SearchBarButton(onSearch) }
             item { ShizukuBanner() }
             item { FavoritesHeader() }
@@ -132,7 +141,7 @@ private fun FavoritesRow() {
         }
         return
     }
-    androidx.compose.foundation.lazy.LazyRow(
+    LazyRow(
         contentPadding = PaddingValues(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -151,7 +160,7 @@ private fun FavoritesRow() {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         d.title, style = MaterialTheme.typography.labelMedium, maxLines = 2, minLines = 2,
-                        overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
                     )
                 }
             }
@@ -162,12 +171,12 @@ private fun FavoritesRow() {
 /** The pages opened last, newest first (Settings and Other pages, as they're opened). */
 @Composable
 private fun RecentGroup() {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
     val recent = LocalAppSettings.current.recent.mapNotNull { Destinations[it] }.take(6)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { SectionHeader(tr("Recently used")) }
-        if (recent.isNotEmpty()) androidx.compose.material3.TextButton(
-            onClick = { com.codrutsoft.codysettings.core.preferences.AppPreferences.get(context).clearRecent() },
+        if (recent.isNotEmpty()) TextButton(
+            onClick = { AppPreferences.get(context).clearRecent() },
             modifier = Modifier.padding(end = 12.dp),
         ) { Text(tr("Clear")) }
     }
@@ -201,7 +210,7 @@ private fun FavoritesHeader() {
     var editing by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { SectionHeader(tr("Favorites")) }
-        if (count > 1) androidx.compose.material3.TextButton(onClick = { editing = true }, modifier = Modifier.padding(end = 12.dp)) { Text(tr("Reorder")) }
+        if (count > 1) TextButton(onClick = { editing = true }, modifier = Modifier.padding(end = 12.dp)) { Text(tr("Reorder")) }
     }
     if (editing) ReorderFavoritesDialog { editing = false }
 }
@@ -209,22 +218,22 @@ private fun FavoritesHeader() {
 /** Drag the handle (or use the arrows) to change the favorites' order; saved when you tap Done. */
 @Composable
 private fun ReorderFavoritesDialog(onDismiss: () -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
     val saved = LocalAppSettings.current.favorites.filter { Destinations[it] != null }
     var order by remember { mutableStateOf(saved) }
     val rowHeight = 60.dp
-    val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowHeight.toPx() }
+    val rowPx = with(LocalDensity.current) { rowHeight.toPx() }
     var dragging by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableStateOf(0f) }
     fun move(from: Int, to: Int) {
         if (to !in order.indices || from == to) return
         order = order.toMutableList().apply { add(to, removeAt(from)) }
     }
-    androidx.compose.material3.AlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(tr("Reorder favorites")) },
         text = {
-            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 order.forEachIndexed { i, route ->
                     val d = Destinations[route] ?: return@forEachIndexed
                     val isDragged = dragging == route
@@ -258,10 +267,10 @@ private fun ReorderFavoritesDialog(onDismiss: () -> Unit) {
                             Icon(d.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                         }
                         Text(d.title, Modifier.weight(1f).padding(horizontal = 12.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        androidx.compose.material3.IconButton(onClick = { move(i, i - 1) }, enabled = i > 0) {
+                        IconButton(onClick = { move(i, i - 1) }, enabled = i > 0) {
                             Icon(Icons.Rounded.KeyboardArrowUp, tr("Move up"))
                         }
-                        androidx.compose.material3.IconButton(onClick = { move(i, i + 1) }, enabled = i < order.lastIndex) {
+                        IconButton(onClick = { move(i, i + 1) }, enabled = i < order.lastIndex) {
                             Icon(Icons.Rounded.KeyboardArrowDown, tr("Move down"))
                         }
                     }
@@ -269,11 +278,11 @@ private fun ReorderFavoritesDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            androidx.compose.material3.TextButton(onClick = {
-                com.codrutsoft.codysettings.core.preferences.AppPreferences.get(context).setFavorites(order)
+            TextButton(onClick = {
+                AppPreferences.get(context).setFavorites(order)
                 onDismiss()
             }) { Text(tr("Done")) }
         },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }

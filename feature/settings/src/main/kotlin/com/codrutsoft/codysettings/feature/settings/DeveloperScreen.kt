@@ -1,5 +1,13 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import com.codrutsoft.codysettings.feature.settings.shell.DevMain
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.provider.Settings
@@ -8,7 +16,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -25,11 +32,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
@@ -75,7 +80,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
     fun run(label: String, cmd: String, note: String? = null) {
         scope.launch {
             val r = ShizukuShell.run(cmd)
-            Toast.makeText(context, if (r.ok) note ?: "$label changed" else "$label: ${r.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, if (r.ok) note ?: tr("%1\$s changed", label) else tr("%1\$s: couldn't change it", label), Toast.LENGTH_SHORT).show()
             v = readAdb()
         }
     }
@@ -87,10 +92,10 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
     var editingWidth by remember { mutableStateOf(false) }
     if (editingWidth) MinWidthDialog(dev, onDismiss = { editingWidth = false }, run = runDev)
     ScreenScaffold(title = tr("Developer"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val m = v
-            if (!loaded) item { ShellLoading() }
-            if (loaded && m == null) item { Hint(tr("Needs Shizuku (or root)")) }
+            if (!loaded) loadingSkeleton(6, 3)
+            if (loaded && m == null) loadFailed()
             if (m != null) {
                 item {
                     SectionHeader("ADB")
@@ -123,9 +128,9 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                             onClick = {
                                 if (tls != null && ip.isNotBlank()) {
                                     val cmd = "adb connect $ip:$tls"
-                                    context.getSystemService(android.content.ClipboardManager::class.java)
-                                        .setPrimaryClip(android.content.ClipData.newPlainText("ADB", cmd))
-                                    android.widget.Toast.makeText(context, tr("Copied %1\$s", cmd), android.widget.Toast.LENGTH_SHORT).show()
+                                    context.getSystemService(ClipboardManager::class.java)
+                                        .setPrimaryClip(ClipData.newPlainText("ADB", cmd))
+                                    Toast.makeText(context, tr("Copied %1\$s", cmd), Toast.LENGTH_SHORT).show()
                                 }
                             },
                         )
@@ -160,7 +165,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                 }
             }
             developerExtras(extras, writeExtra)
-            developerMore(more, writeMore, dev, runDev, helperCommand(context, com.codrutsoft.codysettings.feature.settings.shell.DevMain::class.java), onMinWidth = { editingWidth = true })
+            developerMore(more, writeMore, dev, runDev, helperCommand(context, DevMain::class.java), onMinWidth = { editingWidth = true })
             item {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {

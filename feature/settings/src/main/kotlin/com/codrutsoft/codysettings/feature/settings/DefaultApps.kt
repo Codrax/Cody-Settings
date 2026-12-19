@@ -1,11 +1,19 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import androidx.compose.foundation.layout.Column
+import android.os.Process
+import com.codrutsoft.codysettings.core.ui.SearchField
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.LoadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
+import com.codrutsoft.codysettings.core.ui.LoadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
-import com.codrutsoft.codysettings.core.ui.searchStarts
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -24,7 +32,6 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.automirrored.rounded.PhoneCallback
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.automirrored.rounded.StickyNote2
 import androidx.compose.material.icons.rounded.Verified
@@ -32,7 +39,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -40,11 +46,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -54,11 +58,10 @@ import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 import com.codrutsoft.codysettings.core.ui.NavigationRow
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val shellUser get() = android.os.Process.myUid() / 100_000
+private val shellUser get() = Process.myUid() / 100_000
 
 /** A default-app role: who can hold it is worked out from what each app declares, as the role controller does. */
 private class RoleDef(
@@ -143,10 +146,10 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
     LaunchedEffect(reloadKey()) { read() }
     val run = rememberRun { read() }
 
-    PageListPublic(tr("Default apps"), onBack) {
+    PageList(tr("Default apps"), onBack) {
         item {
-            if (!loaded) ShellLoading()
-            if (loaded && holders == null) Hint(tr("Needs Shizuku (or root) to change default apps here"))
+            if (!loaded) LoadingSkeleton(6)
+            if (loaded && holders == null) LoadFailed()
         }
         holders?.let { h ->
             item {
@@ -264,18 +267,18 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
         if (cmds.isNotEmpty()) run(cmds.joinToString("; "))
     }
 
-    PageListPublic(tr("Opening links"), onBack) {
+    PageList(tr("Opening links"), onBack) {
         item {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                 SegmentedButton(!byLink, { byLink = false }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(tr("By app")) }
                 SegmentedButton(byLink, { byLink = true }, SegmentedButtonDefaults.itemShape(1, 2)) { Text(tr("By link")) }
             }
-            androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 4.dp))
-            com.codrutsoft.codysettings.core.ui.SearchField(query, { query = it })
-            if (!loaded) ShellLoading()
-            if (loaded && apps == null) Hint(tr("Needs Shizuku (or root) to read which app opens which link"))
+            Spacer(Modifier.padding(top = 4.dp))
+            SearchField(query, { query = it })
+            if (!loaded) ListLoading()
+            if (loaded && apps == null) LoadFailed()
         }
-        val list = apps ?: return@PageListPublic
+        val list = apps ?: return@PageList
         val q = query.trim()
         if (!byLink) {
             val shown = list.filter { a -> q.isEmpty() || labels[a.pkg].orEmpty().searchHas(q) || a.pkg.searchHas(q) || a.domains.any { it.searchHas(q) } }
@@ -303,7 +306,7 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
                                     .padding(start = 56.dp, end = 16.dp, top = 2.dp, bottom = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                                Column(Modifier.weight(1f)) {
                                     Text(d, style = MaterialTheme.typography.bodyMedium)
                                     val note = when {
                                         isVerified -> tr("Verified")

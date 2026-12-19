@@ -1,5 +1,14 @@
 package com.codrutsoft.codysettings.core.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -10,8 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.runtime.remember
@@ -41,7 +48,7 @@ fun Modifier.searchHighlight(title: String): Modifier = composed {
     val alpha = remember { Animatable(0f) }
     val requester = remember { BringIntoViewRequester() }
     // Lazy lists build the next row before it scrolls into view: only claim the flash once the row is laid out.
-    var placed by remember { androidx.compose.runtime.mutableStateOf(false) }
+    var placed by remember { mutableStateOf(false) }
     // One effect for the row's lifetime: clearing the request doesn't cancel the flash that's playing.
     LaunchedEffect(title, placed) {
         if (!placed) return@LaunchedEffect
@@ -70,10 +77,10 @@ fun Modifier.searchHighlight(title: String): Modifier = composed {
 @Composable
 fun PageColumn(
     modifier: Modifier = Modifier,
-    state: androidx.compose.foundation.lazy.LazyListState = androidx.compose.foundation.lazy.rememberLazyListState(),
-    contentPadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues(),
-    verticalArrangement: androidx.compose.foundation.layout.Arrangement.Vertical = androidx.compose.foundation.layout.Arrangement.Top,
-    content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit,
+    state: LazyListState = rememberLazyListState(),
+    contentPadding: PaddingValues = PaddingValues(),
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    content: LazyListScope.() -> Unit,
 ) {
     val wanted by SearchHighlight.title.collectAsState()
     LaunchedEffect(wanted) {
@@ -83,9 +90,9 @@ fun PageColumn(
             // Nothing more to scroll yet: the page may still be loading its settings.
             if (!state.canScrollForward) { delay(150); continue }
             val step = state.layoutInfo.viewportSize.height * 0.7f
-            state.animateScrollBy(step, androidx.compose.animation.core.tween(220))
+            state.animateScrollBy(step, tween(220))
             delay(60)
         }
     }
-    androidx.compose.foundation.lazy.LazyColumn(modifier, state, contentPadding, verticalArrangement = verticalArrangement, content = content)
+    LazyColumn(modifier, state, contentPadding, verticalArrangement = verticalArrangement, content = content)
 }

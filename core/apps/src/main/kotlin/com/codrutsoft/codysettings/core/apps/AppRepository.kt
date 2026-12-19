@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.core.apps
 
+import android.content.BroadcastReceiver
+import android.content.ComponentName
+import java.io.File
+import android.content.IntentFilter
+import android.os.SystemClock
 import kotlinx.coroutines.withContext
 import android.app.AppOpsManager
 import android.app.usage.NetworkStats
@@ -66,21 +71,21 @@ object AppRepository {
     fun init(context: Context) {
         appContext = context.applicationContext
         // Installs and uninstalls (by any app, adb, Play…): keep the list and open App info pages current.
-        val filter = android.content.IntentFilter().apply {
-            addAction(android.content.Intent.ACTION_PACKAGE_ADDED)
-            addAction(android.content.Intent.ACTION_PACKAGE_REMOVED)
-            addAction(android.content.Intent.ACTION_PACKAGE_REPLACED)
-            addAction(android.content.Intent.ACTION_PACKAGE_CHANGED)
-            addAction(android.content.Intent.ACTION_PACKAGE_FULLY_REMOVED)
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addAction(Intent.ACTION_PACKAGE_REPLACED)
+            addAction(Intent.ACTION_PACKAGE_CHANGED)
+            addAction(Intent.ACTION_PACKAGE_FULLY_REMOVED)
             addDataScheme("package")
         }
-        val receiver = object : android.content.BroadcastReceiver() {
-            override fun onReceive(c: Context, i: android.content.Intent) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
                 refreshIfLoaded()
                 _changes.value++
             }
         }
-        if (android.os.Build.VERSION.SDK_INT >= 33) appContext.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        if (Build.VERSION.SDK_INT >= 33) appContext.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
         else @Suppress("UnspecifiedRegisterReceiverFlag") appContext.registerReceiver(receiver, filter)
     }
 
@@ -185,7 +190,7 @@ object AppRepository {
 
         fun enabled(name: String, default: Boolean): Boolean {
             val state = runCatching {
-                pm.getComponentEnabledSetting(android.content.ComponentName(packageName, name))
+                pm.getComponentEnabledSetting(ComponentName(packageName, name))
             }.getOrDefault(PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)
             return when (state) {
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
@@ -367,7 +372,7 @@ object AppRepository {
     suspend fun loadSizes(force: Boolean = false) {
         if (_sizes.value != null && !force) return
         val list = apps.value ?: return
-        val start = android.os.SystemClock.elapsedRealtime()
+        val start = SystemClock.elapsedRealtime()
         val access = checkUsageAccess()
         val ssm = appContext.getSystemService(StorageStatsManager::class.java)
         val pm = appContext.packageManager
@@ -378,12 +383,12 @@ object AppRepository {
                     runCatching { ssm.queryStatsForPackage(ai.storageUuid, app.packageName, Process.myUserHandle()) }.getOrNull()
                 } else null
                 val bytes = stats?.let { it.appBytes + it.dataBytes } // dataBytes already includes the cache
-                    ?: ai?.let { (listOf(it.sourceDir) + it.splitSourceDirs.orEmpty()).sumOf { f -> java.io.File(f).length() } }
+                    ?: ai?.let { (listOf(it.sourceDir) + it.splitSourceDirs.orEmpty()).sumOf { f -> File(f).length() } }
                     ?: 0L
                 app.packageName to bytes
             }
         }
-        AppLog.i(TAG, "Sizes of ${list.size} apps in ${android.os.SystemClock.elapsedRealtime() - start} ms (usage access: $access)")
+        AppLog.i(TAG, "Sizes of ${list.size} apps in ${SystemClock.elapsedRealtime() - start} ms (usage access: $access)")
     }
 }
 

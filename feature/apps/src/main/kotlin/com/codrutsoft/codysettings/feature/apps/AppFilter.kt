@@ -3,7 +3,6 @@ package com.codrutsoft.codysettings.feature.apps
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
-import com.codrutsoft.codysettings.core.ui.searchStarts
 import com.codrutsoft.codysettings.core.apps.AppEntry
 import com.codrutsoft.codysettings.core.preferences.AppsSort
 

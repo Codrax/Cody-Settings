@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings
 
+import com.codrutsoft.codysettings.core.logging.Tr
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.ui.NavRequest
 import com.codrutsoft.codysettings.core.ui.EXTRA_ROUTE
 import com.codrutsoft.codysettings.core.ui.AppNavigator
@@ -13,7 +15,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.apps.AppRepository
 import com.codrutsoft.codysettings.core.preferences.AppPreferences
 import com.codrutsoft.codysettings.core.shizuku.ShizukuManager
@@ -24,14 +25,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Texts are read once in many places: when the app's language changed, start over in the new one.
-        val started = com.codrutsoft.codysettings.core.logging.Tr.startLocale
+        val started = Tr.startLocale
         val now = resources.configuration.locales[0]
         if (started != null && started != now && !intent.hasExtra(RESTARTED)) {
-            startActivity(android.content.Intent.makeRestartActivityTask(componentName).putExtra(RESTARTED, true))
+            startActivity(Intent.makeRestartActivityTask(componentName).putExtra(RESTARTED, true))
             Runtime.getRuntime().exit(0)
             return
         }
-        com.codrutsoft.codysettings.core.logging.Tr.update(resources)
+        Tr.update(resources)
         val prefs = AppPreferences.get(this)
         if (savedInstanceState == null) openRoute(intent)
         setContent {

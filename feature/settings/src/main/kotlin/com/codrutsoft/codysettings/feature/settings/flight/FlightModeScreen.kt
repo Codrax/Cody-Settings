@@ -1,12 +1,15 @@
 package com.codrutsoft.codysettings.feature.settings.flight
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.LoadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.settingsAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
 
-import com.codrutsoft.codysettings.feature.settings.ShellLoading
 import com.codrutsoft.codysettings.feature.settings.reloadKey
-import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -15,7 +18,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AirplanemodeActive
@@ -27,11 +29,9 @@ import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -87,20 +87,20 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
     fun put(key: String, value: String) {
         scope.launch {
             val r = ShizukuShell.run("settings put global $key '$value'")
-            if (!r.ok) Toast.makeText(context, tr("Couldn't change it: %1\$s", r.message), Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             config = readConfig()
         }
     }
 
     ScreenScaffold(title = tr("Flight mode"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
             item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.FlightMode, on, tr("Enabled")) } }
             val c = config
-            if (!loaded) item { ShellLoading() }
-            if (loaded && c == null) item(key = "needs") { Hint(tr("Needs Shizuku (or root) for the options below")) }
+            if (!loaded) loadingSkeleton(4)
+            if (loaded && c == null) item(key = "needs") { LoadFailed() }
             if (c != null) {
                 val radios = Radio.entries.filter { it.available(context) }
                 item(key = "radios") {

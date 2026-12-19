@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.material.icons.rounded.Share
@@ -17,7 +22,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -55,12 +59,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -163,7 +165,7 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
     val pairedRows = order(paired.map { BtRow(it.address, it, nearbyMap[it.address]) })
 
     ScreenScaffold(
-        title = if (selecting) "${selected.size} selected" else tr("Bluetooth"),
+        title = if (selecting) tr("%1\$s selected", selected.size) else tr("Bluetooth"),
         onBack = { if (selecting) selected = emptySet() else onBack() },
         actions = {
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
@@ -207,15 +209,13 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
             },
             topPadding = padding.calculateTopPadding(),
         ) {
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp),
         ) {
             item(key = "switch") { SettingsGroup { ToggleRow(QuickToggle.Bluetooth, on, tr("Enabled")) } }
-            error?.let { message ->
-                item(key = "error") { Hint(message) }
-            }
-            if (snap == null && error == null) item(key = "loading") { Hint(tr("Loading…")) }
+            error?.let { loadFailed(it) }
+            val loading = snap == null && error == null
             if (connectedRows.isNotEmpty()) {
                 item(key = "connected") {
                     SectionHeader(tr("Connected"))
@@ -227,14 +227,16 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
             item(key = "nearbyHeader") { GroupHeader(tr("Nearby"), nearbyRows.size, nearbyOpen) { nearbyOpen = !nearbyOpen } }
             if (nearbyOpen) {
                 if (!on) item(key = "off") { Hint(tr("Turn on Bluetooth to see devices nearby")) }
-                else if (nearbyRows.isEmpty()) item(key = "none") { Hint(if (discovering) tr("Looking for devices…") else tr("No devices found yet")) }
+                else if (loading || (nearbyRows.isEmpty() && discovering)) item(key = "nearbyLoading") { ListLoading(if (loading) tr("Loading…") else tr("Looking for devices…")) }
+                else if (nearbyRows.isEmpty()) item(key = "none") { Hint(tr("No devices found yet")) }
                 itemsIndexed(nearbyRows, key = { _, r -> "n:" + r.address }) { i, row ->
                     GroupedItem(i, nearbyRows.size) { DeviceRow(row, onClick = { onOpenDevice(row.address) }) }
                 }
             }
             item(key = "pairedHeader") { GroupHeader(tr("Paired"), pairedRows.size, pairedOpen) { pairedOpen = !pairedOpen } }
             if (pairedOpen) {
-                if (snap != null && pairedRows.isEmpty()) item(key = "noPaired") { Hint(if (on || snap.on) tr("No paired devices") else tr("Turn on Bluetooth to see paired devices")) }
+                if (loading) item(key = "pairedLoading") { ListLoading() }
+                else if (snap != null && pairedRows.isEmpty()) item(key = "noPaired") { Hint(if (on || snap.on) tr("No paired devices") else tr("Turn on Bluetooth to see paired devices")) }
                 itemsIndexed(pairedRows, key = { _, r -> "p:" + r.address }) { i, row ->
                     val isSelected = row.address in selected
                     GroupedItem(

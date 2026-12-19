@@ -1,5 +1,15 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.util.Base64
+import androidx.compose.foundation.layout.Column
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import android.os.Process
+import com.codrutsoft.codysettings.feature.settings.shell.TetherMain
+import com.codrutsoft.codysettings.core.ui.resumeCount
+import androidx.compose.runtime.setValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.helperAdb
 import com.codrutsoft.codysettings.core.ui.settingsAdb
 import com.codrutsoft.codysettings.core.ui.AdbCommand
@@ -19,7 +29,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Block
@@ -45,7 +54,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -77,9 +85,8 @@ private fun SystemLink(title: String, summary: String, icon: ImageVector, action
     }
 }
 
-private fun shellNeeded() = tr("Needs Shizuku (or root)")
 
-// ---------------------------------------------------------------- Cable
+// Cable
 
 private data class EthernetPort(val name: String, val up: Boolean, val mac: String, val speed: Int?, val ip: String)
 private data class CableState(val ports: List<EthernetPort>, val usbTether: Boolean, val ethTether: Boolean, val usbConnected: Boolean)
@@ -115,17 +122,17 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
     fun tether(type: Int, on: Boolean, label: String) {
         scope.launch {
             val r = ShizukuShell.run(tetherCommand(context) + (if (on) " start " else " stop ") + type)
-            if (!r.ok) Toast.makeText(context, "$label: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
             delay(1_000)
             state = readCable()
         }
     }
 
     ScreenScaffold(title = tr("Cable"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val s = state
-            if (!loaded) item { ShellLoading() }
-            if (loaded && s == null) item { Hint(shellNeeded()) }
+            if (!loaded) loadingSkeleton(3, 3)
+            if (loaded && s == null) loadFailed()
             if (s != null) {
                 item {
                     SectionHeader(tr("Ethernet"))
@@ -155,14 +162,14 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
                                 tr(". Restarts ADB: start Shizuku again if it stops."),
                             icon = Icons.Rounded.Usb,
                             checked = s.usbTether,
-                            onCheckedChange = { on -> tether(1, on, tr("USB tethering")) }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (s.usbTether) "start 1" else "stop 1"),
+                            onCheckedChange = { on -> tether(1, on, tr("USB tethering")) }, adb = helperAdb(TetherMain::class.java, null, if (s.usbTether) "start 1" else "stop 1"),
                         )
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) SwitchRow(
                             title = tr("Ethernet tethering"),
                             summary = tr("Share through a USB Ethernet adapter"),
                             icon = Icons.Rounded.Lan,
                             checked = s.ethTether,
-                            onCheckedChange = { on -> tether(5, on, tr("Ethernet tethering")) }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (s.ethTether) "start 5" else "stop 5"),
+                            onCheckedChange = { on -> tether(5, on, tr("Ethernet tethering")) }, adb = helperAdb(TetherMain::class.java, null, if (s.ethTether) "start 5" else "stop 5"),
                         )
                     }
                 }
@@ -172,7 +179,7 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
     }
 }
 
-// ---------------------------------------------------------------- VPN
+// VPN
 
 @Composable
 internal fun VpnScreen(onBack: () -> Unit) {
@@ -202,15 +209,15 @@ internal fun VpnScreen(onBack: () -> Unit) {
     val canSet = ShizukuShell.usesSu // Android only lets root (or Settings) change always-on VPN
     fun setAlways(pkg: String?, lock: Boolean) {
         scope.launch {
-            val user = android.os.Process.myUid() / 100_000
+            val user = Process.myUid() / 100_000
             val r = ShizukuShell.run(helperCommand(context, WifiMain::class.java) + " vpnalways $user ${pkg ?: "none"} ${if (lock) "on" else "off"}")
-            if (!r.ok) Toast.makeText(context, "Always-on VPN: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Always-on VPN: couldn't change it"), Toast.LENGTH_LONG).show()
             read()
         }
     }
 
     ScreenScaffold(title = "VPN", onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
                     NavigationRow(
@@ -244,7 +251,7 @@ internal fun VpnScreen(onBack: () -> Unit) {
                         icon = Icons.Rounded.VpnLock,
                         enabled = canSet,
                         summary = tr("Stay connected to this VPN at all times") + if (canSet) "" else tr(" · needs root"),
-                        onSelect = { setAlways(it, lockdown && it != null) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_app", helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "vpnalways ${android.os.Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
+                        onSelect = { setAlways(it, lockdown && it != null) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_app", helperAdb(WifiMain::class.java, null, "vpnalways ${Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
                     )
                     SwitchRow(
                         title = tr("Block connections without VPN"),
@@ -252,7 +259,7 @@ internal fun VpnScreen(onBack: () -> Unit) {
                         icon = Icons.Rounded.Block,
                         checked = lockdown,
                         enabled = canSet && always != null,
-                        onCheckedChange = { setAlways(always, it) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_lockdown", helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "vpnalways ${android.os.Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
+                        onCheckedChange = { setAlways(always, it) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_lockdown", helperAdb(WifiMain::class.java, null, "vpnalways ${Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
                     )
                 }
                 if (!canSet) Hint(tr("Without root, set these in Android's VPN settings: tap the gear next to the VPN."))
@@ -263,11 +270,11 @@ internal fun VpnScreen(onBack: () -> Unit) {
     }
 }
 
-// ---------------------------------------------------------------- Private DNS
+// Private DNS
 
 /** Settings.Global private_dns_mode values (AOSP ConnectivitySettingsManager). */
 private val DNS_MODES = listOf("off" to tr("Off"), "opportunistic" to tr("Automatic"), "hostname" to tr("Private DNS provider"))
-private val DNS_PRESETS = listOf(tr("Google") to "dns.google", tr("Cloudflare") to "one.one.one.one", tr("Quad9") to "dns.quad9.net", tr("AdGuard") to "dns.adguard-dns.com")
+private val DNS_PRESETS = listOf("Google" to "dns.google", "Cloudflare" to "one.one.one.one", "Quad9" to "dns.quad9.net", "AdGuard" to "dns.adguard-dns.com")
 
 @Composable
 internal fun PrivateDnsScreen(onBack: () -> Unit) {
@@ -292,16 +299,16 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
         scope.launch {
             val q = "'" + newHost.replace("'", "") + "'"
             val r = ShizukuShell.run("settings put global private_dns_specifier $q; settings put global private_dns_mode $newMode")
-            if (!r.ok) Toast.makeText(context, tr("Private DNS: %1\$s", r.message), Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Private DNS: couldn't change it"), Toast.LENGTH_LONG).show()
             read()
         }
     }
 
     ScreenScaffold(title = tr("Private DNS"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             val m = mode
-            if (!loaded) item { ShellLoading() }
-            if (loaded && m == null) item { Hint(shellNeeded()) }
+            if (!loaded) loadingSkeleton(3, 3)
+            if (loaded && m == null) loadFailed()
             if (m != null) item {
                 SettingsGroup {
                     ChoiceRow(
@@ -338,7 +345,7 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
             onDismissRequest = { editing = false },
             title = { Text(tr("Private DNS provider")) },
             text = {
-                androidx.compose.foundation.layout.Column {
+                Column {
                     OutlinedTextField(text, { text = it }, singleLine = true, isError = text.isNotEmpty() && !valid, label = { Text(tr("Hostname")) })
                     FlowRow {
                         DNS_PRESETS.forEach { (name, h) ->
@@ -354,7 +361,7 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
 }
 
 
-// ---------------------------------------------------------------- Built-in VPN profiles (root)
+// Built-in VPN profiles (root)
 
 private data class VpnProfileRow(val key: String, val name: String, val type: Int, val server: String)
 
@@ -387,7 +394,7 @@ private fun BuiltInVpns() {
         profiles = (0 until a.length()).map { a.getJSONObject(it) }.map { VpnProfileRow(it.getString("key"), it.optString("name"), it.optInt("type"), it.optString("server")) }
         error = null
     }
-    LaunchedEffect(root, com.codrutsoft.codysettings.core.ui.resumeCount()) { if (root) load() }
+    LaunchedEffect(root, resumeCount()) { if (root) load() }
     fun typeLabel(t: Int) = types.entries.firstOrNull { it.value == t }?.key?.let { k -> NEW_VPN_TYPES.firstOrNull { it.first == k }?.second ?: k.replace('_', ' ') } ?: "VPN"
 
     SectionHeader(tr("Built-in VPNs"))
@@ -413,7 +420,7 @@ private fun BuiltInVpns() {
                     acting = null
                     scope.launch {
                         val r = ShizukuShell.run(helper("vpnstart ${p.key}"))
-                        Toast.makeText(context, if (r.ok) tr("Connecting…") else "Couldn't connect: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (r.ok) tr("Connecting…") else tr("Couldn't connect"), Toast.LENGTH_LONG).show()
                     }
                 }) { Text(tr("Connect")) }
             },
@@ -422,7 +429,7 @@ private fun BuiltInVpns() {
                     acting = null
                     scope.launch {
                         val r = ShizukuShell.run(helper("vpndel ${p.key}"))
-                        if (!r.ok) Toast.makeText(context, "Couldn't delete it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                        if (!r.ok) Toast.makeText(context, tr("Couldn't delete it"), Toast.LENGTH_LONG).show()
                         load()
                     }
                 }) { Text(tr("Delete"), color = MaterialTheme.colorScheme.error) }
@@ -444,7 +451,7 @@ private fun BuiltInVpns() {
             onDismissRequest = { adding = false },
             title = { Text(tr("Add VPN")) },
             text = {
-                androidx.compose.foundation.layout.Column {
+                Column {
                     ChoiceRow(title = tr("Type"), options = offered, selected = type, onSelect = { type = it })
                     OutlinedTextField(name, { name = it }, label = { Text(tr("Name")) }, singleLine = true)
                     OutlinedTextField(server, { server = it }, label = { Text(tr("Server address")) }, singleLine = true)
@@ -452,7 +459,7 @@ private fun BuiltInVpns() {
                     if (!psk) OutlinedTextField(user, { user = it }, label = { Text(tr("Username")) }, singleLine = true)
                     OutlinedTextField(
                         secret, { secret = it }, label = { Text(if (psk) tr("IPSec pre-shared key") else tr("Password")) }, singleLine = true,
-                        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                        visualTransformation = PasswordVisualTransformation(),
                     )
                 }
             },
@@ -462,10 +469,10 @@ private fun BuiltInVpns() {
                     val j = org.json.JSONObject().put("name", name.trim()).put("type", types.getValue(type)).put("server", server.trim())
                         .put("ipsecIdentifier", identity.trim().ifBlank { user.trim() }).put("saveLogin", true)
                     if (psk) j.put("ipsecSecret", secret) else j.put("username", user.trim()).put("password", secret)
-                    val b64 = android.util.Base64.encodeToString(j.toString().toByteArray(), android.util.Base64.NO_WRAP)
+                    val b64 = Base64.encodeToString(j.toString().toByteArray(), Base64.NO_WRAP)
                     scope.launch {
                         val r = ShizukuShell.run(helper("vpnadd $b64"))
-                        Toast.makeText(context, if (r.ok) tr("Added") else "Couldn't add it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (r.ok) tr("Added") else tr("Couldn't add it"), Toast.LENGTH_LONG).show()
                         load()
                     }
                 }) { Text(tr("Save")) }

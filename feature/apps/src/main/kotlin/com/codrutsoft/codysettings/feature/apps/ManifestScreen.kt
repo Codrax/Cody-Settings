@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import android.content.ActivityNotFoundException
+import java.io.File
+import androidx.core.content.FileProvider
+import android.widget.Toast
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -25,7 +30,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,7 +75,7 @@ internal fun ManifestScreen(packageName: String, label: String, onBack: () -> Un
             when {
                 result == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 result.isFailure -> Text(
-                    tr("Can't read the manifest: %1\$s", result.exceptionOrNull()?.message),
+                    tr("Couldn't read the manifest"),
                     Modifier.padding(24.dp),
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -99,9 +103,9 @@ internal fun ManifestScreen(packageName: String, label: String, onBack: () -> Un
  * Shared through the Files feature's FileProvider (cache/edit/), read-only.
  */
 internal fun openManifestExternally(context: Context, packageName: String, xml: String) {
-    val dir = java.io.File(context.cacheDir, "edit/manifests").apply { mkdirs() }
-    val file = java.io.File(dir, "${packageName}_AndroidManifest.xml").apply { writeText(xml) }
-    val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+    val dir = File(context.cacheDir, "edit/manifests").apply { mkdirs() }
+    val file = File(dir, "${packageName}_AndroidManifest.xml").apply { writeText(xml) }
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
     // XML viewers first; many text editors only say they open text/plain.
     fun viewAs(type: String) = Intent(Intent.ACTION_VIEW).setDataAndType(uri, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     val view = listOf("text/xml", "application/xml", "text/plain")
@@ -110,8 +114,8 @@ internal fun openManifestExternally(context: Context, packageName: String, xml: 
     val chooser = Intent.createChooser(view, tr("Open manifest with")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     try {
         context.startActivity(chooser)
-    } catch (e: android.content.ActivityNotFoundException) {
-        android.widget.Toast.makeText(context, tr("No app can open XML files"), android.widget.Toast.LENGTH_SHORT).show()
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(context, tr("No app can open XML files"), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -119,7 +123,7 @@ internal fun openManifestExternally(context: Context, packageName: String, xml: 
 internal suspend fun openManifestExternally(context: Context, packageName: String) {
     val xml = withContext(Dispatchers.IO) { runCatching { readManifest(context, packageName) } }
     xml.onSuccess { openManifestExternally(context, packageName, it) }
-        .onFailure { android.widget.Toast.makeText(context, tr("Can't read the manifest: %1\$s", it.message), android.widget.Toast.LENGTH_LONG).show() }
+        .onFailure { Toast.makeText(context, tr("Couldn't read the manifest"), Toast.LENGTH_LONG).show() }
 }
 
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"

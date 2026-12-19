@@ -1,7 +1,8 @@
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.codrutsoft.codysettings.feature.apps
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.foundation.layout.Arrangement

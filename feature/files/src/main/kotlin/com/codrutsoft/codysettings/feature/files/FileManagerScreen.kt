@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.files
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -65,14 +68,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -322,9 +323,7 @@ fun FileManagerScreen(
             }
             val list = entries
             when {
-                list == null -> item {
-                    Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                }
+                list == null -> item { ListLoading() }
                 list.isEmpty() -> item {
                     Text(
                         if (unreadable) tr("Can't open this folder (no permission)") else tr("Empty folder"),

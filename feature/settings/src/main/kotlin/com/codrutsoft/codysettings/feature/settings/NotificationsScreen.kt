@@ -1,5 +1,13 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import androidx.compose.runtime.DisposableEffect
+import android.os.Handler
+import android.os.Looper
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 import com.codrutsoft.codysettings.core.ui.helperAdb
 
@@ -11,7 +19,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -41,11 +48,9 @@ import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -61,7 +66,6 @@ import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-// All keys verified to exist on Android 17 (Settings.* constants on the emulator).
 private val HEADS_UP = SKey("global", "heads_up_notifications_enabled")
 private val SNOOZE = SKey("secure", "show_notification_snooze")
 private val COOLDOWN = SKey("system", "notification_cooldown_enabled")
@@ -97,19 +101,19 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
     suspend fun readAssistant(arg: String = "") {
         val r = ShizukuShell.run(helperCommand(context, NotifMain::class.java) + " assistant $arg")
         assistant = r.output.lines().lastOrNull { it.startsWith("{") }?.let { JSONObject(it) }?.let { it.getBoolean("on") to it.getBoolean("available") }
-        if (!r.ok && arg.isNotEmpty()) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+        if (!r.ok && arg.isNotEmpty()) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
     }
     LaunchedEffect(reloadKey()) { readAssistant() }
 
     ScreenScaffold(title = tr("Notifications"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
                     LinkRow(tr("App notifications"), tr("Turn notifications on or off for each app"), Icons.Rounded.Apps, listOf("android.settings.ALL_APPS_NOTIFICATION_SETTINGS", Settings.ACTION_SETTINGS))
                 }
             }
-            if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings below")) }
+            if (!s.loaded) loadingSkeleton(4, 3)
+            if (s.loaded && s.values == null) loadFailed()
             if (s.values != null) {
                 item {
                     SectionHeader(tr("Pop-ups and alerts"))
@@ -167,16 +171,16 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
     }
 }
 
-// ---------------------------------------------------------------- Do not disturb
+// Do not disturb
 
 /** Settings.Global zen_mode: 0 off, 1 priority only, 2 total silence, 3 alarms only. */
 @Composable
 private fun rememberZenMode(): Int {
     val context = LocalContext.current
     var mode by remember { mutableStateOf(Settings.Global.getInt(context.contentResolver, "zen_mode", 0)) }
-    androidx.compose.runtime.DisposableEffect(Unit) {
+    DisposableEffect(Unit) {
         val cr = context.contentResolver
-        val o = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+        val o = object : android.database.ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) { mode = Settings.Global.getInt(cr, "zen_mode", 0) }
         }
         cr.registerContentObserver(Settings.Global.getUriFor("zen_mode"), false, o)
@@ -216,13 +220,13 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
         policy = p
         scope.launch {
             val r = ShizukuShell.run("$helper set ${p.categories} ${p.calls} ${p.messages} ${p.effects} ${p.conversations}")
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             read()
         }
     }
 
     ScreenScaffold(title = tr("Do not disturb"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
                     SwitchRow(
@@ -242,8 +246,8 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
                         selected = d, icon = Icons.Rounded.AccessTime, onSelect = { write(ZEN_DURATION, it.toString()) }, adb = s.adb(ZEN_DURATION))
                 }
             }
-            if (!loaded) item { ShellLoading() }
-            if (loaded && policy == null) item { Hint(tr("Needs Shizuku (or root) for what can interrupt")) }
+            if (!loaded) loadingSkeleton(5)
+            if (loaded && policy == null) loadFailed()
             policy?.let { p ->
                 fun has(c: Int) = p.categories and c != 0
                 fun with(c: Int, on: Boolean) = p.copy(categories = if (on) p.categories or c else p.categories and c.inv())

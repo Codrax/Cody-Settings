@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.core.ui
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
@@ -82,14 +87,14 @@ fun DrawScope.drawAccentShape(
     }
 }
 
-/** A [androidx.compose.ui.graphics.Shape] version of the wavy circle, for clipping logos and icons. */
+/** A [Shape] version of the wavy circle, for clipping logos and icons. */
 class WavyCircleShape(private val points: Int = 9, private val depth: Float = 0.12f) :
-    androidx.compose.ui.graphics.Shape {
+    Shape {
     override fun createOutline(
-        size: androidx.compose.ui.geometry.Size,
-        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
-        density: androidx.compose.ui.unit.Density,
-    ): androidx.compose.ui.graphics.Outline = androidx.compose.ui.graphics.Outline.Generic(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density,
+    ): Outline = Outline.Generic(
         wavyCirclePath(Offset(size.width / 2, size.height / 2), minOf(size.width, size.height) / 2, points, depth),
     )
 }

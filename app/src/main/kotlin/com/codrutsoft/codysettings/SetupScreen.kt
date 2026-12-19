@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings
 
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.material3.LocalContentColor
@@ -32,7 +34,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.QueryStats
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,7 +42,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,10 +111,10 @@ internal fun SetupScreen(onFinish: () -> Unit) {
                 }
             }
             // Floating Material You button: filled with the accent once everything is set up, tonal while skipping.
-            androidx.compose.material3.ExtendedFloatingActionButton(
+            ExtendedFloatingActionButton(
                 onClick = onFinish,
                 modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp),
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(20.dp),
                 containerColor = if (allDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = if (allDone) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
                 icon = { Icon(if (allDone) Icons.AutoMirrored.Rounded.ArrowForward else Icons.Rounded.SkipNext, null) },

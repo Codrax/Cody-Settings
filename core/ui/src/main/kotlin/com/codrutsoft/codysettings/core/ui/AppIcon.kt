@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.core.ui
 
+import androidx.compose.runtime.getValue
 import android.content.pm.PackageManager
 import android.util.LruCache
 import androidx.compose.foundation.Image
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip

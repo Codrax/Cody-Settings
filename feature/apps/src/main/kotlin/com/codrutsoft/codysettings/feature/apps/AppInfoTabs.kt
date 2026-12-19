@@ -1,7 +1,13 @@
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.codrutsoft.codysettings.feature.apps
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import com.codrutsoft.codysettings.core.apps.SpecialAccess
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
@@ -14,15 +20,11 @@ import androidx.compose.runtime.key
 import com.codrutsoft.codysettings.core.ui.OptimisticSwitch
 import com.codrutsoft.codysettings.core.ui.LocalSettingsSync
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.codrutsoft.codysettings.core.ui.permissionIcon
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,12 +71,10 @@ import androidx.compose.material.icons.rounded.Shop
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -108,7 +108,7 @@ import com.codrutsoft.codysettings.core.ui.SwitchRow
 import java.text.DateFormat
 import java.util.Date
 
-// ---------- Info ----------
+// Info ----------
 
 internal fun LazyListScope.infoTab(
     app: AppEntry,
@@ -168,7 +168,7 @@ private fun DebloatSection(info: DebloatInfo, onCopy: (String, String) -> Unit) 
         "Oem" -> tr("Manufacturer (OEM)")
         "Aosp" -> tr("Android (AOSP)")
         "Carrier" -> tr("Carrier")
-        "Google" -> tr("Google")
+        "Google" -> "Google"
         "Misc" -> tr("Miscellaneous")
         else -> info.list
     }
@@ -220,7 +220,7 @@ private fun DebloatSection(info: DebloatInfo, onCopy: (String, String) -> Unit) 
     }
 }
 
-// ---------- Permissions ----------
+// Permissions ----------
 
 internal fun LazyListScope.permissionsTab(
     app: AppEntry,
@@ -328,10 +328,10 @@ private fun PermissionRow(perm: AppPermission, shizuku: Boolean, actions: AppSet
     )
 }
 
-// ---------- Notifications ----------
+// Notifications ----------
 
 internal fun LazyListScope.notificationsTab(
-    app: com.codrutsoft.codysettings.core.apps.AppEntry?,
+    app: AppEntry?,
     settings: PerAppSettings?,
     shizuku: Boolean,
     actions: AppSettingActions,
@@ -365,14 +365,14 @@ internal fun LazyListScope.notificationsTab(
         NotificationCategories(app, notificationsOn = settings?.notificationsAllowed != false, query = query, onQuery = onQuery)
     }
     item {
-        androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 12.dp))
+        Spacer(Modifier.padding(top = 12.dp))
         SettingsGroup {
             StockRow(tr("Android's notification settings"), tr("Everything else for this app's notifications"), Icons.Rounded.Tune, onOpenStock)
         }
     }
 }
 
-// ---------- Battery ----------
+// Battery ----------
 
 internal fun LazyListScope.batteryTab(
     settings: PerAppSettings?,
@@ -423,7 +423,7 @@ internal fun LazyListScope.batteryTab(
     }
 }
 
-// ---------- Data ----------
+// Data ----------
 
 internal fun LazyListScope.dataTab(
     usage: DataUsage?,
@@ -498,7 +498,7 @@ internal fun LazyListScope.dataTab(
     }
 }
 
-// ---------- Defaults ----------
+// Defaults ----------
 
 internal fun LazyListScope.defaultsTab(
     settings: PerAppSettings?,
@@ -572,7 +572,7 @@ internal fun LazyListScope.defaultsTab(
     }
 }
 
-// ---------- Storage ----------
+// Storage ----------
 
 internal fun LazyListScope.storageTab(
     storage: AppStorage?,
@@ -676,7 +676,7 @@ private fun StockRow(title: String, summary: String, icon: ImageVector, onClick:
     )
 }
 
-// ---------- Components ----------
+// Components ----------
 
 internal fun LazyListScope.componentsTab(
     packageName: String,
@@ -701,7 +701,7 @@ internal fun LazyListScope.componentsTab(
 @Composable
 private fun ComponentList(packageName: String, components: List<AppComponent>, onCopy: (String) -> Unit) {
     // A list item lays its children on top of each other: stack the chips above the list.
-    androidx.compose.foundation.layout.Column { ComponentListContent(packageName, components, onCopy) }
+    Column { ComponentListContent(packageName, components, onCopy) }
 }
 
 @Composable
@@ -740,7 +740,7 @@ private fun ComponentListContent(packageName: String, components: List<AppCompon
                 summary = c.name + (c.permission?.let { tr("\nNeeds %1\$s", it) } ?: ""),
                 showChevron = false,
                 trailing = {
-                    androidx.compose.foundation.layout.Column(
+                    Column(
                         horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
@@ -754,7 +754,7 @@ private fun ComponentListContent(packageName: String, components: List<AppCompon
     }
 }
 
-// ---------- Shared ----------
+// Shared ----------
 
 /** A detail line; tapping it copies the value. */
 @Composable
@@ -776,11 +776,7 @@ private fun DetailRow(
 }
 
 private fun LazyListScope.loadingItem() {
-    item {
-        Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
-    }
+    item { ListLoading() }
 }
 
 private fun LazyListScope.emptyItem(text: String) {
@@ -799,7 +795,7 @@ private fun formatDate(time: Long): String =
 /** Callbacks the settings tabs use to change things (all through Shizuku). */
 internal class AppSettingActions(
     val setPermission: (String, Boolean) -> Unit,
-    val setOp: (com.codrutsoft.codysettings.core.apps.SpecialAccess, Boolean) -> Unit,
+    val setOp: (SpecialAccess, Boolean) -> Unit,
     val setManageIfUnused: (Boolean) -> Unit,
     val setNotifications: (Boolean) -> Unit,
     val setBattery: (BatteryMode) -> Unit,

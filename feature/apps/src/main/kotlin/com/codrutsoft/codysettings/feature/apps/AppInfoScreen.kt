@@ -1,5 +1,9 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import com.codrutsoft.codysettings.core.ui.resumeCount
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.SearchField
@@ -18,7 +22,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +29,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Archive
@@ -45,7 +47,6 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -56,14 +57,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -171,7 +170,7 @@ internal fun AppInfoScreen(
     fun change(what: String, block: suspend () -> ShellResult) {
         scope.launch {
             val r = block()
-            if (!r.ok) Toast.makeText(context, "$what failed: ${r.message}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", what), Toast.LENGTH_LONG).show()
             else AppLog.i("Apps", "$what: ${app.packageName}")
             reload++
         }
@@ -242,7 +241,7 @@ internal fun AppInfoScreen(
     val ownActivities = remember(allActivities, packageName) { allActivities?.filter { it.packageName == packageName } }
     LaunchedEffect(runner.running) { if (runner.running == null) reload++ }
     // Back from another app (stock App info, Play Store…): show what changed there.
-    val resumed = com.codrutsoft.codysettings.core.ui.resumeCount()
+    val resumed = resumeCount()
     LaunchedEffect(resumed) { if (resumed > 0) reload++ }
     // Installed, uninstalled or updated while this page is open.
     val packageChanges by AppRepository.changes.collectAsState()
@@ -381,11 +380,7 @@ internal fun AppInfoScreen(
                     item { ActivityKindPills(actExported, actPrivate, { actExported = it }, { actPrivate = it }) }
                     val list = ownActivities
                     if (list == null) {
-                        item {
-                            Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator()
-                            }
-                        }
+                        item { ListLoading() }
                     } else {
                         val shown = list.matching(actQuery, actExported, actPrivate)
                         item { ActivityCount(shown.size) }

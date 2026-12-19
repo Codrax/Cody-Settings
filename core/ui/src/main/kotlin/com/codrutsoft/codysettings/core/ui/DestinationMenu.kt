@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.core.ui
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.Context
@@ -7,7 +10,6 @@ import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddToHomeScreen
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material3.DropdownMenu
@@ -15,10 +17,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
@@ -62,7 +62,7 @@ fun DestinationMenuBox(destination: Destination, content: @Composable (openMenu:
             )
             DropdownMenuItem(
                 text = { Text(tr("Create shortcut")) },
-                leadingIcon = { Icon(Icons.Rounded.AddToHomeScreen, null) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.AddToHomeScreen, null) },
                 onClick = {
                     menu = false
                     shortcut = true

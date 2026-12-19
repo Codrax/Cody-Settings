@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -67,14 +69,14 @@ fun WifiIcon(
             val left = w - bw
             val top = h - bh
             val shackle = bw * 0.30f
-            drawRoundRect(background, Offset(left - 1.5.dp.toPx(), top - shackle * 1.6f), androidx.compose.ui.geometry.Size(bw + 3.dp.toPx(), bh + shackle * 1.6f + 1.5.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(bw * 0.25f))
+            drawRoundRect(background, Offset(left - 1.5.dp.toPx(), top - shackle * 1.6f), Size(bw + 3.dp.toPx(), bh + shackle * 1.6f + 1.5.dp.toPx()), CornerRadius(bw * 0.25f))
             drawArc(
-                color, 180f, 180f, false, Offset(left + bw / 2f - shackle, top - shackle), androidx.compose.ui.geometry.Size(shackle * 2f, shackle * 2f),
+                color, 180f, 180f, false, Offset(left + bw / 2f - shackle, top - shackle), Size(shackle * 2f, shackle * 2f),
                 style = Stroke(width = bw * 0.13f),
             )
             drawLine(color, Offset(left + bw / 2f - shackle, top), Offset(left + bw / 2f - shackle, top + bh * 0.1f), bw * 0.13f)
             drawLine(color, Offset(left + bw / 2f + shackle, top), Offset(left + bw / 2f + shackle, top + bh * 0.1f), bw * 0.13f)
-            drawRoundRect(color, Offset(left, top), androidx.compose.ui.geometry.Size(bw, bh), androidx.compose.ui.geometry.CornerRadius(bw * 0.15f))
+            drawRoundRect(color, Offset(left, top), Size(bw, bh), CornerRadius(bw * 0.15f))
         }
     }
 }

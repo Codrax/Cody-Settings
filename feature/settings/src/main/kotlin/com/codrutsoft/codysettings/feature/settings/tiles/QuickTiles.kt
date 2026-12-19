@@ -80,7 +80,7 @@ internal abstract class ToggleTile(private val toggle: QuickToggle) : TileServic
         qsTile?.let { it.state = if (on) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE; it.updateTile() }
         scope.launch {
             val r = ShizukuShell.run(toggle.command(this@ToggleTile, on))
-            if (!r.ok) Toast.makeText(this@ToggleTile, "${toggle.label}: ${r.message}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(this@ToggleTile, tr("%1\$s: couldn't change it", toggle.label), Toast.LENGTH_LONG).show()
             delay(1_500) // the switch takes a moment to report its new state
             if (toggle == QuickToggle.Hotspot) HotspotState.readFromShell()
             update()

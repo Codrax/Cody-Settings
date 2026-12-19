@@ -1,5 +1,12 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.DpOffset
+import com.codrutsoft.codysettings.core.ui.SearchField
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.LoadFailed
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.foundation.layout.size
@@ -7,7 +14,6 @@ import com.codrutsoft.codysettings.core.ui.searchHas
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Check
@@ -24,12 +30,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -70,7 +73,7 @@ private fun levelIcon(importance: Int) = when (importance) {
  */
 @Composable
 internal fun NotificationCategories(app: AppEntry, notificationsOn: Boolean, query: String = "", onQuery: (String) -> Unit = {}) {
-    androidx.compose.foundation.layout.Column { CategoriesContent(app, notificationsOn, query, onQuery) }
+    Column { CategoriesContent(app, notificationsOn, query, onQuery) }
 }
 
 @Composable
@@ -82,7 +85,6 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
     var categories by remember(app.packageName) { mutableStateOf<List<Category>?>(null) }
     var groups by remember(app.packageName) { mutableStateOf<Map<String, String>>(emptyMap()) }
     var loaded by remember(app.packageName) { mutableStateOf(false) }
-    var error by remember(app.packageName) { mutableStateOf<String?>(null) }
     // The category being changed: it shows a spinner until the new value is read back.
     var changing by remember(app.packageName) { mutableStateOf<String?>(null) }
     suspend fun read() {
@@ -98,13 +100,6 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
                         optString("group"), optBoolean("conversation"), optBoolean("blockable", true))
                 }
             }
-            error = null
-        } else {
-            error = when {
-                !ShizukuShell.isAvailable -> tr("Needs Shizuku (or root) to change categories here")
-                (r.output + r.error).let { it.contains("ClassNotFoundException") || it.trim().endsWith("Aborted") } -> "Couldn't start the helper. Reinstall the app fully (not with Apply Changes)."
-                else -> tr("Couldn't read the categories: ") + r.message.removePrefix("error: ")
-            }
         }
         loaded = true
     }
@@ -112,22 +107,19 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
 
     SectionHeader(tr("Categories"))
     if (!loaded) {
-        Box(Modifier.padding(16.dp).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        ListLoading()
         return
     }
     val list = categories
-    if (list == null || list.isEmpty()) {
+    if (list == null) { LoadFailed(); return }
+    if (list.isEmpty()) {
         SettingsGroup {
-            NavigationRow(
-                if (list == null) tr("Categories aren't available here") else tr("No categories"),
-                summary = error ?: tr("This app hasn't made any notification categories yet"),
-                icon = Icons.Rounded.NotificationsNone,
-            )
+            NavigationRow(tr("No categories"), summary = tr("This app hasn't made any notification categories yet"), icon = Icons.Rounded.NotificationsNone)
         }
         return
     }
     // Search by category, its description or its group.
-    if (list.size > 3) com.codrutsoft.codysettings.core.ui.SearchField(query, onQuery)
+    if (list.size > 3) SearchField(query, onQuery)
     val q = query.trim()
     val shown = list.filter { c ->
         q.isEmpty() || c.name.searchHas(q) || c.desc.searchHas(q) || (groups[c.group] ?: c.group).searchHas(q)
@@ -151,7 +143,7 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
                     changing = c.id
                     scope.launch {
                         val r = ShizukuShell.run("$helper set ${app.packageName} ${app.uid} '${c.id.replace("'", "'\\''")}' $level")
-                        if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                        if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
                         read()
                         changing = null
                     }
@@ -179,7 +171,7 @@ private fun CategoryRow(c: Category, enabled: Boolean, busy: Boolean, levels: Li
             },
             onClick = { if (enabled) open = true },
         )
-        DropdownMenu(open, { open = false }, offset = androidx.compose.ui.unit.DpOffset(72.dp, 0.dp)) {
+        DropdownMenu(open, { open = false }, offset = DpOffset(72.dp, 0.dp)) {
             levels.forEach { (level, label) ->
                 DropdownMenuItem(
                     text = { Text(label) },

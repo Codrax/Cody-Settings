@@ -1,5 +1,13 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.AdbMenuItems
+import com.codrutsoft.codysettings.feature.settings.bluetooth.BluetoothTetheringScreen
+import android.content.Context
+import androidx.compose.material3.DropdownMenu
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import com.codrutsoft.codysettings.core.ui.adbCommandsOn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.nfc.NfcScreen
@@ -51,7 +59,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -63,10 +70,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -118,7 +123,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 onOpenTethering = { stack = stack + "bt:tether" },
             )
         } else if (page == "bt:tether") {
-            com.codrutsoft.codysettings.feature.settings.bluetooth.BluetoothTetheringScreen(onBack = back)
+            BluetoothTetheringScreen(onBack = back)
         } else if (page == "Nfc") {
             NfcScreen(onBack = back, onOpenSettings = { stack = stack + "nfc:settings" })
         } else if (page == "nfc:settings") {
@@ -172,7 +177,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         } else if (page == "Sim") {
             SimScreen(onBack = back)
         } else if (page == "DefaultApps") {
-            DefaultAppsScreen(onBack = back, onOpenLinks = { stack = stack + tr("Links") })
+            DefaultAppsScreen(onBack = back, onOpenLinks = { stack = stack + "Links" })
         } else if (page == "Links") {
             OpeningLinksScreen(onBack = back)
         } else if (page == "Performance") {
@@ -214,7 +219,7 @@ private fun SettingsMenu(onOpen: (SettingsCategory) -> Unit) {
     val groups = SettingsCategory.entries.groupBy { it.group }.toSortedMap().values.toList()
     val toggles by rememberToggleStates()
     ScreenScaffold(title = tr("Settings")) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -341,7 +346,7 @@ internal fun ToggleRow(toggle: QuickToggle, checked: Boolean, title: String, sum
     CompositionLocalProvider(LocalSettingsSync provides commandsDone.intValue) {
         val pending = rememberPending(checked)
         val change = rememberToggleChange(toggle)
-        val showAdb = com.codrutsoft.codysettings.core.ui.adbCommandsOn()
+        val showAdb = adbCommandsOn()
         var menu by remember { mutableStateOf(false) }
         Box {
         ListItem(
@@ -358,8 +363,8 @@ internal fun ToggleRow(toggle: QuickToggle, checked: Boolean, title: String, sum
             trailingContent = { OptimisticSwitch(checked = checked, onCheckedChange = change, pending = pending) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
-        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            com.codrutsoft.codysettings.core.ui.AdbMenuItems(toggle.adb(pending.value ?: checked)) { menu = false }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            AdbMenuItems(toggle.adb(pending.value ?: checked)) { menu = false }
         }
         }
     }
@@ -414,7 +419,7 @@ internal fun RingerButton(color: Color) {
 }
 
 /** Opens a stock Settings page: the first of [actions] this phone has, else the Settings home page. */
-internal fun openSystemPage(context: android.content.Context, actions: List<String>, title: String) {
+internal fun openSystemPage(context: Context, actions: List<String>, title: String) {
     for (action in actions + Settings.ACTION_SETTINGS) {
         try {
             context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -431,7 +436,7 @@ internal fun openSystemPage(context: android.content.Context, actions: List<Stri
 private fun CategoryPage(category: SettingsCategory, items: List<SubItem>, onBack: () -> Unit, onOpen: (SubItem) -> Unit) {
     val toggles by rememberToggleStates()
     ScreenScaffold(title = category.title, onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 24.dp),
         ) {
@@ -482,11 +487,11 @@ fun registerSettingsDestinations() {
 
 
 /** The pages to show for a route like "Internet/wifi"; null when it names nothing here. */
-private fun settingsStackFor(route: String, context: android.content.Context): List<String>? {
+private fun settingsStackFor(route: String, context: Context): List<String>? {
     // Sub-pages of Bluetooth and Wi-Fi, e.g. "settings/bt:dev:<address>".
     when {
         route.startsWith("bt:") -> return listOf("menu", "Bluetooth", route)
-        route == "Links" -> return listOf("menu", tr("DefaultApps"), tr("Links"))
+        route == "Links" -> return listOf("menu", "DefaultApps", "Links")
         route.startsWith("nfc:") -> return listOf("menu", "Nfc", route)
         route.startsWith("wifi:") -> return listOf("menu", "Internet", "Internet/wifi", route)
     }

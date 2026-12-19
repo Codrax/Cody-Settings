@@ -15,11 +15,14 @@
     <string name="t_d99572ea7f93bb41" formatted="false">%1$s %2$s 个应用？</string>
     <string name="t_68048399cc734cf5" formatted="false">%1$s / 100（Android 自身的评分）</string>
     <string name="t_b7c67dbe074b0e7f" formatted="false">%1$s Hz · 此屏幕只有一种</string>
+    <string name="t_c000cac49c163142" formatted="false">%1$s 已更改</string>
     <string name="t_3433719fddd3807" formatted="false">%1$s 个无法忘记</string>
     <string name="t_1f44b3a4ce1de38f" formatted="false">%1$s 个无法上传</string>
     <string name="t_4397c3995ce7d2fd" formatted="false">%1$s 个文件无法保存</string>
     <string name="t_7c842b2fd7d3be23" formatted="false">其中 %1$s 个被 UAD 评为 Expert 或 Unsafe：移除它们可能会损坏手机。</string>
+    <string name="t_e13baf09aeaa0e1f" formatted="false">已选择 %1$s 项</string>
     <string name="t_90dfeb74000041db" formatted="false">%1$s 设置在这里很可能不起作用，或会打开不存在的页面。</string>
+    <string name="t_f078e37760d1e8ab" formatted="false">%1$s：无法更改</string>
     <string name="t_cba8d75278ccf600" formatted="false">%1$s：需要 Shizuku（或 root）</string>
     <string name="t_6fd0ff24cffc208" formatted="false">。会重启 ADB：如果 Shizuku 停止，请重新启动它。</string>
     <string name="t_5711752a75252f08" formatted="false">1024–65535；留空则关闭。ADB 会重启。</string>
@@ -102,6 +105,7 @@
     <string name="t_d5e2a208200c1ee" formatted="false">始终使用 GPU 合成屏幕 · 需要 root</string>
     <string name="t_326d67d2371a7626" formatted="false">始终开启</string>
     <string name="t_31b0deda0cac048e" formatted="false">始终开启的 VPN</string>
+    <string name="t_ad264802a8959b3f" formatted="false">始终开启的 VPN：无法更改</string>
     <string name="t_686dd8c4ea736306" formatted="false">Android（AOSP）</string>
     <string name="t_d6c33a0eb802745d" formatted="false">Android 会平衡后台使用和电池。推荐。</string>
     <string name="t_1b4891e09558d572" formatted="false">Android 不管理此端口，因此无法更改其 IP 设置</string>
@@ -218,6 +222,7 @@
     <string name="t_d43c9397069c17da" formatted="false">蓝牙设置</string>
     <string name="t_cc61a75d0128e339" formatted="false">蓝牙协议栈日志级别</string>
     <string name="t_a4674c75387bd1d9" formatted="false">蓝牙网络共享</string>
+    <string name="t_8906ad17f4b7e8f8" formatted="false">蓝牙网络共享：无法更改</string>
     <string name="t_b6c13789a500d141" formatted="false">关闭蓝牙后，第二天会重新开启</string>
     <string name="t_f57193adefe06ddf" formatted="false">蓝牙类型</string>
     <string name="t_a7be51133c8e5e20" formatted="false">蓝牙 › 蓝牙设置</string>
@@ -255,12 +260,10 @@
     <string name="t_6b4d1a3258f72892" formatted="false">可在飞行模式下重新开启</string>
     <string name="t_9a76ab9d2153707" formatted="false">无法打开此文件夹（无权限）</string>
     <string name="t_69af18d1de5784d5" formatted="false">无法将 %1$s 放入其自身</string>
-    <string name="t_be3d79d9709d696b" formatted="false">无法读取清单：%1$s</string>
     <string name="t_2ceb11be2290bb1b" formatted="false">取消</string>
     <string name="t_97c6444b165ca5c5" formatted="false">车载套件</string>
     <string name="t_867ae6f7a84d07d7" formatted="false">运营商</string>
     <string name="t_2cc7cd11d9b856cd" formatted="false">类别</string>
-    <string name="t_6b508a3184a4eccf" formatted="false">此处没有类别</string>
     <string name="t_f5d0bba95a53c5b7" formatted="false">更改亮度、铃声和其他系统设置</string>
     <string name="t_90c9a56f0859cad8" formatted="false">更改默认应用</string>
     <string name="t_667da89283ab2c6f" formatted="false">更改壁纸</string>
@@ -295,7 +298,6 @@
     <string name="t_48e37274c9019142" formatted="false">色温</string>
     <string name="t_7e860296d38b6351" formatted="false">颜色</string>
     <string name="t_49bf5147f59ae88" formatted="false">来自壁纸的颜色</string>
-    <string name="t_392f667420703599" formatted="false">即将推出</string>
     <string name="t_66245f907dea17f4" formatted="false">常用</string>
     <string name="t_7c87dc5c593f3de6" formatted="false">紧凑</string>
     <string name="t_a6d4361f17423080" formatted="false">组件</string>
@@ -334,36 +336,36 @@
     <string name="t_544d26bccb164fab" formatted="false">复制路径</string>
     <string name="t_9867a04d2df709c0" formatted="false">正在复制…</string>
     <string name="t_cffc5af58dceda9e" formatted="false">版权</string>
+    <string name="t_e7a0c4b65446e29d" formatted="false">无法添加</string>
     <string name="t_dfb17251fad67278" formatted="false">无法在此添加；请使用快捷设置编辑面板</string>
-    <string name="t_7cf3b327439db488" formatted="false">无法添加：%1$s</string>
     <string name="t_b94a3cfee21c4f" formatted="false">无法添加快捷方式</string>
-    <string name="t_f505e4024c771cf7" formatted="false">无法更改：%1$s</string>
     <string name="t_ff11be8739f85d2a" formatted="false">无法更改：需要 Shizuku</string>
+    <string name="t_ad6ea50c370139ff" formatted="false">无法更改此设置</string>
+    <string name="t_d13de8e05dee0ebd" formatted="false">无法连接</string>
     <string name="t_10d9e30347a31aa8" formatted="false">无法连接：%1$s</string>
     <string name="t_4b9e1ab180726be7" formatted="false">无法创建：%1$s</string>
     <string name="t_32115df3990721de" formatted="false">无法全部删除：%1$s</string>
+    <string name="t_c0d8ee36445cd7f7" formatted="false">无法删除</string>
+    <string name="t_3a3db91441a802c5" formatted="false">无法忘记</string>
     <string name="t_15661424fdaa5b60" formatted="false">无法忘记：%1$s</string>
     <string name="t_b6519b33fde33e78" formatted="false">无法获得扫描设备的权限</string>
+    <string name="t_95726781dce9e9eb" formatted="false">无法加载这些设置</string>
     <string name="t_ecb48eebb34b2878" formatted="false">无法打开 %1$s</string>
     <string name="t_482c80f3cd5cc912" formatted="false">无法打开</string>
-    <string name="t_10fa5f65bf046723" formatted="false">无法打开：%1$s</string>
+    <string name="t_a7710743baa77d0c" formatted="false">无法打开登录页面</string>
     <string name="t_f2e815d675fca125" formatted="false">无法打开登录页面：%1$s</string>
     <string name="t_d21d0f5f680dcfbb" formatted="false">无法读取蓝牙</string>
     <string name="t_976181f3f8a33e88" formatted="false">无法读取 NFC</string>
     <string name="t_2fc9ec30c00e8a2e" formatted="false">无法读取 WLAN 网络</string>
-    <string name="t_279900090eb150ec" formatted="false">无法读取 SIM 卡：</string>
-    <string name="t_4695fbd3add4a988" formatted="false">无法读取类别：</string>
     <string name="t_7b3a790cf2072745" formatted="false">无法读取文件：%1$s</string>
-    <string name="t_c1e1e7a0e0313036" formatted="false">无法读取历史记录（需要 Shizuku 或 root）</string>
+    <string name="t_5f9ed2ddc6635f3b" formatted="false">无法读取清单</string>
     <string name="t_419d48769db11a34" formatted="false">无法读取：%1$s</string>
     <string name="t_da02d490aee1725d" formatted="false">无法读取此账号的同步</string>
-    <string name="t_40dbde00cf5adddf" formatted="false">无法读取此账号的同步：</string>
-    <string name="t_e515eaaf5093bc89" formatted="false">无法重启：%1$s</string>
+    <string name="t_223f7c65cc834bad" formatted="false">无法重启</string>
+    <string name="t_af2a2c2ade591a9c" formatted="false">无法保存</string>
     <string name="t_ca5811e5d11a95ff" formatted="false">无法保存 %1$s</string>
     <string name="t_bb153ad4f2b7f6ed" formatted="false">无法保存 APK</string>
     <string name="t_b129d9aaf7943d95" formatted="false">无法保存：%1$s</string>
-    <string name="t_386e31e8ec6b1dd2" formatted="false">无法启动 SIM 助手。请完整重新安装应用（不要用 Apply Changes），然后重试。</string>
-    <string name="t_c7b4f913650408d6" formatted="false">无法启动同步助手。请完整重新安装应用（不要用 Apply Changes），然后重试。</string>
     <string name="t_382a2aa3984474dd" formatted="false">创建</string>
     <string name="t_f5384f773c8b2735" formatted="false">创建快捷方式</string>
     <string name="t_4a58e62083970a56" formatted="false">正在创建…</string>
@@ -535,7 +537,9 @@
     <string name="t_eed90ba9a08105a4" formatted="false">强行停止</string>
     <string name="t_9968074e90d0010" formatted="false">前台 %1$s · 后台 %2$s</string>
     <string name="t_7175399dc6314dac" formatted="false">忘记</string>
+    <string name="t_eaf596f9ecda82ef" formatted="false">要忘记 %1$s 个网络吗？</string>
     <string name="t_5fd43c8f8c120430" formatted="false">要忘记 %1$s 吗？</string>
+    <string name="t_6bbdd7bf928eed86" formatted="false">要忘记 1 个网络吗？</string>
     <string name="t_92aa72f1fd27bcd" formatted="false">已忘记</string>
     <string name="t_887f0ad2a1f07540" formatted="false">自由窗口</string>
     <string name="t_8138e8742e12f2ca" formatted="false">来自上一个会话</string>
@@ -709,6 +713,7 @@
     <string name="t_7cba76b200e22d90" formatted="false">长按主屏幕键或电源键</string>
     <string name="t_4efeeeb48a45a316" formatted="false">外观</string>
     <string name="t_b44d6dc1f672ce82" formatted="false">正在查找设备…</string>
+    <string name="t_469a5a731eaf4a08" formatted="false">正在查找网络…</string>
     <string name="t_24f3a319b88552c1" formatted="false">低</string>
     <string name="t_90a5f22da086a7f" formatted="false">低功耗</string>
     <string name="t_c66cacb995ba26c8" formatted="false">MAC 地址</string>
@@ -792,26 +797,6 @@
     <string name="t_afdd1a969c5127b9" formatted="false">需要它的应用</string>
     <string name="t_ca8625b52cd6471c" formatted="false">需要 Android 12 或更高版本</string>
     <string name="t_407b9e3fa839326d" formatted="false">需要 Shizuku</string>
-    <string name="t_10a083f8a5d490d7" formatted="false">需要 Shizuku（或 root）</string>
-    <string name="t_7051883c4f6a0ad4" formatted="false">刷新率和护眼模式需要 Shizuku（或 root）</string>
-    <string name="t_d513370d7d6fa40" formatted="false">下方选项需要 Shizuku（或 root）</string>
-    <string name="t_9ee035fd8912bdb1" formatted="false">下方设置需要 Shizuku（或 root）</string>
-    <string name="t_dbb906a25dfb9102" formatted="false">此处设置需要 Shizuku（或 root）</string>
-    <string name="t_2e4b31b138d00d7" formatted="false">设置可打扰的内容需要 Shizuku（或 root）</string>
-    <string name="t_b3270f70a86e7226" formatted="false">在此更改类别需要 Shizuku（或 root）</string>
-    <string name="t_809b37bd9c596c88" formatted="false">更改颜色需要 Shizuku（或 root）</string>
-    <string name="t_cebab9734b40fdbb" formatted="false">在此更改默认应用需要 Shizuku（或 root）</string>
-    <string name="t_c3035f46855d526b" formatted="false">在此更改同步需要 Shizuku（或 root）</string>
-    <string name="t_80d6842975949642" formatted="false">在此更改热点需要 Shizuku（或 root）</string>
-    <string name="t_8e270d8d6796043d" formatted="false">列出蓝牙设备需要 Shizuku（或 root）</string>
-    <string name="t_57a4c85522e4ad19" formatted="false">列出 WLAN 网络需要 Shizuku（或 root）</string>
-    <string name="t_63f4ca4d36bff050" formatted="false">列出账号需要 Shizuku（或 root）</string>
-    <string name="t_1dd68f5fc8402839" formatted="false">列出正在运行的服务需要 Shizuku（或 root）</string>
-    <string name="t_d31616253c7d0ead" formatted="false">在此管理 SIM 卡需要 Shizuku（或 root）</string>
-    <string name="t_d21aab52796ed635" formatted="false">读取 NFC 需要 Shizuku（或 root）</string>
-    <string name="t_b363b57bbb57c124" formatted="false">在此读取和更改 USB 设置需要 Shizuku（或 root）</string>
-    <string name="t_96c6f9ebe6353aea" formatted="false">读取哪个应用打开哪个链接需要 Shizuku（或 root）</string>
-    <string name="t_4f7e610a25a9ea3a" formatted="false">开启或关闭服务需要 Shizuku（或 root）</string>
     <string name="t_9feb1a1345ccc3e5" formatted="false">网络</string>
     <string name="t_9e901c7a0629522e" formatted="false">网络访问（PANU）</string>
     <string name="t_2a7072fa3eb47a0f" formatted="false">网络接入点</string>
@@ -1020,7 +1005,7 @@
     <string name="t_e7bee6e9a9b5394c" formatted="false">私有</string>
     <string name="t_dc792a86fbd4fb" formatted="false">私人 DNS</string>
     <string name="t_8cc2b2930f63d4a8" formatted="false">私人 DNS 提供商</string>
-    <string name="t_5a67ab6fdb7467c6" formatted="false">私人 DNS：%1$s</string>
+    <string name="t_5df9ff024be9b82" formatted="false">私人 DNS：无法更改</string>
     <string name="t_5cb8da5946bedf50" formatted="false">私有 Activity 通过 Shizuku 打开。请启动 Shizuku 后重试。</string>
     <string name="t_fdb248bcde0f2f07" formatted="false">处理器</string>
     <string name="t_4f48514df00ebb99" formatted="false">红色弱视（红绿色）</string>
@@ -1177,7 +1162,6 @@
     <string name="t_ef0711c123ba96c" formatted="false">Shizuku 以及 Cody Settings 使用的权限</string>
     <string name="t_f4a96e68bb08dc76" formatted="false">Shizuku 正在运行。请允许 Cody Settings 使用它。</string>
     <string name="t_3b53ce5260ef5ad7" formatted="false">Shizuku 版本太旧</string>
-    <string name="t_3e8a9da6e791fb5f" formatted="false">Shizuku 未连接（且未使用 root）</string>
     <string name="t_c6bf2cb812cf9f2f" formatted="false">未安装 Shizuku</string>
     <string name="t_d7cf46e355b9a086" formatted="false">Shizuku 未运行</string>
     <string name="t_985ebd80bbb72d90" formatted="false">Shizuku 未运行。请启动它，然后再试一次快捷方式。</string>
@@ -1484,6 +1468,7 @@
     <string name="t_88c7a2022d5aa211" formatted="false">警告</string>
     <string name="t_9375cab2f4e8da28" formatted="false">手表</string>
     <string name="t_680119021b521f09" formatted="false">弱</string>
+    <string name="t_d8908605c8811670" formatted="false">已隐藏较弱的网络：%1$s 个（排序菜单）</string>
     <string name="t_3bdebc83990b1536" formatted="false">WebView 实现</string>
     <string name="t_cdb1bac161852c73" formatted="false">欢迎</string>
     <string name="t_bbb9625081deb81a" formatted="false">可以打扰的内容 • 时长</string>

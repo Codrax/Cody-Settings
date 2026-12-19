@@ -1,7 +1,13 @@
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.codrutsoft.codysettings.feature.home
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import com.codrutsoft.codysettings.feature.settings.SETTINGS_INDEX
+import com.codrutsoft.codysettings.core.ui.SearchHighlight
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
@@ -14,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.key
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -46,12 +51,10 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -187,7 +190,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
             if (on(SearchCategory.Settings)) {
                 // The setting's own name, with where it is underneath; names that match come first.
-                val hits = com.codrutsoft.codysettings.feature.settings.SETTINGS_INDEX
+                val hits = SETTINGS_INDEX
                     .filter { it.title.searchHas(q) || it.keywords.searchHas(q) || it.path.searchHas(q) }
                     .sortedWith(compareBy({ !it.title.searchStarts(q) }, { !it.title.searchHas(q) }, { it.title.length }))
                 section(tr("Settings"), hits.size) {
@@ -198,7 +201,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                                 icon = SETTINGS.firstOrNull { e -> s.path.startsWith(e.title) }?.icon ?: Icons.Rounded.Settings,
                                 highlight = false,
                                 onClick = {
-                                    com.codrutsoft.codysettings.core.ui.SearchHighlight.set(s.title)
+                                    SearchHighlight.set(s.title)
                                     AppNavigator.go(NavRequest.Open(s.route))
                                 },
                             )
@@ -262,8 +265,8 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                                     iconTone = IconTone.Tertiary,
                                     showChevron = false,
                                     onClick = {
-                                        val clip = android.content.ClipData.newPlainText("Setting", "${r.table} ${r.key}")
-                                        context.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(clip)
+                                        val clip = ClipData.newPlainText("Setting", "${r.table} ${r.key}")
+                                        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
                                         Toast.makeText(context, tr("Copied %1\$s %2\$s", r.table, r.key), Toast.LENGTH_SHORT).show()
                                     },
                                 )

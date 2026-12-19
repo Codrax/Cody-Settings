@@ -1,6 +1,5 @@
 package com.codrutsoft.codysettings.core.apps
 
-import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.Context
 import android.content.pm.PackageManager

@@ -1,22 +1,23 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.NavigationRow
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.util.Base64
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
@@ -111,7 +112,7 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
                         val b64 = Base64.encodeToString(JSONObject().put("ip", ip).put("proxy", proxy).toString().toByteArray(), Base64.NO_WRAP)
                         scope.launch {
                             val r = ShizukuShell.run(helperCommand(context, WifiMain::class.java) + " ethset '$name' $b64")
-                            Toast.makeText(context, if (r.ok) tr("Saved") else "Couldn't save: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, if (r.ok) tr("Saved") else tr("Couldn't save"), Toast.LENGTH_LONG).show()
                             load()
                         }
                     },
@@ -119,7 +120,7 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
             )
         },
     ) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 120.dp)) {
             item {
                 SectionHeader(tr("Info"))
                 SettingsGroup {
@@ -167,5 +168,5 @@ internal fun EthernetScreen(name: String, onBack: () -> Unit) {
 
 @Composable
 private fun InfoRow(title: String, value: String) {
-    com.codrutsoft.codysettings.core.ui.NavigationRow(title = title, summary = value, showChevron = false)
+    NavigationRow(title = title, summary = value, showChevron = false)
 }

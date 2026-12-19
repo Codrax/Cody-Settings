@@ -1,5 +1,11 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import java.util.Date
+import java.text.DateFormat
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.material.icons.rounded.Edit
@@ -31,7 +37,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -67,12 +72,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -259,7 +262,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
         compactTitle = true,
         bottomBar = { FloatingActionBar(actions) },
     ) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 120.dp),
         ) {
@@ -596,7 +599,7 @@ private fun MeteredRow(value: Int, onChange: (Int) -> Unit) {
 
 /** A read-only line; tap to copy. */
 @Composable
-private fun Detail(title: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+private fun Detail(title: String, value: String, icon: ImageVector) {
     val context = LocalContext.current
     NavigationRow(
         title = title,
@@ -605,10 +608,10 @@ private fun Detail(title: String, value: String, icon: androidx.compose.ui.graph
         showChevron = false,
         onClick = {
             context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(title, value))
-            android.widget.Toast.makeText(context, tr("Copied"), android.widget.Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, tr("Copied"), Toast.LENGTH_SHORT).show()
         },
     )
 }
 
 private fun formatTime(ms: Long): String =
-    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(ms))
+    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(ms))

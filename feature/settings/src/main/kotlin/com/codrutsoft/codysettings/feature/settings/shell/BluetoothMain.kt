@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import java.util.concurrent.ConcurrentHashMap
 import android.bluetooth.BluetoothDevice
 import android.os.Binder
 import android.os.IBinder
@@ -120,7 +121,7 @@ object BluetoothMain {
         return c.newInstance(address.uppercase())
     }
 
-    // ---------------------------------------------------------------- reading
+    // Reading
 
     private fun dump(): JSONObject {
         val out = JSONObject()
@@ -221,7 +222,7 @@ object BluetoothMain {
         val wanted = ids.filter { it !in profileCache }
         if (wanted.isEmpty()) return
         val latch = CountDownLatch(wanted.size)
-        val replies = java.util.concurrent.ConcurrentHashMap<Int, IBinder>()
+        val replies = ConcurrentHashMap<Int, IBinder>()
         wanted.forEach { id ->
             val callback = object : Binder() {
                 override fun onTransact(code: Int, data: Parcel, replyParcel: Parcel?, flags: Int): Boolean {
@@ -254,7 +255,7 @@ object BluetoothMain {
         return o
     }
 
-    // ---------------------------------------------------------------- codec (the active A2DP device)
+    // Codec (the active A2DP device)
 
     private val a2dp: Any? get() = profile(A2DP)
 
@@ -303,7 +304,7 @@ object BluetoothMain {
         call(a, "setCodecConfigPreference", active, config, source)
     }
 
-    // ---------------------------------------------------------------- changes
+    // Changes
 
     private fun setPolicy(d: BluetoothDevice, id: Int, on: Boolean) {
         val service = profile(id) ?: error("${profileName(id)} isn't running")

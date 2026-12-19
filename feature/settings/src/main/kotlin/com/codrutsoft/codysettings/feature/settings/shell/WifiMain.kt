@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.ProxyInfo
 import android.net.DhcpInfo
 import android.net.Uri
 import android.net.wifi.IActionListener
@@ -56,8 +59,8 @@ object WifiMain {
         Class.forName("android.net.IConnectivityManager\$Stub").getMethod("asInterface", IBinder::class.java).invoke(null, binder)!!
     }
 
-    private fun network(netId: Int): android.net.Network =
-        android.net.Network::class.java.getDeclaredConstructor(Int::class.java).apply { isAccessible = true }.newInstance(netId)
+    private fun network(netId: Int): Network =
+        Network::class.java.getDeclaredConstructor(Int::class.java).apply { isAccessible = true }.newInstance(netId)
 
     @JvmStatic
     fun main(args: Array<String>) {
@@ -76,7 +79,7 @@ object WifiMain {
                 "roamget" -> println(callOn(phone, "isDataRoamingEnabled", args[1].toInt()))
                 "vpn" -> println(vpnDump(args[1].toInt()))
                 "vpnlist" -> println(vpnList())
-                "vpnadd" -> println(vpnAdd(JSONObject(String(android.util.Base64.decode(args[1], android.util.Base64.DEFAULT)))))
+                "vpnadd" -> println(vpnAdd(JSONObject(String(Base64.decode(args[1], Base64.DEFAULT)))))
                 "vpndel" -> check(callOn(vpn, "removeFromVpnProfileStore", "VPN_" + args[1]) == true) { "couldn't delete it" }.also { println("ok") }
                 "vpnstart" -> {
                     // Built-in profiles start like Settings does: decode, then startLegacyVpn.
@@ -87,9 +90,9 @@ object WifiMain {
                     "Android didn't accept it (the app may not support always-on)"
                 }.also { println("ok") }
                 "ethget" -> println(ethGet())
-                "ethset" -> ethSet(args[1], JSONObject(String(android.util.Base64.decode(args[2], android.util.Base64.DEFAULT)))).also { println("ok") }
+                "ethset" -> ethSet(args[1], JSONObject(String(Base64.decode(args[2], Base64.DEFAULT)))).also { println("ok") }
                 "apget" -> println(apGet())
-                "apset" -> apSet(JSONObject(String(android.util.Base64.decode(args[1], android.util.Base64.DEFAULT)))).also { println("ok") }
+                "apset" -> apSet(JSONObject(String(Base64.decode(args[1], Base64.DEFAULT)))).also { println("ok") }
                 "adv" -> println(advanced())
                 "adv-set" -> setAdvanced(args[1], args[2] == "on").also { println("ok") }
                 "methods" -> wifi.javaClass.methods.filter { Regex(args[1], RegexOption.IGNORE_CASE).containsMatchIn(it.name) }
@@ -295,7 +298,7 @@ object WifiMain {
     private fun savedNetworks(): List<WifiConfiguration> =
         slice(call("getPrivilegedConfiguredNetworks", PKG, null, extras()))
 
-    // ---------------------------------------------------------------- dump
+    // Dump
 
     private fun dump(): JSONObject {
         val out = JSONObject()
@@ -373,11 +376,11 @@ object WifiMain {
         val networks = callOn(connectivity, "getAllNetworks") as Array<android.net.Network>
         for (n in networks) {
             val caps = connectivity.javaClass.methods.first { it.name == "getNetworkCapabilities" }
-                .let { m -> m.invoke(connectivity, *arrayOf<Any?>(n, PKG, null).copyOf(m.parameterCount)) } as android.net.NetworkCapabilities? ?: continue
-            if (!caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) continue
+                .let { m -> m.invoke(connectivity, *arrayOf<Any?>(n, PKG, null).copyOf(m.parameterCount)) } as NetworkCapabilities? ?: continue
+            if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) continue
             o.put("netId", n.toString().toIntOrNull() ?: continue)
-            o.put("captive", caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL))
-            o.put("validated", caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED))
+            o.put("captive", caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL))
+            o.put("validated", caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
             return
         }
     }
@@ -437,7 +440,7 @@ object WifiMain {
         }
 
         val proxy = JSONObject().put("mode", (ipc.javaClass.getMethod("getProxySettings").invoke(ipc) as Enum<*>).name)
-        (ipc.javaClass.getMethod("getHttpProxy").invoke(ipc) as android.net.ProxyInfo?)?.let { p ->
+        (ipc.javaClass.getMethod("getHttpProxy").invoke(ipc) as ProxyInfo?)?.let { p ->
             proxy.put("host", p.host.orEmpty()).put("port", p.port).put("exclusion", p.exclusionList.orEmpty().joinToString(", "))
             if (p.pacFileUrl != Uri.EMPTY) proxy.put("pac", p.pacFileUrl.toString())
         }
@@ -479,7 +482,7 @@ object WifiMain {
         return value
     }
 
-    // ---------------------------------------------------------------- changes
+    // Changes
 
     private fun save(changes: JSONObject) {
         val id = changes.getInt("id")
@@ -560,20 +563,20 @@ object WifiMain {
             val settings = Class.forName("android.net.IpConfiguration\$ProxySettings")
             val mode = proxy.getString("mode")
             val info = when (mode) {
-                "STATIC" -> android.net.ProxyInfo.buildDirectProxy(
+                "STATIC" -> ProxyInfo.buildDirectProxy(
                     proxy.getString("host"),
                     proxy.getInt("port"),
                     proxy.optString("exclusion").split(',').map { it.trim() }.filter { it.isNotEmpty() },
                 )
-                "PAC" -> android.net.ProxyInfo.buildPacProxy(Uri.parse(proxy.getString("pac")))
+                "PAC" -> ProxyInfo.buildPacProxy(Uri.parse(proxy.getString("pac")))
                 else -> null
             }
             k.getMethod("setProxySettings", settings).invoke(ipc, enumValue(settings, if (info == null) "NONE" else mode))
-            k.getMethod("setHttpProxy", android.net.ProxyInfo::class.java).invoke(ipc, info)
+            k.getMethod("setHttpProxy", ProxyInfo::class.java).invoke(ipc, info)
         }
     }
 
-    // ---------------------------------------------------------------- Ethernet
+    // Ethernet
 
     private val ethernet: Any by lazy {
         val binder = Class.forName("android.os.ServiceManager").getMethod("getService", String::class.java)
@@ -604,7 +607,7 @@ object WifiMain {
         }
     }
 
-    // ---------------------------------------------------------------- helpers
+    // Helpers
 
     private fun await(start: (IActionListener) -> Unit) {
         val latch = CountDownLatch(1)

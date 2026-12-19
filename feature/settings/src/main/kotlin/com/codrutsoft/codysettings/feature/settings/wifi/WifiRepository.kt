@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import kotlinx.coroutines.delay
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.Context
@@ -161,14 +162,14 @@ object WifiRepository {
     /** Re-reads everything; with [scan], asks for a fresh scan first (results show up on a later refresh). */
     suspend fun refresh(context: Context, scan: Boolean = false) {
         if (!ShizukuShell.isAvailable) {
-            _error.value = tr("Needs Shizuku (or root) to list Wi-Fi networks")
+            _error.value = tr("Couldn't read Wi-Fi networks")
             return
         }
         if (scan) ShizukuShell.run("cmd wifi start-scan")
         val r = ShizukuShell.run(command(context, "dump"))
         if (!r.ok) {
             AppLog.w(TAG, "dump failed: ${r.message}")
-            _error.value = r.message.ifBlank { tr("Couldn't read Wi-Fi networks") }
+            _error.value = tr("Couldn't read Wi-Fi networks")
             return
         }
         runCatching { parse(JSONObject(r.output)) }
@@ -192,7 +193,7 @@ object WifiRepository {
         _scanning.value = true
         try {
             refresh(context, scan = true)
-            kotlinx.coroutines.delay(3_000)
+            delay(3_000)
             refresh(context)
         } finally {
             _scanning.value = false
@@ -250,14 +251,14 @@ object WifiRepository {
         ShizukuShell.run(command(context, "apget")).output.lines().lastOrNull { it.startsWith("{") }?.let { runCatching { JSONObject(it) }.getOrNull() }
 
     suspend fun setHotspotConfig(context: Context, changes: JSONObject) =
-        ShizukuShell.run(command(context, "apset " + android.util.Base64.encodeToString(changes.toString().toByteArray(), android.util.Base64.NO_WRAP)))
+        ShizukuShell.run(command(context, "apset " + Base64.encodeToString(changes.toString().toByteArray(), Base64.NO_WRAP)))
             .also { log("hotspot config", it) }
 
     private fun log(what: String, r: ShellResult) {
         if (r.ok) AppLog.i(TAG, "Wi-Fi $what: done") else AppLog.w(TAG, "Wi-Fi $what failed: ${r.message}")
     }
 
-    // ------------------------------------------------------------ parsing
+    // Parsing
 
     private fun parse(o: JSONObject): WifiSnapshot {
         val connection = o.optJSONObject("connection")?.let { c ->

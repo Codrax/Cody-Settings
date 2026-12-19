@@ -1,16 +1,15 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.widget.Toast
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.unit.dp
+import com.codrutsoft.codysettings.core.logging.tr
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 import kotlinx.coroutines.launch
@@ -43,21 +42,12 @@ internal fun rememberShellKeys(keys: List<SKey>): Pair<ShellKeys, (SKey, String)
     val write: (SKey, String) -> Unit = { k, v ->
         scope.launch {
             val r = ShizukuShell.run("settings put ${k.table} ${k.name} '$v'")
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             state.read()
         }
     }
     return state to write
 }
 
-/** Shown while a page's first shell read is running, instead of "Needs Shizuku". */
-@Composable
-internal fun ShellLoading() {
-    androidx.compose.foundation.layout.Box(
-        androidx.compose.ui.Modifier.fillMaxWidth().padding(vertical = 24.dp),
-        contentAlignment = androidx.compose.ui.Alignment.Center,
-    ) { androidx.compose.material3.CircularProgressIndicator() }
-}
-
 /** The adb commands for [k], with its current value for "set". */
-internal fun ShellKeys.adb(k: SKey) = com.codrutsoft.codysettings.core.ui.settingsAdb(k.table, k.name, values?.get(k))
+internal fun ShellKeys.adb(k: SKey) = settingsAdb(k.table, k.name, values?.get(k))

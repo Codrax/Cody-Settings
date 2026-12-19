@@ -1,14 +1,17 @@
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.codrutsoft.codysettings.feature.apps
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
+import com.codrutsoft.codysettings.core.ui.ListLoading
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.SearchField
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import com.codrutsoft.codysettings.core.ui.RefreshBox
-import androidx.compose.material.icons.rounded.AddToHomeScreen
 import kotlinx.coroutines.launch
 import android.widget.Toast
 import com.codrutsoft.codysettings.core.apps.PermissionKind
@@ -34,8 +37,6 @@ import androidx.compose.runtime.key
 import com.codrutsoft.codysettings.core.ui.AppIcon
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Intent
-import android.provider.Settings
 import android.text.format.DateUtils
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -68,12 +69,10 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.InstallMobile
-import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.QueryStats
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -85,22 +84,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -176,7 +170,7 @@ internal fun AppsListScreen(
     val barActions = listOfNotNull(
         // With one app picked, a shortcut to it comes first.
         selectedApps.singleOrNull()?.takeIf { !it.isUninstalled }?.let { app ->
-            BarAction(tr("Shortcut"), Icons.Rounded.AddToHomeScreen) { shortcutFor = app }
+            BarAction(tr("Shortcut"), Icons.AutoMirrored.Rounded.AddToHomeScreen) { shortcutFor = app }
         },
         BarAction(tr("Uninstall"), Icons.Rounded.Delete, can(AppAction.Uninstall)) { act(AppAction.Uninstall) },
         BarAction(tr("Install"), Icons.Rounded.InstallMobile, can(AppAction.Install)) { act(AppAction.Install) },
@@ -267,11 +261,7 @@ internal fun AppsListScreen(
             }
 
             if (apps == null) {
-                item {
-                    Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
-                }
+                item { ListLoading() }
             } else {
                 item {
                     Row(
@@ -504,11 +494,6 @@ private fun DetailText(text: String) {
     )
 }
 
-internal fun permissionSummary(app: AppEntry): String = when (app.runtimePermissionsRequested) {
-    0 -> tr("No permissions")
-    else -> "${app.runtimePermissionsGranted} of ${app.runtimePermissionsRequested} permissions allowed"
-}
-
 internal fun lastUsedSummary(lastUsed: Long?, hasUsageAccess: Boolean): String = when {
     !hasUsageAccess -> tr("Last used: needs usage access")
     lastUsed == null -> tr("Not used in the last year")
@@ -589,7 +574,7 @@ private fun PermissionSwitch(app: AppEntry, permission: String) {
                     AppRepository.markPermission(app.packageName, permission, on)
                 } else {
                     AppLog.w("AppsList", "pm ${if (on) "grant" else "revoke"} $permission for ${app.packageName}: ${r.message}")
-                    Toast.makeText(context, "${app.label}: ${r.message.ifBlank { "couldn't change it" }}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, tr("%1\$s: couldn't change it", app.label), Toast.LENGTH_LONG).show()
                 }
             }
         },

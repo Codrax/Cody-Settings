@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 import com.codrutsoft.codysettings.core.ui.helperAdb
 import com.codrutsoft.codysettings.core.ui.settingsAdb
@@ -19,7 +24,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DataSaverOn
@@ -32,11 +36,9 @@ import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -47,7 +49,6 @@ import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.feature.settings.shell.WifiMain
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -151,13 +152,13 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
     fun run(label: String, cmd: String) {
         scope.launch {
             val r = ShizukuShell.run(cmd)
-            if (!r.ok) Toast.makeText(context, "$label: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
             read()
         }
     }
 
     ScreenScaffold(title = tr("Mobile data"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item { SettingsGroup { ToggleRow(QuickToggle.MobileData, on, tr("Enabled")) } }
             if (info.isNotEmpty()) item {
                 SectionHeader(tr("Now"))
@@ -179,15 +180,15 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
                 }
             }
             val s = state
-            if (!loaded) item { ShellLoading() }
-            if (loaded && s == null) item { Hint(tr("Needs Shizuku (or root) for the settings below")) }
+            if (!loaded) loadingSkeleton(4, 3)
+            if (loaded && s == null) loadFailed()
             if (s != null) item {
                 SectionHeader(tr("Settings"))
                 SettingsGroup {
                     s.roaming?.let { r ->
                         SwitchRow(
                             title = tr("Data roaming"), summary = tr("Use mobile data in other countries' networks (charges may apply)"), icon = Icons.Rounded.Public,
-                            checked = r, onCheckedChange = { v -> run(tr("Data roaming"), helperCommand(context, WifiMain::class.java) + " roam $subId ${if (v) "on" else "off"}") }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "roam $subId ${if (r) "on" else "off"}"),
+                            checked = r, onCheckedChange = { v -> run(tr("Data roaming"), helperCommand(context, WifiMain::class.java) + " roam $subId ${if (v) "on" else "off"}") }, adb = helperAdb(WifiMain::class.java, null, "roam $subId ${if (r) "on" else "off"}"),
                         )
                     }
                     if (s.allowed.isNotEmpty()) {

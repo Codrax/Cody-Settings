@@ -1,5 +1,13 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.content.res.Configuration
+import android.util.DisplayMetrics
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 import com.codrutsoft.codysettings.core.ui.settingsAdb
 
@@ -29,7 +37,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -56,11 +63,9 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,7 +79,6 @@ import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -92,7 +96,7 @@ private fun sysInt(name: String, type: String): Int? {
     return runCatching { if (type == "bool") (if (Resources.getSystem().getBoolean(id)) 1 else 0) else Resources.getSystem().getInteger(id) }.getOrNull()
 }
 
-private val TIME = DateTimeFormatter.ofPattern(tr("HH:mm"))
+private val TIME = DateTimeFormatter.ofPattern("HH:mm")
 
 private data class NightLight(val on: Boolean, val auto: Int, val start: LocalTime, val end: LocalTime, val kelvin: Int?)
 private data class Refresh(val peak: Float?, val min: Float?)
@@ -134,7 +138,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
     fun run(label: String, cmd: String) {
         scope.launch {
             val r = ShizukuShell.run(cmd)
-            if (!r.ok) Toast.makeText(context, "$label: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
             reload()
         }
     }
@@ -146,7 +150,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
         d.supportedModes.filter { it.physicalWidth == mode.physicalWidth && it.physicalHeight == mode.physicalHeight }
             .map { Math.round(it.refreshRate) }.distinct().sorted()
     }
-    val darkNow = (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+    val darkNow = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     val scheduled = night == UiModeManager.MODE_NIGHT_AUTO || night == UiModeManager.MODE_NIGHT_CUSTOM
     val nightLightAvailable = remember { sysInt("config_nightDisplayAvailable", "bool") != 0 }
     val kMin = remember { sysInt("config_nightDisplayColorTemperatureMin", "integer") ?: 2596 }
@@ -154,7 +158,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
     val kDefault = remember { sysInt("config_nightDisplayColorTemperatureDefault", "integer") ?: 2850 }
 
     ScreenScaffold(title = tr("Display"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ThemeCard(tr("Light"), dark = false, selected = !darkNow, Modifier.weight(1f)) { run(tr("Theme"), "cmd uimode night no") }
@@ -240,8 +244,8 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                 }
             }
             item { DisplayExtras() }
-            if (!loaded) item { ShellLoading() }
-            if (loaded && state == null) item { Hint(tr("Needs Shizuku (or root) for refresh rate and Eye comfort shield")) }
+            if (!loaded) loadingSkeleton(3, 3)
+            if (loaded && state == null) loadFailed()
             item {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
@@ -325,7 +329,7 @@ private fun TemperatureRow(kelvin: Int, min: Int, max: Int, onSet: (Int) -> Unit
     }
 }
 
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TimeDialog(initial: LocalTime, onDismiss: () -> Unit, onPick: (LocalTime) -> Unit) {
     val state = rememberTimePickerState(initial.hour, initial.minute, is24Hour = true)
@@ -337,7 +341,7 @@ private fun TimeDialog(initial: LocalTime, onDismiss: () -> Unit, onPick: (Local
     )
 }
 
-// ---------------------------------------------------------------- screen mode, zoom, font, timeout, navigation
+// Screen mode, zoom, font, timeout, navigation
 
 /** AOSP color modes (Settings.System display_color_mode); vendor modes are 256 and up. */
 private fun colorModeName(m: Int) = when (m) { 0 -> tr("Natural"); 1 -> tr("Boosted"); 2 -> tr("Saturated"); 3 -> tr("Adaptive"); else -> tr("Vendor mode %1\$s", m - 255) }
@@ -352,7 +356,7 @@ private fun timeoutLabel(ms: Int) = when {
 
 /** Screen zoom steps like Android's own: one smaller, default, then up to 3 larger (as wide as 320 dp allows). */
 private fun zoomSteps(context: Context): List<Int> {
-    val def = android.util.DisplayMetrics.DENSITY_DEVICE_STABLE
+    val def = DisplayMetrics.DENSITY_DEVICE_STABLE
     val dm = context.resources.displayMetrics
     val minPx = minOf(dm.widthPixels, dm.heightPixels)
     val maxScale = minOf(1.5, (minPx / 320.0) / (def / 160.0))

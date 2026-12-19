@@ -1,23 +1,31 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import androidx.core.content.ContextCompat
+import androidx.compose.runtime.DisposableEffect
+import android.content.Intent
+import android.content.IntentFilter
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.widget.Toast
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Cable
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 import com.codrutsoft.codysettings.core.ui.NavigationRow
@@ -25,7 +33,6 @@ import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.core.ui.settingsAdb
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 
 /** What a USB cable is used for. "" = charging only. ncm is the newer tethering some phones use. */
@@ -68,32 +75,32 @@ internal fun UsbScreen(onBack: () -> Unit) {
     }
     LaunchedEffect(reloadKey()) { read() }
     // Plugging or unplugging a cable: read again, and once more after Android has settled the USB mode.
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        val receiver = object : android.content.BroadcastReceiver() {
-            override fun onReceive(c: android.content.Context, i: android.content.Intent) {
+    DisposableEffect(Unit) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
                 if (isInitialStickyBroadcast) return
-                scope.launch { read(); kotlinx.coroutines.delay(1_500); read() }
+                scope.launch { read(); delay(1_500); read() }
             }
         }
-        val filter = android.content.IntentFilter().apply {
+        val filter = IntentFilter().apply {
             addAction("android.hardware.usb.action.USB_STATE")
-            addAction(android.content.Intent.ACTION_POWER_CONNECTED)
-            addAction(android.content.Intent.ACTION_POWER_DISCONNECTED)
+            addAction(Intent.ACTION_POWER_CONNECTED)
+            addAction(Intent.ACTION_POWER_DISCONNECTED)
         }
-        androidx.core.content.ContextCompat.registerReceiver(context, receiver, filter, androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
         onDispose { context.unregisterReceiver(receiver) }
     }
     fun run(cmd: String, done: String?) = scope.launch {
         val r = ShizukuShell.run(cmd)
-        if (!r.ok) Toast.makeText(context, "Couldn't: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+        if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
         else if (done != null) Toast.makeText(context, done, Toast.LENGTH_SHORT).show()
         read()
     }
 
-    PageListPublic("USB", onBack) {
+    PageList("USB", onBack) {
         val s = state
-        if (!loaded) item { ShellLoading() }
-        if (loaded && s == null) item { Hint(tr("Needs Shizuku (or root) to read and change USB settings here")) }
+        if (!loaded) loadingSkeleton(4)
+        if (loaded && s == null) loadFailed()
         if (s != null) {
             item {
                 SectionHeader(tr("This connection"))

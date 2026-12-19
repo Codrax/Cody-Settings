@@ -15,11 +15,14 @@
     <string name="t_d99572ea7f93bb41" formatted="false">¿%1$s %2$s aplicaciones?</string>
     <string name="t_68048399cc734cf5" formatted="false">%1$s / 100 (valoración propia de Android)</string>
     <string name="t_b7c67dbe074b0e7f" formatted="false">%1$s Hz · esta pantalla solo tiene una</string>
+    <string name="t_c000cac49c163142" formatted="false">%1$s cambiado</string>
     <string name="t_3433719fddd3807" formatted="false">%1$s no se pudieron olvidar</string>
     <string name="t_1f44b3a4ce1de38f" formatted="false">%1$s no se pudieron subir</string>
     <string name="t_4397c3995ce7d2fd" formatted="false">%1$s archivos no se pudieron guardar</string>
     <string name="t_7c842b2fd7d3be23" formatted="false">UAD califica %1$s de estas como Expert o Unsafe: quitarlas puede estropear el teléfono.</string>
+    <string name="t_e13baf09aeaa0e1f" formatted="false">%1$s seleccionados</string>
     <string name="t_90dfeb74000041db" formatted="false">Los ajustes de %1$s probablemente no hagan nada aquí o abran páginas que no existen.</string>
+    <string name="t_f078e37760d1e8ab" formatted="false">%1$s: no se pudo cambiar</string>
     <string name="t_cba8d75278ccf600" formatted="false">%1$s: necesita Shizuku (o root)</string>
     <string name="t_6fd0ff24cffc208" formatted="false">. Reinicia ADB: vuelve a iniciar Shizuku si se detiene.</string>
     <string name="t_5711752a75252f08" formatted="false">1024–65535; vacío lo desactiva. ADB se reinicia.</string>
@@ -103,6 +106,7 @@
     <string name="t_d5e2a208200c1ee" formatted="false">Usar siempre la GPU para componer la pantalla · necesita root</string>
     <string name="t_326d67d2371a7626" formatted="false">Siempre activa</string>
     <string name="t_31b0deda0cac048e" formatted="false">VPN siempre activada</string>
+    <string name="t_ad264802a8959b3f" formatted="false">VPN siempre activada: no se pudo cambiar</string>
     <string name="t_d6c33a0eb802745d" formatted="false">Android equilibra el uso en segundo plano y la batería. Recomendado.</string>
     <string name="t_1b4891e09558d572" formatted="false">Android no gestiona este puerto, así que sus ajustes IP no se pueden cambiar</string>
     <string name="t_9a54419a1db27353" formatted="false">Android mantiene esta app sin restricciones; no se puede cambiar.</string>
@@ -214,6 +218,7 @@
     <string name="t_d43c9397069c17da" formatted="false">Ajustes de Bluetooth</string>
     <string name="t_cc61a75d0128e339" formatted="false">Nivel de registro de la pila Bluetooth</string>
     <string name="t_a4674c75387bd1d9" formatted="false">Compartir conexión por Bluetooth</string>
+    <string name="t_8906ad17f4b7e8f8" formatted="false">Compartir conexión por Bluetooth: no se pudo cambiar</string>
     <string name="t_b6c13789a500d141" formatted="false">El Bluetooth se vuelve a activar al día siguiente de desactivarlo</string>
     <string name="t_f57193adefe06ddf" formatted="false">Tipo de Bluetooth</string>
     <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Ajustes de Bluetooth</string>
@@ -248,12 +253,10 @@
     <string name="t_6b4d1a3258f72892" formatted="false">Se puede volver a activar en modo avión</string>
     <string name="t_9a76ab9d2153707" formatted="false">No se puede abrir esta carpeta (sin permiso)</string>
     <string name="t_69af18d1de5784d5" formatted="false">No se puede poner %1$s dentro de sí misma</string>
-    <string name="t_be3d79d9709d696b" formatted="false">No se puede leer el manifiesto: %1$s</string>
     <string name="t_2ceb11be2290bb1b" formatted="false">Cancelar</string>
     <string name="t_97c6444b165ca5c5" formatted="false">Kit de coche</string>
     <string name="t_867ae6f7a84d07d7" formatted="false">Operador</string>
     <string name="t_2cc7cd11d9b856cd" formatted="false">Categorías</string>
-    <string name="t_6b508a3184a4eccf" formatted="false">Las categorías no están disponibles aquí</string>
     <string name="t_f5d0bba95a53c5b7" formatted="false">Cambiar el brillo, el tono y otros ajustes del sistema</string>
     <string name="t_90c9a56f0859cad8" formatted="false">Cambiar apps predeterminadas</string>
     <string name="t_667da89283ab2c6f" formatted="false">Cambiar fondo de pantalla</string>
@@ -288,7 +291,6 @@
     <string name="t_48e37274c9019142" formatted="false">Temperatura de color</string>
     <string name="t_7e860296d38b6351" formatted="false">Colores</string>
     <string name="t_49bf5147f59ae88" formatted="false">Colores de tu fondo de pantalla</string>
-    <string name="t_392f667420703599" formatted="false">Próximamente</string>
     <string name="t_66245f907dea17f4" formatted="false">Comunes</string>
     <string name="t_7c87dc5c593f3de6" formatted="false">Compacto</string>
     <string name="t_a6d4361f17423080" formatted="false">Componente</string>
@@ -327,36 +329,36 @@
     <string name="t_544d26bccb164fab" formatted="false">Copiar ruta</string>
     <string name="t_9867a04d2df709c0" formatted="false">Copiando…</string>
     <string name="t_cffc5af58dceda9e" formatted="false">Derechos de autor</string>
+    <string name="t_e7a0c4b65446e29d" formatted="false">No se pudo añadir</string>
     <string name="t_dfb17251fad67278" formatted="false">No se pudo añadir aquí; usa el panel de edición de Ajustes rápidos</string>
-    <string name="t_7cf3b327439db488" formatted="false">No se pudo añadir: %1$s</string>
     <string name="t_b94a3cfee21c4f" formatted="false">No se pudo añadir el acceso directo</string>
-    <string name="t_f505e4024c771cf7" formatted="false">No se pudo cambiar: %1$s</string>
     <string name="t_ff11be8739f85d2a" formatted="false">No se pudo cambiar: necesita Shizuku</string>
+    <string name="t_ad6ea50c370139ff" formatted="false">No se pudo cambiar este ajuste</string>
+    <string name="t_d13de8e05dee0ebd" formatted="false">No se pudo conectar</string>
     <string name="t_10d9e30347a31aa8" formatted="false">No se pudo conectar: %1$s</string>
     <string name="t_4b9e1ab180726be7" formatted="false">No se pudo crear: %1$s</string>
     <string name="t_32115df3990721de" formatted="false">No se pudo borrar todo: %1$s</string>
+    <string name="t_c0d8ee36445cd7f7" formatted="false">No se pudo eliminar</string>
+    <string name="t_3a3db91441a802c5" formatted="false">No se pudo olvidar</string>
     <string name="t_15661424fdaa5b60" formatted="false">No se pudo olvidar: %1$s</string>
     <string name="t_b6519b33fde33e78" formatted="false">No se obtuvo permiso para buscar dispositivos</string>
+    <string name="t_95726781dce9e9eb" formatted="false">No se pudieron cargar estos ajustes</string>
     <string name="t_ecb48eebb34b2878" formatted="false">No se pudo abrir %1$s</string>
     <string name="t_482c80f3cd5cc912" formatted="false">No se pudo abrir</string>
-    <string name="t_10fa5f65bf046723" formatted="false">No se pudo abrir: %1$s</string>
+    <string name="t_a7710743baa77d0c" formatted="false">No se pudo abrir la página de inicio de sesión</string>
     <string name="t_f2e815d675fca125" formatted="false">No se pudo abrir la página de inicio de sesión: %1$s</string>
     <string name="t_d21d0f5f680dcfbb" formatted="false">No se pudo leer el Bluetooth</string>
     <string name="t_976181f3f8a33e88" formatted="false">No se pudo leer el NFC</string>
     <string name="t_2fc9ec30c00e8a2e" formatted="false">No se pudieron leer las redes Wi-Fi</string>
-    <string name="t_279900090eb150ec" formatted="false">No se pudieron leer las SIM:</string>
-    <string name="t_4695fbd3add4a988" formatted="false">No se pudieron leer las categorías:</string>
     <string name="t_7b3a790cf2072745" formatted="false">No se pudo leer el archivo: %1$s</string>
-    <string name="t_c1e1e7a0e0313036" formatted="false">No se pudo leer el historial (necesita Shizuku o root)</string>
+    <string name="t_5f9ed2ddc6635f3b" formatted="false">No se pudo leer el manifiesto</string>
     <string name="t_419d48769db11a34" formatted="false">No se pudieron leer: %1$s</string>
     <string name="t_da02d490aee1725d" formatted="false">No se pudo leer la sincronización de esta cuenta</string>
-    <string name="t_40dbde00cf5adddf" formatted="false">No se pudo leer la sincronización de esta cuenta:</string>
-    <string name="t_e515eaaf5093bc89" formatted="false">No se pudo reiniciar: %1$s</string>
+    <string name="t_223f7c65cc834bad" formatted="false">No se pudo reiniciar</string>
+    <string name="t_af2a2c2ade591a9c" formatted="false">No se pudo guardar</string>
     <string name="t_ca5811e5d11a95ff" formatted="false">No se pudo guardar %1$s</string>
     <string name="t_bb153ad4f2b7f6ed" formatted="false">No se pudo guardar el APK</string>
     <string name="t_b129d9aaf7943d95" formatted="false">No se pudo guardar: %1$s</string>
-    <string name="t_386e31e8ec6b1dd2" formatted="false">No se pudo iniciar el asistente de SIM. Reinstala la app por completo (no con Apply Changes) y vuelve a intentarlo.</string>
-    <string name="t_c7b4f913650408d6" formatted="false">No se pudo iniciar el asistente de sincronización. Reinstala la app por completo (no con Apply Changes) y vuelve a intentarlo.</string>
     <string name="t_382a2aa3984474dd" formatted="false">Crear</string>
     <string name="t_f5384f773c8b2735" formatted="false">Crear acceso directo</string>
     <string name="t_4a58e62083970a56" formatted="false">Creando…</string>
@@ -525,7 +527,9 @@
     <string name="t_eed90ba9a08105a4" formatted="false">Forzar detención</string>
     <string name="t_9968074e90d0010" formatted="false">Primer plano %1$s · segundo plano %2$s</string>
     <string name="t_7175399dc6314dac" formatted="false">Olvidar</string>
+    <string name="t_eaf596f9ecda82ef" formatted="false">¿Olvidar %1$s redes?</string>
     <string name="t_5fd43c8f8c120430" formatted="false">¿Olvidar %1$s?</string>
+    <string name="t_6bbdd7bf928eed86" formatted="false">¿Olvidar 1 red?</string>
     <string name="t_92aa72f1fd27bcd" formatted="false">Olvidada</string>
     <string name="t_887f0ad2a1f07540" formatted="false">Ventanas de formato libre</string>
     <string name="t_8138e8742e12f2ca" formatted="false">De la sesión anterior</string>
@@ -689,6 +693,7 @@
     <string name="t_7cba76b200e22d90" formatted="false">Mantener pulsado inicio o encendido</string>
     <string name="t_4efeeeb48a45a316" formatted="false">Aspecto</string>
     <string name="t_b44d6dc1f672ce82" formatted="false">Buscando dispositivos…</string>
+    <string name="t_469a5a731eaf4a08" formatted="false">Buscando redes…</string>
     <string name="t_24f3a319b88552c1" formatted="false">Baja</string>
     <string name="t_c66cacb995ba26c8" formatted="false">Dirección MAC</string>
     <string name="t_cac3d99be1632c3d" formatted="false">Versión de MAP</string>
@@ -769,26 +774,6 @@
     <string name="t_afdd1a969c5127b9" formatted="false">Necesario para</string>
     <string name="t_ca8625b52cd6471c" formatted="false">Necesita Android 12 o posterior</string>
     <string name="t_407b9e3fa839326d" formatted="false">Necesita Shizuku</string>
-    <string name="t_10a083f8a5d490d7" formatted="false">Necesita Shizuku (o root)</string>
-    <string name="t_7051883c4f6a0ad4" formatted="false">Necesita Shizuku (o root) para la frecuencia de actualización y el Protector de confort visual</string>
-    <string name="t_d513370d7d6fa40" formatted="false">Necesita Shizuku (o root) para las opciones de abajo</string>
-    <string name="t_9ee035fd8912bdb1" formatted="false">Necesita Shizuku (o root) para los ajustes de abajo</string>
-    <string name="t_dbb906a25dfb9102" formatted="false">Necesita Shizuku (o root) para los ajustes de aquí</string>
-    <string name="t_2e4b31b138d00d7" formatted="false">Necesita Shizuku (o root) para lo que puede interrumpir</string>
-    <string name="t_b3270f70a86e7226" formatted="false">Necesita Shizuku (o root) para cambiar las categorías aquí</string>
-    <string name="t_809b37bd9c596c88" formatted="false">Necesita Shizuku (o root) para cambiar los colores</string>
-    <string name="t_cebab9734b40fdbb" formatted="false">Necesita Shizuku (o root) para cambiar las apps predeterminadas aquí</string>
-    <string name="t_c3035f46855d526b" formatted="false">Necesita Shizuku (o root) para cambiar la sincronización aquí</string>
-    <string name="t_80d6842975949642" formatted="false">Necesita Shizuku (o root) para cambiar el punto de acceso aquí</string>
-    <string name="t_8e270d8d6796043d" formatted="false">Necesita Shizuku (o root) para mostrar los dispositivos Bluetooth</string>
-    <string name="t_57a4c85522e4ad19" formatted="false">Necesita Shizuku (o root) para mostrar las redes Wi-Fi</string>
-    <string name="t_63f4ca4d36bff050" formatted="false">Necesita Shizuku (o root) para mostrar las cuentas</string>
-    <string name="t_1dd68f5fc8402839" formatted="false">Necesita Shizuku (o root) para mostrar los servicios en ejecución</string>
-    <string name="t_d31616253c7d0ead" formatted="false">Necesita Shizuku (o root) para gestionar las SIM aquí</string>
-    <string name="t_d21aab52796ed635" formatted="false">Necesita Shizuku (o root) para leer el NFC</string>
-    <string name="t_b363b57bbb57c124" formatted="false">Necesita Shizuku (o root) para leer y cambiar los ajustes USB aquí</string>
-    <string name="t_96c6f9ebe6353aea" formatted="false">Necesita Shizuku (o root) para leer qué app abre cada enlace</string>
-    <string name="t_4f7e610a25a9ea3a" formatted="false">Necesita Shizuku (o root) para activar o desactivar servicios</string>
     <string name="t_9feb1a1345ccc3e5" formatted="false">Red</string>
     <string name="t_9e901c7a0629522e" formatted="false">Acceso a red (PANU)</string>
     <string name="t_2a7072fa3eb47a0f" formatted="false">Punto de acceso a red</string>
@@ -997,7 +982,7 @@
     <string name="t_e7bee6e9a9b5394c" formatted="false">Privado</string>
     <string name="t_dc792a86fbd4fb" formatted="false">DNS privado</string>
     <string name="t_8cc2b2930f63d4a8" formatted="false">Proveedor de DNS privado</string>
-    <string name="t_5a67ab6fdb7467c6" formatted="false">DNS privado: %1$s</string>
+    <string name="t_5df9ff024be9b82" formatted="false">DNS privado: no se pudo cambiar</string>
     <string name="t_5cb8da5946bedf50" formatted="false">Las actividades privadas se abren mediante Shizuku. Inicia Shizuku y vuelve a intentarlo.</string>
     <string name="t_fdb248bcde0f2f07" formatted="false">Procesador</string>
     <string name="t_4f48514df00ebb99" formatted="false">Protanomalía (rojo-verde)</string>
@@ -1154,7 +1139,6 @@
     <string name="t_ef0711c123ba96c" formatted="false">Shizuku y los permisos que usa Cody Settings</string>
     <string name="t_f4a96e68bb08dc76" formatted="false">Shizuku se está ejecutando. Deja que Cody Settings lo use.</string>
     <string name="t_3b53ce5260ef5ad7" formatted="false">Shizuku es demasiado antiguo</string>
-    <string name="t_3e8a9da6e791fb5f" formatted="false">Shizuku no está conectado (y no se usa root)</string>
     <string name="t_c6bf2cb812cf9f2f" formatted="false">Shizuku no está instalado</string>
     <string name="t_d7cf46e355b9a086" formatted="false">Shizuku no se está ejecutando</string>
     <string name="t_985ebd80bbb72d90" formatted="false">Shizuku no se está ejecutando. Inícialo y vuelve a probar el acceso directo.</string>
@@ -1459,6 +1443,7 @@
     <string name="t_88c7a2022d5aa211" formatted="false">Advertencia</string>
     <string name="t_9375cab2f4e8da28" formatted="false">Reloj</string>
     <string name="t_680119021b521f09" formatted="false">Débil</string>
+    <string name="t_d8908605c8811670" formatted="false">Redes más débiles ocultas: %1$s (menú de orden)</string>
     <string name="t_3bdebc83990b1536" formatted="false">Implementación de WebView</string>
     <string name="t_cdb1bac161852c73" formatted="false">Bienvenida</string>
     <string name="t_bbb9625081deb81a" formatted="false">Qué puede interrumpir • Duración</string>

@@ -1,0 +1,27 @@
+Cody Settings gets to the options the stock Settings app hides or makes hard to reach. It uses <a href="https://shizuku.rikka.app/">Shizuku</a> (or root, if you have it) to read and change settings with the same access as adb shell, so no computer is needed once Shizuku is running.
+
+<b>Settings</b>
+<ul>
+<li>Wi-Fi, mobile data, Bluetooth, NFC, hotspot, SIM cards, USB, display, sound, notifications, Do not disturb and developer options</li>
+<li>Options Android only exposes through adb, like Bluetooth codecs, static ADB port, animation scales and per-network Wi-Fi details</li>
+<li>Vendor pages with shortcuts into Samsung, Xiaomi, OnePlus, Pixel and other manufacturers' own settings</li>
+</ul>
+
+<b>Apps</b>
+<ul>
+<li>Permissions, including ADB-only ones, notification categories, battery mode, data use and storage</li>
+<li>Activities and components, manifest viewer, APK export</li>
+<li>Debloating with removal ratings from Universal Android Debloater</li>
+</ul>
+
+<b>Also</b>
+<ul>
+<li>Search across every setting, which opens the right page and points at the option</li>
+<li>A file browser that can see the whole phone through Shizuku</li>
+<li>Quick Settings tiles, favorites and home screen shortcuts</li>
+<li>Long-press a setting to copy the adb command that reads or changes it</li>
+</ul>
+
+Available in English, Romanian, German, Spanish, French, Russian, Hindi, Chinese and Japanese.
+
+Without Shizuku or root the app still works, but only shows what a normal app is allowed to change.

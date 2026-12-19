@@ -1,6 +1,23 @@
 package com.codrutsoft.codysettings.feature.settings
 
 
+import android.app.Activity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import android.content.BroadcastReceiver
+import android.os.Handler
+import android.content.IntentFilter
+import android.os.Looper
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.ui.draw.clip
@@ -35,7 +52,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
@@ -55,21 +71,15 @@ import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -83,10 +93,9 @@ import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.feature.settings.wifi.Hint
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// ---------------------------------------------------------------- settings (all verified on Android 17 / AOSP)
+// Settings
 
 /** A setting read and written through the shell (most of these are hidden from apps). */
 private data class Key(val table: String, val name: String)
@@ -134,7 +143,7 @@ private class SoundState {
     var loaded by mutableStateOf(false)
     fun on(k: Key, default: Boolean = true) = values?.get(k)?.let { it != "0" } ?: default
     fun intensity(i: Intensity) = values?.get(i.key)?.toIntOrNull() ?: i.default()
-    fun adb(k: Key) = com.codrutsoft.codysettings.core.ui.settingsAdb(k.table, k.name, values?.get(k))
+    fun adb(k: Key) = settingsAdb(k.table, k.name, values?.get(k))
 }
 
 @Composable
@@ -146,14 +155,14 @@ private fun rememberSoundState(): Pair<SoundState, (Key, String) -> Unit> {
     val write: (Key, String) -> Unit = { k, v ->
         scope.launch {
             val r = ShizukuShell.run("settings put ${k.table} ${k.name} $v")
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             state.values = readKeys()
         }
     }
     return state to write
 }
 
-// ---------------------------------------------------------------- tests
+// Tests
 
 private fun testVibration(context: Context, usage: Int) {
     val v = context.getSystemService(Vibrator::class.java) ?: return
@@ -169,7 +178,7 @@ private fun testTone(stream: Int) {
     runCatching {
         val tg = ToneGenerator(stream, ToneGenerator.MAX_VOLUME)
         tg.startTone(ToneGenerator.TONE_PROP_BEEP2, 400)
-        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ tg.release() }, 600)
+        Handler(Looper.getMainLooper()).postDelayed({ tg.release() }, 600)
     }
 }
 
@@ -178,7 +187,7 @@ private fun TestButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) { Icon(Icons.Rounded.PlayArrow, contentDescription = tr("Test"), tint = MaterialTheme.colorScheme.primary) }
 }
 
-// ---------------------------------------------------------------- rows
+// Rows
 
 @Composable
 private fun SliderRow(
@@ -206,7 +215,7 @@ private fun SliderRow(
     }
 }
 
-// ---------------------------------------------------------------- volumes
+// Volumes
 
 /** Volume streams (AudioManager / AudioSystem STREAM_*). Assistant (11) and Accessibility (10) are hidden numbers. */
 private val STREAMS = listOf(
@@ -228,10 +237,10 @@ private fun Volumes() {
     var tick by remember { mutableStateOf(0) }
     // Volume keys, other apps: follow every change.
     DisposableEffect(Unit) {
-        val receiver = object : android.content.BroadcastReceiver() {
+        val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) { tick++ }
         }
-        val filter = android.content.IntentFilter("android.media.VOLUME_CHANGED_ACTION").apply { addAction(AudioManager.RINGER_MODE_CHANGED_ACTION) }
+        val filter = IntentFilter("android.media.VOLUME_CHANGED_ACTION").apply { addAction(AudioManager.RINGER_MODE_CHANGED_ACTION) }
         ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
         onDispose { context.unregisterReceiver(receiver) }
     }
@@ -258,7 +267,7 @@ private fun Volumes() {
     }
 }
 
-// ---------------------------------------------------------------- pages
+// Pages
 
 @Composable
 internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
@@ -268,7 +277,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     val mode by rememberRingerMode()
     val modes = remember { ringerModes(context) }
     var tones by remember { mutableStateOf(0) }
-    // Extra ringtone / notification sound keys this phone has (e.g. one per SIM on Samsung). Read from the phone, never assumed.
+    // Extra ringtone and notification sound keys, e.g. one per SIM on Samsung.
     var extraTones by remember { mutableStateOf<List<Pair<String, String?>>>(emptyList()) }
     LaunchedEffect(reloadKey()) {
         tones++
@@ -281,18 +290,18 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
         }.sortedBy { it.first }
     }
 
-    // Ringtone / notification / alarm sound pickers. Written with Android's own call (needs "modify system settings", granted through the shell).
+    // Sound pickers. Saved with Android's own call, which needs "modify system settings" (granted through the shell).
     var pickingType by remember { mutableStateOf(0) }
     var pickingKey by remember { mutableStateOf<String?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
-        if (res.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        if (res.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
         val uri = if (Build.VERSION.SDK_INT >= 33) res.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
         else @Suppress("DEPRECATION") res.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
         val type = pickingType
         pickingKey?.let { key ->
             scope.launch {
                 val r = ShizukuShell.run("settings put system $key '${uri?.toString() ?: ""}'")
-                if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+                if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
                 ShizukuShell.run("settings list system").takeIf { it.ok }?.let { res ->
                     extraTones = extraTones.map { (k, v) -> k to (res.output.lines().firstOrNull { it.startsWith("$k=") }?.substringAfter('=')?.takeIf { it.isNotBlank() && it != "null" } ?: v.takeIf { k != key }) }
                 }
@@ -323,7 +332,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     fun toneName(type: Int): String = uriName(RingtoneManager.getActualDefaultRingtoneUri(context, type))
 
     ScreenScaffold(title = tr("Sounds and vibration"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 RingerSelector(modes, mode) { m -> scope.launch { runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${m.command}") } }
             }
@@ -354,8 +363,8 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                 if (extraTones.isEmpty()) Hint(tr("This phone keeps one ringtone and one notification sound for all SIMs. Phones that keep one per SIM (like Samsung) show a row for each SIM here."))
             }
             item { Volumes() }
-            if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root) for the settings below")) }
+            if (!s.loaded) loadingSkeleton(3, 4)
+            if (s.loaded && s.values == null) loadFailed()
             if (s.values != null) {
                 item {
                     SectionHeader(tr("System sounds"))
@@ -429,9 +438,9 @@ private fun IntensityRow(s: SoundState, write: (Key, String) -> Unit, i: Intensi
 internal fun NotificationVibrationScreen(onBack: () -> Unit) {
     val (s, write) = rememberSoundState()
     ScreenScaffold(title = tr("Notification vibration"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
-            if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root)")) }
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+            if (!s.loaded) loadingSkeleton(4)
+            if (s.loaded && s.values == null) loadFailed()
             if (s.values != null) item {
                 val on = s.on(VIBRATE_ON)
                 SettingsGroup {
@@ -451,9 +460,9 @@ internal fun NotificationVibrationScreen(onBack: () -> Unit) {
 internal fun SystemVibrationScreen(onBack: () -> Unit) {
     val (s, write) = rememberSoundState()
     ScreenScaffold(title = tr("System vibration"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
-            if (!s.loaded) item { ShellLoading() }
-            if (s.loaded && s.values == null) item { Hint(tr("Needs Shizuku (or root)")) }
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+            if (!s.loaded) loadingSkeleton(4)
+            if (s.loaded && s.values == null) loadFailed()
             if (s.values != null) item {
                 val on = s.on(VIBRATE_ON)
                 SettingsGroup {
@@ -475,29 +484,29 @@ internal fun SystemVibrationScreen(onBack: () -> Unit) {
 @Composable
 private fun RingerSelector(modes: List<RingerMode>, mode: RingerMode, onPick: (RingerMode) -> Unit) {
     val index = modes.indexOf(mode).coerceAtLeast(0)
-    androidx.compose.foundation.layout.BoxWithConstraints(
+    BoxWithConstraints(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).height(96.dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(28.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .padding(6.dp),
     ) {
         val w = maxWidth / modes.size
-        val x by androidx.compose.animation.core.animateDpAsState(w * index, androidx.compose.animation.core.spring(dampingRatio = 0.8f, stiffness = 500f), label = "ringer")
+        val x by animateDpAsState(w * index, spring(dampingRatio = 0.8f, stiffness = 500f), label = "ringer")
         Box(
             Modifier.offset(x = x).width(w).fillMaxHeight()
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                .clip(RoundedCornerShape(22.dp))
                 .background(MaterialTheme.colorScheme.primaryContainer),
         )
         Row(Modifier.fillMaxSize()) {
             modes.forEach { m ->
                 val picked = m == mode
-                val color by androidx.compose.animation.animateColorAsState(
+                val color by animateColorAsState(
                     if (picked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant, label = "ringerColor",
                 )
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).clickable { onPick(m) },
+                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(22.dp)).clickable { onPick(m) },
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(
                         when (m) { RingerMode.Sound -> Icons.AutoMirrored.Rounded.VolumeUp; RingerMode.Vibrate -> Icons.Rounded.Vibration; RingerMode.Mute -> Icons.AutoMirrored.Rounded.VolumeOff },

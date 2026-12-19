@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.nfc
 
+import android.os.Process
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.ComponentName
@@ -52,7 +53,7 @@ object NfcRepository {
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error
 
-    private val user get() = android.os.Process.myUid() / 100_000
+    private val user get() = Process.myUid() / 100_000
     /** Android 15 made the default payment app a role ("Wallet"). */
     val usesWalletRole get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
 
@@ -60,7 +61,7 @@ object NfcRepository {
 
     suspend fun refresh(context: Context) {
         if (!ShizukuShell.isAvailable) {
-            _error.value = tr("Needs Shizuku (or root) to read NFC")
+            _error.value = tr("Couldn't read NFC")
             return
         }
         val r = ShizukuShell.run(
@@ -71,7 +72,7 @@ object NfcRepository {
         )
         val json = r.output.lines().lastOrNull { it.startsWith("{") }
         if (json == null) {
-            _error.value = r.message.ifBlank { tr("Couldn't read NFC") }.removePrefix("error: ")
+            _error.value = tr("Couldn't read NFC")
             return
         }
         val extra = r.output.lines().filter { '=' in it && !it.startsWith("{") }.associate { it.substringBefore('=') to it.substringAfter('=').trim() }

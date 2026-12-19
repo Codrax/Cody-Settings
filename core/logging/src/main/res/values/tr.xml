@@ -26,12 +26,15 @@
     <string name="t_a60d6e7eb769fee9" formatted="false">%1$s MB</string>
     <string name="t_92e65451a92defd3" formatted="false">%1$s MHz</string>
     <string name="t_82b7e0c1bf187db8" formatted="false">%1$s Mbps</string>
+    <string name="t_c000cac49c163142" formatted="false">%1$s changed</string>
     <string name="t_3433719fddd3807" formatted="false">%1$s couldn\'t be forgotten</string>
     <string name="t_1f44b3a4ce1de38f" formatted="false">%1$s couldn\'t be uploaded</string>
     <string name="t_584af45218769d13" formatted="false">%1$s dBm</string>
     <string name="t_4397c3995ce7d2fd" formatted="false">%1$s files couldn\'t be saved</string>
     <string name="t_7c842b2fd7d3be23" formatted="false">%1$s of these are rated Expert or Unsafe by UAD: removing them can break your phone.</string>
+    <string name="t_e13baf09aeaa0e1f" formatted="false">%1$s selected</string>
     <string name="t_90dfeb74000041db" formatted="false">%1$s settings will most likely do nothing here, or open pages that don\'t exist.</string>
+    <string name="t_f078e37760d1e8ab" formatted="false">%1$s: couldn\'t change it</string>
     <string name="t_cba8d75278ccf600" formatted="false">%1$s: needs Shizuku (or root)</string>
     <string name="t_6fd0ff24cffc208" formatted="false">. Restarts ADB: start Shizuku again if it stops.</string>
     <string name="t_9787e5f14691ee5b" formatted="false">1 MB</string>
@@ -93,7 +96,6 @@
     <string name="t_f8e156354e5bacb8" formatted="false">Activities</string>
     <string name="t_6c76b294d740446c" formatted="false">Activity</string>
     <string name="t_99129bab2c0314a5" formatted="false">Activity icon</string>
-    <string name="t_3674d23d70d2fd6d" formatted="false">AdGuard</string>
     <string name="t_dd7faa87991f9adb" formatted="false">Adaptive</string>
     <string name="t_efb8a6ad60fe2373" formatted="false">Adaptive (up to %1$s Hz)</string>
     <string name="t_b8d3f073e79a0b96" formatted="false">Adaptive brightness</string>
@@ -144,6 +146,7 @@
     <string name="t_d5e2a208200c1ee" formatted="false">Always use the GPU to compose the screen · needs root</string>
     <string name="t_326d67d2371a7626" formatted="false">Always-on</string>
     <string name="t_31b0deda0cac048e" formatted="false">Always-on VPN</string>
+    <string name="t_ad264802a8959b3f" formatted="false">Always-on VPN: couldn\'t change it</string>
     <string name="t_920f516982806210" formatted="false">Android %1$s (API %2$s) · %3$s</string>
     <string name="t_f40f3d12a16e8678" formatted="false">Android %1$s · API %2$s</string>
     <string name="t_686dd8c4ea736306" formatted="false">Android (AOSP)</string>
@@ -263,6 +266,7 @@
     <string name="t_d43c9397069c17da" formatted="false">Bluetooth settings</string>
     <string name="t_cc61a75d0128e339" formatted="false">Bluetooth stack log level</string>
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth tethering</string>
+    <string name="t_8906ad17f4b7e8f8" formatted="false">Bluetooth tethering: couldn\'t change it</string>
     <string name="t_b6c13789a500d141" formatted="false">Bluetooth turns back on the next day after you turn it off</string>
     <string name="t_f57193adefe06ddf" formatted="false">Bluetooth type</string>
     <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Bluetooth settings</string>
@@ -300,12 +304,10 @@
     <string name="t_6b4d1a3258f72892" formatted="false">Can be turned back on in flight mode</string>
     <string name="t_9a76ab9d2153707" formatted="false">Can\'t open this folder (no permission)</string>
     <string name="t_69af18d1de5784d5" formatted="false">Can\'t put %1$s inside itself</string>
-    <string name="t_be3d79d9709d696b" formatted="false">Can\'t read the manifest: %1$s</string>
     <string name="t_2ceb11be2290bb1b" formatted="false">Cancel</string>
     <string name="t_97c6444b165ca5c5" formatted="false">Car kit</string>
     <string name="t_867ae6f7a84d07d7" formatted="false">Carrier</string>
     <string name="t_2cc7cd11d9b856cd" formatted="false">Categories</string>
-    <string name="t_6b508a3184a4eccf" formatted="false">Categories aren\'t available here</string>
     <string name="t_f5d0bba95a53c5b7" formatted="false">Change brightness, ringtone and other system settings</string>
     <string name="t_90c9a56f0859cad8" formatted="false">Change default apps</string>
     <string name="t_667da89283ab2c6f" formatted="false">Change wallpaper</string>
@@ -335,9 +337,7 @@
     <string name="t_948755c2be3e19a4" formatted="false">Clipboard access alerts</string>
     <string name="t_5e8250fb85d64c23" formatted="false">Close</string>
     <string name="t_76454a064dd5f246" formatted="false">Close every screen as soon as you leave it</string>
-    <string name="t_762e855b54ee36e" formatted="false">Cloudflare</string>
     <string name="t_efba69f46cf8f595" formatted="false">Codec</string>
-    <string name="t_c1cc4054d99d0048" formatted="false">Codrut</string>
     <string name="t_d350e6107f83c91d" formatted="false">Codrut Software</string>
     <string name="t_5e7dbe484b674cf8" formatted="false">Codrut Software logo</string>
     <string name="t_5dd0b885b114700d" formatted="false">Cody Settings</string>
@@ -349,7 +349,6 @@
     <string name="t_48e37274c9019142" formatted="false">Color temperature</string>
     <string name="t_7e860296d38b6351" formatted="false">Colors</string>
     <string name="t_49bf5147f59ae88" formatted="false">Colors from your wallpaper</string>
-    <string name="t_392f667420703599" formatted="false">Coming soon</string>
     <string name="t_66245f907dea17f4" formatted="false">Common</string>
     <string name="t_7c87dc5c593f3de6" formatted="false">Compact</string>
     <string name="t_a6d4361f17423080" formatted="false">Component</string>
@@ -388,36 +387,36 @@
     <string name="t_544d26bccb164fab" formatted="false">Copy path</string>
     <string name="t_9867a04d2df709c0" formatted="false">Copying…</string>
     <string name="t_cffc5af58dceda9e" formatted="false">Copyright</string>
+    <string name="t_e7a0c4b65446e29d" formatted="false">Couldn\'t add it</string>
     <string name="t_dfb17251fad67278" formatted="false">Couldn\'t add it here; use the Quick Settings edit panel</string>
-    <string name="t_7cf3b327439db488" formatted="false">Couldn\'t add it: %1$s</string>
     <string name="t_b94a3cfee21c4f" formatted="false">Couldn\'t add the shortcut</string>
-    <string name="t_f505e4024c771cf7" formatted="false">Couldn\'t change it: %1$s</string>
     <string name="t_ff11be8739f85d2a" formatted="false">Couldn\'t change it: needs Shizuku</string>
+    <string name="t_ad6ea50c370139ff" formatted="false">Couldn\'t change this setting</string>
+    <string name="t_d13de8e05dee0ebd" formatted="false">Couldn\'t connect</string>
     <string name="t_10d9e30347a31aa8" formatted="false">Couldn\'t connect: %1$s</string>
     <string name="t_4b9e1ab180726be7" formatted="false">Couldn\'t create it: %1$s</string>
     <string name="t_32115df3990721de" formatted="false">Couldn\'t delete everything: %1$s</string>
+    <string name="t_c0d8ee36445cd7f7" formatted="false">Couldn\'t delete it</string>
+    <string name="t_3a3db91441a802c5" formatted="false">Couldn\'t forget it</string>
     <string name="t_15661424fdaa5b60" formatted="false">Couldn\'t forget it: %1$s</string>
     <string name="t_b6519b33fde33e78" formatted="false">Couldn\'t get permission to scan for devices</string>
+    <string name="t_95726781dce9e9eb" formatted="false">Couldn\'t load these settings</string>
     <string name="t_ecb48eebb34b2878" formatted="false">Couldn\'t open %1$s</string>
     <string name="t_482c80f3cd5cc912" formatted="false">Couldn\'t open it</string>
-    <string name="t_10fa5f65bf046723" formatted="false">Couldn\'t open it: %1$s</string>
+    <string name="t_a7710743baa77d0c" formatted="false">Couldn\'t open the sign-in page</string>
     <string name="t_f2e815d675fca125" formatted="false">Couldn\'t open the sign-in page: %1$s</string>
     <string name="t_d21d0f5f680dcfbb" formatted="false">Couldn\'t read Bluetooth</string>
     <string name="t_976181f3f8a33e88" formatted="false">Couldn\'t read NFC</string>
     <string name="t_2fc9ec30c00e8a2e" formatted="false">Couldn\'t read Wi-Fi networks</string>
-    <string name="t_279900090eb150ec" formatted="false">Couldn\'t read the SIMs: </string>
-    <string name="t_4695fbd3add4a988" formatted="false">Couldn\'t read the categories: </string>
     <string name="t_7b3a790cf2072745" formatted="false">Couldn\'t read the file: %1$s</string>
-    <string name="t_c1e1e7a0e0313036" formatted="false">Couldn\'t read the history (needs Shizuku or root)</string>
+    <string name="t_5f9ed2ddc6635f3b" formatted="false">Couldn\'t read the manifest</string>
     <string name="t_419d48769db11a34" formatted="false">Couldn\'t read them: %1$s</string>
     <string name="t_da02d490aee1725d" formatted="false">Couldn\'t read this account\'s sync</string>
-    <string name="t_40dbde00cf5adddf" formatted="false">Couldn\'t read this account\'s sync: </string>
-    <string name="t_e515eaaf5093bc89" formatted="false">Couldn\'t restart: %1$s</string>
+    <string name="t_223f7c65cc834bad" formatted="false">Couldn\'t restart it</string>
+    <string name="t_af2a2c2ade591a9c" formatted="false">Couldn\'t save</string>
     <string name="t_ca5811e5d11a95ff" formatted="false">Couldn\'t save %1$s</string>
     <string name="t_bb153ad4f2b7f6ed" formatted="false">Couldn\'t save the APK</string>
     <string name="t_b129d9aaf7943d95" formatted="false">Couldn\'t save: %1$s</string>
-    <string name="t_386e31e8ec6b1dd2" formatted="false">Couldn\'t start the SIM helper. Reinstall the app fully (not with Apply Changes), then try again.</string>
-    <string name="t_c7b4f913650408d6" formatted="false">Couldn\'t start the sync helper. Reinstall the app fully (not with Apply Changes), then try again.</string>
     <string name="t_382a2aa3984474dd" formatted="false">Create</string>
     <string name="t_f5384f773c8b2735" formatted="false">Create shortcut</string>
     <string name="t_4a58e62083970a56" formatted="false">Creating…</string>
@@ -458,7 +457,6 @@
     <string name="t_e3d0520724a66b09" formatted="false">Default for</string>
     <string name="t_216e743faf95b46b" formatted="false">Default payment app</string>
     <string name="t_92fedfc17531ecb8" formatted="false">Default wallet app</string>
-    <string name="t_d5a869ee32384272" formatted="false">DefaultApps</string>
     <string name="t_48022f6d5501d677" formatted="false">Defaults</string>
     <string name="t_dc673e73b5c13aea" formatted="false">Delete</string>
     <string name="t_44a9ac9dd7567f4a" formatted="false">Deleted</string>
@@ -594,7 +592,9 @@
     <string name="t_eed90ba9a08105a4" formatted="false">Force stop</string>
     <string name="t_9968074e90d0010" formatted="false">Foreground %1$s · background %2$s</string>
     <string name="t_7175399dc6314dac" formatted="false">Forget</string>
+    <string name="t_eaf596f9ecda82ef" formatted="false">Forget %1$s networks?</string>
     <string name="t_5fd43c8f8c120430" formatted="false">Forget %1$s?</string>
+    <string name="t_6bbdd7bf928eed86" formatted="false">Forget 1 network?</string>
     <string name="t_92aa72f1fd27bcd" formatted="false">Forgotten</string>
     <string name="t_887f0ad2a1f07540" formatted="false">Freeform windows</string>
     <string name="t_8138e8742e12f2ca" formatted="false">From previous session</string>
@@ -618,7 +618,6 @@
     <string name="t_c40cd77e0d29dbf8" formatted="false">Good</string>
     <string name="t_72ec7cdb9badc87f" formatted="false">Good Lock</string>
     <string name="t_79aa5c4f6fa632e1" formatted="false">Good or better</string>
-    <string name="t_d517473001a04866" formatted="false">Google</string>
     <string name="t_278ca0ec409483ba" formatted="false">Google (phone to phone)</string>
     <string name="t_1bc1976331ad1006" formatted="false">Google Pixel</string>
     <string name="t_dcda515fed6668f8" formatted="false">Google restore</string>
@@ -627,7 +626,6 @@
     <string name="t_1fa5da30ab2a484" formatted="false">Green · locked bootloader, official software</string>
     <string name="t_c54b96bd8324ed28" formatted="false">HCI snoop log</string>
     <string name="t_3b4c2ba4a5c1cc1" formatted="false">HCI snoop log socket</string>
-    <string name="t_e0b213257114529f" formatted="false">HH:mm</string>
     <string name="t_9d9a37a0ab09412e" formatted="false">Had internet before</string>
     <string name="t_e28977e43218f982" formatted="false">Hands-free</string>
     <string name="t_5f3695b0c5a3229e" formatted="false">Hands-free audio gateway</string>
@@ -779,6 +777,7 @@
     <string name="t_7cba76b200e22d90" formatted="false">Long-press home or power</string>
     <string name="t_4efeeeb48a45a316" formatted="false">Look</string>
     <string name="t_b44d6dc1f672ce82" formatted="false">Looking for devices…</string>
+    <string name="t_469a5a731eaf4a08" formatted="false">Looking for networks…</string>
     <string name="t_24f3a319b88552c1" formatted="false">Low</string>
     <string name="t_90a5f22da086a7f" formatted="false">Low Energy</string>
     <string name="t_c66cacb995ba26c8" formatted="false">MAC address</string>
@@ -787,7 +786,6 @@
     <string name="t_ecf84c22f0817c94" formatted="false">MAP 1.4</string>
     <string name="t_cac3d99be1632c3d" formatted="false">MAP version</string>
     <string name="t_8096057f9564772d" formatted="false">MIUI / HyperOS optimization</string>
-    <string name="t_115ef4e8c91bf813" formatted="false">MM-dd HH:mm:ss.SSS</string>
     <string name="t_336cc0d861079e64" formatted="false">Make USB tethering the default?</string>
     <string name="t_12d0e14fff7f270f" formatted="false">Makes and answers calls</string>
     <string name="t_45cefa7e7bbd912a" formatted="false">Manage app if unused</string>
@@ -871,26 +869,6 @@
     <string name="t_afdd1a969c5127b9" formatted="false">Needed by</string>
     <string name="t_ca8625b52cd6471c" formatted="false">Needs Android 12 or newer</string>
     <string name="t_407b9e3fa839326d" formatted="false">Needs Shizuku</string>
-    <string name="t_10a083f8a5d490d7" formatted="false">Needs Shizuku (or root)</string>
-    <string name="t_7051883c4f6a0ad4" formatted="false">Needs Shizuku (or root) for refresh rate and Eye comfort shield</string>
-    <string name="t_d513370d7d6fa40" formatted="false">Needs Shizuku (or root) for the options below</string>
-    <string name="t_9ee035fd8912bdb1" formatted="false">Needs Shizuku (or root) for the settings below</string>
-    <string name="t_dbb906a25dfb9102" formatted="false">Needs Shizuku (or root) for the settings here</string>
-    <string name="t_2e4b31b138d00d7" formatted="false">Needs Shizuku (or root) for what can interrupt</string>
-    <string name="t_b3270f70a86e7226" formatted="false">Needs Shizuku (or root) to change categories here</string>
-    <string name="t_809b37bd9c596c88" formatted="false">Needs Shizuku (or root) to change colors</string>
-    <string name="t_cebab9734b40fdbb" formatted="false">Needs Shizuku (or root) to change default apps here</string>
-    <string name="t_c3035f46855d526b" formatted="false">Needs Shizuku (or root) to change sync here</string>
-    <string name="t_80d6842975949642" formatted="false">Needs Shizuku (or root) to change the hotspot here</string>
-    <string name="t_8e270d8d6796043d" formatted="false">Needs Shizuku (or root) to list Bluetooth devices</string>
-    <string name="t_57a4c85522e4ad19" formatted="false">Needs Shizuku (or root) to list Wi-Fi networks</string>
-    <string name="t_63f4ca4d36bff050" formatted="false">Needs Shizuku (or root) to list accounts</string>
-    <string name="t_1dd68f5fc8402839" formatted="false">Needs Shizuku (or root) to list running services</string>
-    <string name="t_d31616253c7d0ead" formatted="false">Needs Shizuku (or root) to manage SIMs here</string>
-    <string name="t_d21aab52796ed635" formatted="false">Needs Shizuku (or root) to read NFC</string>
-    <string name="t_b363b57bbb57c124" formatted="false">Needs Shizuku (or root) to read and change USB settings here</string>
-    <string name="t_96c6f9ebe6353aea" formatted="false">Needs Shizuku (or root) to read which app opens which link</string>
-    <string name="t_4f7e610a25a9ea3a" formatted="false">Needs Shizuku (or root) to turn services on or off</string>
     <string name="t_9feb1a1345ccc3e5" formatted="false">Network</string>
     <string name="t_9e901c7a0629522e" formatted="false">Network access (PANU)</string>
     <string name="t_2a7072fa3eb47a0f" formatted="false">Network access point</string>
@@ -1100,7 +1078,7 @@
     <string name="t_e7bee6e9a9b5394c" formatted="false">Private</string>
     <string name="t_dc792a86fbd4fb" formatted="false">Private DNS</string>
     <string name="t_8cc2b2930f63d4a8" formatted="false">Private DNS provider</string>
-    <string name="t_5a67ab6fdb7467c6" formatted="false">Private DNS: %1$s</string>
+    <string name="t_5df9ff024be9b82" formatted="false">Private DNS: couldn\'t change it</string>
     <string name="t_5cb8da5946bedf50" formatted="false">Private activities open through Shizuku. Start Shizuku and try again.</string>
     <string name="t_fdb248bcde0f2f07" formatted="false">Processor</string>
     <string name="t_4f48514df00ebb99" formatted="false">Protanomaly (red-green)</string>
@@ -1110,7 +1088,6 @@
     <string name="t_b27ab00a38e4d4bf" formatted="false">Published audio capabilities</string>
     <string name="t_82a3c431226671c8" formatted="false">Pure black</string>
     <string name="t_95eeb1b9349aa539" formatted="false">QR code scanner</string>
-    <string name="t_a38e9e75e1cf1395" formatted="false">Quad9</string>
     <string name="t_b4830a22c4bdf114" formatted="false">Quick Settings tiles</string>
     <string name="t_eb0bafccfecf579" formatted="false">Quick Tap</string>
     <string name="t_49c2ca8cc76746d3" formatted="false">Quieter when many notifications come at once</string>
@@ -1268,7 +1245,6 @@
     <string name="t_ef0711c123ba96c" formatted="false">Shizuku and the permissions Cody Settings uses</string>
     <string name="t_f4a96e68bb08dc76" formatted="false">Shizuku is running. Let Cody Settings use it.</string>
     <string name="t_3b53ce5260ef5ad7" formatted="false">Shizuku is too old</string>
-    <string name="t_3e8a9da6e791fb5f" formatted="false">Shizuku isn\'t connected (and root isn\'t in use)</string>
     <string name="t_c6bf2cb812cf9f2f" formatted="false">Shizuku isn\'t installed</string>
     <string name="t_d7cf46e355b9a086" formatted="false">Shizuku isn\'t running</string>
     <string name="t_985ebd80bbb72d90" formatted="false">Shizuku isn\'t running. Start it, then try the shortcut again.</string>
@@ -1578,6 +1554,7 @@
     <string name="t_88c7a2022d5aa211" formatted="false">Warn</string>
     <string name="t_9375cab2f4e8da28" formatted="false">Watch</string>
     <string name="t_680119021b521f09" formatted="false">Weak</string>
+    <string name="t_d8908605c8811670" formatted="false">Weaker networks hidden: %1$s (sort menu)</string>
     <string name="t_1a0d2f875791b236" formatted="false">WebView Beta</string>
     <string name="t_952f7fbce5e869e4" formatted="false">WebView Canary</string>
     <string name="t_58a3e72cece7b5eb" formatted="false">WebView Dev</string>

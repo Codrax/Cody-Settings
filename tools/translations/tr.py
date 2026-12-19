@@ -104,7 +104,11 @@ SKIP_CALLS = re.compile(r'(^|\.)(ShizukuShell\.run|Shell\.run|runDev|exec|AppLog
                         r'lastIndexOf|newPlainText|ensureLoaded|getSystemService|setPackage|addCategory|setType|'
                         r'helperCommand|log|getInstance|AppNavigator\.back|AppNavigator\.opened|kb|quote|getProperty|getprop|prop|setProp|write|writeExtra|writeMore|SystemLink|'
                         r'openSystemPage|Target\.\w+|resolve\w*|queryIntent\w*|checkSelfPermission|requestPermissions|'
-                        r'getPackageInfo|getApplicationInfo|launch|Pattern\.compile|format|lines|trim|filter|first\w*|any|all)$')
+                        r'getPackageInfo|getApplicationInfo|launch|Pattern\.compile|format|lines|trim|filter|first\w*|any|all|'
+                        r'ofPattern|SimpleDateFormat|ShellResult)$')
+
+# Names and brands that stay as they are in every language.
+NO_TR = {'Google', 'Cloudflare', 'Quad9', 'AdGuard', 'Codrut', 'DefaultApps'}
 
 def enclosing_call(src, start):
     """Name of the call whose argument list holds position start, e.g. 'AppLog.i' (string contents are skipped roughly)."""
@@ -148,6 +152,7 @@ def is_ui(parts, before, after, call=''):
     if re.search(r'^\s*->', after) or re.search(r'(==|!=|\bin)\s*$', before): return False
     if re.search(r'^\s*(==|!=)', after): return False
     if CTX_SKIP.search(before[-60:]): return False
+    if t in NO_TR or re.search(r'listOf\("menu",[^)]*$|stack \+ $', before[-80:]): return False
     if 'LogLevel.' in before: return False
     if re.search(r'const\s+val\s+\w+\s*=\s*$', before) or re.search(r'@\w+\(\s*$', before): return False
     if re.search(r'^\s*\.(to(Regex|Uri)|let|split)', after): return False

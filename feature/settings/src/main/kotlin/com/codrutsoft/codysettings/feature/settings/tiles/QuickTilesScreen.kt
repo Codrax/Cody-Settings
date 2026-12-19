@@ -1,12 +1,15 @@
 package com.codrutsoft.codysettings.feature.settings.tiles
 
+import androidx.compose.ui.Alignment
+import android.os.Build
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.foundation.layout.Row
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.app.StatusBarManager
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -31,7 +34,7 @@ fun QuickTilesScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val enabled = remember { mutableStateMapOf<QuickTile, Boolean>().apply { QuickTile.entries.forEach { put(it, it.isEnabled(context)) } } }
     ScreenScaffold(title = tr("Quick Settings tiles"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item { Hint(tr("Turn a tile on, then tap Add, or add it yourself from the Quick Settings edit (pencil) panel.")) }
             item {
                 SettingsGroup {
@@ -42,8 +45,8 @@ fun QuickTilesScreen(onBack: () -> Unit) {
                             leadingContent = { Icon(painterResource(t.icon), null) },
                             headlineContent = { Text(t.label) },
                             trailingContent = {
-                                androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                                    if (on && android.os.Build.VERSION.SDK_INT >= 33) TextButton(onClick = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    if (on && Build.VERSION.SDK_INT >= 33) TextButton(onClick = {
                                         t.requestAdd(context) { r ->
                                             val msg = when (r) {
                                                 StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> tr("Added")

@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import android.os.Process
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.files.FileManagerScreen
@@ -13,10 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.codrutsoft.codysettings.core.apps.AppRepository
@@ -73,7 +74,7 @@ fun AppsScreen(modifier: Modifier = Modifier) {
                     title = label,
                     rootPath = "/",
                     startPath = path,
-                    homePath = "/storage/emulated/${android.os.Process.myUid() / 100_000}",
+                    homePath = "/storage/emulated/${Process.myUid() / 100_000}",
                     onBack = { stack = AppNavigator.back("Apps", stack) },
                 )
             }

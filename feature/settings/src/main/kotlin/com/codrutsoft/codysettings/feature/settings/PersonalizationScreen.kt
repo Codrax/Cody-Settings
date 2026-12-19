@@ -1,5 +1,11 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import androidx.compose.ui.graphics.ImageBitmap
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.shellAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
@@ -20,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,11 +41,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,7 +58,6 @@ import com.codrutsoft.codysettings.core.ui.NavigationRow
 import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -80,7 +82,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
     var theme by remember { mutableStateOf<JSONObject?>(null) }
     var loaded by remember { mutableStateOf(false) }
     var fonts by remember { mutableStateOf<List<String>>(emptyList()) }
-    var wallpaper by remember { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    var wallpaper by remember { mutableStateOf<ImageBitmap?>(null) }
 
     suspend fun read() {
         val r = ShizukuShell.run("settings get secure $THEME_KEY; cmd overlay list | grep -o 'com.android.theme.font.[A-Za-z0-9_.]*'")
@@ -103,7 +105,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
         theme = t
         scope.launch {
             val r = ShizukuShell.run("settings put secure $THEME_KEY '${t.toString().replace("'", "")}'")
-            if (!r.ok) Toast.makeText(context, "Couldn't change it: ${r.message.removePrefix("error: ")}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show()
             read()
         }
     }
@@ -111,7 +113,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
     val currentColor = theme?.optString(P + "system_palette")?.removePrefix("#")?.toLongOrNull(16)?.let { it or 0xFF000000 }
 
     ScreenScaffold(title = tr("Personalization"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SectionHeader(tr("Wallpaper"))
                 SettingsGroup {
@@ -131,8 +133,8 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                     )
                 }
             }
-            if (!loaded) item { ShellLoading() }
-            if (loaded && theme == null) item { Hint(tr("Needs Shizuku (or root) to change colors")) }
+            if (!loaded) loadingSkeleton(3, 3)
+            if (loaded && theme == null) loadFailed()
             theme?.let { t ->
                 item {
                     SectionHeader(tr("Colors"))

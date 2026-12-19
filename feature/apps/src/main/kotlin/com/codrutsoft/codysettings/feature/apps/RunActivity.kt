@@ -36,7 +36,7 @@ class RunActivity : Activity() {
                 Toast.makeText(this@RunActivity, tr("Shizuku isn't running. Start it, then try the shortcut again."), Toast.LENGTH_LONG).show()
             } else {
                 val r = ActivityCatalog.runWithShizuku(entry)
-                if (!r.ok) Toast.makeText(this@RunActivity, tr("Couldn't open it: %1\$s", r.message), Toast.LENGTH_LONG).show()
+                if (!r.ok) Toast.makeText(this@RunActivity, tr("Couldn't open it"), Toast.LENGTH_LONG).show()
             }
             finish()
         }

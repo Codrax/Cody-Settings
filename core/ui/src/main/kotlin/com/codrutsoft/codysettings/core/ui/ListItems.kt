@@ -1,7 +1,8 @@
 package com.codrutsoft.codysettings.core.ui
 
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.combinedClickable
@@ -23,7 +24,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,22 +38,13 @@ enum class IconTone { Primary, Secondary, Tertiary, Error }
 
 /** Small colored label above a group of rows. */
 @Composable
-fun SectionHeader(text: String, modifier: Modifier = Modifier, loading: Boolean = false) {
-    androidx.compose.foundation.layout.Box(modifier.padding(top = 20.dp, bottom = 8.dp)) {
-        // The spinner sits in the margin, so the label doesn't move when it goes away.
-        if (loading) {
-            androidx.compose.material3.CircularProgressIndicator(
-                modifier = Modifier.padding(start = 10.dp).size(14.dp).align(androidx.compose.ui.Alignment.CenterStart),
-                strokeWidth = 2.dp,
-            )
-        }
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 32.dp, end = 32.dp),
-        )
-    }
+fun SectionHeader(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = modifier.padding(start = 32.dp, end = 32.dp, top = 20.dp, bottom = 8.dp),
+    )
 }
 
 /** Rounded card that holds a group of rows. */
@@ -119,7 +110,7 @@ fun NavigationRow(
     val adbMenu = adb != null && onLongClick == null && adbCommandsOn()
     var menu by remember { mutableStateOf(false) }
     val longClick = onLongClick ?: if (adbMenu) ({ menu = true }) else null
-    androidx.compose.foundation.layout.Box {
+    Box {
     ListItem(
         modifier = when {
             onClick != null || longClick != null ->
@@ -140,7 +131,7 @@ fun NavigationRow(
             else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         ),
     )
-    if (adbMenu) androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+    if (adbMenu) DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
         AdbMenuItems(adb!!) { menu = false }
     }
     }

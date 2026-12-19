@@ -1,5 +1,11 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
+import com.codrutsoft.codysettings.feature.settings.shell.WifiMain
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.codrutsoft.codysettings.core.ui.SkeletonCard
 import com.codrutsoft.codysettings.feature.settings.relatedLinks
 import com.codrutsoft.codysettings.feature.settings.RelatedLink
 import com.codrutsoft.codysettings.core.ui.helperAdb
@@ -8,7 +14,6 @@ import com.codrutsoft.codysettings.core.ui.settingsAdb
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
-import com.codrutsoft.codysettings.feature.settings.shizukuReady
 import com.codrutsoft.codysettings.core.ui.NavigationRow
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Cast
@@ -23,7 +28,6 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Autorenew
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import android.content.Context
@@ -31,7 +35,6 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.WifiTethering
@@ -40,7 +43,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -65,14 +67,14 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
     fun change(label: String, action: suspend (Context) -> ShellResult) {
         scope.launch {
             val r = action(context)
-            if (!r.ok) Toast.makeText(context, "$label: ${r.message.ifBlank { "couldn't change it" }}", Toast.LENGTH_LONG).show()
+            if (!r.ok) Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
             WifiRepository.refresh(context)
             advanced = WifiRepository.readAdvanced(context)
         }
     }
 
     ScreenScaffold(title = tr("Wi-Fi settings"), onBack = onBack) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(
+        PageColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
         ) {
@@ -92,7 +94,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Connect to Passpoint networks (airports, cafés, carriers) without signing in"),
                             icon = Icons.Rounded.WifiTethering,
                             checked = on,
-                            onCheckedChange = { change(tr("Hotspot 2.0")) { c -> WifiRepository.setPasspoint(c, it) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "passpoint ${if (on) "on" else "off"}"),
+                            onCheckedChange = { change(tr("Hotspot 2.0")) { c -> WifiRepository.setPasspoint(c, it) } }, adb = helperAdb(WifiMain::class.java, null, "passpoint ${if (on) "on" else "off"}"),
                         )
                     }
                     snap?.wepAllowed?.let { on ->
@@ -101,7 +103,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             summary = tr("WEP is old and easy to break; only turn on for devices that need it"),
                             icon = Icons.Rounded.Lock,
                             checked = on,
-                            onCheckedChange = { change("WEP") { c -> WifiRepository.setWepAllowed(c, it) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "wep ${if (on) "on" else "off"}"),
+                            onCheckedChange = { change("WEP") { c -> WifiRepository.setWepAllowed(c, it) } }, adb = helperAdb(WifiMain::class.java, null, "wep ${if (on) "on" else "off"}"),
                         )
                     }
                 }
@@ -118,8 +120,8 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             scope.launch {
                                 restarting = true
                                 val r = WifiRepository.restartSubsystem(context)
-                                Toast.makeText(context, if (r.ok) tr("Wi-Fi is restarting") else tr("Couldn't restart: %1\$s", r.message), Toast.LENGTH_SHORT).show()
-                                kotlinx.coroutines.delay(4_000)
+                                Toast.makeText(context, if (r.ok) tr("Wi-Fi is restarting") else tr("Couldn't restart it"), Toast.LENGTH_SHORT).show()
+                                delay(4_000)
                                 restarting = false
                                 WifiRepository.refresh(context)
                             }
@@ -127,8 +129,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                     )
                 }
             }
-            // The header shows right away, with a spinner until the switches are read.
-            if (advanced == null) item { SectionHeader(tr("Advanced"), loading = true) }
+            if (advanced == null) item { SectionHeader(tr("Advanced")); SkeletonCard(6) }
             advanced?.takeIf { it.isNotEmpty() }?.let { values ->
                 item { SectionHeader(tr("Advanced")) }
                 item {
@@ -141,7 +142,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                                 summary = option.summary,
                                 icon = advancedIcon(option),
                                 checked = v.on,
-                                onCheckedChange = { on -> change(option.title) { c -> WifiRepository.setAdvanced(c, option, on) } }, adb = option.globalKey?.let { settingsAdb("global", it, if (option.inverted != v.on) "1" else "0") } ?: helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "adv-set ${option.id} ${if (v.on) "on" else "off"}"),
+                                onCheckedChange = { on -> change(option.title) { c -> WifiRepository.setAdvanced(c, option, on) } }, adb = option.globalKey?.let { settingsAdb("global", it, if (option.inverted != v.on) "1" else "0") } ?: helperAdb(WifiMain::class.java, null, "adv-set ${option.id} ${if (v.on) "on" else "off"}"),
                             )
                         }
                     }

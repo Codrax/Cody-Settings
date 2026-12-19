@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.core.logging
 
+import com.codrutsoft.codysettings.core.logging.tr
+
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +28,7 @@ data class LogEntry(
 
     private companion object {
         val TIME_FORMAT = object : ThreadLocal<SimpleDateFormat>() {
-            override fun initialValue() = SimpleDateFormat(tr("MM-dd HH:mm:ss.SSS"), Locale.US)
+            override fun initialValue() = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
         }
     }
 }

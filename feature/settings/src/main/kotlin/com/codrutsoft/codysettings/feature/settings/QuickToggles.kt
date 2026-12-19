@@ -1,5 +1,12 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.AdbCommand
+import com.codrutsoft.codysettings.feature.settings.shell.NfcMain
+import com.codrutsoft.codysettings.core.shizuku.ShizukuManager
+import com.codrutsoft.codysettings.core.shizuku.ShizukuState
+import com.codrutsoft.codysettings.core.ui.helperAdb
+import com.codrutsoft.codysettings.core.ui.resumeCount
+import com.codrutsoft.codysettings.core.ui.shellAdb
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.runtime.collectAsState
@@ -56,13 +63,13 @@ internal enum class QuickToggle(
     /** The shell command for turning this on or off. */
     fun command(context: Context, on: Boolean): String =
         (if (on) this.on else off).replace("\$TETHER", tetherCommand(context))
-            .replace("\$NFC", helperCommand(context, com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java))
+            .replace("\$NFC", helperCommand(context, NfcMain::class.java))
 
     /** adb commands for the long-press menu; "set" puts it in the state [on]. */
-    fun adb(on: Boolean): com.codrutsoft.codysettings.core.ui.AdbCommand = when (this) {
-        Nfc -> com.codrutsoft.codysettings.core.ui.helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, if (on) "enable" else "disable")
-        Hotspot -> com.codrutsoft.codysettings.core.ui.helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (on) "start" else "stop")
-        else -> com.codrutsoft.codysettings.core.ui.shellAdb(globalKey?.let { "settings get global $it" }, if (on) this.on else off)
+    fun adb(on: Boolean): AdbCommand = when (this) {
+        Nfc -> helperAdb(NfcMain::class.java, null, if (on) "enable" else "disable")
+        Hotspot -> helperAdb(TetherMain::class.java, null, if (on) "start" else "stop")
+        else -> shellAdb(globalKey?.let { "settings get global $it" }, if (on) this.on else off)
     }
 
     fun available(context: Context): Boolean = feature == null || context.packageManager.hasSystemFeature(feature)
@@ -112,17 +119,17 @@ internal fun rememberToggleStates(): State<Map<QuickToggle, Boolean>> {
     val state = remember { mutableStateOf(available.associateWith { it.read(context) }) }
     val reread = { state.value = available.associateWith { it.read(context) } }
     WatchGlobal(available.mapNotNull { it.globalKey }, reread)
-    val resumed = com.codrutsoft.codysettings.core.ui.resumeCount()
+    val resumed = resumeCount()
     LaunchedEffect(resumed) { if (resumed > 0) reread() }
     // NFC has no setting to watch; its on/off broadcast says when it changed.
     if (QuickToggle.Nfc in available) {
         DisposableEffect(Unit) {
-            val receiver = object : android.content.BroadcastReceiver() {
-                override fun onReceive(c: Context, i: android.content.Intent) = reread()
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(c: Context, i: Intent) = reread()
             }
             ContextCompat.registerReceiver(
                 context, receiver, // Exported: the NFC service (not Android itself) sends it. It's a protected broadcast, so no app can fake it.
-                android.content.IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED,
+                IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED,
             )
             onDispose { context.unregisterReceiver(receiver) }
         }
@@ -180,7 +187,7 @@ private fun WatchHotspot() {
         if (sticky != null) receiver.onReceive(context, sticky)
         onDispose { context.unregisterReceiver(receiver) }
     }
-    LaunchedEffect(com.codrutsoft.codysettings.core.ui.resumeCount()) { HotspotState.readFromShell() }
+    LaunchedEffect(resumeCount()) { HotspotState.readFromShell() }
 }
 
 @Composable
@@ -211,15 +218,15 @@ internal suspend fun runToggle(context: Context, label: String, command: String,
     val r = ShizukuShell.run(command)
     if (!r.ok) {
         AppLog.w("Settings", "$label failed: ${r.message}")
-        Toast.makeText(context, "$label: ${r.message.ifBlank { "couldn't change it" }}", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
     }
     afterwards()
     commandsDone.intValue++
 }
 
 /** Key for a page's reads: changes when Shizuku connects and each time the app comes back to the front. */
-@Composable internal fun reloadKey(): Any = shizukuReady() to com.codrutsoft.codysettings.core.ui.resumeCount()
+@Composable internal fun reloadKey(): Any = shizukuReady() to resumeCount()
 
 /** True once Shizuku (or root) is connected; pages key their first read on it, so they load as soon as it connects. */
 @Composable internal fun shizukuReady(): Boolean =
-    com.codrutsoft.codysettings.core.shizuku.ShizukuManager.state.collectAsState().value is com.codrutsoft.codysettings.core.shizuku.ShizukuState.Granted
+    ShizukuManager.state.collectAsState().value is ShizukuState.Granted

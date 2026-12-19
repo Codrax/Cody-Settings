@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import android.os.IBinder
 import kotlin.system.exitProcess
 
 /**
@@ -22,8 +23,8 @@ object DevMain {
                 }
                 // Strict mode flash: the window manager sets persist.sys.strictmode.visual, which the shell itself can't.
                 "strictmode" -> {
-                    val b = Class.forName("android.os.ServiceManager").getMethod("getService", String::class.java).invoke(null, "window") as android.os.IBinder
-                    val wm = Class.forName("android.view.IWindowManager\$Stub").getMethod("asInterface", android.os.IBinder::class.java).invoke(null, b)!!
+                    val b = Class.forName("android.os.ServiceManager").getMethod("getService", String::class.java).invoke(null, "window") as IBinder
+                    val wm = Class.forName("android.view.IWindowManager\$Stub").getMethod("asInterface", IBinder::class.java).invoke(null, b)!!
                     wm.javaClass.getMethod("setStrictModeVisualIndicatorPreference", String::class.java).invoke(wm, args[1])
                     println("ok")
                 }

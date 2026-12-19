@@ -1,12 +1,12 @@
 package com.codrutsoft.codysettings.feature.other
 
+import com.codrutsoft.codysettings.core.ui.PageColumn
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.material.icons.rounded.Dashboard
 import com.codrutsoft.codysettings.core.ui.DestinationMenuBox
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Article
 import androidx.compose.material.icons.rounded.Build
@@ -26,7 +26,7 @@ import com.codrutsoft.codysettings.feature.other.about.appVersion
 internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifier) {
     val version = appVersion(LocalContext.current)
     ScreenScaffold(title = tr("Other"), modifier = modifier) { padding ->
-        com.codrutsoft.codysettings.core.ui.PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        PageColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             item { OtherHero(version.name) }
             item { SectionHeader(tr("Tools")) }
             item {

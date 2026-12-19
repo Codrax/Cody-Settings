@@ -22,11 +22,14 @@
     <string name="t_a60d6e7eb769fee9" formatted="false">%1$s МБ</string>
     <string name="t_92e65451a92defd3" formatted="false">%1$s МГц</string>
     <string name="t_82b7e0c1bf187db8" formatted="false">%1$s Мбит/с</string>
+    <string name="t_c000cac49c163142" formatted="false">%1$s: изменено</string>
     <string name="t_3433719fddd3807" formatted="false">Не удалось забыть: %1$s</string>
     <string name="t_1f44b3a4ce1de38f" formatted="false">Не удалось загрузить: %1$s</string>
     <string name="t_4397c3995ce7d2fd" formatted="false">Не удалось сохранить файлов: %1$s</string>
     <string name="t_7c842b2fd7d3be23" formatted="false">UAD оценивает %1$s из них как Expert или Unsafe: их удаление может сломать телефон.</string>
+    <string name="t_e13baf09aeaa0e1f" formatted="false">Выбрано: %1$s</string>
     <string name="t_90dfeb74000041db" formatted="false">Настройки %1$s здесь скорее всего ничего не сделают или откроют несуществующие страницы.</string>
+    <string name="t_f078e37760d1e8ab" formatted="false">%1$s: не удалось изменить</string>
     <string name="t_cba8d75278ccf600" formatted="false">%1$s: требуется Shizuku (или root)</string>
     <string name="t_6fd0ff24cffc208" formatted="false">. Перезапускает ADB: если Shizuku остановится, запустите его снова.</string>
     <string name="t_5711752a75252f08" formatted="false">1024–65535; пусто — выключено. ADB перезапустится.</string>
@@ -110,6 +113,7 @@
     <string name="t_d5e2a208200c1ee" formatted="false">Всегда использовать GPU для отрисовки экрана · требуется root</string>
     <string name="t_326d67d2371a7626" formatted="false">Постоянно</string>
     <string name="t_31b0deda0cac048e" formatted="false">Постоянная VPN</string>
+    <string name="t_ad264802a8959b3f" formatted="false">Постоянная VPN: не удалось изменить</string>
     <string name="t_d6c33a0eb802745d" formatted="false">Android балансирует фоновую работу и заряд. Рекомендуется.</string>
     <string name="t_1b4891e09558d572" formatted="false">Android не управляет этим портом, поэтому его настройки IP нельзя изменить</string>
     <string name="t_9a54419a1db27353" formatted="false">Android оставляет это приложение без ограничений; это нельзя изменить.</string>
@@ -224,6 +228,7 @@
     <string name="t_d43c9397069c17da" formatted="false">Настройки Bluetooth</string>
     <string name="t_cc61a75d0128e339" formatted="false">Уровень журнала стека Bluetooth</string>
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth-модем</string>
+    <string name="t_8906ad17f4b7e8f8" formatted="false">Bluetooth-модем: не удалось изменить</string>
     <string name="t_b6c13789a500d141" formatted="false">Bluetooth снова включится на следующий день после выключения</string>
     <string name="t_f57193adefe06ddf" formatted="false">Тип Bluetooth</string>
     <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Настройки Bluetooth</string>
@@ -261,12 +266,10 @@
     <string name="t_6b4d1a3258f72892" formatted="false">Можно снова включить в режиме полёта</string>
     <string name="t_9a76ab9d2153707" formatted="false">Не удаётся открыть эту папку (нет разрешения)</string>
     <string name="t_69af18d1de5784d5" formatted="false">Нельзя поместить %1$s внутрь себя</string>
-    <string name="t_be3d79d9709d696b" formatted="false">Не удаётся прочитать манифест: %1$s</string>
     <string name="t_2ceb11be2290bb1b" formatted="false">Отмена</string>
     <string name="t_97c6444b165ca5c5" formatted="false">Автокомплект</string>
     <string name="t_867ae6f7a84d07d7" formatted="false">Оператор</string>
     <string name="t_2cc7cd11d9b856cd" formatted="false">Категории</string>
-    <string name="t_6b508a3184a4eccf" formatted="false">Категории здесь недоступны</string>
     <string name="t_f5d0bba95a53c5b7" formatted="false">Изменение яркости, мелодии звонка и других системных настроек</string>
     <string name="t_90c9a56f0859cad8" formatted="false">Изменить приложения по умолчанию</string>
     <string name="t_667da89283ab2c6f" formatted="false">Сменить обои</string>
@@ -301,7 +304,6 @@
     <string name="t_48e37274c9019142" formatted="false">Цветовая температура</string>
     <string name="t_7e860296d38b6351" formatted="false">Цвета</string>
     <string name="t_49bf5147f59ae88" formatted="false">Цвета из обоев</string>
-    <string name="t_392f667420703599" formatted="false">Скоро</string>
     <string name="t_66245f907dea17f4" formatted="false">Общие</string>
     <string name="t_7c87dc5c593f3de6" formatted="false">Компактно</string>
     <string name="t_a6d4361f17423080" formatted="false">Компонент</string>
@@ -340,36 +342,36 @@
     <string name="t_544d26bccb164fab" formatted="false">Копировать путь</string>
     <string name="t_9867a04d2df709c0" formatted="false">Копирование…</string>
     <string name="t_cffc5af58dceda9e" formatted="false">Авторские права</string>
+    <string name="t_e7a0c4b65446e29d" formatted="false">Не удалось добавить</string>
     <string name="t_dfb17251fad67278" formatted="false">Не удалось добавить здесь; используйте панель редактирования быстрых настроек</string>
-    <string name="t_7cf3b327439db488" formatted="false">Не удалось добавить: %1$s</string>
     <string name="t_b94a3cfee21c4f" formatted="false">Не удалось добавить ярлык</string>
-    <string name="t_f505e4024c771cf7" formatted="false">Не удалось изменить: %1$s</string>
     <string name="t_ff11be8739f85d2a" formatted="false">Не удалось изменить: требуется Shizuku</string>
+    <string name="t_ad6ea50c370139ff" formatted="false">Не удалось изменить настройку</string>
+    <string name="t_d13de8e05dee0ebd" formatted="false">Не удалось подключиться</string>
     <string name="t_10d9e30347a31aa8" formatted="false">Не удалось подключиться: %1$s</string>
     <string name="t_4b9e1ab180726be7" formatted="false">Не удалось создать: %1$s</string>
     <string name="t_32115df3990721de" formatted="false">Не удалось удалить всё: %1$s</string>
+    <string name="t_c0d8ee36445cd7f7" formatted="false">Не удалось удалить</string>
+    <string name="t_3a3db91441a802c5" formatted="false">Не удалось забыть</string>
     <string name="t_15661424fdaa5b60" formatted="false">Не удалось забыть: %1$s</string>
     <string name="t_b6519b33fde33e78" formatted="false">Не удалось получить разрешение на поиск устройств</string>
+    <string name="t_95726781dce9e9eb" formatted="false">Не удалось загрузить настройки</string>
     <string name="t_ecb48eebb34b2878" formatted="false">Не удалось открыть %1$s</string>
     <string name="t_482c80f3cd5cc912" formatted="false">Не удалось открыть</string>
-    <string name="t_10fa5f65bf046723" formatted="false">Не удалось открыть: %1$s</string>
+    <string name="t_a7710743baa77d0c" formatted="false">Не удалось открыть страницу входа</string>
     <string name="t_f2e815d675fca125" formatted="false">Не удалось открыть страницу входа: %1$s</string>
     <string name="t_d21d0f5f680dcfbb" formatted="false">Не удалось прочитать Bluetooth</string>
     <string name="t_976181f3f8a33e88" formatted="false">Не удалось прочитать NFC</string>
     <string name="t_2fc9ec30c00e8a2e" formatted="false">Не удалось прочитать сети Wi-Fi</string>
-    <string name="t_279900090eb150ec" formatted="false">Не удалось прочитать SIM-карты:</string>
-    <string name="t_4695fbd3add4a988" formatted="false">Не удалось прочитать категории:</string>
     <string name="t_7b3a790cf2072745" formatted="false">Не удалось прочитать файл: %1$s</string>
-    <string name="t_c1e1e7a0e0313036" formatted="false">Не удалось прочитать историю (нужен Shizuku или root)</string>
+    <string name="t_5f9ed2ddc6635f3b" formatted="false">Не удалось прочитать манифест</string>
     <string name="t_419d48769db11a34" formatted="false">Не удалось прочитать: %1$s</string>
     <string name="t_da02d490aee1725d" formatted="false">Не удалось прочитать синхронизацию этого аккаунта</string>
-    <string name="t_40dbde00cf5adddf" formatted="false">Не удалось прочитать синхронизацию этого аккаунта:</string>
-    <string name="t_e515eaaf5093bc89" formatted="false">Не удалось перезапустить: %1$s</string>
+    <string name="t_223f7c65cc834bad" formatted="false">Не удалось перезапустить</string>
+    <string name="t_af2a2c2ade591a9c" formatted="false">Не удалось сохранить</string>
     <string name="t_ca5811e5d11a95ff" formatted="false">Не удалось сохранить %1$s</string>
     <string name="t_bb153ad4f2b7f6ed" formatted="false">Не удалось сохранить APK</string>
     <string name="t_b129d9aaf7943d95" formatted="false">Не удалось сохранить: %1$s</string>
-    <string name="t_386e31e8ec6b1dd2" formatted="false">Не удалось запустить помощник SIM. Переустановите приложение полностью (не через Apply Changes) и повторите попытку.</string>
-    <string name="t_c7b4f913650408d6" formatted="false">Не удалось запустить помощник синхронизации. Переустановите приложение полностью (не через Apply Changes) и повторите попытку.</string>
     <string name="t_382a2aa3984474dd" formatted="false">Создать</string>
     <string name="t_f5384f773c8b2735" formatted="false">Создать ярлык</string>
     <string name="t_4a58e62083970a56" formatted="false">Создание…</string>
@@ -540,7 +542,9 @@
     <string name="t_eed90ba9a08105a4" formatted="false">Остановить</string>
     <string name="t_9968074e90d0010" formatted="false">Активный %1$s · фоновый %2$s</string>
     <string name="t_7175399dc6314dac" formatted="false">Забыть</string>
+    <string name="t_eaf596f9ecda82ef" formatted="false">Забыть сети (%1$s)?</string>
     <string name="t_5fd43c8f8c120430" formatted="false">Забыть %1$s?</string>
+    <string name="t_6bbdd7bf928eed86" formatted="false">Забыть 1 сеть?</string>
     <string name="t_92aa72f1fd27bcd" formatted="false">Забыта</string>
     <string name="t_887f0ad2a1f07540" formatted="false">Окна произвольной формы</string>
     <string name="t_8138e8742e12f2ca" formatted="false">Из прошлого сеанса</string>
@@ -713,6 +717,7 @@
     <string name="t_7cba76b200e22d90" formatted="false">Долгое нажатие «Домой» или питания</string>
     <string name="t_4efeeeb48a45a316" formatted="false">Внешний вид</string>
     <string name="t_b44d6dc1f672ce82" formatted="false">Поиск устройств…</string>
+    <string name="t_469a5a731eaf4a08" formatted="false">Поиск сетей…</string>
     <string name="t_24f3a319b88552c1" formatted="false">Низкая</string>
     <string name="t_c66cacb995ba26c8" formatted="false">MAC-адрес</string>
     <string name="t_cac3d99be1632c3d" formatted="false">Версия MAP</string>
@@ -795,26 +800,6 @@
     <string name="t_afdd1a969c5127b9" formatted="false">Требуется для</string>
     <string name="t_ca8625b52cd6471c" formatted="false">Нужен Android 12 или новее</string>
     <string name="t_407b9e3fa839326d" formatted="false">Требуется Shizuku</string>
-    <string name="t_10a083f8a5d490d7" formatted="false">Требуется Shizuku (или root)</string>
-    <string name="t_7051883c4f6a0ad4" formatted="false">Требуется Shizuku (или root) для частоты обновления и комфорта для глаз</string>
-    <string name="t_d513370d7d6fa40" formatted="false">Требуется Shizuku (или root) для параметров ниже</string>
-    <string name="t_9ee035fd8912bdb1" formatted="false">Требуется Shizuku (или root) для настроек ниже</string>
-    <string name="t_dbb906a25dfb9102" formatted="false">Требуется Shizuku (или root) для настроек здесь</string>
-    <string name="t_2e4b31b138d00d7" formatted="false">Требуется Shizuku (или root) для того, что может прерывать</string>
-    <string name="t_b3270f70a86e7226" formatted="false">Требуется Shizuku (или root), чтобы менять категории здесь</string>
-    <string name="t_809b37bd9c596c88" formatted="false">Требуется Shizuku (или root), чтобы менять цвета</string>
-    <string name="t_cebab9734b40fdbb" formatted="false">Требуется Shizuku (или root), чтобы менять приложения по умолчанию здесь</string>
-    <string name="t_c3035f46855d526b" formatted="false">Требуется Shizuku (или root), чтобы менять синхронизацию здесь</string>
-    <string name="t_80d6842975949642" formatted="false">Требуется Shizuku (или root), чтобы менять точку доступа здесь</string>
-    <string name="t_8e270d8d6796043d" formatted="false">Требуется Shizuku (или root), чтобы показать устройства Bluetooth</string>
-    <string name="t_57a4c85522e4ad19" formatted="false">Требуется Shizuku (или root), чтобы показать сети Wi-Fi</string>
-    <string name="t_63f4ca4d36bff050" formatted="false">Требуется Shizuku (или root), чтобы показать аккаунты</string>
-    <string name="t_1dd68f5fc8402839" formatted="false">Требуется Shizuku (или root), чтобы показать работающие службы</string>
-    <string name="t_d31616253c7d0ead" formatted="false">Требуется Shizuku (или root), чтобы управлять SIM-картами здесь</string>
-    <string name="t_d21aab52796ed635" formatted="false">Требуется Shizuku (или root), чтобы прочитать NFC</string>
-    <string name="t_b363b57bbb57c124" formatted="false">Требуется Shizuku (или root), чтобы читать и менять настройки USB здесь</string>
-    <string name="t_96c6f9ebe6353aea" formatted="false">Требуется Shizuku (или root), чтобы узнать, какое приложение открывает какую ссылку</string>
-    <string name="t_4f7e610a25a9ea3a" formatted="false">Требуется Shizuku (или root), чтобы включать и отключать службы</string>
     <string name="t_9feb1a1345ccc3e5" formatted="false">Сеть</string>
     <string name="t_9e901c7a0629522e" formatted="false">Доступ к сети (PANU)</string>
     <string name="t_2a7072fa3eb47a0f" formatted="false">Точка доступа к сети</string>
@@ -1022,7 +1007,7 @@
     <string name="t_e7bee6e9a9b5394c" formatted="false">Частные</string>
     <string name="t_dc792a86fbd4fb" formatted="false">Персональный DNS</string>
     <string name="t_8cc2b2930f63d4a8" formatted="false">Провайдер персонального DNS</string>
-    <string name="t_5a67ab6fdb7467c6" formatted="false">Персональный DNS: %1$s</string>
+    <string name="t_5df9ff024be9b82" formatted="false">Персональный DNS: не удалось изменить</string>
     <string name="t_5cb8da5946bedf50" formatted="false">Частные активности открываются через Shizuku. Запустите Shizuku и повторите попытку.</string>
     <string name="t_fdb248bcde0f2f07" formatted="false">Процессор</string>
     <string name="t_4f48514df00ebb99" formatted="false">Протаномалия (красный-зелёный)</string>
@@ -1180,7 +1165,6 @@
     <string name="t_ef0711c123ba96c" formatted="false">Shizuku и разрешения, которые использует Cody Settings</string>
     <string name="t_f4a96e68bb08dc76" formatted="false">Shizuku запущен. Разрешите Cody Settings использовать его.</string>
     <string name="t_3b53ce5260ef5ad7" formatted="false">Shizuku слишком старый</string>
-    <string name="t_3e8a9da6e791fb5f" formatted="false">Shizuku не подключён (и root не используется)</string>
     <string name="t_c6bf2cb812cf9f2f" formatted="false">Shizuku не установлен</string>
     <string name="t_d7cf46e355b9a086" formatted="false">Shizuku не запущен</string>
     <string name="t_985ebd80bbb72d90" formatted="false">Shizuku не запущен. Запустите его и попробуйте ярлык снова.</string>
@@ -1487,6 +1471,7 @@
     <string name="t_88c7a2022d5aa211" formatted="false">Предупреждение</string>
     <string name="t_9375cab2f4e8da28" formatted="false">Часы</string>
     <string name="t_680119021b521f09" formatted="false">Слабый</string>
+    <string name="t_d8908605c8811670" formatted="false">Скрыто слабых сетей: %1$s (меню сортировки)</string>
     <string name="t_3bdebc83990b1536" formatted="false">Сервис WebView</string>
     <string name="t_cdb1bac161852c73" formatted="false">Добро пожаловать</string>
     <string name="t_bbb9625081deb81a" formatted="false">Что может прерывать • Длительность</string>

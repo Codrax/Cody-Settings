@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import android.content.ComponentName
 import android.app.NotificationManager
 import android.os.IBinder
 import org.json.JSONObject
@@ -49,13 +50,13 @@ object NotifMain {
                 }
                 // Enhanced notifications (suggested actions and replies) come from the notification assistant.
                 "assistant" -> {
-                    val approved = call("getAllowedNotificationAssistant") as android.content.ComponentName?
-                    val def = call("getDefaultNotificationAssistant") as android.content.ComponentName?
+                    val approved = call("getAllowedNotificationAssistant") as ComponentName?
+                    val def = call("getDefaultNotificationAssistant") as ComponentName?
                     when (args.getOrNull(1)) {
                         "on" -> call("setNotificationAssistantAccessGranted", def ?: error("this phone has no notification assistant"), true)
                         "off" -> approved?.let { call("setNotificationAssistantAccessGranted", it, false) }
                     }
-                    val now = call("getAllowedNotificationAssistant") as android.content.ComponentName?
+                    val now = call("getAllowedNotificationAssistant") as ComponentName?
                     println(JSONObject().put("on", now != null).put("available", def != null))
                 }
                 else -> error("usage: get | set … | assistant [on|off]")

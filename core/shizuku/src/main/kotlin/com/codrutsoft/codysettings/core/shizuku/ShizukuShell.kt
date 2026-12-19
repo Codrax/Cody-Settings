@@ -1,6 +1,6 @@
 package com.codrutsoft.codysettings.core.shizuku
 
-import com.codrutsoft.codysettings.core.logging.tr
+
 
 import com.codrutsoft.codysettings.core.logging.AppLog
 import kotlinx.coroutines.Dispatchers
@@ -41,12 +41,17 @@ object ShizukuShell {
     /** True when commands run as root via `su` rather than through Shizuku. */
     val usesSu: Boolean get() = (ShizukuManager.state.value as? ShizukuState.Granted)?.viaSu == true
 
+    private fun unavailable(command: String): ShellResult {
+        AppLog.w(TAG, "No shell (Shizuku not connected, root not in use): $command")
+        return ShellResult(-1, "", "No shell access")
+    }
+
     private fun start(command: String): Process =
         if (usesSu) ProcessBuilder("su", "-c", command).start()
         else newProcess.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
 
     suspend fun run(command: String): ShellResult = withContext(Dispatchers.IO) {
-        if (!isAvailable) return@withContext ShellResult(-1, "", tr("Shizuku isn't connected (and root isn't in use)"))
+        if (!isAvailable) return@withContext unavailable(command)
         AppLog.i(TAG, "$ $command")
         val result = runCatching {
             val process = start(command)
@@ -71,7 +76,7 @@ object ShizukuShell {
      */
     suspend fun stream(command: String, stdin: InputStream? = null, stdout: OutputStream? = null): ShellResult =
         withContext(Dispatchers.IO) {
-            if (!isAvailable) return@withContext ShellResult(-1, "", tr("Shizuku isn't connected (and root isn't in use)"))
+            if (!isAvailable) return@withContext unavailable(command)
             AppLog.i(TAG, "$ $command (streaming)")
             runCatching {
                 val process = start(command)

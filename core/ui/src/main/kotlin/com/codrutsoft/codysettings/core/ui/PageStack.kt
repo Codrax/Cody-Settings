@@ -1,5 +1,9 @@
 package com.codrutsoft.codysettings.core.ui
 
+import com.codrutsoft.codysettings.core.preferences.AppPreferences
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import kotlin.random.Random
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,7 +21,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,7 +28,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
@@ -83,11 +85,11 @@ fun PageStack(
     content: @Composable (String) -> Unit,
 ) {
     if (tab != null) {
-        val context = androidx.compose.ui.platform.LocalContext.current
+        val context = LocalContext.current
         val route = "$tab/${stack.last()}"
-        androidx.compose.runtime.LaunchedEffect(route) {
+        LaunchedEffect(route) {
             if (Destinations[route] != null && route != "other/Menu") {
-                com.codrutsoft.codysettings.core.preferences.AppPreferences.get(context).addRecent(route)
+                AppPreferences.get(context).addRecent(route)
             }
         }
     }

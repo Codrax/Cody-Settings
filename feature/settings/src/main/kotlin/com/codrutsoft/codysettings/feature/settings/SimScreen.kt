@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.content.Intent
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.codrutsoft.codysettings.core.ui.loadFailed
+import com.codrutsoft.codysettings.core.ui.loadingSkeleton
 import com.codrutsoft.codysettings.core.ui.helperAdb
 
 import com.codrutsoft.codysettings.core.logging.tr
@@ -25,11 +30,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -39,7 +42,6 @@ import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 import com.codrutsoft.codysettings.core.ui.SwitchRow
 import com.codrutsoft.codysettings.feature.settings.shell.SimMain
-import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -77,35 +79,27 @@ internal fun SimScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val helper = helperCommand(context, SimMain::class.java)
     var state by remember { mutableStateOf<SimState?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
     var loaded by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf<Sim?>(null) }
     var turningOff by remember { mutableStateOf<Sim?>(null) }
     suspend fun read() {
         val r = ShizukuShell.run("$helper list")
         state = r.output.lines().lastOrNull { it.startsWith("{") }?.let { runCatching { parseSims(it) }.getOrNull() }
-        error = when {
-            state != null -> null
-            !ShizukuShell.isAvailable -> tr("Needs Shizuku (or root) to manage SIMs here")
-            (r.output + r.error).let { it.contains("ClassNotFoundException") || it.trim().endsWith("Aborted") } ->
-                tr("Couldn't start the SIM helper. Reinstall the app fully (not with Apply Changes), then try again.")
-            else -> tr("Couldn't read the SIMs: ") + r.message.removePrefix("error: ")
-        }
         loaded = true
     }
     LaunchedEffect(reloadKey()) { read() }
     fun q(v: String) = "'" + v.replace("'", "'\\''") + "'"
     fun run(args: String, done: String) = scope.launch {
         val r = ShizukuShell.run("$helper $args")
-        Toast.makeText(context, if (r.ok) done else "Couldn't: ${r.message.removePrefix("error: ")}", if (r.ok) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
+        Toast.makeText(context, if (r.ok) done else tr("Couldn't change this setting"), if (r.ok) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
         read()
     }
     fun openSystem() = openSystemPage(context, listOf(Settings.ACTION_MANAGE_ALL_SIM_PROFILES_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS), "SIM")
 
-    PageListPublic("SIM", onBack) {
+    PageList("SIM", onBack) {
         val s = state
-        if (!loaded) item { ShellLoading() }
-        if (loaded && s == null) item { Hint(error.orEmpty()) }
+        if (!loaded) loadingSkeleton(2, 3)
+        if (loaded && s == null) loadFailed()
         if (s != null) {
             val active = s.sims.filter { it.active }.sortedBy { it.slot }
             fun label(sim: Sim) = sim.name.ifBlank { sim.carrier.ifBlank { tr("SIM %1\$s", sim.slot + 1) } }
@@ -154,9 +148,9 @@ internal fun SimScreen(onBack: () -> Unit) {
                             onClick = {
                                 runCatching {
                                     context.startActivity(
-                                        android.content.Intent().setClassName("com.android.settings", "com.android.settings.Settings\$IccLockSettingsActivity")
+                                        Intent().setClassName("com.android.settings", "com.android.settings.Settings\$IccLockSettingsActivity")
                                             .putExtra("android.provider.extra.SUB_ID", sim.id)
-                                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                                     )
                                 }.onFailure { openSystem() }
                             },

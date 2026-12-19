@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings
 
+import com.codrutsoft.codysettings.core.logging.Tr
 import com.codrutsoft.codysettings.feature.other.registerOtherDestinations
 import com.codrutsoft.codysettings.feature.settings.registerSettingsDestinations
 import android.app.Application
@@ -12,7 +13,7 @@ class CodySettingsApp : Application() {
     override fun onCreate() {
         super.onCreate()
         AppLog.init(this)
-        com.codrutsoft.codysettings.core.logging.Tr.init(this)
+        Tr.init(this)
         AppLog.i(
             "App",
             "Started on ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
