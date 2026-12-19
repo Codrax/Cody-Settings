@@ -184,13 +184,15 @@ def process(path, apply):
     src = open(path, encoding='utf-8').read()
     if apply: src = join_lines(src)
     else: src = join_lines(src)
-    out, last, found, skipped = [], 0, [], []
+    out, last, found, skipped, existing = [], 0, [], [], []
     for start, end, parts, ok in scan_literals(src):
         line_start = src.rfind('\n', 0, start) + 1
         before = src[line_start:start]
         after = src[end:end + 12]
         if before.lstrip().startswith('import ') or before.lstrip().startswith('package '): continue
-        if before.rstrip().endswith('tr('): continue
+        if re.search(r'(^|[^\w.])tr\($', before.rstrip()):
+            if all(k == 't' for k, _ in parts): existing.append(unescape(text_of(parts)))
+            continue
         if not is_ui(parts, before, after, enclosing_call(src, start)):
             continue
         if not ok:
@@ -207,7 +209,7 @@ def process(path, apply):
         if IMPORT not in new:
             new = re.sub(r'(^|\n)(package [^\n]+\n)', lambda m: m.group(1) + m.group(2) + '\n' + IMPORT + '\n', new, count=1)
         open(path, 'w', encoding='utf-8').write(new)
-    return found, skipped
+    return found + [(e, None) for e in existing], skipped
 
 def xml_escape(s):
     s = s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('\\', '\\\\')
@@ -249,7 +251,9 @@ def main():
                 if re.search(r'^\s*(->|==|!=)', after) or re.search(r'(==|!=)\s*$', before):
                     print(os.path.relpath(p, ROOT) + ':' + str(src.count('\n', 0, start) + 1), src[ls:le].strip()[:150])
         if mode == 'scan':
-            for en, raw in found: print('W', os.path.relpath(p, ROOT), raw[:100])
+            for en, raw in found:
+                if raw is None: continue
+                print('W', os.path.relpath(p, ROOT), raw[:100])
             for raw in skipped: print('S', os.path.relpath(p, ROOT), raw[:100])
     texts = sorted(all_texts)
     if mode == 'apply':
