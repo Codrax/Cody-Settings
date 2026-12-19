@@ -425,7 +425,10 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
                     SettingsGroup {
                         list.forEach { p ->
                             NavigationRow(appLabel(context, p.name) ?: p.name, summary = Formatter.formatShortFileSize(context, p.kb * 1024) + if (appLabel(context, p.name) != null) " · ${p.name}" else "",
-                                icon = Icons.Rounded.Memory, appIcon = p.name.substringBefore(':').takeIf { appLabel(context, p.name) != null }, showChevron = false)
+                                icon = Icons.Rounded.Memory, appIcon = p.name.substringBefore(':').takeIf { appLabel(context, p.name) != null },
+                                showChevron = appLabel(context, p.name) != null,
+                                // Processes of an app ("com.app:remote") open that app; system processes have no page.
+                                onClick = if (appLabel(context, p.name) != null) ({ AppNavigator.go(NavRequest.Open("apps/info:" + p.name.substringBefore(':'))) }) else null)
                         }
                     }
                 }
