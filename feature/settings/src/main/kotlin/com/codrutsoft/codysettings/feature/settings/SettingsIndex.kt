@@ -29,7 +29,8 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         tr("Ethernet") to "cable lan ip static dhcp", tr("USB tethering") to "share internet usb", tr("Ethernet tethering") to ""))
     addAll(group(tr("Internet › VPN"), "settings/Internet/vpn", "VPN" to "", tr("Always-on VPN") to "lockdown", tr("Add VPN") to "ikev2 ipsec"))
     addAll(group(tr("Internet › Private DNS"), "settings/Internet/dns", tr("Private DNS") to "dns over tls adguard cloudflare google"))
-    addAll(group(tr("Bluetooth"), "settings/Bluetooth", tr("Bluetooth") to "pair devices", tr("Bluetooth tethering") to "share internet pan"))
+    addAll(group(tr("Bluetooth"), "settings/Bluetooth", tr("Bluetooth") to "pair devices"))
+    addAll(group(tr("Bluetooth"), "settings/bt:tether", tr("Bluetooth tethering") to "share internet pan"))
     addAll(group("NFC", "settings/Nfc", "NFC" to "", tr("Contactless payments") to "wallet pay tap default", tr("Other NFC services") to ""))
     addAll(group(tr("Hotspot"), "settings/Hotspot",
         tr("Hotspot name") to "ssid", tr("Password") to "hotspot password", tr("Band") to "hotspot 2.4 5 6 ghz", tr("Security") to "hotspot wpa3 wpa2",
@@ -97,4 +98,38 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     addAll(group(tr("About"), "settings/About",
         tr("Device name") to "rename", tr("Model") to "", tr("Android version") to "", tr("Build number") to "", tr("Kernel") to "", tr("Baseband") to "",
         tr("Processor") to "soc cpu", tr("Memory") to "ram", tr("Storage") to "", tr("Serial number") to "", tr("Up time") to "uptime"))
+
+    // Rows that live deeper in pages (found by checking every row title against this index).
+    addAll(group(tr("Internet › Wi-Fi"), "settings/Internet/wifi", tr("Add network") to "wifi join ssid"))
+    addAll(group(tr("Internet › VPN"), "settings/Internet/vpn", tr("Block connections without VPN") to "lockdown kill switch"))
+    addAll(group(tr("Internet › Private DNS"), "settings/Internet/dns", tr("Provider hostname") to "dns over tls"))
+    addAll(group(tr("Bluetooth › Bluetooth settings"), "settings/bt:settings",
+        tr("Phone name") to "device name bluetooth", tr("Turn on automatically") to "bluetooth auto on", tr("Bluetooth control history") to "",
+        tr("Bluetooth HCI snoop log") to "btsnoop", tr("Codec") to "bluetooth audio codec aac ldac aptx sbc", tr("Sample rate") to "bluetooth audio khz",
+        tr("Bits per sample") to "bluetooth audio", tr("Channel mode") to "bluetooth audio stereo mono",
+        tr("Bluetooth stack log level") to "", tr("HCI snoop log socket") to "", tr("Show devices without names") to "bluetooth",
+        tr("Disable absolute volume") to "bluetooth volume", tr("AVRCP version") to "bluetooth", tr("MAP version") to "bluetooth messages",
+        tr("Maximum connected audio devices") to "bluetooth", tr("Disable A2DP hardware offload") to "bluetooth", tr("Disable LE audio hardware offload") to "bluetooth",
+        tr("Bypass LE audio allowlist") to "bluetooth", tr("Dual mode audio") to "bluetooth le audio"))
+    addAll(group("NFC", "settings/Nfc", tr("Default wallet app") to "payment pay tap", tr("Default payment app") to "wallet pay tap",
+        tr("Pay with the default app") to "payment foreground"))
+    addAll(group(tr("NFC › NFC settings"), "settings/nfc:settings",
+        tr("Require device unlock for NFC") to "secure nfc", tr("Read NFC tags") to "reader", tr("NFC power saving") to "",
+        tr("NFC NCI unfiltered log") to "", tr("NFC verbose vendor log") to ""))
+    addAll(group(tr("Hotspot"), "settings/Hotspot", tr("Hotspot MAC address") to "randomized"))
+    addAll(group("SIM", "settings/Sim", tr("Data switching") to "sim mobile data auto", tr("Use this SIM") to "sim turn off disable",
+        tr("Roaming") to "sim abroad", tr("Backup calling") to "sim cross calling wifi", tr("SIM card lock") to "pin",
+        tr("Add eSIM") to "esim qr code", tr("Android's SIM manager") to "sim"))
+    addAll(group(tr("Sounds and vibration"), "settings/Sounds", tr("Keyboard sounds") to "", tr("System vibration") to "haptics"))
+    addAll(group(tr("Sounds and vibration › Notification vibration"), "settings/Sounds/notifvib", tr("Vibrate for notifications") to ""))
+    addAll(group(tr("Notifications"), "settings/Notifications", tr("App notifications") to "", tr("Only new notifications") to "lock screen unseen",
+        tr("Compact") to "lock screen notifications", tr("Open notification history") to ""))
+    addAll(group(tr("Do not disturb"), "settings/DoNotDisturb", tr("Media") to "dnd", tr("Reminders") to "dnd", tr("Calendar events") to "dnd",
+        tr("Silenced notifications") to "dnd", tr("Schedules and modes") to "dnd bedtime", tr("Apps that can interrupt") to "dnd"))
+    addAll(group(tr("Display"), "settings/Display", tr("Schedule") to "night light eye comfort", tr("Turns on at") to "night light", tr("Turns off at") to "night light"))
+    addAll(group(tr("Personalization"), "settings/Personalization", tr("Change wallpaper") to "background"))
+    addAll(group(tr("Developer"), "settings/Developer", tr("Current ADB port") to "adb connect wireless", tr("Verify apps over USB") to "adb"))
+    addAll(group(tr("Lock screen"), "settings/LockScreen", tr("Notifications on lock screen") to "", tr("Use device controls without unlocking") to "smart home"))
+    addAll(group(tr("General"), "settings/General", tr("Set time zone automatically") to "timezone", tr("On-screen keyboard with a physical one") to "ime"))
+    addAll(group(tr("About"), "settings/About", tr("Bootloader") to "unlocked"))
 }.distinctBy { it.route + "\u0000" + it.title }
