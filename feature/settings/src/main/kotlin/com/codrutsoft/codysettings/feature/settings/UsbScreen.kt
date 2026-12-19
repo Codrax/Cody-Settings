@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.widget.Toast
@@ -87,7 +89,7 @@ internal fun UsbScreen(onBack: () -> Unit) {
                     )
                     ChoiceRow(tr("Use USB for"), USB_MODES, s.current, { run("svc usb setFunctions $it", null) },
                         icon = Icons.Rounded.Usb, enabled = s.connected,
-                        summary = tr("Only while this cable is plugged in"))
+                        summary = tr("Only while this cable is plugged in"), adb = shellAdb("dumpsys usb | grep -m1 current_functions=", "svc usb setFunctions ${s.current}"))
                 }
             }
             item {
@@ -97,7 +99,7 @@ internal fun UsbScreen(onBack: () -> Unit) {
                     // adb: Wireless debugging then comes back on a new port and Shizuku stops. USB tethering asks first.
                     ChoiceRow(tr("Default USB configuration"), USB_MODES, s.default,
                         { if (it == "rndis") confirmTethering = it else run("svc usb setScreenUnlockedFunctions $it", null) },
-                        summary = tr("Used when you connect USB with the phone unlocked"), icon = Icons.Rounded.Usb)
+                        summary = tr("Used when you connect USB with the phone unlocked"), icon = Icons.Rounded.Usb, adb = shellAdb("dumpsys usb | grep -m1 screen_unlocked_functions", "svc usb setScreenUnlockedFunctions ${s.default}"))
                 }
             }
             item {

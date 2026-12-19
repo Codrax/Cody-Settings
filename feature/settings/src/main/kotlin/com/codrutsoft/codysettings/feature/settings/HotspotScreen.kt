@@ -1,4 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
+import com.codrutsoft.codysettings.core.ui.helperAdb
+
 
 import com.codrutsoft.codysettings.core.logging.tr
 
@@ -86,7 +88,7 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                                 // A secured hotspot needs a password: open the editor when there's none yet.
                                 if (v != 0 && c.optString("password").length < 8) editing = "password:$v"
                                 else save(JSONObject().put("security", v).put("password", c.optString("password")))
-                            },
+                            }, adb = apAdb(JSONObject().put("security", security).put("password", c.optString("password"))),
                         )
                         if (security != 0) {
                             NavigationRow(title = tr("Password"), summary = c.optString("password"), icon = Icons.Rounded.Key, showChevron = false, onClick = { editing = "password:$security" })
@@ -100,7 +102,7 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                                 if (c.optBoolean("supported6")) add(4 to "6 GHz")
                             },
                             selected = c.optInt("band", 1),
-                            onSelect = { v -> save(JSONObject().put("band", v)) },
+                            onSelect = { v -> save(JSONObject().put("band", v)) }, adb = apAdb(JSONObject().put("band", c.optInt("band", 1))),
                         )
                     }
                 }
@@ -109,23 +111,23 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                     SettingsGroup {
                         SwitchRow(
                             title = tr("Hide hotspot name"), summary = tr("Devices must type the name to connect"), icon = Icons.Rounded.VisibilityOff,
-                            checked = c.optBoolean("hidden"), onCheckedChange = { v -> save(JSONObject().put("hidden", v)) },
+                            checked = c.optBoolean("hidden"), onCheckedChange = { v -> save(JSONObject().put("hidden", v)) }, adb = apAdb(JSONObject().put("hidden", c.optBoolean("hidden"))),
                         )
                         SwitchRow(
                             title = tr("Turn off automatically"), summary = tr("When no devices are connected for a while"), icon = Icons.Rounded.TimerOff,
-                            checked = c.optBoolean("autoShutdown"), onCheckedChange = { v -> save(JSONObject().put("autoShutdown", v)) },
+                            checked = c.optBoolean("autoShutdown"), onCheckedChange = { v -> save(JSONObject().put("autoShutdown", v)) }, adb = apAdb(JSONObject().put("autoShutdown", c.optBoolean("autoShutdown"))),
                         )
                         ChoiceRow(
                             title = tr("Maximum connected devices"), icon = Icons.Rounded.Group,
                             options = listOf(0 to tr("No limit")) + (1..10).map { it to "$it" },
                             selected = c.optInt("maxClients"),
-                            onSelect = { v -> save(JSONObject().put("maxClients", v)) },
+                            onSelect = { v -> save(JSONObject().put("maxClients", v)) }, adb = apAdb(JSONObject().put("maxClients", c.optInt("maxClients"))),
                         )
                         if (c.has("macRandom")) ChoiceRow(
                             title = tr("Hotspot MAC address"), icon = Icons.Rounded.Shuffle,
                             options = listOf(0 to tr("Device MAC"), 1 to tr("Randomized (stays the same)"), 2 to tr("Randomized each time")),
                             selected = c.optInt("macRandom"),
-                            onSelect = { v -> save(JSONObject().put("macRandom", v)) },
+                            onSelect = { v -> save(JSONObject().put("macRandom", v)) }, adb = apAdb(JSONObject().put("macRandom", c.optInt("macRandom"))),
                         )
                     }
                 }
@@ -172,3 +174,7 @@ internal fun HotspotScreen(onBack: () -> Unit) {
         )
     }
 }
+
+/** A hotspot setting through the Wi-Fi helper: apset takes the change as Base64 JSON. */
+private fun apAdb(change: JSONObject) = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, "apget",
+    "apset " + android.util.Base64.encodeToString(change.toString().toByteArray(), android.util.Base64.NO_WRAP))

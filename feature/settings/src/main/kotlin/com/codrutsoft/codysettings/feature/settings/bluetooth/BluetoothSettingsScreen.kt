@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.ui.helperAdb
+import com.codrutsoft.codysettings.core.ui.propAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
@@ -118,7 +121,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                             summary = tr("Bluetooth turns back on the next day after you turn it off"),
                             icon = Icons.Rounded.PowerSettingsNew,
                             checked = on,
-                            onCheckedChange = { v -> change(tr("Turn on automatically")) { BluetoothRepository.setAutoOn(it, v) } },
+                            onCheckedChange = { v -> change(tr("Turn on automatically")) { BluetoothRepository.setAutoOn(it, v) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "autoon ${if (on) "on" else "off"}"),
                         )
                     }
                     NavigationRow(
@@ -163,7 +166,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                 icon = Icons.Rounded.BugReport,
                                 options = snap.snoopModes.entries.sortedBy { it.value }.map { it.value to (labels[it.key] ?: it.key) },
                                 selected = snap.snoop,
-                                onSelect = { m -> change(tr("HCI snoop log"), tr("Restart Bluetooth to apply")) { BluetoothRepository.setSnoop(it, m) } },
+                                onSelect = { m -> change(tr("HCI snoop log"), tr("Restart Bluetooth to apply")) { BluetoothRepository.setSnoop(it, m) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "snoop ${snap.snoop}"),
                             )
                         }
                         BtProperty.entries.forEach { p ->
@@ -180,7 +183,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                     icon = propIcon(p),
                                     checked = current == "true",
                                     enabled = writable,
-                                    onCheckedChange = { on -> change(p.title, tr("Restart Bluetooth to apply")) { BtProperty.write(p, on.toString()) } },
+                                    onCheckedChange = { on -> change(p.title, tr("Restart Bluetooth to apply")) { BtProperty.write(p, on.toString()) } }, adb = propAdb(p.key, current),
                                 )
                             } else {
                                 ChoiceRow(
@@ -190,7 +193,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                                     options = choices,
                                     selected = current,
                                     enabled = writable,
-                                    onSelect = { v -> change(p.title, tr("Restart Bluetooth to apply")) { BtProperty.write(p, v) } },
+                                    onSelect = { v -> change(p.title, tr("Restart Bluetooth to apply")) { BtProperty.write(p, v) } }, adb = propAdb(p.key, current),
                                 )
                             }
                         }
@@ -245,22 +248,22 @@ private fun CodecGroup(codec: CodecState, onChange: (JSONObject) -> Unit) {
             icon = Icons.Rounded.Audiotrack,
             options = codec.selectable.map { it.type to it.name }.ifEmpty { listOf(cur.type to cur.name) },
             selected = cur.type,
-            onSelect = { onChange(JSONObject().put("type", it)) },
+            onSelect = { onChange(JSONObject().put("type", it)) }, adb = codecAdb(JSONObject().put("type", cur.type)),
         )
         ChoiceRow(
             title = tr("Sample rate"), icon = Icons.Rounded.GraphicEq,
             options = bits(caps?.sampleRate, SAMPLE_RATES), selected = cur.sampleRate,
-            onSelect = { onChange(JSONObject().put("sampleRate", it)) },
+            onSelect = { onChange(JSONObject().put("sampleRate", it)) }, adb = codecAdb(JSONObject().put("sampleRate", cur.sampleRate)),
         )
         ChoiceRow(
             title = tr("Bits per sample"), icon = Icons.Rounded.Tune,
             options = bits(caps?.bitsPerSample, BITS), selected = cur.bitsPerSample,
-            onSelect = { onChange(JSONObject().put("bitsPerSample", it)) },
+            onSelect = { onChange(JSONObject().put("bitsPerSample", it)) }, adb = codecAdb(JSONObject().put("bitsPerSample", cur.bitsPerSample)),
         )
         ChoiceRow(
             title = tr("Channel mode"), icon = Icons.Rounded.Lan,
             options = bits(caps?.channelMode, CHANNELS), selected = cur.channelMode,
-            onSelect = { onChange(JSONObject().put("channelMode", it)) },
+            onSelect = { onChange(JSONObject().put("channelMode", it)) }, adb = codecAdb(JSONObject().put("channelMode", cur.channelMode)),
         )
     }
 }
@@ -311,3 +314,7 @@ internal fun BluetoothHistoryScreen(onBack: () -> Unit) {
         }
     }
 }
+
+/** A codec setting through the Bluetooth helper (Base64 JSON). */
+private fun codecAdb(change: JSONObject) = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null,
+    "codec " + android.util.Base64.encodeToString(change.toString().toByteArray(), android.util.Base64.NO_WRAP))

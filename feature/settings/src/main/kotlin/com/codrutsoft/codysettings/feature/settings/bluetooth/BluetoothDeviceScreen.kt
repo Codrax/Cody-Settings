@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.ui.helperAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.ClipData
@@ -192,21 +194,21 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                                 summary = if (p.connected) tr("Connected") else null,
                                 icon = profileIcon(p.name),
                                 checked = p.allowed,
-                                onCheckedChange = { on -> act(p.label) { BluetoothRepository.setPolicy(it, address, p.id, on) } },
+                                onCheckedChange = { on -> act(p.label) { BluetoothRepository.setPolicy(it, address, p.id, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "policy $address ${p.id} ${if (p.allowed) "on" else "off"}"),
                             )
                         }
                         // 0 = the device never asked for it, so there's nothing to switch.
                         if (device.pbap != 0) SwitchRow(
                             title = tr("Contacts and call history"), summary = tr("Let the device read them (e.g. a car kit)"), icon = Icons.Rounded.Contacts,
-                            checked = device.pbap == 1, onCheckedChange = { on -> act(tr("Contacts")) { BluetoothRepository.setAccess(it, address, "pbap", on) } },
+                            checked = device.pbap == 1, onCheckedChange = { on -> act(tr("Contacts")) { BluetoothRepository.setAccess(it, address, "pbap", on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "access $address pbap ${if (device.pbap == 1) "on" else "off"}"),
                         )
                         if (device.map != 0) SwitchRow(
                             title = tr("Text messages access"), summary = tr("Let the device read and send messages"), icon = Icons.AutoMirrored.Rounded.Message,
-                            checked = device.map == 1, onCheckedChange = { on -> act(tr("Messages")) { BluetoothRepository.setAccess(it, address, "map", on) } },
+                            checked = device.map == 1, onCheckedChange = { on -> act(tr("Messages")) { BluetoothRepository.setAccess(it, address, "map", on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "access $address map ${if (device.map == 1) "on" else "off"}"),
                         )
                         if (device.sim != 0) SwitchRow(
                             title = tr("SIM access"), summary = tr("Let the device use this phone's SIM"), icon = Icons.Rounded.SimCard,
-                            checked = device.sim == 1, onCheckedChange = { on -> act(tr("SIM access")) { BluetoothRepository.setAccess(it, address, "sim", on) } },
+                            checked = device.sim == 1, onCheckedChange = { on -> act(tr("SIM access")) { BluetoothRepository.setAccess(it, address, "sim", on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "access $address sim ${if (device.sim == 1) "on" else "off"}"),
                         )
                     }
                 }
@@ -225,7 +227,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                             icon = Icons.Rounded.Speaker,
                             options = options.filter { it.first != null }.map { it.first!! to it.second },
                             selected = device.category,
-                            onSelect = { c -> act(tr("Audio device type")) { BluetoothRepository.setCategory(it, address, c) } },
+                            onSelect = { c -> act(tr("Audio device type")) { BluetoothRepository.setCategory(it, address, c) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain::class.java, null, "category $address ${device.category}"),
                         )
                     }
                 }

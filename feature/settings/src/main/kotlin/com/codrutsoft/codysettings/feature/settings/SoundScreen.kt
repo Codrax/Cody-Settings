@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import androidx.compose.ui.draw.clip
@@ -133,6 +134,7 @@ private class SoundState {
     var loaded by mutableStateOf(false)
     fun on(k: Key, default: Boolean = true) = values?.get(k)?.let { it != "0" } ?: default
     fun intensity(i: Intensity) = values?.get(i.key)?.toIntOrNull() ?: i.default()
+    fun adb(k: Key) = com.codrutsoft.codysettings.core.ui.settingsAdb(k.table, k.name, values?.get(k))
 }
 
 @Composable
@@ -361,10 +363,10 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                         SwitchRow(tr("Touch sounds"), s.on(TOUCH_SOUNDS), { v ->
                             write(TOUCH_SOUNDS, if (v) "1" else "0")
                             context.getSystemService(AudioManager::class.java).run { if (v) loadSoundEffects() else unloadSoundEffects() }
-                        }, icon = Icons.Rounded.TouchApp)
-                        SwitchRow(tr("Dial pad tones"), s.on(DTMF), { write(DTMF, if (it) "1" else "0") }, icon = Icons.Rounded.Dialpad)
-                        SwitchRow(tr("Screen lock sound"), s.on(LOCK_SOUNDS), { write(LOCK_SOUNDS, if (it) "1" else "0") }, summary = tr("When locking and unlocking"), icon = Icons.Rounded.Lock)
-                        SwitchRow(tr("Charging sound"), s.on(CHARGING_SOUNDS), { write(CHARGING_SOUNDS, if (it) "1" else "0") }, summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull)
+                        }, icon = Icons.Rounded.TouchApp, adb = s.adb(TOUCH_SOUNDS))
+                        SwitchRow(tr("Dial pad tones"), s.on(DTMF), { write(DTMF, if (it) "1" else "0") }, icon = Icons.Rounded.Dialpad, adb = s.adb(DTMF))
+                        SwitchRow(tr("Screen lock sound"), s.on(LOCK_SOUNDS), { write(LOCK_SOUNDS, if (it) "1" else "0") }, summary = tr("When locking and unlocking"), icon = Icons.Rounded.Lock, adb = s.adb(LOCK_SOUNDS))
+                        SwitchRow(tr("Charging sound"), s.on(CHARGING_SOUNDS), { write(CHARGING_SOUNDS, if (it) "1" else "0") }, summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(CHARGING_SOUNDS))
                         NavigationRow(
                             title = tr("Keyboard sounds"), summary = tr("Set in your keyboard app"), icon = Icons.Rounded.Keyboard,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
@@ -376,11 +378,11 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                     SectionHeader(tr("Vibration"))
                     SettingsGroup {
                         val on = s.on(VIBRATE_ON)
-                        SwitchRow(tr("Vibration and haptics"), on, { write(VIBRATE_ON, if (it) "1" else "0") }, icon = Icons.Rounded.Vibration)
+                        SwitchRow(tr("Vibration and haptics"), on, { write(VIBRATE_ON, if (it) "1" else "0") }, icon = Icons.Rounded.Vibration, adb = s.adb(VIBRATE_ON))
                         SwitchRow(tr("Vibrate for calls"), s.on(VIBRATE_WHEN_RINGING, false), { write(VIBRATE_WHEN_RINGING, if (it) "1" else "0") },
-                            summary = tr("Vibrate while the phone rings"), icon = Icons.Rounded.Call, enabled = on)
+                            summary = tr("Vibrate while the phone rings"), icon = Icons.Rounded.Call, enabled = on, adb = s.adb(VIBRATE_WHEN_RINGING))
                         SwitchRow(tr("Vibrate first, then ring"), s.on(RAMPING_RINGER, false), { write(RAMPING_RINGER, if (it) "1" else "0") },
-                            summary = tr("The ringtone gets gradually louder"), icon = Icons.Rounded.RingVolume, enabled = on)
+                            summary = tr("The ringtone gets gradually louder"), icon = Icons.Rounded.RingVolume, enabled = on, adb = s.adb(RAMPING_RINGER))
                         NavigationRow(title = tr("Notification vibration"), summary = INTENSITY_LABELS[s.intensity(Intensity.Notification)], icon = Icons.Rounded.Notifications, enabled = on, onClick = { onOpen("Sounds/notifvib") })
                         NavigationRow(title = tr("System vibration"), summary = tr("Touch, keyboard, charging"), icon = Icons.Rounded.TouchApp, enabled = on, onClick = { onOpen("Sounds/sysvib") })
                     }
@@ -435,7 +437,7 @@ internal fun NotificationVibrationScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     SwitchRow(tr("Vibrate for notifications"), s.intensity(Intensity.Notification) > 0,
                         { write(Intensity.Notification.key, if (it) Intensity.Notification.default().coerceAtLeast(1).toString() else "0") },
-                        icon = Icons.Rounded.Notifications, enabled = on)
+                        icon = Icons.Rounded.Notifications, enabled = on, adb = s.adb(Intensity.Notification.key))
                     IntensityRow(s, write, Intensity.Notification, on)
                     IntensityRow(s, write, Intensity.Alarm, on)
                 }
@@ -456,12 +458,12 @@ internal fun SystemVibrationScreen(onBack: () -> Unit) {
                 val on = s.on(VIBRATE_ON)
                 SettingsGroup {
                     SwitchRow(tr("Touch feedback"), s.on(HAPTIC_FEEDBACK), { write(HAPTIC_FEEDBACK, if (it) "1" else "0") },
-                        summary = tr("Vibrate when tapping buttons and long-pressing"), icon = Icons.Rounded.TouchApp, enabled = on)
+                        summary = tr("Vibrate when tapping buttons and long-pressing"), icon = Icons.Rounded.TouchApp, enabled = on, adb = s.adb(HAPTIC_FEEDBACK))
                     IntensityRow(s, write, Intensity.Touch, on && s.on(HAPTIC_FEEDBACK))
                     SwitchRow(tr("Keyboard vibration"), s.on(KEYBOARD_VIBRATION), { write(KEYBOARD_VIBRATION, if (it) "1" else "0") },
-                        summary = tr("For keyboards that follow the system setting"), icon = Icons.Rounded.Keyboard, enabled = on)
+                        summary = tr("For keyboards that follow the system setting"), icon = Icons.Rounded.Keyboard, enabled = on, adb = s.adb(KEYBOARD_VIBRATION))
                     SwitchRow(tr("Charging vibration"), s.on(CHARGING_VIBRATION), { write(CHARGING_VIBRATION, if (it) "1" else "0") },
-                        summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull, enabled = on)
+                        summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull, enabled = on, adb = s.adb(CHARGING_VIBRATION))
                     IntensityRow(s, write, Intensity.Media, on)
                 }
             }

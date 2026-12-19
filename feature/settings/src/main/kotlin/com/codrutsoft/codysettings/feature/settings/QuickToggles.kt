@@ -60,6 +60,13 @@ internal enum class QuickToggle(
         (if (on) this.on else off).replace("\$TETHER", tetherCommand(context))
             .replace("\$NFC", helperCommand(context, com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java))
 
+    /** adb commands for the long-press menu; "set" puts it in the state [on]. */
+    fun adb(on: Boolean): com.codrutsoft.codysettings.core.ui.AdbCommand = when (this) {
+        Nfc -> com.codrutsoft.codysettings.core.ui.helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, if (on) "enable" else "disable")
+        Hotspot -> com.codrutsoft.codysettings.core.ui.helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (on) "start" else "stop")
+        else -> com.codrutsoft.codysettings.core.ui.shellAdb(globalKey?.let { "settings get global $it" }, if (on) this.on else off)
+    }
+
     fun available(context: Context): Boolean = feature == null || context.packageManager.hasSystemFeature(feature)
 
     fun read(context: Context): Boolean = when {

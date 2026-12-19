@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.bluetooth
 
+import com.codrutsoft.codysettings.core.ui.helperAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
@@ -79,7 +81,7 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
                                     delay(800)
                                     read()
                                 }
-                            },
+                            }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (s.on) "start 2" else "stop 2"),
                         )
                     }
                     Hint(tr("On the other device, pair with this phone and choose it for internet access (for example, \"Join PAN\" or \"Connect using → Access point\")."))

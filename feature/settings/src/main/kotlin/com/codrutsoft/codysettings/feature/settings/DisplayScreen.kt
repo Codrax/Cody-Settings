@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.app.UiModeManager
@@ -168,7 +171,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                         summary = if (scheduled) tr("Turns on and off by itself") else null,
                         onSelect = { v ->
                             run(tr("Dark theme schedule"), when (v) { 1 -> "cmd uimode night auto"; 2 -> "cmd uimode night custom_schedule"; else -> "cmd uimode night ${if (darkNow) "yes" else "no"}" })
-                        },
+                        }, adb = shellAdb("cmd uimode night", when (night) { UiModeManager.MODE_NIGHT_AUTO -> "cmd uimode night auto"; UiModeManager.MODE_NIGHT_CUSTOM -> "cmd uimode night custom_schedule"; else -> "cmd uimode night ${if (darkNow) "yes" else "no"}" }),
                     )
                     if (night == UiModeManager.MODE_NIGHT_CUSTOM) {
                         val s = customStart ?: LocalTime.of(22, 0)
@@ -204,7 +207,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                             onSelect = { v ->
                                 if (v == "adaptive") run(tr("Refresh rate"), "settings put system peak_refresh_rate $max; settings put system min_refresh_rate 0")
                                 else { val hz = v.removePrefix("fixed:"); run("Refresh rate", "settings put system peak_refresh_rate $hz; settings put system min_refresh_rate $hz") }
-                            },
+                            }, adb = shellAdb("settings get system peak_refresh_rate", if (selected == "adaptive") "settings put system peak_refresh_rate $max; settings put system min_refresh_rate 0" else selected.removePrefix("fixed:").let { "settings put system peak_refresh_rate $it; settings put system min_refresh_rate $it" }),
                         )
                     }
                 }
@@ -217,7 +220,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                     SettingsGroup {
                         SwitchRow(
                             tr("Eye comfort shield"), nl.on, { v -> run(tr("Eye comfort shield"), "settings put secure night_display_activated ${if (v) 1 else 0}") },
-                            summary = tr("Warmer colors, easier on the eyes at night (Night Light)"), icon = Icons.Rounded.NightsStay,
+                            summary = tr("Warmer colors, easier on the eyes at night (Night Light)"), icon = Icons.Rounded.NightsStay, adb = settingsAdb("secure", "night_display_activated", if (nl.on) "1" else "0"),
                         )
                         if (nl.on || nl.auto != 0) {
                             ChoiceRow(
@@ -225,7 +228,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                                 options = listOf(0 to tr("None (only when turned on)"), 2 to tr("Sunset to sunrise"), 1 to tr("Custom times")),
                                 selected = nl.auto,
                                 icon = Icons.Rounded.Schedule,
-                                onSelect = { v -> run(tr("Schedule"), "settings put secure night_display_auto_mode $v") },
+                                onSelect = { v -> run(tr("Schedule"), "settings put secure night_display_auto_mode $v") }, adb = settingsAdb("secure", "night_display_auto_mode", nl.auto.toString()),
                             )
                             if (nl.auto == 1) {
                                 NavigationRow(title = tr("Turns on at"), summary = nl.start.format(TIME), icon = Icons.Rounded.DarkMode, showChevron = false, onClick = { editingTime = "nl_start" to nl.start })
@@ -381,7 +384,7 @@ private fun MoreScreenSettings(run: (String, String) -> Unit) {
         if (colorModes.size > 1) ChoiceRow(
             title = tr("Screen mode"), options = colorModes.map { it to colorModeName(it) }, selected = colorMode ?: colorModes.first(),
             icon = Icons.Rounded.Palette,
-            onSelect = { m -> colorMode = m; run(tr("Screen mode"), "settings put system display_color_mode $m") },
+            onSelect = { m -> colorMode = m; run(tr("Screen mode"), "settings put system display_color_mode $m") }, adb = settingsAdb("system", "display_color_mode", (colorMode ?: colorModes.first()).toString()),
         )
         // Zoom: snap to the nearest step.
         var drag by remember { mutableStateOf<Float?>(null) }
@@ -415,7 +418,7 @@ private fun MoreScreenSettings(run: (String, String) -> Unit) {
             title = tr("Screen timeout"),
             options = (TIMEOUTS + listOf(timeout)).distinct().sorted().map { it to timeoutLabel(it) },
             selected = timeout, icon = Icons.Rounded.Timer,
-            onSelect = { ms -> run(tr("Screen timeout"), "settings put system screen_off_timeout $ms") },
+            onSelect = { ms -> run(tr("Screen timeout"), "settings put system screen_off_timeout $ms") }, adb = settingsAdb("system", "screen_off_timeout", timeout.toString()),
         )
         if (navMode != null) ChoiceRow(
             title = tr("Navigation"), options = listOf(2 to tr("Gestures"), 0 to "3-button navigation"), selected = if (navMode == 2) 2 else 0,
@@ -423,7 +426,7 @@ private fun MoreScreenSettings(run: (String, String) -> Unit) {
             onSelect = { m ->
                 val overlay = if (m == 2) "gestural" else "threebutton"
                 run(tr("Navigation"), "cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.$overlay")
-            },
+            }, adb = shellAdb("settings get secure navigation_mode", "cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.${if (navMode == 2) "gestural" else "threebutton"}"),
         )
     }
 }

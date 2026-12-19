@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
@@ -230,7 +232,7 @@ internal fun LockScreenScreen(onBack: () -> Unit, onOpenNotifications: () -> Uni
                 SettingsGroup {
                     SwitchRow(tr("Wallet"), s.on(LS_WALLET, true), flip(LS_WALLET), icon = Icons.Rounded.Wallet, adb = s.adb(LS_WALLET))
                     SwitchRow(tr("Device controls"), s.on(LS_CONTROLS, false), flip(LS_CONTROLS), summary = tr("Smart home controls"), icon = Icons.Rounded.DevicesOther, adb = s.adb(LS_CONTROLS))
-                    SwitchRow(tr("Use device controls without unlocking"), s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false))
+                    SwitchRow(tr("Use device controls without unlocking"), s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false), adb = s.adb(LS_TRIVIAL))
                     SwitchRow(tr("QR code scanner"), s.on(LS_QR, false), flip(LS_QR), icon = Icons.Rounded.QrCodeScanner, adb = s.adb(LS_QR))
                 }
                 Hint(tr("These are Android's own (Pixel-style) lock screen settings; some phones, like Samsung, use their own instead."))
@@ -342,10 +344,10 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
             item {
                 SectionHeader(tr("Backup"))
                 SettingsGroup {
-                    SwitchRow(tr("Backup"), enabled, { v -> run("bmgr enable $v") }, summary = tr("Android's app and settings backup"), icon = Icons.Rounded.Backup)
+                    SwitchRow(tr("Backup"), enabled, { v -> run("bmgr enable $v") }, summary = tr("Android's app and settings backup"), icon = Icons.Rounded.Backup, adb = shellAdb("bmgr enabled", "bmgr enable $enabled"))
                     if (transports.size > 1) ChoiceRow(
                         tr("Backup service"), transports.map { it.first to transportLabel(it.first) }, transports.firstOrNull { it.second }?.first ?: "",
-                        { run("bmgr transport $it") }, icon = Icons.Rounded.CloudUpload, enabled = enabled,
+                        { run("bmgr transport $it") }, icon = Icons.Rounded.CloudUpload, enabled = enabled, adb = shellAdb("bmgr list transports", "bmgr transport " + (transports.firstOrNull { it.second }?.first ?: "<transport>")),
                     )
                     NavigationRow(tr("Back up now"), summary = tr("All apps; can take a few minutes"), icon = Icons.Rounded.CloudUpload, enabled = enabled, showChevron = false, onClick = {
                         Toast.makeText(context, tr("Backing up…"), Toast.LENGTH_SHORT).show()
@@ -469,13 +471,13 @@ internal fun GeneralScreen(onBack: () -> Unit) {
                 SectionHeader(tr("Keyboard and input"))
                 SettingsGroup {
                     val current = s.values?.get(IME).orEmpty()
-                    if (imes.isNotEmpty()) ChoiceRow(tr("Keyboard"), imes.map { it to imeLabel(context, it) }, current, { run("ime set $it") }, icon = Icons.Rounded.Keyboard, optionApp = { it.substringBefore('/') })
+                    if (imes.isNotEmpty()) ChoiceRow(tr("Keyboard"), imes.map { it to imeLabel(context, it) }, current, { run("ime set $it") }, icon = Icons.Rounded.Keyboard, optionApp = { it.substringBefore('/') }, adb = shellAdb("settings get secure default_input_method", "ime set $current"))
                     // Turn each installed keyboard on or off (ime enable/disable); the last one on can't be turned off.
                     allImes.forEach { id ->
                         val on = id in imes
                         SwitchRow(imeLabel(context, id), on, { v -> run("ime ${if (v) "enable" else "disable"} $id") },
                             summary = if (id == current) tr("In use") else if (on) tr("Turned on") else tr("Turned off"),
-                            icon = Icons.Rounded.Keyboard, appIcon = id.substringBefore('/'), enabled = !(on && imes.size == 1))
+                            icon = Icons.Rounded.Keyboard, appIcon = id.substringBefore('/'), enabled = !(on && imes.size == 1), adb = shellAdb("ime list -s", "ime ${if (on) "enable" else "disable"} $id"))
                     }
                     SwitchRow(tr("On-screen keyboard with a physical one"), s.on(IME_HARD, false), flip(IME_HARD), icon = Icons.Rounded.Keyboard, adb = s.adb(IME_HARD))
                     SwitchRow(tr("Spell checker"), s.on(SPELL, true), flip(SPELL), icon = Icons.Rounded.Spellcheck, adb = s.adb(SPELL))

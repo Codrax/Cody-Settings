@@ -341,17 +341,27 @@ internal fun ToggleRow(toggle: QuickToggle, checked: Boolean, title: String, sum
     CompositionLocalProvider(LocalSettingsSync provides commandsDone.intValue) {
         val pending = rememberPending(checked)
         val change = rememberToggleChange(toggle)
+        val showAdb = com.codrutsoft.codysettings.core.ui.adbCommandsOn()
+        var menu by remember { mutableStateOf(false) }
+        Box {
         ListItem(
-            modifier = Modifier.clickable {
-                val next = !(pending.value ?: checked)
-                pending.value = next
-                change(next)
-            },
+            modifier = Modifier.combinedClickable(
+                onClick = {
+                    val next = !(pending.value ?: checked)
+                    pending.value = next
+                    change(next)
+                },
+                onLongClick = if (showAdb) ({ menu = true }) else null,
+            ),
             headlineContent = { Text(title, style = MaterialTheme.typography.titleMedium) },
             supportingContent = summary?.let { { Text(it) } },
             trailingContent = { OptimisticSwitch(checked = checked, onCheckedChange = change, pending = pending) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
+        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            com.codrutsoft.codysettings.core.ui.AdbMenuItems(toggle.adb(pending.value ?: checked)) { menu = false }
+        }
+        }
     }
 }
 

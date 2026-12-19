@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.app.WallpaperManager
@@ -156,7 +158,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                             selected = t.optString(P + "theme_style").ifEmpty { "TONAL_SPOT" },
                             icon = Icons.Rounded.Style,
                             summary = if (fromWallpaper) tr("Colors from your wallpaper") else tr("Your color"),
-                            onSelect = { v -> save { put(P + "theme_style", v) } },
+                            onSelect = { v -> save { put(P + "theme_style", v) } }, adb = shellAdb("settings get secure $THEME_KEY", "settings put secure $THEME_KEY '$t'"),
                         )
                     }
                 }
@@ -169,7 +171,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                             selected = t.optString(P + "font"),
                             icon = Icons.Rounded.FontDownload,
                             summary = "experimental",
-                            onSelect = { v -> save { if (v.isEmpty()) remove(P + "font") else put(P + "font", v) } },
+                            onSelect = { v -> save { if (v.isEmpty()) remove(P + "font") else put(P + "font", v) } }, adb = shellAdb("settings get secure $THEME_KEY", "settings put secure $THEME_KEY '$t'"),
                         )
                     }
                 }

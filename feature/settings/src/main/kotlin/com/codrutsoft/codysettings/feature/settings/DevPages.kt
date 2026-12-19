@@ -1,5 +1,9 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+import com.codrutsoft.codysettings.core.ui.helperAdb
+import com.codrutsoft.codysettings.core.ui.AdbCommand
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
@@ -149,7 +153,7 @@ internal fun AccessibilityScreen(onBack: () -> Unit) {
             SectionHeader(tr("Animations"))
             SettingsGroup {
                 SwitchRow(tr("Remove animations"), all.all { v(it) == 0f }, { off -> all.forEach { k -> write(k, if (off) "0" else "1") } },
-                    summary = tr("Less motion on screen"), icon = Icons.Rounded.Animation)
+                    summary = tr("Less motion on screen"), icon = Icons.Rounded.Animation, adb = animAdb(all.all { v(it) == 0f }))
                 ScaleSlider(tr("Window animation scale"), v(WIN_SCALE)) { write(WIN_SCALE, it.toString()) }
                 ScaleSlider(tr("Transition animation scale"), v(TRANS_SCALE)) { write(TRANS_SCALE, it.toString()) }
                 ScaleSlider(tr("Animator duration scale"), v(ANIM_SCALE)) { write(ANIM_SCALE, it.toString()) }
@@ -255,9 +259,9 @@ internal fun LazyListScope.developerMore(
             SwitchRow(tr("Automatic system updates"), !s.on(OTA_OFF, false), { v -> write(OTA_OFF, if (v) "0" else "1") },
                 summary = tr("Install updates when the phone restarts"), icon = Icons.Rounded.SystemUpdate, adb = s.adb(OTA_OFF))
             if (st.webviews.isNotEmpty()) ChoiceRow(tr("WebView implementation"), st.webviews.map { it to webViewLabel(it) }, st.webview,
-                { run("cmd webviewupdate set-webview-implementation $it") }, icon = Icons.Rounded.Web, optionApp = { it })
+                { run("cmd webviewupdate set-webview-implementation $it") }, icon = Icons.Rounded.Web, optionApp = { it }, adb = shellAdb("dumpsys webviewupdate | grep 'Current WebView package'", "cmd webviewupdate set-webview-implementation ${st.webview}"))
             ChoiceRow(tr("Logger buffer size"), LOG_SIZES, LOG_SIZES.firstOrNull { (k, _) -> st.log?.startsWith(k.dropLast(1) + " ") == true && st.log!!.contains(if (k.endsWith("K")) "KiB" else "MiB") }?.first ?: "",
-                { run("logcat -G $it") }, summary = st.log?.let { tr("Now %1\$s per log · until restart", it) } ?: tr("Until restart"), icon = Icons.Rounded.Notes)
+                { run("logcat -G $it") }, summary = st.log?.let { tr("Now %1\$s per log · until restart", it) } ?: tr("Until restart"), icon = Icons.Rounded.Notes, adb = shellAdb("logcat -g", "logcat -G <size>"))
         }
     }
     item {
@@ -270,11 +274,11 @@ internal fun LazyListScope.developerMore(
     item {
         SectionHeader(tr("Drawing"))
         SettingsGroup {
-            SwitchRow(tr("Show layout bounds"), prop("debug.layout"), { setProp("debug.layout", it) }, summary = tr("Outlines of every view, margins"), icon = Icons.Rounded.GridOn)
+            SwitchRow(tr("Show layout bounds"), prop("debug.layout"), { setProp("debug.layout", it) }, summary = tr("Outlines of every view, margins"), icon = Icons.Rounded.GridOn, adb = propPokeAdb("debug.layout", prop("debug.layout")))
             SwitchRow(tr("Force right-to-left layout"), s.on(FORCE_RTL, false), { v -> run("settings put global debug.force_rtl ${if (v) 1 else 0}; setprop debug.force_rtl ${if (v) 1 else 0}; $POKE") },
                 summary = tr("Mirror screens as for Arabic or Hebrew · reopen apps"), icon = Icons.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
             SwitchRow(tr("Show surface updates"), false, { v -> run("service call SurfaceFlinger 1002 i32 ${if (v) 1 else 0}") },
-                summary = tr("Flash windows when they redraw · needs root"), icon = Icons.Rounded.Layers, enabled = root)
+                summary = tr("Flash windows when they redraw · needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1002 i32 1"))
             ChoiceRow(tr("Simulate secondary display"), SECONDARY, s.values?.get(OVERLAY_DISPLAYS) ?: "",
                 { v -> if (v.isEmpty()) run("settings delete global overlay_display_devices") else write(OVERLAY_DISPLAYS, v) }, icon = Icons.Rounded.Tv, adb = s.adb(OVERLAY_DISPLAYS))
             NavigationRow(tr("Smallest width"), summary = st.smallestWidth?.let { "$it dp" } ?: tr("Unknown"), icon = Icons.Rounded.PhonelinkSetup, showChevron = false,
@@ -283,10 +287,10 @@ internal fun LazyListScope.developerMore(
                 listOf("" to tr("Device default")) + st.cutouts.map { it.first to it.first.substringAfterLast('.').replaceFirstChar { c -> c.uppercase() } },
                 st.cutouts.firstOrNull { it.second }?.first ?: "",
                 { v -> run(if (v.isEmpty()) st.cutouts.filter { it.second }.joinToString("; ") { "cmd overlay disable ${it.first}" }.ifEmpty { "true" }
-                    else "cmd overlay enable-exclusive --category $v") }, icon = Icons.Rounded.CropFree)
+                    else "cmd overlay enable-exclusive --category $v") }, icon = Icons.Rounded.CropFree, adb = shellAdb("cmd overlay list android | grep cutout", "cmd overlay enable-exclusive --category " + (st.cutouts.firstOrNull { it.second }?.first ?: "<overlay>")))
             st.transparentNav?.let { on ->
                 SwitchRow(tr("Transparent navigation bar"), on, { v -> run("cmd overlay ${if (v) "enable" else "disable"} com.android.internal.systemui.navbar.transparent") },
-                    icon = Icons.Rounded.Widgets)
+                    icon = Icons.Rounded.Widgets, adb = shellAdb("cmd overlay list android | grep navbar", "cmd overlay ${if (on) "enable" else "disable"} com.android.internal.systemui.navbar.transparent"))
             }
         }
     }
@@ -294,11 +298,11 @@ internal fun LazyListScope.developerMore(
         SectionHeader(tr("Hardware-accelerated rendering"))
         SettingsGroup {
             SwitchRow(tr("Force dark mode"), prop("debug.hwui.force_dark"), { setProp("debug.hwui.force_dark", it) },
-                summary = tr("Dark theme even in apps without one · reopen apps"), icon = Icons.Rounded.DarkMode)
+                summary = tr("Dark theme even in apps without one · reopen apps"), icon = Icons.Rounded.DarkMode, adb = propPokeAdb("debug.hwui.force_dark", prop("debug.hwui.force_dark")))
             SwitchRow(tr("Force 4x MSAA"), prop("debug.egl.force_msaa"), { setProp("debug.egl.force_msaa", it) },
-                summary = tr("Smoother edges in OpenGL ES 2 apps · reopen apps"), icon = Icons.Rounded.Contrast)
+                summary = tr("Smoother edges in OpenGL ES 2 apps · reopen apps"), icon = Icons.Rounded.Contrast, adb = propPokeAdb("debug.egl.force_msaa", prop("debug.egl.force_msaa")))
             SwitchRow(tr("Disable HW overlays"), false, { v -> run("service call SurfaceFlinger 1008 i32 ${if (v) 1 else 0}") },
-                summary = tr("Always use the GPU to compose the screen · needs root"), icon = Icons.Rounded.Layers, enabled = root)
+                summary = tr("Always use the GPU to compose the screen · needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1008 i32 1"))
             val cs = if (s.on(DALTONIZER_ON, false)) s.int(DALTONIZER) ?: -1 else -1
             ChoiceRow(tr("Simulate color space"), COLOR_SPACES, cs, { v ->
                 if (v < 0) write(DALTONIZER_ON, "0") else run("settings put secure accessibility_display_daltonizer $v; settings put secure accessibility_display_daltonizer_enabled 1")
@@ -309,9 +313,9 @@ internal fun LazyListScope.developerMore(
         SectionHeader(tr("Apps"))
         SettingsGroup {
             SwitchRow(tr("Strict mode"), prop("persist.sys.strictmode.visual"), { v -> run("$devCmd strictmode ${if (v) 1 else 0}") },
-                summary = tr("Flash the screen when an app does long work on its main thread"), icon = Icons.Rounded.BugReport)
+                summary = tr("Flash the screen when an app does long work on its main thread"), icon = Icons.Rounded.BugReport, adb = AdbCommand("adb shell getprop persist.sys.strictmode.visual", helperAdb(DevMain::class.java, null, "strictmode ${if (prop("persist.sys.strictmode.visual")) 1 else 0}").set))
             ChoiceRow(tr("Background process limit"), PROC_LIMITS, st.procLimit ?: -1, { run("$devCmd proclimit $it") },
-                summary = tr("Until restart"), icon = Icons.Rounded.Memory)
+                summary = tr("Until restart"), icon = Icons.Rounded.Memory, adb = helperAdb(DevMain::class.java, "proclimit", "proclimit ${st.procLimit ?: -1}"))
             SwitchRow(tr("Always show crash dialog"), s.on(CRASH_DIALOG, false), flip(CRASH_DIALOG), summary = tr("Every time an app stops"), icon = Icons.Rounded.Report, adb = s.adb(CRASH_DIALOG))
             SwitchRow(tr("Force allow apps on external"), s.on(FORCE_EXTERNAL, false), flip(FORCE_EXTERNAL),
                 summary = tr("Any app can be moved to an SD card"), icon = Icons.Rounded.SdCard, adb = s.adb(FORCE_EXTERNAL))
@@ -478,3 +482,11 @@ internal fun UsbTetheringWarning(onConfirm: () -> Unit, onDismiss: () -> Unit) {
         dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
+
+/** Animations off (all three scales 0) or back to 1. */
+private fun animAdb(off: Boolean) = (if (off) "0" else "1").let { n ->
+    shellAdb("settings get global animator_duration_scale", "settings put global window_animation_scale $n; settings put global transition_animation_scale $n; settings put global animator_duration_scale $n")
+}
+
+/** A debug property that apps read when told to (the POKE). */
+private fun propPokeAdb(name: String, on: Boolean) = shellAdb("getprop $name", "setprop $name $on; $POKE")

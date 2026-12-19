@@ -1,5 +1,9 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.helperAdb
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+import com.codrutsoft.codysettings.core.ui.AdbCommand
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.content.Intent
@@ -151,14 +155,14 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
                                 tr(". Restarts ADB: start Shizuku again if it stops."),
                             icon = Icons.Rounded.Usb,
                             checked = s.usbTether,
-                            onCheckedChange = { on -> tether(1, on, tr("USB tethering")) },
+                            onCheckedChange = { on -> tether(1, on, tr("USB tethering")) }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (s.usbTether) "start 1" else "stop 1"),
                         )
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) SwitchRow(
                             title = tr("Ethernet tethering"),
                             summary = tr("Share through a USB Ethernet adapter"),
                             icon = Icons.Rounded.Lan,
                             checked = s.ethTether,
-                            onCheckedChange = { on -> tether(5, on, tr("Ethernet tethering")) },
+                            onCheckedChange = { on -> tether(5, on, tr("Ethernet tethering")) }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.TetherMain::class.java, null, if (s.ethTether) "start 5" else "stop 5"),
                         )
                     }
                 }
@@ -240,7 +244,7 @@ internal fun VpnScreen(onBack: () -> Unit) {
                         icon = Icons.Rounded.VpnLock,
                         enabled = canSet,
                         summary = tr("Stay connected to this VPN at all times") + if (canSet) "" else tr(" · needs root"),
-                        onSelect = { setAlways(it, lockdown && it != null) },
+                        onSelect = { setAlways(it, lockdown && it != null) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_app", helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "vpnalways ${android.os.Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
                     )
                     SwitchRow(
                         title = tr("Block connections without VPN"),
@@ -248,7 +252,7 @@ internal fun VpnScreen(onBack: () -> Unit) {
                         icon = Icons.Rounded.Block,
                         checked = lockdown,
                         enabled = canSet && always != null,
-                        onCheckedChange = { setAlways(always, it) },
+                        onCheckedChange = { setAlways(always, it) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_lockdown", helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "vpnalways ${android.os.Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
                     )
                 }
                 if (!canSet) Hint(tr("Without root, set these in Android's VPN settings: tap the gear next to the VPN."))
@@ -305,7 +309,7 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
                         options = DNS_MODES,
                         selected = m,
                         icon = Icons.Rounded.Dns,
-                        onSelect = { v -> if (v == "hostname" && host.isBlank()) editing = true else save(v) },
+                        onSelect = { v -> if (v == "hostname" && host.isBlank()) editing = true else save(v) }, adb = settingsAdb("global", "private_dns_mode", m),
                     )
                     if (m == "hostname") NavigationRow(
                         title = tr("Provider hostname"),

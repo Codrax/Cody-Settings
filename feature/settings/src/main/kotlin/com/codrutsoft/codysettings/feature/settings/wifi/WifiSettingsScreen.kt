@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import com.codrutsoft.codysettings.core.ui.helperAdb
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
@@ -87,7 +90,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Connect to Passpoint networks (airports, cafés, carriers) without signing in"),
                             icon = Icons.Rounded.WifiTethering,
                             checked = on,
-                            onCheckedChange = { change(tr("Hotspot 2.0")) { c -> WifiRepository.setPasspoint(c, it) } },
+                            onCheckedChange = { change(tr("Hotspot 2.0")) { c -> WifiRepository.setPasspoint(c, it) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "passpoint ${if (on) "on" else "off"}"),
                         )
                     }
                     snap?.wepAllowed?.let { on ->
@@ -96,7 +99,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                             summary = tr("WEP is old and easy to break; only turn on for devices that need it"),
                             icon = Icons.Rounded.Lock,
                             checked = on,
-                            onCheckedChange = { change("WEP") { c -> WifiRepository.setWepAllowed(c, it) } },
+                            onCheckedChange = { change("WEP") { c -> WifiRepository.setWepAllowed(c, it) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "wep ${if (on) "on" else "off"}"),
                         )
                     }
                 }
@@ -136,7 +139,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                                 summary = if (option.globalKey != null && !v.present) "${option.summary} · experimental" else option.summary,
                                 icon = advancedIcon(option),
                                 checked = v.on,
-                                onCheckedChange = { on -> change(option.title) { c -> WifiRepository.setAdvanced(c, option, on) } },
+                                onCheckedChange = { on -> change(option.title) { c -> WifiRepository.setAdvanced(c, option, on) } }, adb = option.globalKey?.let { settingsAdb("global", it, if (option.inverted != v.on) "1" else "0") } ?: helperAdb(com.codrutsoft.codysettings.feature.settings.shell.WifiMain::class.java, null, "adv-set ${option.id} ${if (v.on) "on" else "off"}"),
                             )
                         }
                     }

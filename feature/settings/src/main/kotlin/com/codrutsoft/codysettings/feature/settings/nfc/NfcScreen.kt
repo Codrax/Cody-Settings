@@ -1,5 +1,10 @@
 package com.codrutsoft.codysettings.feature.settings.nfc
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+import com.codrutsoft.codysettings.core.ui.helperAdb
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+import com.codrutsoft.codysettings.core.ui.propAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.reloadKey
@@ -128,7 +133,7 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                                 icon = Icons.Rounded.Wallet,
                                 optionApp = { it },
                                 summary = if (apps.isEmpty()) tr("No payment apps installed") else null,
-                                onSelect = { pkg -> change(tr("Default payment app")) { NfcRepository.setDefaultPayment(it, pkg, snap.payment) } },
+                                onSelect = { pkg -> change(tr("Default payment app")) { NfcRepository.setDefaultPayment(it, pkg, snap.payment) } }, adb = if (NfcRepository.usesWalletRole) shellAdb("cmd role get-role-holders android.app.role.WALLET", snap.defaultPayment?.let { "cmd role add-role-holder android.app.role.WALLET $it" } ?: "cmd role clear-role-holders android.app.role.WALLET") else null,
                             )
                             if (apps.isNotEmpty()) {
                                 ChoiceRow(
@@ -136,7 +141,7 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                                     options = listOf(false to tr("Always"), true to tr("Unless another payment app is open")),
                                     selected = snap.foreground,
                                     icon = Icons.Rounded.Payments,
-                                    onSelect = { v -> change(tr("Pay with the default app")) { NfcRepository.setForeground(v) } },
+                                    onSelect = { v -> change(tr("Pay with the default app")) { NfcRepository.setForeground(v) } }, adb = settingsAdb("secure", "nfc_payment_foreground", if (snap.foreground) "1" else "0"),
                                 )
                             }
                         }
@@ -234,7 +239,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Payments and transit only work while the phone is unlocked"),
                             icon = Icons.Rounded.Lock,
                             checked = v,
-                            onCheckedChange = { on -> change(tr("Require unlock")) { NfcRepository.setSecure(it, on) } },
+                            onCheckedChange = { on -> change(tr("Require unlock")) { NfcRepository.setSecure(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "secure ${if (v) "on" else "off"}"),
                         )
                     }
                     snap?.reader?.let { v ->
@@ -243,7 +248,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Let the phone read tags and cards, not only pay · experimental"),
                             icon = Icons.Rounded.Contactless,
                             checked = v,
-                            onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } },
+                            onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "reader ${if (v) "on" else "off"}"),
                         )
                     }
                     snap?.powerSave?.let { v ->
@@ -252,7 +257,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                             summary = tr("Stops looking for tags to save battery · experimental"),
                             icon = Icons.Rounded.BatterySaver,
                             checked = v,
-                            onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } },
+                            onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } }, adb = helperAdb(com.codrutsoft.codysettings.feature.settings.shell.NfcMain::class.java, null, "powersave ${if (v) "on" else "off"}"),
                         )
                     }
                     NavigationRow(
@@ -282,7 +287,7 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                                     Toast.makeText(context, if (r.ok) tr("Restart the phone to apply") else "${p.title}: ${r.message}", Toast.LENGTH_LONG).show()
                                     props = NfcProperty.read()
                                 }
-                            },
+                            }, adb = propAdb(p.key, values[p.key]),
                         )
                     }
                     NavigationRow(

@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.flight
 
+import com.codrutsoft.codysettings.core.ui.settingsAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.feature.settings.ShellLoading
@@ -109,7 +111,7 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                                 title = radio.label,
                                 icon = radio.icon,
                                 checked = radio.id in c.radios,
-                                onCheckedChange = { v -> put(RADIOS, (if (v) c.radios + radio.id else c.radios - radio.id).distinct().joinToString(",")) },
+                                onCheckedChange = { v -> put(RADIOS, (if (v) c.radios + radio.id else c.radios - radio.id).distinct().joinToString(",")) }, adb = settingsAdb("global", RADIOS, c.radios.joinToString(",")),
                             )
                         }
                     }
@@ -123,7 +125,7 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                                 title = radio.label,
                                 icon = radio.icon,
                                 checked = radio.id in c.toggleable,
-                                onCheckedChange = { v -> put(TOGGLEABLE, (if (v) c.toggleable + radio.id else c.toggleable - radio.id).distinct().joinToString(",")) },
+                                onCheckedChange = { v -> put(TOGGLEABLE, (if (v) c.toggleable + radio.id else c.toggleable - radio.id).distinct().joinToString(",")) }, adb = settingsAdb("global", TOGGLEABLE, c.toggleable.joinToString(",")),
                             )
                         }
                     }
@@ -137,7 +139,7 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                                 summary = tr("If you turn them back on in flight mode, they stay on next time · experimental"),
                                 icon = Icons.Rounded.Memory,
                                 checked = remember,
-                                onCheckedChange = { v -> put(REMEMBER, if (v) "1" else "0") },
+                                onCheckedChange = { v -> put(REMEMBER, if (v) "1" else "0") }, adb = settingsAdb("global", REMEMBER, if (remember) "1" else "0"),
                             )
                         }
                     }

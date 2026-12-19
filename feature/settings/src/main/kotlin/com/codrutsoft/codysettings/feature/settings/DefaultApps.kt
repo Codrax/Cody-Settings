@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import com.codrutsoft.codysettings.core.ui.searchHas
@@ -165,7 +167,7 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
                                     if (pkg.isEmpty()) "cmd role clear-role-holders --user $u android.app.role.${def.role}"
                                     else "cmd role add-role-holder --user $u android.app.role.${def.role} $pkg"
                                 )
-                            },
+                            }, adb = shellAdb("cmd role get-role-holders --user $shellUser android.app.role.${def.role}", if (holder.isEmpty()) "cmd role clear-role-holders --user $shellUser android.app.role.${def.role}" else "cmd role add-role-holder --user $shellUser android.app.role.${def.role} $holder"),
                         )
                     }
                 }
@@ -340,7 +342,7 @@ internal fun OpeningLinksScreen(onBack: () -> Unit) {
                                 icon = Icons.Rounded.Link,
                                 optionApp = { it },
                                 enabled = verifiedBy == null,
-                                onSelect = { assign(d, it) },
+                                onSelect = { assign(d, it) }, adb = shellAdb("pm get-app-links --user $u", "pm set-app-links-user-selection --user $u --package ${owner?.pkg ?: "<package>"} true $d"),
                             )
                         }
                     }

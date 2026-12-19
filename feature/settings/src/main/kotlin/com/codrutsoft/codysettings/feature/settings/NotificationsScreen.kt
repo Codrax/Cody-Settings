@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import com.codrutsoft.codysettings.core.ui.shellAdb
+import com.codrutsoft.codysettings.core.ui.helperAdb
+
 import com.codrutsoft.codysettings.core.logging.tr
 
 import android.provider.Settings
@@ -143,7 +146,7 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
                         assistant?.let { (on, available) ->
                             if (available) SwitchRow(
                                 tr("Suggested actions and replies"), on, { v -> scope.launch { readAssistant(if (v) "on" else "off") } },
-                                summary = tr("Enhanced notifications: smart replies, actions and sorting"), icon = Icons.Rounded.AutoAwesome,
+                                summary = tr("Enhanced notifications: smart replies, actions and sorting"), icon = Icons.Rounded.AutoAwesome, adb = helperAdb(NotifMain::class.java, "assistant", "assistant ${if (on) "on" else "off"}"),
                             )
                         }
                         SwitchRow(tr("Notification dots"), s.on(DOTS, true), flip(DOTS), summary = tr("On app icons with notifications"), icon = Icons.Rounded.Circle, adb = s.adb(DOTS))
@@ -226,7 +229,7 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
                         tr("Do not disturb"), zen != 0,
                         { v -> scope.launch { runToggle(context, tr("Do not disturb"), "cmd notification set_dnd ${if (v) "priority" else "off"}") } },
                         summary = when (zen) { 1 -> tr("On · only what's allowed below"); 2 -> tr("On · total silence"); 3 -> tr("On · alarms only"); else -> tr("Off") },
-                        icon = Icons.Rounded.DoNotDisturbOn,
+                        icon = Icons.Rounded.DoNotDisturbOn, adb = shellAdb("settings get global zen_mode", "cmd notification set_dnd ${if (zen != 0) "priority" else "off"}"),
                     )
                 }
             }
@@ -250,25 +253,25 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
                     SettingsGroup {
                         ChoiceRow(tr("Calls"), senders, if (has(C_CALLS)) p.calls else -1, { v ->
                             apply(if (v == -1) with(C_CALLS, false) else with(C_CALLS, true).copy(calls = v))
-                        }, icon = Icons.Rounded.Call)
+                        }, icon = Icons.Rounded.Call, adb = dndAdb(p))
                         ChoiceRow(tr("Messages"), senders, if (has(C_MESSAGES)) p.messages else -1, { v ->
                             apply(if (v == -1) with(C_MESSAGES, false) else with(C_MESSAGES, true).copy(messages = v))
-                        }, icon = Icons.AutoMirrored.Rounded.Chat)
+                        }, icon = Icons.AutoMirrored.Rounded.Chat, adb = dndAdb(p))
                         ChoiceRow(tr("Conversations"), listOf(1 to tr("All conversations"), 2 to tr("Priority conversations"), 3 to tr("None")),
                             if (has(C_CONV)) p.conversations else 3, { v ->
                                 apply(if (v == 3) with(C_CONV, false).copy(conversations = 3) else with(C_CONV, true).copy(conversations = v))
-                            }, icon = Icons.AutoMirrored.Rounded.Chat)
-                        SwitchRow(tr("Repeat callers"), has(C_REPEAT), { apply(with(C_REPEAT, it)) }, summary = tr("Someone who calls twice within 15 minutes"), icon = Icons.Rounded.Repeat)
+                            }, icon = Icons.AutoMirrored.Rounded.Chat, adb = dndAdb(p))
+                        SwitchRow(tr("Repeat callers"), has(C_REPEAT), { apply(with(C_REPEAT, it)) }, summary = tr("Someone who calls twice within 15 minutes"), icon = Icons.Rounded.Repeat, adb = dndAdb(p))
                     }
                 }
                 item {
                     SectionHeader(tr("Sounds that can interrupt"))
                     SettingsGroup {
-                        SwitchRow(tr("Alarms"), has(C_ALARMS), { apply(with(C_ALARMS, it)) }, icon = Icons.Rounded.Alarm)
-                        SwitchRow(tr("Media"), has(C_MEDIA), { apply(with(C_MEDIA, it)) }, summary = tr("Videos, games and music"), icon = Icons.Rounded.MusicNote)
-                        SwitchRow(tr("Touch sounds"), has(C_SYSTEM), { apply(with(C_SYSTEM, it)) }, icon = Icons.Rounded.TouchApp)
-                        SwitchRow(tr("Reminders"), has(C_REMINDERS), { apply(with(C_REMINDERS, it)) }, icon = Icons.Rounded.Schedule)
-                        SwitchRow(tr("Calendar events"), has(C_EVENTS), { apply(with(C_EVENTS, it)) }, icon = Icons.Rounded.Event)
+                        SwitchRow(tr("Alarms"), has(C_ALARMS), { apply(with(C_ALARMS, it)) }, icon = Icons.Rounded.Alarm, adb = dndAdb(p))
+                        SwitchRow(tr("Media"), has(C_MEDIA), { apply(with(C_MEDIA, it)) }, summary = tr("Videos, games and music"), icon = Icons.Rounded.MusicNote, adb = dndAdb(p))
+                        SwitchRow(tr("Touch sounds"), has(C_SYSTEM), { apply(with(C_SYSTEM, it)) }, icon = Icons.Rounded.TouchApp, adb = dndAdb(p))
+                        SwitchRow(tr("Reminders"), has(C_REMINDERS), { apply(with(C_REMINDERS, it)) }, icon = Icons.Rounded.Schedule, adb = dndAdb(p))
+                        SwitchRow(tr("Calendar events"), has(C_EVENTS), { apply(with(C_EVENTS, it)) }, icon = Icons.Rounded.Event, adb = dndAdb(p))
                     }
                 }
                 item {
@@ -278,7 +281,7 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
                         ChoiceRow(
                             tr("Silenced notifications"), listOf(0 to tr("Show them, without sound"), 1 to tr("Hide pop-ups, keep in the list"), 2 to tr("Hide them completely")), now,
                             { v -> apply(p.copy(effects = (p.effects and (HIDE_ALL or 3).inv()) or when (v) { 1 -> HIDE_SOME; 2 -> HIDE_ALL; else -> 0 })) },
-                            icon = Icons.Rounded.VisibilityOff,
+                            icon = Icons.Rounded.VisibilityOff, adb = dndAdb(p),
                         )
                     }
                 }
@@ -293,3 +296,7 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
         }
     }
 }
+
+/** What can interrupt Do not disturb, through the helper (the shell needs DND access first). */
+private fun dndAdb(p: DndPolicy) = helperAdb(NotifMain::class.java, "get", "set ${p.categories} ${p.calls} ${p.messages} ${p.effects} ${p.conversations}",
+    before = "cmd notification allow_dnd com.android.shell")
