@@ -58,4 +58,8 @@ The project is split into Gradle modules: `app`, `core/*` (UI, preferences, logg
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licenses.
 
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).
+
 A lot of the heavy lifting on this project was done with Claude.
