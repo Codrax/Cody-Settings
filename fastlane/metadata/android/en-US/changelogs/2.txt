@@ -1,0 +1,5 @@
+- Fixed the SIM page, which couldn't load
+- The hotspot switch no longer jumps back while turning on or off
+- Background shapes stay still when the bottom bar hides
+- File manager: path suggestions while typing
+- File manager: folders named after an app show its icon

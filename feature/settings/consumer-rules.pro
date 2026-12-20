@@ -1,11 +1,5 @@
 # Started by name in the shell process (app_process) through Shizuku.
--keep class com.codrutsoft.codysettings.feature.settings.shell.TetherMain { public static void main(java.lang.String[]); }
+-keep class com.codrutsoft.codysettings.feature.settings.shell.*Main { public static void main(java.lang.String[]); }
 -keep class android.net.IIntResultListener** { *; }
--keep class com.codrutsoft.codysettings.feature.settings.shell.WifiMain { public static void main(java.lang.String[]); }
 -keep class android.net.wifi.IActionListener** { *; }
 -keep class android.net.wifi.IBooleanListener** { *; }
--keep class com.codrutsoft.codysettings.feature.settings.shell.BluetoothMain { public static void main(java.lang.String[]); }
--keep class com.codrutsoft.codysettings.feature.settings.shell.NfcMain { public static void main(java.lang.String[]); }
--keep class com.codrutsoft.codysettings.feature.settings.shell.NotifMain { public static void main(java.lang.String[]); }
--keep class com.codrutsoft.codysettings.feature.settings.shell.DevMain { public static void main(java.lang.String[]); }
--keep class com.codrutsoft.codysettings.feature.settings.shell.AccountMain { public static void main(java.lang.String[]); }

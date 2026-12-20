@@ -72,7 +72,7 @@ private fun parseSims(json: String): SimState {
     return SimState(o.optInt("data", -1), o.optInt("voice", -1), o.optInt("sms", -1), sims)
 }
 
-/** SIM cards in the app: preferred SIM for data, calls and SMS; rename; SIM on/off; roaming. Writes are experimental. */
+/** SIM cards in the app: preferred SIM for data, calls and SMS; rename; SIM on/off; roaming. */
 @Composable
 internal fun SimScreen(onBack: () -> Unit) {
     val context = LocalContext.current

@@ -33,7 +33,10 @@ fun rememberPending(real: Any?): MutableState<Boolean?> {
     LaunchedEffect(sync) {
         val now = sync as? Int ?: return@LaunchedEffect
         val then = syncAtChange.value as? Int ?: return@LaunchedEffect
-        if (pending.value != null && now > then) pending.value = null
+        if (pending.value != null && now > then) {
+            delay(300) // the new value can arrive just after the command finishes
+            pending.value = null
+        }
     }
     LaunchedEffect(pending.value) {
         if (pending.value != null) {

@@ -8,6 +8,12 @@ import com.codrutsoft.codysettings.core.logging.tr
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.foundation.clickable
+import com.codrutsoft.codysettings.core.ui.rememberAppIcon
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextRange
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.Image
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.ui.text.input.KeyboardType
@@ -281,7 +287,7 @@ fun FileManagerScreen(
 
     ScreenScaffold(
         title = when {
-            selecting -> "${selected.size} selected"
+            selecting -> tr("%1\$s selected", selected.size)
             clip != null -> if (clip!!.cut) tr("Move to…") else tr("Paste to…")
             path == startPath -> title
             else -> path.substringAfterLast('/')
@@ -307,7 +313,7 @@ fun FileManagerScreen(
         LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) focusManager.clearFocus() }
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = padding) {
             item {
-                PathField(path, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { goTo(it) }
+                PathField(path, ::inside, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { goTo(it) }
             }
             if (!atRoot && !selecting) item(key = "..") {
                 GroupedItem(0, 1) {
@@ -402,52 +408,114 @@ fun FileManagerScreen(
     infoFor?.let { target -> InfoDialog(target, onDismiss = { infoFor = null }) }
 }
 
+private const val MAX_SUGGESTIONS = 6
+
+/** What [typed] could be completed to: names that start with its last part, then names that contain it. */
+private fun suggestionsFor(typed: String, entries: List<FileEntry>): List<FileEntry> {
+    val part = typed.substringAfterLast('/')
+    val (starts, others) = entries.partition { it.name.startsWith(part, ignoreCase = true) }
+    return (starts + others.filter { it.name.contains(part, ignoreCase = true) }).take(MAX_SUGGESTIONS)
+}
+
 /**
- * The current folder as an editable path. Type another and press Go (or the arrow) to open it;
+ * The current folder as an editable path, with suggestions while typing. Picking a folder completes
+ * the path so typing can go on; picking a file goes to it. Go (or the arrow) opens the typed path;
  * leaving the field without going puts the current path back.
  */
 @Composable
-private fun PathField(path: String, modifier: Modifier = Modifier, onGo: (String) -> Unit) {
+private fun PathField(path: String, canOpen: (String) -> Boolean, modifier: Modifier = Modifier, onGo: (String) -> Unit) {
     val focus = LocalFocusManager.current
-    var text by remember(path) { mutableStateOf(path) }
+    var field by remember(path) { mutableStateOf(TextFieldValue(path, TextRange(path.length))) }
+    val text = field.text
     var focused by remember { mutableStateOf(false) }
     // Opening another folder (tapping one, Home, back…) leaves the field.
     LaunchedEffect(path) { if (focused) focus.clearFocus() }
-    fun go() {
-        val typed = text // read first: losing focus puts the current path back
+    fun go(typed: String = field.text) {
         focus.clearFocus()
         onGo(typed)
     }
-    OutlinedTextField(
-        value = text,
-        onValueChange = { text = it },
-        modifier = modifier
-            .fillMaxWidth()
-            .onFocusChanged {
-                if (focused && !it.isFocused) text = path
-                focused = it.isFocused
+
+    val typing = focused && text != path
+    val parent = if (typing && text.startsWith("/")) text.substringBeforeLast('/').ifEmpty { "/" } else null
+    val siblings by produceState(emptyList<FileEntry>(), parent) {
+        value = emptyList()
+        if (parent != null && canOpen(parent)) value = AppFiles.list(parent).orEmpty()
+    }
+    val suggestions = if (typing) remember(text, siblings) { suggestionsFor(text, siblings) } else emptyList()
+
+    Column(modifier) {
+        OutlinedTextField(
+            value = field,
+            onValueChange = { field = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .onFocusChanged {
+                    if (focused && !it.isFocused) field = TextFieldValue(path, TextRange(path.length))
+                    focused = it.isFocused
+                },
+            singleLine = true,
+            shape = RoundedCornerShape(20.dp),
+            textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+            leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null, modifier = Modifier.size(20.dp)) },
+            trailingIcon = {
+                if (typing) {
+                    IconButton(onClick = { go() }) { Icon(Icons.AutoMirrored.Rounded.ArrowForward, tr("Go")) }
+                }
             },
-        singleLine = true,
-        shape = RoundedCornerShape(20.dp),
-        textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-        leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null, modifier = Modifier.size(20.dp)) },
-        trailingIcon = {
-            if (focused && text != path) {
-                IconButton(onClick = ::go) { Icon(Icons.AutoMirrored.Rounded.ArrowForward, tr("Go")) }
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Go,
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Uri,
+            ),
+            keyboardActions = KeyboardActions(onGo = { go() }),
+            colors = OutlinedTextFieldDefaults.colors(
+                unfocusedBorderColor = Color.Transparent,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
+        )
+        if (suggestions.isNotEmpty()) Surface(
+            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            Column(Modifier.padding(vertical = 6.dp)) {
+                suggestions.forEach { e ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                if (e.isDirectory) field = (e.path + "/").let { TextFieldValue(it, TextRange(it.length)) }
+                                else go(e.path)
+                            }
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        EntryIcon(e)
+                        Text(e.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
             }
-        },
-        keyboardOptions = KeyboardOptions(
-            imeAction = ImeAction.Go,
-            autoCorrectEnabled = false,
-            keyboardType = KeyboardType.Uri,
-        ),
-        keyboardActions = KeyboardActions(onGo = { go() }),
-        colors = OutlinedTextFieldDefaults.colors(
-            unfocusedBorderColor = Color.Transparent,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-    )
+        }
+    }
+}
+
+private val PACKAGE_NAME = Regex("[A-Za-z]\\w*(\\.[A-Za-z]\\w*)+")
+
+/** Folder or file icon. A folder named after an installed app has that app's icon in its corner. */
+@Composable
+private fun EntryIcon(e: FileEntry) {
+    Box {
+        Icon(
+            if (e.isDirectory) Icons.Rounded.Folder else Icons.AutoMirrored.Rounded.InsertDriveFile,
+            contentDescription = null,
+            tint = if (e.isDirectory) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (e.isDirectory && PACKAGE_NAME.matches(e.name)) rememberAppIcon(e.name, 16.dp)?.let {
+            Image(it, contentDescription = null, modifier = Modifier.align(Alignment.BottomEnd).offset(5.dp, 4.dp).size(16.dp))
+        }
+    }
 }
 
 private fun copyText(context: Context, label: String, text: String) {
@@ -464,15 +532,8 @@ private fun FileRow(e: FileEntry, selected: Boolean, onSelect: () -> Unit, modif
         leadingContent = {
             // Tapping the icon selects the item (same as a long press).
             IconButton(onClick = onSelect) {
-            Icon(
-                when {
-                    selected -> Icons.Rounded.CheckCircle
-                    e.isDirectory -> Icons.Rounded.Folder
-                    else -> Icons.AutoMirrored.Rounded.InsertDriveFile
-                },
-                contentDescription = null,
-                tint = if (selected || e.isDirectory) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+                if (selected) Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                else EntryIcon(e)
             }
         },
         headlineContent = { Text(e.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },

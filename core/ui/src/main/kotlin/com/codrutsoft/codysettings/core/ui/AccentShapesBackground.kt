@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalWindowInfo
 import kotlin.random.Random
 
 private data class ShapeSpec(
@@ -52,11 +53,13 @@ fun AccentShapesBackground(modifier: Modifier = Modifier, seed: Int = rememberSa
         scheme.tertiaryContainer.copy(alpha = 0.28f),
         scheme.primary.copy(alpha = 0.06f),
     )
+    // Placed by the window, not the page: pages grow when the bottom bar hides, and the shapes should stay put.
+    val window = LocalWindowInfo.current.containerSize
     Canvas(modifier.fillMaxSize()) {
         specs.forEach { s ->
             drawAccentShape(
                 shape = s.shape,
-                center = Offset(s.x * size.width, s.y * size.height),
+                center = Offset(s.x * size.width, s.y * window.height),
                 size = s.size * size.width,
                 rotation = s.rotation,
                 color = colors[s.colorIndex],

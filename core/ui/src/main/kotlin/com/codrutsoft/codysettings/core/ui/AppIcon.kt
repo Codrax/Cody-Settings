@@ -1,6 +1,5 @@
 package com.codrutsoft.codysettings.core.ui
 
-import androidx.compose.runtime.getValue
 import android.content.pm.PackageManager
 import android.util.LruCache
 import androidx.compose.foundation.Image
@@ -10,6 +9,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,26 +29,34 @@ private val iconCache = LruCache<String, ImageBitmap>(400)
 
 private val grayscale = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
 
-/** An app's icon, loaded off the main thread and cached. Greyed out when [dimmed]. */
+/** The icon of [packageName], loaded off the main thread and cached; null while loading or when there's no such app. */
 @Composable
-fun AppIcon(packageName: String, size: Dp, modifier: Modifier = Modifier, dimmed: Boolean = false) {
+fun rememberAppIcon(packageName: String, size: Dp): ImageBitmap? {
     val context = LocalContext.current
     val px = with(LocalDensity.current) { size.roundToPx() }
-    val key = "$packageName@$px"
-    val bitmap by produceState(iconCache.get(key), key) {
-        if (value == null) {
-            value = withContext(Dispatchers.IO) {
-                runCatching {
-                    val pm = context.packageManager
-                    pm.getApplicationInfo(packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES)
-                        .loadIcon(pm)
-                        .toBitmap(px, px)
-                        .asImageBitmap()
-                }.getOrNull()
-            }?.also { iconCache.put(key, it) }
+    val cacheKey = "$packageName@$px"
+    return key(cacheKey) {
+        val bitmap by produceState(iconCache.get(cacheKey)) {
+            if (value == null) {
+                value = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val pm = context.packageManager
+                        pm.getApplicationInfo(packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+                            .loadIcon(pm)
+                            .toBitmap(px, px)
+                            .asImageBitmap()
+                    }.getOrNull()
+                }?.also { iconCache.put(cacheKey, it) }
+            }
         }
+        bitmap
     }
-    val image = bitmap
+}
+
+/** An app's icon. Greyed out when [dimmed]. */
+@Composable
+fun AppIcon(packageName: String, size: Dp, modifier: Modifier = Modifier, dimmed: Boolean = false) {
+    val image = rememberAppIcon(packageName, size)
     if (image != null) {
         Image(
             bitmap = image,

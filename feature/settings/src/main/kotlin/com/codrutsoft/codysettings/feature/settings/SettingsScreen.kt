@@ -376,9 +376,10 @@ internal fun rememberToggleChange(toggle: QuickToggle): (Boolean) -> Unit {
     val scope = rememberCoroutineScope()
     return { on ->
         scope.launch {
-            runToggle(context, toggle.label, toggle.command(context, on)) {
-                // Hotspot has no setting to watch; ask the shell for the result before the switch settles.
-                if (toggle == QuickToggle.Hotspot) HotspotState.readFromShell()
+            runToggle(context, toggle.label, toggle.command(context, on)) { ok ->
+                if (toggle == QuickToggle.Hotspot) {
+                    if (ok) HotspotState.awaitState(on) else HotspotState.readFromShell()
+                }
             }
         }
     }

@@ -35,6 +35,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.codrutsoft.codysettings.core.logging.AppLog
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * On/off switches shown next to some Settings rows, run through Shizuku.
@@ -172,9 +174,27 @@ internal object HotspotState {
 
     /** `dumpsys tethering` lists each interface; Wi-Fi ones (wlan*) in TetheredState mean the hotspot is on. */
     suspend fun readFromShell() {
-        if (!ShizukuShell.isAvailable) return
+        query()?.let { on.value = it }
+    }
+
+    /**
+     * Waits until the hotspot is [target]: the start and stop commands return before it's really up or down.
+     * Reads that still show the old state are ignored, so switches don't jump back while waiting.
+     */
+    suspend fun awaitState(target: Boolean) {
+        val reached = withTimeoutOrNull(5_000) {
+            while (on.value != target) {
+                if (query() == target) on.value = target else delay(200)
+            }
+            true
+        }
+        if (reached == null) readFromShell()
+    }
+
+    private suspend fun query(): Boolean? {
+        if (!ShizukuShell.isAvailable) return null
         val r = ShizukuShell.run("dumpsys tethering")
-        if (r.ok) on.value = Regex("""wlan\d+ - TetheredState""").containsMatchIn(r.output)
+        return if (r.ok) Regex("""wlan\d+ - TetheredState""").containsMatchIn(r.output) else null
     }
 }
 
@@ -208,7 +228,7 @@ internal fun ringerModes(context: Context): List<RingerMode> {
 /** Bumped after every command finishes, so switches waiting on a change can settle. */
 internal val commandsDone = mutableIntStateOf(0)
 
-internal suspend fun runToggle(context: Context, label: String, command: String, afterwards: suspend () -> Unit = {}) {
+internal suspend fun runToggle(context: Context, label: String, command: String, afterwards: suspend (ok: Boolean) -> Unit = {}) {
     if (!ShizukuShell.isAvailable) {
         Toast.makeText(context, tr("%1\$s: needs Shizuku (or root)", label), Toast.LENGTH_SHORT).show()
         commandsDone.intValue++
@@ -220,7 +240,7 @@ internal suspend fun runToggle(context: Context, label: String, command: String,
         AppLog.w("Settings", "$label failed: ${r.message}")
         Toast.makeText(context, tr("%1\$s: couldn't change it", label), Toast.LENGTH_LONG).show()
     }
-    afterwards()
+    afterwards(r.ok)
     commandsDone.intValue++
 }
 

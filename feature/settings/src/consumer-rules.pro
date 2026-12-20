@@ -1,1 +1,0 @@
--keep class com.codrutsoft.codysettings.feature.settings.shell.SimMain { public static void main(java.lang.String[]); }
