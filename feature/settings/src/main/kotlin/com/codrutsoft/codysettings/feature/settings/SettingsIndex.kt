@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.os.Build
 import com.codrutsoft.codysettings.core.logging.tr
 
 /**
@@ -10,6 +11,16 @@ data class IndexedSetting(val title: String, val path: String, val route: String
 
 private fun group(path: String, route: String, vararg items: Pair<String, String>) =
     items.map { (title, words) -> IndexedSetting(title, path, route, words) }
+
+/** Settings newer than Android 9, by the version that added them: search skips the ones this phone doesn't have. */
+private val ADDED_IN = mapOf(
+    tr("Snooze") to 29, tr("Notification cooldown") to 35, tr("Show silent notifications") to 29, tr("Only new notifications") to 34, tr("Compact") to 36,
+    tr("Vibrate icon") to 33, tr("Bubbles") to 29, tr("Conversations") to 30, tr("Notification history") to 30, tr("Open notification history") to 30,
+    tr("Tap to check phone") to 29, tr("Wallet") to 31, tr("Device controls") to 31, tr("Use device controls without unlocking") to 33, tr("QR code scanner") to 33,
+    tr("Clipboard access alerts") to 31, tr("Show key presses") to 34, tr("Show touchpad input") to 36, tr("Multi-window for all apps") to 31,
+    tr("Wireless debugging") to 30, tr("Current ADB port") to 30, tr("Keep ADB authorizations") to 29, tr("Vibrate first, then ring") to 29, tr("Keyboard vibration") to 35,
+    tr("Opening links") to 31, tr("Colors") to 31, tr("Color style") to 31, tr("System font") to 31, tr("Use this SIM") to 30,
+)
 
 // A page listed both as a page and inside its own group appears once (a repeat crashed search).
 val SETTINGS_INDEX: List<IndexedSetting> = buildList {
@@ -132,4 +143,4 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     addAll(group(tr("Lock screen"), "settings/LockScreen", tr("Notifications on lock screen") to "", tr("Use device controls without unlocking") to "smart home"))
     addAll(group(tr("General"), "settings/General", tr("Set time zone automatically") to "timezone", tr("On-screen keyboard with a physical one") to "ime"))
     addAll(group(tr("About"), "settings/About", tr("Bootloader") to "unlocked"))
-}.distinctBy { it.route + "\u0000" + it.title }
+}.filter { Build.VERSION.SDK_INT >= (ADDED_IN[it.title] ?: 28) }.distinctBy { it.route + "\u0000" + it.title }

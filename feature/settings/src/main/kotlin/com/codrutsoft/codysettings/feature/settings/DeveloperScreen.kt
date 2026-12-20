@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.os.Build
 import android.content.ClipData
 import android.content.ClipboardManager
 import com.codrutsoft.codysettings.feature.settings.shell.DevMain
@@ -108,7 +109,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                         )
                         val tls = m["tls"]?.toIntOrNull()?.takeIf { it > 0 }
                         val ip = m["ip"].orEmpty()
-                        SwitchRow(
+                        if (Build.VERSION.SDK_INT >= 30) SwitchRow(
                             title = tr("Wireless debugging"),
                             summary = if (m["wifi"] == "1" && tls != null && ip.isNotBlank()) tr("On · pair or connect to %1\$s:%2\$s", ip, tls) else tr("ADB over Wi-Fi (pairing code)"),
                             icon = Icons.Rounded.Wifi,
@@ -144,7 +145,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                             enabled = ShizukuShell.usesSu,
                             onClick = { editingPort = true },
                         )
-                        SwitchRow(
+                        if (Build.VERSION.SDK_INT >= 29) SwitchRow(
                             title = tr("Keep ADB authorizations"),
                             summary = tr("Don't forget computers after 7 days without connecting"),
                             icon = Icons.Rounded.Timer,

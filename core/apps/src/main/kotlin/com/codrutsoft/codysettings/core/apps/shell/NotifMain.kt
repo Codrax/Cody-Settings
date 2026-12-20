@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.core.apps.shell
 
+import android.os.Build
 import android.app.NotificationChannel
 import android.os.IBinder
 import org.json.JSONArray
@@ -47,7 +48,7 @@ object NotifMain {
                         out.put(
                             JSONObject().put("id", c.id).put("name", c.name?.toString() ?: c.id)
                                 .put("desc", c.description ?: "").put("importance", c.importance)
-                                .put("group", c.group ?: "").put("conversation", c.conversationId != null)
+                                .put("group", c.group ?: "").put("conversation", Build.VERSION.SDK_INT >= 30 && c.conversationId != null)
                                 .put("blockable", blockable),
                         )
                     }

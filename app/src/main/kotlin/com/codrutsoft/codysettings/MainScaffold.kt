@@ -70,6 +70,7 @@ fun MainScaffold() {
             is NavRequest.Open -> when ((navRequest as NavRequest.Open).route.substringBefore('/')) {
                 "settings" -> currentTab = AppTab.Settings
                 "other" -> currentTab = AppTab.Other
+                "vendor" -> currentTab = AppTab.Device
                 // "apps/info:<package>": that app's page.
                 "apps" -> {
                     val route = (navRequest as NavRequest.Open).route

@@ -1562,5 +1562,8 @@
 "receive %1$s Mbps": "приём %1$s Мбит/с",
 "send %1$s Mbps": "отправка %1$s Мбит/с",
 "they couldn't be checked on a real %1$s phone yet.": "их ещё не удалось проверить на настоящем телефоне %1$s.",
-"…and %1$s more. Details are in Other › Logs.": "…и ещё %1$s. Подробности в Другое › Журналы."
+"…and %1$s more. Details are in Other › Logs.": "…и ещё %1$s. Подробности в Другое › Журналы.",
+"On this Android version, the name and password can only be changed in Android's hotspot settings.": "В этой версии Android имя и пароль можно изменить только в настройках точки доступа Android.",
+"These are Android's own lock screen settings; some phones use their own instead.": "Это собственные настройки экрана блокировки Android; некоторые телефоны используют свои.",
+"Samsung, in Vendor": "Samsung, в разделе «Производитель»"
 }

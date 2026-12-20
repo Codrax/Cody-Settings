@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import android.os.ResultReceiver
+import android.os.Bundle
+import android.os.Build
 import android.net.IIntResultListener
 import android.os.IBinder
 import java.util.concurrent.CountDownLatch
@@ -44,6 +47,7 @@ object TetherMain {
     private var type = TETHERING_WIFI
 
     private fun run(start: Boolean): Int {
+        if (Build.VERSION.SDK_INT < 30) return runLegacy(start)
         val binder = Class.forName("android.os.ServiceManager")
             .getMethod("getService", String::class.java)
             .invoke(null, "tethering") as IBinder? ?: error("no tethering service")
@@ -72,6 +76,29 @@ object TetherMain {
         }
         method.invoke(connector, *callArgs)
         if (!latch.await(15, TimeUnit.SECONDS)) error("no answer from the tethering service")
+        return result
+    }
+
+    /** Before Android 11, tethering was part of the connectivity service. */
+    private fun runLegacy(start: Boolean): Int {
+        val binder = Class.forName("android.os.ServiceManager").getMethod("getService", String::class.java)
+            .invoke(null, "connectivity") as IBinder? ?: error("no connectivity service")
+        val service = Class.forName("android.net.IConnectivityManager\$Stub").getMethod("asInterface", IBinder::class.java).invoke(null, binder)!!
+        fun method(name: String) = service.javaClass.methods.firstOrNull { it.name == name } ?: error("no $name")
+        if (!start) {
+            method("stopTethering").invoke(service, type, SHELL_PACKAGE)
+            return 0
+        }
+        val latch = CountDownLatch(1)
+        var result = -1
+        val receiver = object : ResultReceiver(null) {
+            override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
+                result = resultCode
+                latch.countDown()
+            }
+        }
+        method("startTethering").invoke(service, type, receiver, false, SHELL_PACKAGE)
+        if (!latch.await(15, TimeUnit.SECONDS)) error("no answer from the connectivity service")
         return result
     }
 

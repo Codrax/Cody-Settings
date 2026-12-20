@@ -1556,5 +1556,8 @@
 "receive %1$s Mbps": "受信 %1$s Mbps",
 "send %1$s Mbps": "送信 %1$s Mbps",
 "they couldn't be checked on a real %1$s phone yet.": "実際の %1$s スマホではまだ確認できていません。",
-"…and %1$s more. Details are in Other › Logs.": "…ほか %1$s 件。詳細は その他 › ログ にあります。"
+"…and %1$s more. Details are in Other › Logs.": "…ほか %1$s 件。詳細は その他 › ログ にあります。",
+"On this Android version, the name and password can only be changed in Android's hotspot settings.": "この Android バージョンでは、名前とパスワードは Android のアクセスポイント設定でのみ変更できます。",
+"These are Android's own lock screen settings; some phones use their own instead.": "これらは Android 標準のロック画面設定です。独自の設定を使うスマートフォンもあります。",
+"Samsung, in Vendor": "Samsung（メーカー内）"
 }

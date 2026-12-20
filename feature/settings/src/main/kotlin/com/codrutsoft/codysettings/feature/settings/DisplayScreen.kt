@@ -169,7 +169,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     ChoiceRow(
                         title = tr("Dark theme schedule"),
-                        options = listOf(0 to tr("None"), 1 to tr("Sunset to sunrise"), 2 to tr("Custom times")),
+                        options = listOfNotNull(0 to tr("None"), 1 to tr("Sunset to sunrise"), (2 to tr("Custom times")).takeIf { Build.VERSION.SDK_INT >= 30 }),
                         selected = when (night) { UiModeManager.MODE_NIGHT_AUTO -> 1; UiModeManager.MODE_NIGHT_CUSTOM -> 2; else -> 0 },
                         icon = Icons.Rounded.Schedule,
                         summary = if (scheduled) tr("Turns on and off by itself") else null,

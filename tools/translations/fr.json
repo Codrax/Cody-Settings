@@ -1543,5 +1543,8 @@
 "receive %1$s Mbps": "réception %1$s Mbps",
 "send %1$s Mbps": "envoi %1$s Mbps",
 "they couldn't be checked on a real %1$s phone yet.": "ils n'ont pas encore pu être vérifiés sur un vrai téléphone %1$s.",
-"…and %1$s more. Details are in Other › Logs.": "…et %1$s de plus. Détails dans Autre › Journaux."
+"…and %1$s more. Details are in Other › Logs.": "…et %1$s de plus. Détails dans Autre › Journaux.",
+"On this Android version, the name and password can only be changed in Android's hotspot settings.": "Sur cette version d'Android, le nom et le mot de passe ne peuvent être modifiés que dans les paramètres de point d'accès d'Android.",
+"These are Android's own lock screen settings; some phones use their own instead.": "Ce sont les paramètres d'écran de verrouillage d'Android ; certains téléphones utilisent les leurs.",
+"Samsung, in Vendor": "Samsung, dans Fabricant"
 }

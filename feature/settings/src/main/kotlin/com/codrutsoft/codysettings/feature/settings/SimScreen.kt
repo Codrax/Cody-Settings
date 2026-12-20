@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -45,11 +46,12 @@ import com.codrutsoft.codysettings.feature.settings.shell.SimMain
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-private data class Sim(
+internal data class Sim(
     val id: Int, val slot: Int, val name: String, val carrier: String,
     val embedded: Boolean, val active: Boolean, val on: Boolean, val roaming: Boolean,
     /** Null when this Android can't tell. */
     val autoData: Boolean?, val backupCall: Boolean?, val pinLock: Boolean?,
+    val canTurnOff: Boolean,
 )
 private fun JSONObject.optBool(k: String): Boolean? = if (has(k) && !isNull(k)) optBoolean(k) else null
 
@@ -57,7 +59,7 @@ private fun JSONObject.optBool(k: String): Boolean? = if (has(k) && !isNull(k)) 
 private suspend fun startAsShell(vararg intents: String): Boolean =
     intents.any { ShizukuShell.run("am start $it").let { r -> r.ok && "Error" !in r.output + r.error } }
 
-private data class SimState(val data: Int, val voice: Int, val sms: Int, val sims: List<Sim>)
+internal data class SimState(val data: Int, val voice: Int, val sms: Int, val sims: List<Sim>)
 
 private fun parseSims(json: String): SimState {
     val o = JSONObject(json)
@@ -66,11 +68,16 @@ private fun parseSims(json: String): SimState {
         a.getJSONObject(i).let {
             Sim(it.getInt("id"), it.getInt("slot"), it.getString("name"), it.getString("carrier"),
                 it.getBoolean("embedded"), it.getBoolean("active"), it.getBoolean("on"), it.getBoolean("roaming"),
-                it.optBool("autoData"), it.optBool("backupCall"), it.optBool("pinLock"))
+                it.optBool("autoData"), it.optBool("backupCall"), it.optBool("pinLock"), it.optBoolean("canTurnOff", true))
         }
     }
     return SimState(o.optInt("data", -1), o.optInt("voice", -1), o.optInt("sms", -1), sims)
 }
+
+/** The phone's SIMs, read through the shell; null when that fails. */
+internal suspend fun readSims(context: Context): SimState? =
+    ShizukuShell.run("${helperCommand(context, SimMain::class.java)} list").output.lines().lastOrNull { it.startsWith("{") }
+        ?.let { runCatching { parseSims(it) }.getOrNull() }
 
 /** SIM cards in the app: preferred SIM for data, calls and SMS; rename; SIM on/off; roaming. */
 @Composable
@@ -83,8 +90,7 @@ internal fun SimScreen(onBack: () -> Unit) {
     var renaming by remember { mutableStateOf<Sim?>(null) }
     var turningOff by remember { mutableStateOf<Sim?>(null) }
     suspend fun read() {
-        val r = ShizukuShell.run("$helper list")
-        state = r.output.lines().lastOrNull { it.startsWith("{") }?.let { runCatching { parseSims(it) }.getOrNull() }
+        state = readSims(context)
         loaded = true
     }
     LaunchedEffect(reloadKey()) { read() }
@@ -129,7 +135,7 @@ internal fun SimScreen(onBack: () -> Unit) {
                         NavigationRow(label(sim), summary = sim.carrier.ifBlank { null }?.let { "$it · tap to rename" } ?: tr("Tap to rename"),
                             icon = Icons.Rounded.SimCard, showChevron = false, trailing = { Icon(Icons.Rounded.Edit, null) },
                             onClick = { renaming = sim })
-                        SwitchRow(tr("Use this SIM"), sim.on, { on -> if (on) run("power ${sim.id} 1", "${label(sim)} on") else turningOff = sim },
+                        if (sim.canTurnOff) SwitchRow(tr("Use this SIM"), sim.on, { on -> if (on) run("power ${sim.id} 1", "${label(sim)} on") else turningOff = sim },
                             summary = tr("Turns the SIM's calls, messages and data on or off"), icon = Icons.Rounded.SimCard, optimistic = false, adb = helperAdb(SimMain::class.java, "list", "power ${sim.id} ${if (sim.on) 1 else 0}"))
                         SwitchRow(tr("Roaming"), sim.roaming, { on -> run("roaming ${sim.id} ${if (on) 1 else 0}", "Roaming ${if (on) "on" else "off"}") },
                             summary = tr("Mobile data abroad"), icon = Icons.Rounded.Public, adb = helperAdb(SimMain::class.java, "list", "roaming ${sim.id} ${if (sim.roaming) 1 else 0}"))

@@ -93,8 +93,8 @@ import kotlinx.coroutines.launch
 
 private val SHOW_TOUCHES_K = SKey("system", "show_touches")
 private val STAY_AWAKE_K = SKey("global", "stay_on_while_plugged_in")
-private val KEY_PRESSES = SKey("system", "show_key_presses")
-private val TOUCHPAD_VIS = SKey("system", "touchpad_visualizer")
+private val KEY_PRESSES = SKey("system", "show_key_presses", since = 34)
+private val TOUCHPAD_VIS = SKey("system", "touchpad_visualizer", since = 36)
 private val FORCE_RTL = SKey("global", "debug.force_rtl")
 private val OVERLAY_DISPLAYS = SKey("global", "overlay_display_devices")
 private val DALTONIZER_ON = SKey("secure", "accessibility_display_daltonizer_enabled")
@@ -104,7 +104,7 @@ private val FORCE_EXTERNAL = SKey("global", "force_allow_on_external")
 private val OTA_OFF = SKey("global", "ota_disable_automatic_update")
 private val FORCE_RESIZABLE = SKey("global", "force_resizable_activities")
 private val FREEFORM = SKey("global", "enable_freeform_support")
-private val NON_RESIZABLE_MW = SKey("global", "enable_non_resizable_multi_window")
+private val NON_RESIZABLE_MW = SKey("global", "enable_non_resizable_multi_window", since = 31)
 private val WIN_SCALE = SKey("global", "window_animation_scale")
 private val TRANS_SCALE = SKey("global", "transition_animation_scale")
 private val ANIM_SCALE = SKey("global", "animator_duration_scale")
@@ -177,7 +177,7 @@ internal fun LazyListScope.multiWindowItems(s: ShellKeys, write: (SKey, String) 
         SettingsGroup {
             SwitchRow(tr("Force activities to be resizable"), s.on(FORCE_RESIZABLE, false), flip(FORCE_RESIZABLE),
                 summary = tr("Every app can be resized for split screen and windows"), icon = Icons.Rounded.CropFree, adb = s.adb(FORCE_RESIZABLE))
-            SwitchRow(tr("Multi-window for all apps"), s.on(NON_RESIZABLE_MW, false), flip(NON_RESIZABLE_MW),
+            if (NON_RESIZABLE_MW.exists) SwitchRow(tr("Multi-window for all apps"), s.on(NON_RESIZABLE_MW, false), flip(NON_RESIZABLE_MW),
                 summary = tr("Allow apps that don't support it in split screen"), icon = Icons.AutoMirrored.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
             SwitchRow(tr("Freeform windows"), s.on(FREEFORM, false), flip(FREEFORM),
                 summary = tr("Floating, desktop-style windows · restart the phone after changing"), icon = Icons.Rounded.Window, adb = s.adb(FREEFORM))
@@ -266,8 +266,8 @@ internal fun LazyListScope.developerMore(
     item {
         SectionHeader(tr("Input"))
         SettingsGroup {
-            SwitchRow(tr("Show key presses"), s.on(KEY_PRESSES, false), flip(KEY_PRESSES), summary = tr("Physical keys you press"), icon = Icons.Rounded.Keyboard, adb = s.adb(KEY_PRESSES))
-            SwitchRow(tr("Show touchpad input"), s.on(TOUCHPAD_VIS, false), flip(TOUCHPAD_VIS), summary = tr("Fingers on a connected touchpad"), icon = Icons.Rounded.AdsClick, adb = s.adb(TOUCHPAD_VIS))
+            if (KEY_PRESSES.exists) SwitchRow(tr("Show key presses"), s.on(KEY_PRESSES, false), flip(KEY_PRESSES), summary = tr("Physical keys you press"), icon = Icons.Rounded.Keyboard, adb = s.adb(KEY_PRESSES))
+            if (TOUCHPAD_VIS.exists) SwitchRow(tr("Show touchpad input"), s.on(TOUCHPAD_VIS, false), flip(TOUCHPAD_VIS), summary = tr("Fingers on a connected touchpad"), icon = Icons.Rounded.AdsClick, adb = s.adb(TOUCHPAD_VIS))
         }
     }
     item {

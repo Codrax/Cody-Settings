@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.wifi
 
+import android.os.Build
 import kotlinx.coroutines.delay
 import com.codrutsoft.codysettings.core.logging.tr
 
@@ -95,6 +96,9 @@ data class SavedNetwork(
     val ssid: String,
     val security: WifiSecurity,
     val autojoin: Boolean,
+    /** False where this Android has no per-network auto connect or MAC setting. */
+    val hasAutojoin: Boolean,
+    val hasMacRandom: Boolean,
     /** 0 = automatic, 1 = metered, 2 = not metered (WifiConfiguration.METERED_OVERRIDE_*). */
     val metered: Int,
     /** 0 = device MAC, anything else randomized (WifiConfiguration.RANDOMIZATION_*). */
@@ -165,7 +169,7 @@ object WifiRepository {
             _error.value = tr("Couldn't read Wi-Fi networks")
             return
         }
-        if (scan) ShizukuShell.run("cmd wifi start-scan")
+        if (scan) ShizukuShell.run(if (Build.VERSION.SDK_INT >= 30) "cmd wifi start-scan" else command(context, "scan"))
         val r = ShizukuShell.run(command(context, "dump"))
         if (!r.ok) {
             AppLog.w(TAG, "dump failed: ${r.message}")
@@ -334,6 +338,8 @@ object WifiRepository {
             ssid = s.getString("ssid"),
             security = WifiSecurity.fromType(s.getInt("security")),
             autojoin = s.optBoolean("autojoin", true),
+            hasAutojoin = s.optBoolean("hasAutojoin", true),
+            hasMacRandom = s.optBoolean("hasMacRandom", true),
             metered = s.optInt("metered"),
             macRandom = s.optInt("macRandom", 1),
             hidden = s.optBoolean("hidden"),

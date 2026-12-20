@@ -1,4 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
+import com.codrutsoft.codysettings.feature.settings.wifi.Hint
+import android.os.Build
 import android.util.Base64
 import com.codrutsoft.codysettings.core.ui.PageColumn
 import com.codrutsoft.codysettings.feature.settings.shell.WifiMain
@@ -75,7 +77,10 @@ internal fun HotspotScreen(onBack: () -> Unit) {
             item { SettingsGroup { ToggleRow(QuickToggle.Hotspot, toggles[QuickToggle.Hotspot] == true, tr("Enabled")) } }
             val c = config
             if (!loaded) loadingSkeleton(4, 3)
-            if (loaded && c == null) loadFailed()
+            if (loaded && c == null) {
+                if (Build.VERSION.SDK_INT >= 30) loadFailed()
+                else item { Hint(tr("On this Android version, the name and password can only be changed in Android's hotspot settings.")) }
+            }
             if (c != null) {
                 val security = c.optInt("security", 1)
                 item {

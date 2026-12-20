@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.os.Build
 import androidx.compose.ui.graphics.ImageBitmap
 import com.codrutsoft.codysettings.core.ui.PageColumn
 import androidx.compose.runtime.setValue
@@ -85,7 +86,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
     var wallpaper by remember { mutableStateOf<ImageBitmap?>(null) }
 
     suspend fun read() {
-        val r = ShizukuShell.run("settings get secure $THEME_KEY; cmd overlay list | grep -o 'com.android.theme.font.[A-Za-z0-9_.]*'")
+        val r = ShizukuShell.run("settings get secure $THEME_KEY; cmd overlay list | grep -o 'com.android.theme.font.[A-Za-z0-9_.]*' || true")
         if (r.ok) {
             val lines = r.output.lines()
             theme = lines.firstOrNull()?.trim()?.takeIf { it.startsWith("{") }?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
@@ -133,9 +134,11 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                     )
                 }
             }
-            if (!loaded) loadingSkeleton(3, 3)
-            if (loaded && theme == null) loadFailed()
-            theme?.let { t ->
+            // Colors and fonts came with Material You.
+            val hasColors = Build.VERSION.SDK_INT >= 31
+            if (hasColors && !loaded) loadingSkeleton(3, 3)
+            if (hasColors && loaded && theme == null) loadFailed()
+            if (hasColors) theme?.let { t ->
                 item {
                     SectionHeader(tr("Colors"))
                     SettingsGroup {

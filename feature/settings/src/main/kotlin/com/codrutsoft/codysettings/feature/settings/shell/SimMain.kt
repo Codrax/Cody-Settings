@@ -74,6 +74,7 @@ object SimMain {
                                 .put("embedded", s.get("isEmbedded") == true)
                                 .put("active", id in active)
                                 .put("on", s.get("areUiccApplicationsEnabled") != false)
+                                .put("canTurnOff", sub.javaClass.methods.any { it.name == "setUiccApplicationsEnabled" })
                                 .put("roaming", (s.get("getDataRoaming") as? Int ?: 0) == 1)
                                 .put("autoData", if (id in active) runCatching { tel("isMobileDataPolicyEnabled", id, AUTO_DATA) }.getOrNull() else null)
                                 .put("backupCall", if (id in active) runCatching { tel("isCrossSimCallingEnabledByUser", id) }.getOrNull() else null)

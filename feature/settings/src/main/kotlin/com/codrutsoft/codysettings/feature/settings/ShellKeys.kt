@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.os.Build
 import com.codrutsoft.codysettings.core.ui.settingsAdb
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -15,7 +16,13 @@ import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 import kotlinx.coroutines.launch
 
 /** A Settings key read and written through the shell (most are hidden from apps). */
-internal data class SKey(val table: String, val name: String)
+internal data class SKey(
+    val table: String, val name: String,
+    /** The first Android version (API level) with this setting. */
+    val since: Int = 28,
+) {
+    val exists get() = Build.VERSION.SDK_INT >= since
+}
 
 /** Values of [keys] (null = unset); null map = no shell. Re-read when the app returns and after each write. */
 internal class ShellKeys(private val keys: List<SKey>) {

@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import android.os.Build
 import android.content.ComponentName
 import android.app.NotificationManager
 import android.os.IBinder
@@ -9,7 +10,8 @@ import kotlin.system.exitProcess
 /**
  * Do not disturb through the notification service, run as the shell (Shizuku).
  * - `get`: JSON with the global DND policy (what may interrupt).
- * - `set <categories> <callSenders> <messageSenders> <suppressedEffects> <conversationSenders>`: NotificationManager.Policy numbers.
+ * - `set <categories> <callSenders> <messageSenders> <suppressedEffects> [conversationSenders]`: NotificationManager.Policy numbers.
+ * - `dnd on|off`: Do not disturb itself, for Android without `cmd notification set_dnd`.
  * The shell needs DND access first: `cmd notification allow_dnd com.android.shell`.
  */
 object NotifMain {
@@ -39,13 +41,20 @@ object NotifMain {
                         .put("calls", manual.priorityCallSenders)
                         .put("messages", manual.priorityMessageSenders)
                         .put("effects", manual.suppressedVisualEffects)
-                        .put("conversations", manual.priorityConversationSenders)
+                        .apply { if (Build.VERSION.SDK_INT >= 30) put("conversations", manual.priorityConversationSenders) }
                         .put("activeCategories", p.priorityCategories))
                 }
                 "set" -> {
                     val n = args.drop(1).map { it.toInt() }
-                    val policy = NotificationManager.Policy(n[0], n[1], n[2], n[3], n[4])
-                    call("setNotificationPolicy", PKG, policy, true)
+                    val policy = if (Build.VERSION.SDK_INT >= 30 && n.size > 4) NotificationManager.Policy(n[0], n[1], n[2], n[3], n[4])
+                        else NotificationManager.Policy(n[0], n[1], n[2], n[3])
+                    if (nm.javaClass.methods.any { it.name == "setNotificationPolicy" && it.parameterCount == 3 }) call("setNotificationPolicy", PKG, policy, true)
+                    else call("setNotificationPolicy", PKG, policy)
+                    println("ok")
+                }
+                "dnd" -> {
+                    val filter = if (args[1] == "on") NotificationManager.INTERRUPTION_FILTER_PRIORITY else NotificationManager.INTERRUPTION_FILTER_ALL
+                    call("setInterruptionFilter", PKG, filter)
                     println("ok")
                 }
                 // Enhanced notifications (suggested actions and replies) come from the notification assistant.
@@ -59,7 +68,7 @@ object NotifMain {
                     val now = call("getAllowedNotificationAssistant") as ComponentName?
                     println(JSONObject().put("on", now != null).put("available", def != null))
                 }
-                else -> error("usage: get | set … | assistant [on|off]")
+                else -> error("usage: get | set … | dnd on|off | assistant [on|off]")
             }
         } catch (t: Throwable) {
             val cause = (t as? java.lang.reflect.InvocationTargetException)?.targetException ?: t

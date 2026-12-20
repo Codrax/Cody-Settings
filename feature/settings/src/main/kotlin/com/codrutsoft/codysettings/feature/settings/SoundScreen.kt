@@ -98,7 +98,9 @@ import kotlinx.coroutines.launch
 // Settings
 
 /** A setting read and written through the shell (most of these are hidden from apps). */
-private data class Key(val table: String, val name: String)
+private data class Key(val table: String, val name: String, /** First API level with it. */ val since: Int = 28) {
+    val exists get() = Build.VERSION.SDK_INT >= since
+}
 
 private val DTMF = Key("system", "dtmf_tone")
 private val TOUCH_SOUNDS = Key("system", "sound_effects_enabled")
@@ -107,17 +109,17 @@ private val CHARGING_SOUNDS = Key("secure", "charging_sounds_enabled")
 private val CHARGING_VIBRATION = Key("secure", "charging_vibration_enabled")
 private val VIBRATE_ON = Key("system", "vibrate_on")
 private val VIBRATE_WHEN_RINGING = Key("system", "vibrate_when_ringing")
-private val RAMPING_RINGER = Key("system", "apply_ramping_ringer")
+private val RAMPING_RINGER = Key("system", "apply_ramping_ringer", since = 29)
 private val HAPTIC_FEEDBACK = Key("system", "haptic_feedback_enabled")
-private val KEYBOARD_VIBRATION = Key("system", "keyboard_vibration_enabled")
+private val KEYBOARD_VIBRATION = Key("system", "keyboard_vibration_enabled", since = 35)
 
 /** Vibration intensities: 0 off, 1 low, 2 medium, 3 high. [config] holds the phone's default when the key is unset. */
 private enum class Intensity(val label: String, val key: Key, val config: String, val usage: Int, val icon: ImageVector) {
-    Ring(tr("Calls"), Key("system", "ring_vibration_intensity"), "config_defaultRingVibrationIntensity", 33, Icons.Rounded.Call),
+    Ring(tr("Calls"), Key("system", "ring_vibration_intensity", since = 29), "config_defaultRingVibrationIntensity", 33, Icons.Rounded.Call),
     Notification(tr("Notifications"), Key("system", "notification_vibration_intensity"), "config_defaultNotificationVibrationIntensity", 49, Icons.Rounded.Notifications),
-    Alarm(tr("Alarms"), Key("system", "alarm_vibration_intensity"), "config_defaultAlarmVibrationIntensity", 17, Icons.Rounded.Alarm),
+    Alarm(tr("Alarms"), Key("system", "alarm_vibration_intensity", since = 33), "config_defaultAlarmVibrationIntensity", 17, Icons.Rounded.Alarm),
     Touch(tr("Touch feedback"), Key("system", "haptic_feedback_intensity"), "config_defaultHapticFeedbackIntensity", 18, Icons.Rounded.TouchApp),
-    Media(tr("Media"), Key("system", "media_vibration_intensity"), "config_defaultMediaVibrationIntensity", 19, Icons.Rounded.MusicNote),
+    Media(tr("Media"), Key("system", "media_vibration_intensity", since = 33), "config_defaultMediaVibrationIntensity", 19, Icons.Rounded.MusicNote),
     ;
 
     fun default(): Int = Resources.getSystem().getIdentifier(config, "integer", "android").takeIf { it != 0 }
@@ -259,7 +261,7 @@ private fun Volumes() {
                 onChange = { v ->
                     // Apps may set most streams; when Android refuses (e.g. Do not disturb), the shell can.
                     val ok = runCatching { am.setStreamVolume(stream, v, 0) }.isSuccess && am.getStreamVolume(stream) == v
-                    if (!ok) scope.launch { ShizukuShell.run("cmd media_session volume --stream $stream --set $v"); tick++ } else tick++
+                    if (!ok) scope.launch { ShizukuShell.run((if (Build.VERSION.SDK_INT >= 31) "cmd media_session volume" else "media volume") + " --stream $stream --set $v"); tick++ } else tick++
                 },
                 onTest = { testTone(stream) },
             )
@@ -334,7 +336,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     ScreenScaffold(title = tr("Sounds and vibration"), onBack = onBack) { padding ->
         PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
-                RingerSelector(modes, mode) { m -> scope.launch { runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${m.command}") } }
+                RingerSelector(modes, mode) { m -> scope.launch { setRingerMode(context, m) } }
             }
             item {
                 SectionHeader(tr("Sounds"))
@@ -360,7 +362,6 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                         NavigationRow(title = tr("Alarm sound"), summary = toneName(RingtoneManager.TYPE_ALARM), icon = Icons.Rounded.Alarm, onClick = { pick(RingtoneManager.TYPE_ALARM, tr("Alarm sound")) })
                     }
                 }
-                if (extraTones.isEmpty()) Hint(tr("This phone keeps one ringtone and one notification sound for all SIMs. Phones that keep one per SIM (like Samsung) show a row for each SIM here."))
             }
             item { Volumes() }
             if (!s.loaded) loadingSkeleton(3, 4)
@@ -390,7 +391,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                         SwitchRow(tr("Vibration and haptics"), on, { write(VIBRATE_ON, if (it) "1" else "0") }, icon = Icons.Rounded.Vibration, adb = s.adb(VIBRATE_ON))
                         SwitchRow(tr("Vibrate for calls"), s.on(VIBRATE_WHEN_RINGING, false), { write(VIBRATE_WHEN_RINGING, if (it) "1" else "0") },
                             summary = tr("Vibrate while the phone rings"), icon = Icons.Rounded.Call, enabled = on, adb = s.adb(VIBRATE_WHEN_RINGING))
-                        SwitchRow(tr("Vibrate first, then ring"), s.on(RAMPING_RINGER, false), { write(RAMPING_RINGER, if (it) "1" else "0") },
+                        if (RAMPING_RINGER.exists) SwitchRow(tr("Vibrate first, then ring"), s.on(RAMPING_RINGER, false), { write(RAMPING_RINGER, if (it) "1" else "0") },
                             summary = tr("The ringtone gets gradually louder"), icon = Icons.Rounded.RingVolume, enabled = on, adb = s.adb(RAMPING_RINGER))
                         NavigationRow(title = tr("Notification vibration"), summary = INTENSITY_LABELS[s.intensity(Intensity.Notification)], icon = Icons.Rounded.Notifications, enabled = on, onClick = { onOpen("Sounds/notifvib") })
                         NavigationRow(title = tr("System vibration"), summary = tr("Touch, keyboard, charging"), icon = Icons.Rounded.TouchApp, enabled = on, onClick = { onOpen("Sounds/sysvib") })
@@ -423,6 +424,7 @@ internal fun SoundScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 
 @Composable
 private fun IntensityRow(s: SoundState, write: (Key, String) -> Unit, i: Intensity, enabled: Boolean) {
+    if (!i.key.exists) return
     val context = LocalContext.current
     val v = s.intensity(i)
     val set = s.values?.get(i.key) != null
@@ -450,8 +452,8 @@ internal fun NotificationVibrationScreen(onBack: () -> Unit) {
                     IntensityRow(s, write, Intensity.Notification, on)
                     IntensityRow(s, write, Intensity.Alarm, on)
                 }
-                Hint(tr("Android vibrates the same way for every notification; apps can pick their own pattern. Choosing a pattern is a Samsung feature: Vendor › Samsung › Sounds and vibration."))
             }
+            if (onSamsung) relatedLinks(samsungLink(tr("Vibration patterns")))
         }
     }
 }
@@ -469,7 +471,7 @@ internal fun SystemVibrationScreen(onBack: () -> Unit) {
                     SwitchRow(tr("Touch feedback"), s.on(HAPTIC_FEEDBACK), { write(HAPTIC_FEEDBACK, if (it) "1" else "0") },
                         summary = tr("Vibrate when tapping buttons and long-pressing"), icon = Icons.Rounded.TouchApp, enabled = on, adb = s.adb(HAPTIC_FEEDBACK))
                     IntensityRow(s, write, Intensity.Touch, on && s.on(HAPTIC_FEEDBACK))
-                    SwitchRow(tr("Keyboard vibration"), s.on(KEYBOARD_VIBRATION), { write(KEYBOARD_VIBRATION, if (it) "1" else "0") },
+                    if (KEYBOARD_VIBRATION.exists) SwitchRow(tr("Keyboard vibration"), s.on(KEYBOARD_VIBRATION), { write(KEYBOARD_VIBRATION, if (it) "1" else "0") },
                         summary = tr("For keyboards that follow the system setting"), icon = Icons.Rounded.Keyboard, enabled = on, adb = s.adb(KEYBOARD_VIBRATION))
                     SwitchRow(tr("Charging vibration"), s.on(CHARGING_VIBRATION), { write(CHARGING_VIBRATION, if (it) "1" else "0") },
                         summary = tr("When a charger is connected"), icon = Icons.Rounded.BatteryChargingFull, enabled = on, adb = s.adb(CHARGING_VIBRATION))

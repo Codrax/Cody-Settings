@@ -335,7 +335,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                         }
                     }
                     if (saved != null) {
-                        SwitchRow(
+                        if (saved.hasAutojoin) SwitchRow(
                             title = tr("Auto reconnect"),
                             summary = tr("Join this network by itself when it's in range"),
                             icon = Icons.Rounded.Sync,
@@ -443,7 +443,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                     SectionHeader(tr("Privacy and data"))
                     SettingsGroup {
                         MeteredRow(metered) { metered = it }
-                        SwitchRow(
+                        if (saved.hasMacRandom) SwitchRow(
                             title = tr("Randomized MAC"),
                             summary = if (randomMac) tr("This network sees a made-up MAC address") else tr("This network sees the phone's own MAC address"),
                             icon = Icons.Rounded.Shuffle,

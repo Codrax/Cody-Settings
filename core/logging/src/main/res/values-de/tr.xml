@@ -115,7 +115,6 @@
     <string name="t_b38d02bfd5316042" formatted="false">Android hat den üblichen Weg abgelehnt. Aktiviere Sonstiges › Einstellungen › Entfernen von System-Apps erlauben, um sie für deinen Nutzer zu entfernen (sie kann später unter Apps › Deinstalliert wieder installiert werden), oder deaktiviere sie stattdessen.</string>
     <string name="t_7b4d688eb64ac2b1" formatted="false">Android hat das Öffnen verweigert.\n\n%1$s</string>
     <string name="t_85940cc9eef26b98" formatted="false">Android-Version</string>
-    <string name="t_333cfeeb3a1b8cf6" formatted="false">Android vibriert bei jeder Benachrichtigung gleich; Apps können ein eigenes Muster wählen. Ein Muster auszuwählen ist eine Samsung-Funktion: Hersteller › Samsung › Töne und Vibration.</string>
     <string name="t_efb20732440503e1" formatted="false">Androids Bluetooth-Einstellungen</string>
     <string name="t_a0b141623f7fd034" formatted="false">Androids Seite „Standard-Apps“</string>
     <string name="t_b89fe84e6f780220" formatted="false">Androids NFC-Einstellungen</string>
@@ -856,6 +855,7 @@
     <string name="t_91d5807b5b33550" formatted="false">An</string>
     <string name="t_fb90292b7043d9b7" formatted="false">Auf App-Symbolen mit Benachrichtigungen</string>
     <string name="t_cad96641a9d7f900" formatted="false">Kopple auf dem anderen Gerät mit diesem Telefon und wähle es für den Internetzugang (zum Beispiel „Join PAN“ oder „Verbinden über → Zugangspunkt“).</string>
+    <string name="t_9afae4d7b21e1e38" formatted="false">In dieser Android-Version lassen sich Name und Passwort nur in den Hotspot-Einstellungen von Android ändern.</string>
     <string name="t_e749b28c35f5df97" formatted="false">Auf diesem Telefon (Test)</string>
     <string name="t_a5f49f6085a8d5a8" formatted="false">An · PIN wird beim Start des Telefons abgefragt</string>
     <string name="t_7a69dac681e0428f" formatted="false">An · nur Wecker</string>
@@ -943,7 +943,6 @@
     <string name="t_61a54fe7ceac8f61" formatted="false">Zeigergeschwindigkeit</string>
     <string name="t_b349f019a716a4fd" formatted="false">Schwach</string>
     <string name="t_fe4be62a7565edea" formatted="false">Pop-up-Benachrichtigungen</string>
-    <string name="t_3402601c88e0df99" formatted="false">Pop-up-Stil, Benachrichtigungsstil, App-Symbole in Benachrichtigungen und Sortierung sind Samsung-Funktionen: Hersteller › Samsung › Benachrichtigungen.</string>
     <string name="t_d9bc841b6dabb1b5" formatted="false">Pop-ups und Hinweise</string>
     <string name="t_faf255defee2886a" formatted="false">Pop-ups • Sperrbildschirm • Verlauf</string>
     <string name="t_7573b1adee34fa08" formatted="false">Energiesparen</string>
@@ -1061,6 +1060,7 @@
     <string name="t_ddfb343403262114" formatted="false">Samsung Konto</string>
     <string name="t_b9615ccb8b46131d" formatted="false">Samsungs Blaulichtfilter. Adaptiv und Zeitplan: Display › Augenkomfortschutz</string>
     <string name="t_521510494f5d2e9" formatted="false">Samsungs Anpassungsmodule</string>
+    <string name="t_4865726763ff67de" formatted="false">Samsung, unter Hersteller</string>
     <string name="t_41c8fb8808a875a0" formatted="false">Gesättigt</string>
     <string name="t_33f85f24c0f5f008" formatted="false">Speichern</string>
     <string name="t_b256d0c06e0ee51" formatted="false">Eine Kopie der APK der App speichern</string>
@@ -1259,7 +1259,7 @@
     <string name="t_4cdcf6bc1705fa61" formatted="false">Design, Farben, Shizuku</string>
     <string name="t_39cb0d1b5371c0ab" formatted="false">Designsymbole, Uhr, App-Raster</string>
     <string name="t_9ea211bee831fdde" formatted="false">Das sind %1$s-Einstellungen. Auf diesem Telefon bewirken sie höchstwahrscheinlich nichts.</string>
-    <string name="t_a91d549821dd1fc0" formatted="false">Das sind Androids eigene Sperrbildschirm-Einstellungen (Pixel-Stil); manche Telefone, etwa Samsung, nutzen stattdessen eigene.</string>
+    <string name="t_5943e671dbda2abe" formatted="false">Dies sind Androids eigene Sperrbildschirm-Einstellungen; manche Telefone verwenden stattdessen eigene.</string>
     <string name="t_e3a9769e156043e6" formatted="false">Die Kopplung ist aufgehoben; sie müssen erneut gekoppelt werden, um sich zu verbinden.</string>
     <string name="t_af9f525d4a13b5a4" formatted="false">Diese Android-Version bietet diese Einstellungen nicht.</string>
     <string name="t_5c824a0da340b2a2" formatted="false">Diese Aktion läuft mit ADB-Rechten über Shizuku. Starte Shizuku und erlaube Cody Settings, dann versuche es erneut.</string>
@@ -1283,7 +1283,6 @@
     <string name="t_aba9bbf5722441a6" formatted="false">Dieses Telefon hat keine solche Seite</string>
     <string name="t_d6528da466e97240" formatted="false">Dieses Telefon hat keine Hintergrundauswahl</string>
     <string name="t_e6bec23cbe7be8b8" formatted="false">Dieses Telefon ist kein %1$s.</string>
-    <string name="t_d4a9df8815de350e" formatted="false">Dieses Telefon hat einen Klingelton und einen Benachrichtigungston für alle SIMs. Telefone mit einem pro SIM (wie Samsung) zeigen hier eine Zeile pro SIM.</string>
     <string name="t_b59cf8f523896a3" formatted="false">Kacheln für das Benachrichtigungsfeld</string>
     <string name="t_48e186fb300e5464" formatted="false">Uhrzeit</string>
     <string name="t_baada207be3297a2" formatted="false">Uhrzeit und Benachrichtigungen bei ausgeschaltetem Bildschirm</string>

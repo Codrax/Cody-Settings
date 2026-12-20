@@ -249,7 +249,8 @@ object BluetoothRepository {
 
     /** Off, wait until it's really off, then on again. */
     suspend fun restart(): ShellResult = ShizukuShell.run(
-        "cmd bluetooth_manager disable && cmd bluetooth_manager wait-for-state:STATE_OFF; cmd bluetooth_manager enable && cmd bluetooth_manager wait-for-state:STATE_ON",
+        if (Build.VERSION.SDK_INT < 33) "svc bluetooth disable; sleep 3; svc bluetooth enable"
+        else "cmd bluetooth_manager disable && cmd bluetooth_manager wait-for-state:STATE_OFF; cmd bluetooth_manager enable && cmd bluetooth_manager wait-for-state:STATE_ON",
     ).also { log("restart", it) }
 
     /** Who turned Bluetooth on or off, newest first. */

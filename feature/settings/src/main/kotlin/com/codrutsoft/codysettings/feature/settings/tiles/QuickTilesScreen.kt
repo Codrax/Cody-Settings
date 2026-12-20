@@ -17,7 +17,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,6 +28,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
+import com.codrutsoft.codysettings.feature.settings.Sim
+import com.codrutsoft.codysettings.feature.settings.readSims
+import com.codrutsoft.codysettings.feature.settings.reloadKey
 import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 
 /** Turn tiles on, then add them to the Quick Settings panel. */
@@ -33,12 +38,13 @@ import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 fun QuickTilesScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val enabled = remember { mutableStateMapOf<QuickTile, Boolean>().apply { QuickTile.entries.forEach { put(it, it.isEnabled(context)) } } }
+    val sims by produceState<List<Sim>?>(null, reloadKey()) { value = readSims(context)?.sims }
     ScreenScaffold(title = tr("Quick Settings tiles"), onBack = onBack) { padding ->
         PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item { Hint(tr("Turn a tile on, then tap Add, or add it yourself from the Quick Settings edit (pencil) panel.")) }
             item {
                 SettingsGroup {
-                    QuickTile.entries.forEach { t ->
+                    QuickTile.entries.filter { enabled[it] == true || it.exists(context, sims) }.forEach { t ->
                         val on = enabled[t] == true
                         ListItem(
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),

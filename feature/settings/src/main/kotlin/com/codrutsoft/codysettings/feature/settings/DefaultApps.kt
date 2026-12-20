@@ -1,5 +1,6 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.os.Build
 import androidx.compose.foundation.layout.Column
 import android.os.Process
 import com.codrutsoft.codysettings.core.ui.SearchField
@@ -124,7 +125,9 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
     var available by remember { mutableStateOf<Set<String>>(emptySet()) }
     var loaded by remember { mutableStateOf(false) }
     val candidates = remember { mutableStateOf<Map<String, List<Pair<String, String>>>>(emptyMap()) }
+    val hasRoles = Build.VERSION.SDK_INT >= 29 // before that, only Android's own page can change these
     suspend fun read() {
+        if (!hasRoles) { loaded = true; return }
         val u = shellUser
         val script = "dumpsys role | grep -o 'name=android.app.role.[A-Z_]*'; echo '##'; " +
             ROLES.joinToString("; ") { "echo \"${it.role}=\$(cmd role get-role-holders --user $u android.app.role.${it.role})\"" }
@@ -149,7 +152,7 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
     PageList(tr("Default apps"), onBack) {
         item {
             if (!loaded) LoadingSkeleton(6)
-            if (loaded && holders == null) LoadFailed()
+            if (loaded && holders == null && hasRoles) LoadFailed()
         }
         holders?.let { h ->
             item {
@@ -179,7 +182,7 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
         item {
             SectionHeader(tr("Links"))
             SettingsGroup {
-                NavigationRow(tr("Opening links"), summary = tr("Which app opens which link"), icon = Icons.Rounded.Link, onClick = onOpenLinks)
+                if (Build.VERSION.SDK_INT >= 31) NavigationRow(tr("Opening links"), summary = tr("Which app opens which link"), icon = Icons.Rounded.Link, onClick = onOpenLinks)
                 SystemLink("Android's default apps", "Everything else", Icons.Rounded.Home, Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
             }
         }

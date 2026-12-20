@@ -12,6 +12,8 @@
     <!-- Sounds page: vibration tests, and setting ringtones (WRITE_SETTINGS is granted through Shizuku). -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- USB debugging and Animations tiles: they must work after Shizuku stopped. Granted through Shizuku on first use. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
     <!-- Bluetooth page: nearby devices (discovery) and their names. Granted through Shizuku when the page opens. -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
@@ -99,6 +101,66 @@
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.SettingsTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_settings"
+            android:label="Settings"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.SoundModeTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_sound"
+            android:label="Sound mode"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.Sim1Tile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_sim"
+            android:label="SIM 1"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.Sim2Tile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_sim"
+            android:label="SIM 2"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.UsbDebuggingTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_usb"
+            android:label="USB debugging"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <service
+            android:name="com.codrutsoft.codysettings.feature.settings.tiles.AnimationsTile"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_animation"
+            android:label="Animations"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
         </service>
     </application>
 </manifest>

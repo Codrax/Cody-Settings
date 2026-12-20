@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings
 
+import android.media.AudioManager
+import android.os.Build.VERSION.SDK_INT
 import com.codrutsoft.codysettings.core.ui.AdbCommand
 import com.codrutsoft.codysettings.feature.settings.shell.NfcMain
 import com.codrutsoft.codysettings.core.shizuku.ShizukuManager
@@ -53,9 +55,11 @@ internal enum class QuickToggle(
     val off: String,
     val feature: String? = null,
 ) {
-    Wifi(tr("Wi-Fi"), Settings.Global.WIFI_ON, "cmd wifi set-wifi-enabled enabled", "cmd wifi set-wifi-enabled disabled", PackageManager.FEATURE_WIFI),
-    MobileData(tr("Mobile data"), "mobile_data", "svc data enable", "svc data disable", PackageManager.FEATURE_TELEPHONY_DATA),
-    Bluetooth(tr("Bluetooth"), Settings.Global.BLUETOOTH_ON, "cmd bluetooth_manager enable", "cmd bluetooth_manager disable", PackageManager.FEATURE_BLUETOOTH),
+    Wifi(tr("Wi-Fi"), Settings.Global.WIFI_ON, if (SDK_INT >= 30) "cmd wifi set-wifi-enabled enabled" else "svc wifi enable",
+        if (SDK_INT >= 30) "cmd wifi set-wifi-enabled disabled" else "svc wifi disable", PackageManager.FEATURE_WIFI),
+    MobileData(tr("Mobile data"), "mobile_data", "svc data enable", "svc data disable", if (SDK_INT >= 33) PackageManager.FEATURE_TELEPHONY_DATA else PackageManager.FEATURE_TELEPHONY),
+    Bluetooth(tr("Bluetooth"), Settings.Global.BLUETOOTH_ON, if (SDK_INT >= 33) "cmd bluetooth_manager enable" else "svc bluetooth enable",
+        if (SDK_INT >= 33) "cmd bluetooth_manager disable" else "svc bluetooth disable", PackageManager.FEATURE_BLUETOOTH),
     // Straight to the NFC service: `svc nfc` gets killed (exit 137) on some phones.
     Nfc("NFC", null, "\$NFC enable", "\$NFC disable", PackageManager.FEATURE_NFC),
     FlightMode(tr("Flight mode"), Settings.Global.AIRPLANE_MODE_ON, "cmd connectivity airplane-mode enable", "cmd connectivity airplane-mode disable"),
@@ -77,6 +81,9 @@ internal enum class QuickToggle(
     fun available(context: Context): Boolean = feature == null || context.packageManager.hasSystemFeature(feature)
 
     fun read(context: Context): Boolean = when {
+        // 3 = off because of flight mode; older Android keeps it after flight mode ends, with Wi-Fi back on.
+        this == Wifi && Settings.Global.getInt(context.contentResolver, Settings.Global.WIFI_ON, 0) == 3 ->
+            Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) == 0
         globalKey != null -> Settings.Global.getInt(context.contentResolver, globalKey, 0) != 0
         this == Nfc -> NfcAdapter.getDefaultAdapter(context)?.isEnabled == true
         this == Hotspot -> HotspotState.on.value
@@ -93,6 +100,11 @@ internal enum class RingerMode(val label: String, val value: Int, val command: S
 
     companion object {
         fun of(value: Int) = entries.firstOrNull { it.value == value } ?: Sound
+
+        /** On older Android, Mute is Do not disturb with the ringer setting left alone; only the audio service tells. */
+        fun read(context: Context): RingerMode =
+            if (SDK_INT < 31) of(context.getSystemService(AudioManager::class.java).ringerMode)
+            else of(Settings.Global.getInt(context.contentResolver, Settings.Global.MODE_RINGER, 2))
     }
 }
 
@@ -193,7 +205,8 @@ internal object HotspotState {
 
     private suspend fun query(): Boolean? {
         if (!ShizukuShell.isAvailable) return null
-        val r = ShizukuShell.run("dumpsys tethering")
+        // Tethering was part of the connectivity service before Android 11.
+        val r = ShizukuShell.run(if (SDK_INT >= 30) "dumpsys tethering" else "dumpsys connectivity tethering")
         return if (r.ok) Regex("""wlan\d+ - TetheredState""").containsMatchIn(r.output) else null
     }
 }
@@ -213,9 +226,9 @@ private fun WatchHotspot() {
 @Composable
 internal fun rememberRingerMode(): State<RingerMode> {
     val context = LocalContext.current
-    val read = { RingerMode.of(Settings.Global.getInt(context.contentResolver, Settings.Global.MODE_RINGER, 2)) }
+    val read = { RingerMode.read(context) }
     val state = remember { mutableStateOf(read()) }
-    WatchGlobal(listOf(Settings.Global.MODE_RINGER)) { state.value = read() }
+    WatchGlobal(listOf(Settings.Global.MODE_RINGER, "zen_mode")) { state.value = read() }
     return state
 }
 
@@ -227,6 +240,17 @@ internal fun ringerModes(context: Context): List<RingerMode> {
 
 /** Bumped after every command finishes, so switches waiting on a change can settle. */
 internal val commandsDone = mutableIntStateOf(0)
+
+/** Sets the sound mode: through the shell, or from the app where the audio service has no such command (older Android). */
+internal suspend fun setRingerMode(context: Context, mode: RingerMode) =
+    runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${mode.command}") {
+        val audio = context.getSystemService(AudioManager::class.java)
+        if (audio.ringerMode != mode.value) {
+            // Mute counts as Do not disturb, which apps need access to change.
+            if (mode == RingerMode.Mute) ShizukuShell.run("cmd notification allow_dnd ${context.packageName}")
+            runCatching { audio.ringerMode = mode.value }.onFailure { AppLog.w("Settings", "Sound mode: ${it.message}") }
+        }
+    }
 
 internal suspend fun runToggle(context: Context, label: String, command: String, afterwards: suspend (ok: Boolean) -> Unit = {}) {
     if (!ShizukuShell.isAvailable) {

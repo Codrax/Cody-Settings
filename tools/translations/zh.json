@@ -1563,5 +1563,8 @@
 "receive %1$s Mbps": "接收 %1$s Mbps",
 "send %1$s Mbps": "发送 %1$s Mbps",
 "they couldn't be checked on a real %1$s phone yet.": "它们尚未在真实的 %1$s 手机上验证过。",
-"…and %1$s more. Details are in Other › Logs.": "…还有 %1$s 个。详情请见 其他 › 日志。"
+"…and %1$s more. Details are in Other › Logs.": "…还有 %1$s 个。详情请见 其他 › 日志。",
+"On this Android version, the name and password can only be changed in Android's hotspot settings.": "在此 Android 版本上，名称和密码只能在 Android 的热点设置中更改。",
+"These are Android's own lock screen settings; some phones use their own instead.": "这些是 Android 自带的锁屏设置；部分手机使用自己的设置。",
+"Samsung, in Vendor": "三星，位于“厂商”"
 }

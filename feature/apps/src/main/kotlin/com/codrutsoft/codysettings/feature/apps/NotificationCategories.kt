@@ -1,5 +1,8 @@
 package com.codrutsoft.codysettings.feature.apps
 
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import android.provider.Settings
+import android.content.Intent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.unit.DpOffset
 import com.codrutsoft.codysettings.core.ui.SearchField
@@ -111,7 +114,18 @@ private fun CategoriesContent(app: AppEntry, notificationsOn: Boolean, query: St
         return
     }
     val list = categories
-    if (list == null) { LoadFailed(); return }
+    if (list == null) {
+        LoadFailed()
+        // Older Android doesn't let the shell read them, but its own page can.
+        SettingsGroup {
+            NavigationRow(tr("Android's notification settings"), icon = Icons.Rounded.NotificationsNone, trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = {
+                runCatching {
+                    context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, app.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            })
+        }
+        return
+    }
     if (list.isEmpty()) {
         SettingsGroup {
             NavigationRow(tr("No categories"), summary = tr("This app hasn't made any notification categories yet"), icon = Icons.Rounded.NotificationsNone)

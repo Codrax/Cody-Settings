@@ -1,5 +1,7 @@
 package com.codrutsoft.codysettings.feature.settings.shell
 
+import android.os.Build
+import android.annotation.SuppressLint
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.ProxyInfo
@@ -33,7 +35,7 @@ import kotlin.system.exitProcess
  * - `dump`: prints one JSON object (enabled, connection, scan, saved)
  * - `save <base64 json>`: changes a saved network (`id` plus the fields to change)
  * - `add <base64 json>`: adds a network (`ssid`, `security`, `password`, `hidden`, `connect`)
- * - `connect <id>`, `forget <id>`
+ * - `connect <id>`, `forget <id>`, `scan`
  * - `passpoint on|off`, `wep on|off`: Hotspot 2.0 and allowing WEP networks (newer Android only)
  * Prints `ok` on success; errors go to stderr with exit code 1.
  */
@@ -44,6 +46,7 @@ object WifiMain {
     private const val SEC_OPEN = 0
     private const val SEC_WEP = 1
     private const val SEC_PSK = 2
+    private const val SEC_EAP = 3
     private const val SEC_SAE = 4
     private const val SEC_OWE = 6
 
@@ -70,6 +73,7 @@ object WifiMain {
                 "save" -> save(decode(args[1])).also { println("ok") }
                 "add" -> add(decode(args[1])).also { println("ok") }
                 "connect" -> connect(args[1].toInt()).also { println("ok") }
+                "scan" -> call("startScan", PKG, null).also { println("ok") }
                 "forget" -> forget(args[1].toInt()).also { println("ok") }
                 "passpoint" -> call("setWifiPasspointEnabled", args[1] == "on").also { println("ok") }
                 "wep" -> call("setWepAllowed", args[1] == "on").also { println("ok") }
@@ -276,9 +280,10 @@ object WifiMain {
     }
 
     private fun call(name: String, vararg args: Any?): Any? {
-        val m = wifi.javaClass.methods.firstOrNull { it.name == name && it.parameterCount == args.size }
+        // Older Androids leave out the last arguments (the caller's package, the attribution).
+        val m = wifi.javaClass.methods.filter { it.name == name && it.parameterCount <= args.size }.maxByOrNull { it.parameterCount }
             ?: error("this Android has no $name(${args.size})")
-        return m.invoke(wifi, *args)
+        return m.invoke(wifi, *args.take(m.parameterCount).toTypedArray())
     }
 
     /** Extras some calls need: who is asking (AttributionSource, Android 12+). */
@@ -293,13 +298,16 @@ object WifiMain {
 
     @Suppress("UNCHECKED_CAST")
     private fun <T> slice(result: Any?): List<T> =
-        result?.javaClass?.getMethod("getList")?.invoke(result) as? List<T> ?: emptyList()
+        (result as? List<T>) ?: result?.javaClass?.getMethod("getList")?.invoke(result) as? List<T> ?: emptyList()
 
     private fun savedNetworks(): List<WifiConfiguration> =
-        slice(call("getPrivilegedConfiguredNetworks", PKG, null, extras()))
+        runCatching { slice<WifiConfiguration>(call("getPrivilegedConfiguredNetworks", PKG, null, extras())) }
+            // The shell can't read passwords before Android 10: the same list without them.
+            .getOrElse { slice(call("getConfiguredNetworks", PKG, null)) }
 
     // Dump
 
+    @SuppressLint("NewApi") // what this Android lacks is caught and left out
     private fun dump(): JSONObject {
         val out = JSONObject()
         val state = call("getWifiEnabledState") as Int
@@ -337,6 +345,7 @@ object WifiMain {
         return out
     }
 
+    @SuppressLint("NewApi") // what this Android lacks is caught and left out
     @Suppress("DEPRECATION")
     private fun connection(info: WifiInfo): JSONObject {
         val o = JSONObject()
@@ -400,6 +409,8 @@ object WifiMain {
             .put("ssid", unquote(c.SSID))
             .put("security", securityType(c))
             .put("autojoin", field(c, "allowAutojoin") as? Boolean ?: true)
+            .put("hasAutojoin", field(c, "allowAutojoin") != null)
+            .put("hasMacRandom", field(c, "macRandomizationSetting") != null)
             .put("metered", field(c, "meteredOverride") as? Int ?: 0)
             .put("macRandom", field(c, "macRandomizationSetting") as? Int ?: 1)
             .put("hidden", c.hiddenSSID)
@@ -432,10 +443,10 @@ object WifiMain {
     private fun ipJson(ipc: Any): Pair<JSONObject, JSONObject> {
         val ip = JSONObject().put("mode", (ipc.javaClass.getMethod("getIpAssignment").invoke(ipc) as Enum<*>).name)
         (ipc.javaClass.getMethod("getStaticIpConfiguration").invoke(ipc))?.let { st ->
-            st.javaClass.getMethod("getIpAddress").invoke(st)?.let { ip.put("address", it.toString()) }
-            (st.javaClass.getMethod("getGateway").invoke(st) as InetAddress?)?.let { ip.put("gateway", it.hostAddress) }
+            staticIp(st, "getIpAddress", "ipAddress")?.let { ip.put("address", it.toString()) }
+            (staticIp(st, "getGateway", "gateway") as InetAddress?)?.let { ip.put("gateway", it.hostAddress) }
             val dns = JSONArray()
-            (st.javaClass.getMethod("getDnsServers").invoke(st) as List<*>).forEach { dns.put((it as InetAddress).hostAddress) }
+            (staticIp(st, "getDnsServers", "dnsServers") as List<*>).forEach { dns.put((it as InetAddress).hostAddress) }
             ip.put("dns", dns)
         }
 
@@ -447,6 +458,10 @@ object WifiMain {
         return ip to proxy
     }
 
+    /** A StaticIpConfiguration value: a getter, or the field on older Androids. */
+    private fun staticIp(st: Any, getter: String, field: String): Any? =
+        runCatching { st.javaClass.getMethod(getter) }.getOrNull()?.invoke(st) ?: field(st, field)
+
     private fun securityType(c: WifiConfiguration): Int = runCatching {
         val p = c.javaClass.getMethod("getDefaultSecurityParams").invoke(c)
         p.javaClass.getMethod("getSecurityType").invoke(p) as Int
@@ -454,6 +469,7 @@ object WifiMain {
         @Suppress("DEPRECATION")
         when {
             c.allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA_PSK) -> SEC_PSK
+            c.allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA_EAP) -> SEC_EAP
             c.wepKeys?.firstOrNull() != null -> SEC_WEP
             else -> SEC_OPEN
         }
@@ -495,6 +511,7 @@ object WifiMain {
             c.javaClass.getMethod("setSendDhcpHostnameEnabled", Boolean::class.java).invoke(c, changes.getBoolean("sendHostname"))
         }
         if (changes.has("ip") || changes.has("proxy")) setIpConfiguration(c, changes.optJSONObject("ip"), changes.optJSONObject("proxy"))
+        if (!hasListeners) { saveDirectly(c); return }
         await { call("save", c, it, PKG) }
         // Saving doesn't always apply auto-connect; this does.
         if (changes.has("autojoin")) call("allowAutojoin", id, changes.getBoolean("autojoin"))
@@ -511,15 +528,48 @@ object WifiMain {
             "wpa3" -> SEC_SAE
             else -> SEC_OPEN
         }
-        c.javaClass.getMethod("setSecurityParams", Int::class.java).invoke(c, type)
+        setSecurity(c, type)
         if (o.has("password")) setPassword(c, type, o.getString("password"))
+        if (!hasListeners) {
+            val id = saveDirectly(c)
+            if (o.optBoolean("connect")) connect(id) else call("enableNetwork", id, false, PKG)
+            return
+        }
         if (o.optBoolean("connect")) await { call("connect", c, -1, it, PKG, extras()) }
         else await { call("save", c, it, PKG) }
     }
 
-    private fun connect(id: Int) = await { call("connect", null, id, it, PKG, extras()) }
+    private fun connect(id: Int) {
+        if (hasListeners) return await { call("connect", null, id, it, PKG, extras()) }
+        check(call("enableNetwork", id, true, PKG) == true) { "the Wi-Fi service refused" }
+        call("reconnect", PKG)
+    }
 
-    private fun forget(id: Int) = await { call("forget", id, it) }
+    private fun forget(id: Int) {
+        if (hasListeners) return await { call("forget", id, it) }
+        check(call("removeNetwork", id, PKG) == true) { "the Wi-Fi service refused" }
+    }
+
+    /** Whether the service answers connect, save and forget through a listener (newer Android). */
+    private val hasListeners by lazy {
+        wifi.javaClass.methods.any { it.name == "connect" && it.parameterTypes.getOrNull(2) == IActionListener::class.java }
+    }
+
+    private fun saveDirectly(c: WifiConfiguration): Int =
+        (call("addOrUpdateNetwork", c, PKG) as Int).also { check(it != -1) { "the Wi-Fi service refused" } }
+
+    @Suppress("DEPRECATION")
+    private fun setSecurity(c: WifiConfiguration, type: Int) {
+        runCatching { c.javaClass.getMethod("setSecurityParams", Int::class.java) }.getOrNull()?.let { it.invoke(c, type); return }
+        when (type) {
+            SEC_PSK -> c.allowedKeyManagement.set(WifiConfiguration.KeyMgmt.WPA_PSK)
+            SEC_OPEN, SEC_WEP -> {
+                c.allowedKeyManagement.set(WifiConfiguration.KeyMgmt.NONE)
+                if (type == SEC_WEP) c.allowedAuthAlgorithms.set(WifiConfiguration.AuthAlgorithm.SHARED)
+            }
+            else -> error("this Android doesn't support this security type")
+        }
+    }
 
     @Suppress("DEPRECATION")
     private fun setPassword(c: WifiConfiguration, type: Int, password: String) {
@@ -546,7 +596,7 @@ object WifiMain {
             val assignment = Class.forName("android.net.IpConfiguration\$IpAssignment")
             val static = ip.getString("mode") == "STATIC"
             k.getMethod("setIpAssignment", assignment).invoke(ipc, enumValue(assignment, if (static) "STATIC" else "DHCP"))
-            val config = if (static) {
+            val config = if (static && Build.VERSION.SDK_INT < 29) legacyStaticIp(ip) else if (static) {
                 val b = Class.forName("android.net.StaticIpConfiguration\$Builder").getConstructor().newInstance()
                 val linkAddress = Class.forName("android.net.LinkAddress").getConstructor(String::class.java).newInstance(ip.getString("address"))
                 b.javaClass.getMethod("setIpAddress", linkAddress.javaClass).invoke(b, linkAddress)
@@ -574,6 +624,17 @@ object WifiMain {
             k.getMethod("setProxySettings", settings).invoke(ipc, enumValue(settings, if (info == null) "NONE" else mode))
             k.getMethod("setHttpProxy", ProxyInfo::class.java).invoke(ipc, info)
         }
+    }
+
+    /** Android 9 has no StaticIpConfiguration.Builder; its fields are public. */
+    private fun legacyStaticIp(ip: JSONObject): Any {
+        val st = Class.forName("android.net.StaticIpConfiguration").getConstructor().newInstance()
+        setField(st, "ipAddress", Class.forName("android.net.LinkAddress").getConstructor(String::class.java).newInstance(ip.getString("address")))
+        ip.optString("gateway").takeIf { it.isNotBlank() }?.let { setField(st, "gateway", InetAddress.getByName(it)) }
+        @Suppress("UNCHECKED_CAST")
+        val dns = field(st, "dnsServers") as MutableList<InetAddress>
+        ip.optJSONArray("dns")?.let { a -> (0 until a.length()).forEach { dns += InetAddress.getByName(a.getString(it)) } }
+        return st
     }
 
     // Ethernet

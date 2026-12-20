@@ -124,17 +124,17 @@ import java.util.TimeZone
 private val LOCK_AFTER = SKey("secure", "lock_screen_lock_after_timeout")
 private val AOD = SKey("secure", "doze_always_on")
 private val WAKE_NOTIF = SKey("secure", "doze_enabled")
-private val TAP_CHECK = SKey("secure", "doze_tap_gesture")
+private val TAP_CHECK = SKey("secure", "doze_tap_gesture", since = 29)
 private val DOUBLE_TAP_CHECK = SKey("secure", "doze_double_tap_gesture")
-private val LS_WALLET = SKey("secure", "lockscreen_show_wallet")
-private val LS_CONTROLS = SKey("secure", "lockscreen_show_controls")
-private val LS_TRIVIAL = SKey("secure", "lockscreen_allow_trivial_controls")
-private val LS_QR = SKey("secure", "lock_screen_show_qr_code_scanner")
+private val LS_WALLET = SKey("secure", "lockscreen_show_wallet", since = 31)
+private val LS_CONTROLS = SKey("secure", "lockscreen_show_controls", since = 31)
+private val LS_TRIVIAL = SKey("secure", "lockscreen_allow_trivial_controls", since = 33)
+private val LS_QR = SKey("secure", "lock_screen_show_qr_code_scanner", since = 33)
 private val SCREENSAVER = SKey("secure", "screensaver_enabled")
 private val CAMERA_POWER_OFF = SKey("secure", "camera_double_tap_power_gesture_disabled")
 // Security
 private val SHOW_PASSWORD = SKey("system", "show_password")
-private val CLIPBOARD_ALERTS = SKey("secure", "clipboard_show_access_notifications")
+private val CLIPBOARD_ALERTS = SKey("secure", "clipboard_show_access_notifications", since = 31)
 // General
 private val AUTO_TIME = SKey("global", "auto_time")
 private val AUTO_ZONE = SKey("global", "auto_time_zone")
@@ -216,21 +216,21 @@ internal fun LockScreenScreen(onBack: () -> Unit, onOpenNotifications: () -> Uni
                 SettingsGroup {
                     SwitchRow(tr("Always On Display"), s.on(AOD, false), flip(AOD), summary = tr("Time and notifications while the screen is off"), icon = Icons.Rounded.SmartDisplay, adb = s.adb(AOD))
                     SwitchRow(tr("Wake for notifications"), s.on(WAKE_NOTIF, true), flip(WAKE_NOTIF), summary = tr("Light up the screen when a notification arrives"), icon = Icons.Rounded.Notifications, adb = s.adb(WAKE_NOTIF))
-                    SwitchRow(tr("Tap to check phone"), s.on(TAP_CHECK, false), flip(TAP_CHECK), icon = Icons.Rounded.TouchApp, adb = s.adb(TAP_CHECK))
+                    if (TAP_CHECK.exists) SwitchRow(tr("Tap to check phone"), s.on(TAP_CHECK, false), flip(TAP_CHECK), icon = Icons.Rounded.TouchApp, adb = s.adb(TAP_CHECK))
                     SwitchRow(tr("Double-tap to check phone"), s.on(DOUBLE_TAP_CHECK, false), flip(DOUBLE_TAP_CHECK), icon = Icons.Rounded.Gesture, adb = s.adb(DOUBLE_TAP_CHECK))
                     SwitchRow(tr("Open camera with power button"), !s.on(CAMERA_POWER_OFF, false), { v -> write(CAMERA_POWER_OFF, if (v) "0" else "1") },
                         summary = tr("Press the power button twice"), icon = Icons.Rounded.CameraAlt, adb = s.adb(CAMERA_POWER_OFF))
                 }
             }
-            item {
+            if (LS_WALLET.exists) item {
                 SectionHeader(tr("Shortcuts on the lock screen"))
                 SettingsGroup {
-                    SwitchRow(tr("Wallet"), s.on(LS_WALLET, true), flip(LS_WALLET), icon = Icons.Rounded.Wallet, adb = s.adb(LS_WALLET))
-                    SwitchRow(tr("Device controls"), s.on(LS_CONTROLS, false), flip(LS_CONTROLS), summary = tr("Smart home controls"), icon = Icons.Rounded.DevicesOther, adb = s.adb(LS_CONTROLS))
-                    SwitchRow(tr("Use device controls without unlocking"), s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false), adb = s.adb(LS_TRIVIAL))
-                    SwitchRow(tr("QR code scanner"), s.on(LS_QR, false), flip(LS_QR), icon = Icons.Rounded.QrCodeScanner, adb = s.adb(LS_QR))
+                    if (LS_WALLET.exists) SwitchRow(tr("Wallet"), s.on(LS_WALLET, true), flip(LS_WALLET), icon = Icons.Rounded.Wallet, adb = s.adb(LS_WALLET))
+                    if (LS_CONTROLS.exists) SwitchRow(tr("Device controls"), s.on(LS_CONTROLS, false), flip(LS_CONTROLS), summary = tr("Smart home controls"), icon = Icons.Rounded.DevicesOther, adb = s.adb(LS_CONTROLS))
+                    if (LS_TRIVIAL.exists) SwitchRow(tr("Use device controls without unlocking"), s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false), adb = s.adb(LS_TRIVIAL))
+                    if (LS_QR.exists) SwitchRow(tr("QR code scanner"), s.on(LS_QR, false), flip(LS_QR), icon = Icons.Rounded.QrCodeScanner, adb = s.adb(LS_QR))
                 }
-                Hint(tr("These are Android's own (Pixel-style) lock screen settings; some phones, like Samsung, use their own instead."))
+                Hint(tr("These are Android's own lock screen settings; some phones use their own instead."))
             }
             item {
                 SectionHeader(tr("Screen saver"))
@@ -281,7 +281,7 @@ internal fun SecurityScreen(onBack: () -> Unit) {
             SectionHeader(tr("Privacy"))
             SettingsGroup {
                 SwitchRow(tr("Show passwords"), s.on(SHOW_PASSWORD, true), flip(SHOW_PASSWORD), summary = tr("Show each character briefly as you type"), icon = Icons.Rounded.Password, adb = s.adb(SHOW_PASSWORD))
-                SwitchRow(tr("Clipboard access alerts"), s.on(CLIPBOARD_ALERTS, true), flip(CLIPBOARD_ALERTS), summary = tr("A message when an app reads what you copied"), icon = Icons.Rounded.ContentPaste, adb = s.adb(CLIPBOARD_ALERTS))
+                if (CLIPBOARD_ALERTS.exists) SwitchRow(tr("Clipboard access alerts"), s.on(CLIPBOARD_ALERTS, true), flip(CLIPBOARD_ALERTS), summary = tr("A message when an app reads what you copied"), icon = Icons.Rounded.ContentPaste, adb = s.adb(CLIPBOARD_ALERTS))
             }
         }
         item {

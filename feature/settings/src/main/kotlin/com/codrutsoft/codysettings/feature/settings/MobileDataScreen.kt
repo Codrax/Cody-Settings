@@ -119,7 +119,7 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
             val m = r.output.lines().filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=').trim() }
             state = MobileState(
                 roaming = m["roam"]?.toBooleanStrictOrNull(),
-                allowed = m["types"].orEmpty().split('|').map { it.trim() }.filter { it.isNotEmpty() },
+                allowed = m["types"].orEmpty().takeIf { "command" !in it }.orEmpty().split('|').map { it.trim() }.filter { it.isNotEmpty() },
                 dataSaver = m["saver"].orEmpty().contains("enabled"),
                 alwaysOn = m["always"]?.takeIf { it != "null" }?.let { it == "1" },
             )
@@ -130,8 +130,8 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
                 tm.simOperatorName?.takeIf { it.isNotBlank() }?.let { add("SIM" to it) }
                 tm.networkOperatorName?.takeIf { it.isNotBlank() }?.let { add(tr("Network") to it + if (tm.isNetworkRoaming) tr(" · roaming") else "") }
                 runCatching { @Suppress("MissingPermission") tm.dataNetworkType }.getOrNull()?.let(::networkTypeName)?.let { add(tr("Connected over") to it) }
-                if (Build.VERSION.SDK_INT >= 28) tm.signalStrength?.let { s ->
-                    val dbm = s.cellSignalStrengths.firstOrNull()?.dbm?.takeIf { it != Int.MAX_VALUE }
+                tm.signalStrength?.let { s ->
+                    val dbm = (if (Build.VERSION.SDK_INT >= 29) s.cellSignalStrengths.firstOrNull()?.dbm else null)?.takeIf { it != Int.MAX_VALUE }
                     add(tr("Signal") to listOf(tr("None"), tr("Poor"), tr("Moderate"), tr("Good"), tr("Great"))[s.level.coerceIn(0, 4)] + (dbm?.let { tr(" (%1\$s dBm)", it) } ?: ""))
                 }
             }

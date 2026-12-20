@@ -1558,5 +1558,8 @@
 "receive %1$s Mbps": "पाएं %1$s Mbps",
 "send %1$s Mbps": "भेजें %1$s Mbps",
 "they couldn't be checked on a real %1$s phone yet.": "उन्हें अभी तक असली %1$s फ़ोन पर जांचा नहीं जा सका।",
-"…and %1$s more. Details are in Other › Logs.": "…और %1$s ज़्यादा। जानकारी अन्य › लॉग में है।"
+"…and %1$s more. Details are in Other › Logs.": "…और %1$s ज़्यादा। जानकारी अन्य › लॉग में है।",
+"On this Android version, the name and password can only be changed in Android's hotspot settings.": "इस Android वर्शन में नाम और पासवर्ड सिर्फ़ Android की हॉटस्पॉट सेटिंग में बदले जा सकते हैं।",
+"These are Android's own lock screen settings; some phones use their own instead.": "ये Android की अपनी लॉक स्क्रीन सेटिंग हैं; कुछ फ़ोन अपनी सेटिंग इस्तेमाल करते हैं।",
+"Samsung, in Vendor": "Samsung, वेंडर में"
 }

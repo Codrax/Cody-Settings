@@ -404,7 +404,7 @@ internal fun RingerButton(color: Color) {
             .clip(CircleShape)
             .background(if (mode == RingerMode.Sound) color.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceContainerHighest)
             .clickable(onClickLabel = tr("Switch to %1\$s", next.label)) {
-                scope.launch { runToggle(context, tr("Sound mode"), "cmd audio set-ringer-mode ${next.command}") }
+                scope.launch { setRingerMode(context, next) }
             },
         contentAlignment = Alignment.Center,
     ) {

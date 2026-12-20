@@ -17,6 +17,7 @@ import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -57,6 +57,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -69,7 +70,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
+import com.codrutsoft.codysettings.core.ui.AppNavigator
+import com.codrutsoft.codysettings.core.ui.NavRequest
 import com.codrutsoft.codysettings.core.ui.NavigationRow
+import com.codrutsoft.codysettings.core.ui.PageColumn
 import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
@@ -306,6 +310,10 @@ private fun open(context: Context, targets: List<Target>) {
 
 // Screen
 
+/** This tab's one page, and that page as opened by a link. */
+private val LIST = listOf(tr("Vendor"))
+private val LINKED = LIST + "link"
+
 /** The Vendor tab: settings only one phone maker has. Opens on this phone's maker; others can be looked at too. */
 @Composable
 fun DeviceScreen(modifier: Modifier = Modifier) {
@@ -315,6 +323,19 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
     val selected = selectedName?.let { n -> Vendor.entries.firstOrNull { it.name == n } }
     var asking by remember { mutableStateOf<Vendor?>(null) }
     var askingNone by remember { mutableStateOf(false) }
+
+    // "vendor/<name>": a link from another tab's page. Back returns there.
+    val navRequest by AppNavigator.request.collectAsState()
+    var fromLink by remember { mutableStateOf(false) }
+    LaunchedEffect(navRequest) {
+        val route = (navRequest as? NavRequest.Open)?.route ?: return@LaunchedEffect
+        if (!route.startsWith("vendor/")) return@LaunchedEffect
+        AppNavigator.consume()
+        Vendor.entries.firstOrNull { it.name == route.substringAfter('/') }?.let { selectedName = it.name }
+        fromLink = AppNavigator.origin != "Device"
+        AppNavigator.opened("Device", LIST, LINKED)
+    }
+    BackHandler(enabled = fromLink) { fromLink = false; AppNavigator.back("Device", LINKED) }
 
     ScreenScaffold(
         title = tr("Vendor"),
@@ -326,7 +347,7 @@ fun DeviceScreen(modifier: Modifier = Modifier) {
             }
         },
     ) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 16.dp)) {
+        PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 16.dp)) {
             item {
                 SettingsGroup {
                     NavigationRow(

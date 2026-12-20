@@ -1,0 +1,4 @@
+- Works on Android 9: fixed the Mobile data crash, Wi-Fi networks, hotspot, Do not disturb and more
+- New tiles: USB debugging, Settings, Sound mode, SIM 1, SIM 2, Animations
+- Battery percentage switch works
+- Settings your Android version doesn't have are hidden
