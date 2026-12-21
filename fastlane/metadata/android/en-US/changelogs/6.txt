@@ -1,0 +1,1 @@
+- Build no longer downloads a Java runtime (removed the Foojay toolchain plugin)
