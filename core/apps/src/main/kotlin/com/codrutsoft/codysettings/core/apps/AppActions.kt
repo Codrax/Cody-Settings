@@ -74,11 +74,11 @@ object AppActions {
     private fun explain(error: String): String = when {
         // Seen on Android 17 (API 37): ADB/Shizuku can no longer remove system apps per user.
         "only root can delete system app" in error ->
-            tr("Android refused the usual way. Turn on Other › Settings › Allow removing system apps to remove it for your user (it can be reinstalled later from Apps › Uninstalled), or disable it instead.")
+            tr("Android refused. Turn on Other > Settings > Allow removing system apps, or disable it instead.")
         // app_process couldn't find the helper in the installed APK: Android Studio's "Apply Changes" updates the running
         // code but not the APK file the helper is started from.
         error.trim() == "Aborted" ->
-            tr("The installed copy of Cody Settings is out of date (Android Studio's Apply Changes doesn't update it). Reinstall the app fully, then try again.")
+            tr("Cody Settings is out of date. Reinstall it, then try again.")
         else -> error
     }
 

@@ -184,7 +184,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             if (q.isEmpty()) {
-                item { Hint(tr("Type to search. Use the pills to choose what's searched.")) }
+                item { Hint(tr("Type to search.")) }
                 return@LazyColumn
             }
 
@@ -252,7 +252,7 @@ internal fun SearchScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     item { Hint(tr("Advanced search reads Android's settings tables and needs Shizuku.")) }
                 } else if (all == null) {
                     item { SectionHeader(tr("Advanced")) }
-                    item { Hint(tr("Reading settings…")) }
+                    item { Hint(tr("Reading settings...")) }
                 } else {
                     val hits = all.filter { it.key.searchHas(q) || it.value.searchHas(q) }
                     section(tr("Advanced · system, secure, global"), hits.size) {

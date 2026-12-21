@@ -71,7 +71,7 @@ import com.codrutsoft.codysettings.feature.settings.wifi.Hint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** "Android's … settings" at the bottom of a page. */
+/** "Android's ... settings" at the bottom of a page. */
 @Composable
 private fun SystemLink(title: String, summary: String, icon: ImageVector, actions: List<String>) {
     val context = LocalContext.current
@@ -166,7 +166,6 @@ internal fun CableScreen(onBack: () -> Unit, onOpenPort: (String) -> Unit = {}) 
                         )
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) SwitchRow(
                             title = tr("Ethernet tethering"),
-                            summary = tr("Share through a USB Ethernet adapter"),
                             icon = Icons.Rounded.Lan,
                             checked = s.ethTether,
                             onCheckedChange = { on -> tether(5, on, tr("Ethernet tethering")) }, adb = helperAdb(TetherMain::class.java, null, if (s.ethTether) "start 5" else "stop 5"),
@@ -250,19 +249,19 @@ internal fun VpnScreen(onBack: () -> Unit) {
                         selected = always,
                         icon = Icons.Rounded.VpnLock,
                         enabled = canSet,
-                        summary = tr("Stay connected to this VPN at all times") + if (canSet) "" else tr(" · needs root"),
+                        summary = if (canSet) null else tr("Needs root"),
                         onSelect = { setAlways(it, lockdown && it != null) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_app", helperAdb(WifiMain::class.java, null, "vpnalways ${Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
                     )
                     SwitchRow(
                         title = tr("Block connections without VPN"),
-                        summary = tr("No internet unless the always-on VPN is connected") + if (canSet) "" else tr(" · needs root"),
+                        summary = if (canSet) null else tr("Needs root"),
                         icon = Icons.Rounded.Block,
                         checked = lockdown,
                         enabled = canSet && always != null,
                         onCheckedChange = { setAlways(always, it) }, adb = AdbCommand("adb shell settings get secure always_on_vpn_lockdown", helperAdb(WifiMain::class.java, null, "vpnalways ${Process.myUid() / 100_000} ${always ?: "none"} ${if (lockdown) "on" else "off"}").set),
                     )
                 }
-                if (!canSet) Hint(tr("Without root, set these in Android's VPN settings: tap the gear next to the VPN."))
+                if (!canSet) Hint(tr("Without root, set these in Android's VPN settings."))
             }
             item { BuiltInVpns() }
             item { SystemLink("Android's VPN settings", "Add and manage VPNs", Icons.Rounded.VpnKey, listOf(Settings.ACTION_VPN_SETTINGS)) }
@@ -328,9 +327,9 @@ internal fun PrivateDnsScreen(onBack: () -> Unit) {
                 }
                 Hint(
                     when (m) {
-                        "off" -> tr("DNS lookups aren't encrypted.")
-                        "hostname" -> tr("All DNS lookups go, encrypted, to this provider. If it can't be reached, there's no internet.")
-                        else -> tr("Encrypts DNS when your network's DNS server supports it.")
+                        "off" -> tr("Not encrypted.")
+                        "hostname" -> tr("Encrypted, through this provider only.")
+                        else -> tr("Encrypted when the network supports it.")
                     },
                 )
             }
@@ -399,7 +398,7 @@ private fun BuiltInVpns() {
 
     SectionHeader(tr("Built-in VPNs"))
     if (!root) {
-        Hint(tr("Adding VPNs to Android's own list needs root: Android only lets its network system change them. Use Android's VPN settings below."))
+        Hint(tr("Adding VPNs needs root. Use Android's VPN settings below."))
         return
     }
     error?.let { Hint(tr("Couldn't read them: %1\$s", it)) }
@@ -407,7 +406,7 @@ private fun BuiltInVpns() {
         profiles?.forEach { p ->
             NavigationRow(title = p.name.ifBlank { p.server }, summary = "${typeLabel(p.type)} · ${p.server}", icon = Icons.Rounded.VpnKey, onClick = { acting = p })
         }
-        NavigationRow(title = tr("Add VPN"), summary = tr("IKEv2/IPSec, like Android's VPN settings"), icon = Icons.Rounded.Edit, showChevron = false, onClick = { adding = true })
+        NavigationRow(title = tr("Add VPN"), summary = tr("IKEv2/IPSec"), icon = Icons.Rounded.Edit, showChevron = false, onClick = { adding = true })
     }
 
     acting?.let { p ->
@@ -420,7 +419,7 @@ private fun BuiltInVpns() {
                     acting = null
                     scope.launch {
                         val r = ShizukuShell.run(helper("vpnstart ${p.key}"))
-                        Toast.makeText(context, if (r.ok) tr("Connecting…") else tr("Couldn't connect"), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (r.ok) tr("Connecting...") else tr("Couldn't connect"), Toast.LENGTH_LONG).show()
                     }
                 }) { Text(tr("Connect")) }
             },

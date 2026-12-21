@@ -115,7 +115,7 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                             )
                         }
                     }
-                    Hint(tr("Calls and mobile data always turn off. Changes apply the next time flight mode turns on."))
+                    Hint(tr("Calls and mobile data always turn off. Applies next time."))
                 }
                 item(key = "toggleable") {
                     SectionHeader(tr("Can be turned back on in flight mode"))
@@ -136,7 +136,6 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                         SettingsGroup {
                             SwitchRow(
                                 title = tr("Remember Wi-Fi and Bluetooth"),
-                                summary = tr("If you turn them back on in flight mode, they stay on next time"),
                                 icon = Icons.Rounded.Memory,
                                 checked = remember,
                                 onCheckedChange = { v -> put(REMEMBER, if (v) "1" else "0") }, adb = settingsAdb("global", REMEMBER, if (remember) "1" else "0"),
@@ -150,7 +149,6 @@ internal fun FlightModeScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Android's flight mode settings"),
-                        summary = tr("The phone's own page"),
                         icon = Icons.Rounded.AirplanemodeActive,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_AIRPLANE_MODE_SETTINGS), "Flight mode") },

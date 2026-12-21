@@ -112,7 +112,6 @@ internal fun PrintingScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Android's printing settings"),
-                        summary = tr("Printers, add a service"),
                         icon = Icons.Rounded.Print,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_PRINT_SETTINGS), "Printing") },

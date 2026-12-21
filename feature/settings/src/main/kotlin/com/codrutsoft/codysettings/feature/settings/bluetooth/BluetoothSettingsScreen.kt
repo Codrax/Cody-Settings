@@ -111,7 +111,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Phone name"),
-                        summary = snap?.name ?: "…",
+                        summary = snap?.name ?: "...",
                         icon = Icons.Rounded.Edit,
                         showChevron = false,
                         enabled = snap?.name != null,
@@ -120,7 +120,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                     snap?.autoOn?.let { on ->
                         SwitchRow(
                             title = tr("Turn on automatically"),
-                            summary = tr("Bluetooth turns back on the next day after you turn it off"),
+                            summary = tr("Turns back on the next day"),
                             icon = Icons.Rounded.PowerSettingsNew,
                             checked = on,
                             onCheckedChange = { v -> change(tr("Turn on automatically")) { BluetoothRepository.setAutoOn(it, v) } }, adb = helperAdb(BluetoothMain::class.java, null, "autoon ${if (on) "on" else "off"}"),
@@ -128,13 +128,11 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                     }
                     NavigationRow(
                         title = tr("Bluetooth control history"),
-                        summary = tr("Which apps turned Bluetooth on or off"),
                         icon = Icons.Rounded.History,
                         onClick = onOpenHistory,
                     )
                     NavigationRow(
-                        title = if (restarting) tr("Restarting Bluetooth…") else tr("Restart Bluetooth"),
-                        summary = tr("Turns it off and on again; devices reconnect after"),
+                        title = if (restarting) tr("Restarting Bluetooth...") else tr("Restart Bluetooth"),
                         icon = Icons.Rounded.RestartAlt,
                         showChevron = false,
                         enabled = !restarting,
@@ -164,7 +162,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                             val labels = mapOf("DISABLED" to tr("Disabled"), "FILTERED" to tr("Enabled, filtered"), "FULL" to tr("Enabled"))
                             ChoiceRow(
                                 title = tr("Bluetooth HCI snoop log"),
-                                summary = tr("Records Bluetooth traffic into bug reports; restart Bluetooth to apply"),
+                                summary = tr("Restart Bluetooth to apply"),
                                 icon = Icons.Rounded.BugReport,
                                 options = snap.snoopModes.entries.sortedBy { it.value }.map { it.value to (labels[it.key] ?: it.key) },
                                 selected = snap.snoop,
@@ -181,7 +179,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                             if (choices == null) {
                                 SwitchRow(
                                     title = p.title,
-                                    summary = p.summary + note,
+                                    summary = (p.summary.orEmpty() + note).removePrefix(" · ").ifEmpty { null },
                                     icon = propIcon(p),
                                     checked = current == "true",
                                     enabled = writable,
@@ -190,7 +188,7 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                             } else {
                                 ChoiceRow(
                                     title = p.title,
-                                    summary = p.summary + note,
+                                    summary = (p.summary.orEmpty() + note).removePrefix(" · ").ifEmpty { null },
                                     icon = propIcon(p),
                                     options = choices,
                                     selected = current,
@@ -201,7 +199,6 @@ internal fun BluetoothSettingsScreen(onBack: () -> Unit, onOpenHistory: () -> Un
                         }
                         NavigationRow(
                             title = tr("Developer options"),
-                            summary = tr("Android's own page for these settings"),
                             icon = Icons.Rounded.DeveloperMode,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                             onClick = { openSystemPage(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), "Developer options") },

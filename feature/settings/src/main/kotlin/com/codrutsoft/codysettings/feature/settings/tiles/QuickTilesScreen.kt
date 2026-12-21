@@ -41,7 +41,7 @@ fun QuickTilesScreen(onBack: () -> Unit) {
     val sims by produceState<List<Sim>?>(null, reloadKey()) { value = readSims(context)?.sims }
     ScreenScaffold(title = tr("Quick Settings tiles"), onBack = onBack) { padding ->
         PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
-            item { Hint(tr("Turn a tile on, then tap Add, or add it yourself from the Quick Settings edit (pencil) panel.")) }
+            item { Hint(tr("Turn a tile on, then tap Add, or add it from the Quick Settings edit panel.")) }
             item {
                 SettingsGroup {
                     QuickTile.entries.filter { enabled[it] == true || it.exists(context, sims) }.forEach { t ->

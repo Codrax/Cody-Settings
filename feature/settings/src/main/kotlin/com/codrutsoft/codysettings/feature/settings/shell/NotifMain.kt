@@ -68,7 +68,7 @@ object NotifMain {
                     val now = call("getAllowedNotificationAssistant") as ComponentName?
                     println(JSONObject().put("on", now != null).put("available", def != null))
                 }
-                else -> error("usage: get | set … | dnd on|off | assistant [on|off]")
+                else -> error("usage: get | set ... | dnd on|off | assistant [on|off]")
             }
         } catch (t: Throwable) {
             val cause = (t as? java.lang.reflect.InvocationTargetException)?.targetException ?: t

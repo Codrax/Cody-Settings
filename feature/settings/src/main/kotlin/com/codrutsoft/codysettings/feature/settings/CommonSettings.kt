@@ -119,7 +119,7 @@ private fun RowScope.Pill(icon: ImageVector, label: String, on: Boolean, busy: B
 }
 
 /**
- * Screen brightness (Settings.System screen_brightness, 0–255) and Adaptive brightness (screen_brightness_mode).
+ * Screen brightness (Settings.System screen_brightness, 0-255) and Adaptive brightness (screen_brightness_mode).
  * The slider follows how bright it looks, not the raw number, like Android's own.
  */
 @Composable

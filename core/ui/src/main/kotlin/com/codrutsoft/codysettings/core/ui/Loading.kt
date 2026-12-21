@@ -94,7 +94,7 @@ fun LazyListScope.loadingSkeleton(vararg groups: Int) = item(key = "skeleton") {
 
 /** Spinner and text inside a card, for lists that fill in as they're found (networks, devices). */
 @Composable
-fun ListLoading(text: String = tr("Loading…")) {
+fun ListLoading(text: String = tr("Loading...")) {
     SettingsGroup {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)

@@ -23,7 +23,7 @@ import kotlin.system.exitProcess
  * - `dump`: one JSON object (adapter, bonded devices with profiles, audio types, codec)
  * - `device <address>`: the same details for any device (e.g. a nearby one)
  * - `connect|disconnect|pair|unpair <address>`, `rename <address> <base64 name>`
- * - `policy <address> <profile id> on|off`: a profile switch (calls, media audio…)
+ * - `policy <address> <profile id> on|off`: a profile switch (calls, media audio...)
  * - `category <address> <id>`: audio device type
  * - `access <address> pbap|map|sim on|off`: contacts / messages / SIM access
  * - `snoop <mode>`, `autoon on|off`, `codec <base64 json>`
@@ -97,7 +97,7 @@ object BluetoothMain {
                         .forEach { m -> println("${m.name}(${m.parameterTypes.joinToString { it.simpleName }}): ${m.returnType.simpleName}") }
                 }
                 else -> {
-                    System.err.println("usage: dump | device <address> | connect|disconnect|pair|unpair <address> | …")
+                    System.err.println("usage: dump | device <address> | connect|disconnect|pair|unpair <address> | ...")
                     exitProcess(2)
                 }
             }
@@ -208,7 +208,7 @@ object BluetoothMain {
 
     private val profileCache = HashMap<Int, Any?>()
 
-    /** The service behind profile [id] (A2DP, headset…), or null when it isn't running. */
+    /** The service behind profile [id] (A2DP, headset...), or null when it isn't running. */
     private fun profile(id: Int): Any? {
         if (id !in profileCache) loadProfiles(intArrayOf(id))
         return profileCache[id]

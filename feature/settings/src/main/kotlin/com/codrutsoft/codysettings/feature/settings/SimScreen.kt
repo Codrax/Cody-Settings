@@ -124,7 +124,7 @@ internal fun SimScreen(onBack: () -> Unit) {
                     if (others.isNotEmpty()) SwitchRow(
                         tr("Data switching"), others.any { it.autoData == true },
                         { on -> scope.launch { others.forEach { o -> ShizukuShell.run("$helper autodata ${o.id} ${if (on) 1 else 0}") }; read() } },
-                        summary = tr("Use the other SIM's mobile data when it's better"), icon = Icons.Rounded.SwapVert, adb = helperAdb(SimMain::class.java, "list", "autodata ${others.first().id} ${if (others.any { it.autoData == true }) 1 else 0}"),
+                        icon = Icons.Rounded.SwapVert, adb = helperAdb(SimMain::class.java, "list", "autodata ${others.first().id} ${if (others.any { it.autoData == true }) 1 else 0}"),
                     )
                 }
             }
@@ -136,13 +136,13 @@ internal fun SimScreen(onBack: () -> Unit) {
                             icon = Icons.Rounded.SimCard, showChevron = false, trailing = { Icon(Icons.Rounded.Edit, null) },
                             onClick = { renaming = sim })
                         if (sim.canTurnOff) SwitchRow(tr("Use this SIM"), sim.on, { on -> if (on) run("power ${sim.id} 1", "${label(sim)} on") else turningOff = sim },
-                            summary = tr("Turns the SIM's calls, messages and data on or off"), icon = Icons.Rounded.SimCard, optimistic = false, adb = helperAdb(SimMain::class.java, "list", "power ${sim.id} ${if (sim.on) 1 else 0}"))
+                            icon = Icons.Rounded.SimCard, optimistic = false, adb = helperAdb(SimMain::class.java, "list", "power ${sim.id} ${if (sim.on) 1 else 0}"))
                         SwitchRow(tr("Roaming"), sim.roaming, { on -> run("roaming ${sim.id} ${if (on) 1 else 0}", "Roaming ${if (on) "on" else "off"}") },
                             summary = tr("Mobile data abroad"), icon = Icons.Rounded.Public, adb = helperAdb(SimMain::class.java, "list", "roaming ${sim.id} ${if (sim.roaming) 1 else 0}"))
                         if (sim.backupCall != null && active.size > 1) SwitchRow(
                             tr("Backup calling"), sim.backupCall,
                             { on -> run("backupcall ${sim.id} ${if (on) 1 else 0}", "Backup calling ${if (on) "on" else "off"}") },
-                            summary = tr("Calls and messages over the other SIM's mobile data when this one has no signal"),
+                            summary = tr("When this SIM has no signal"),
                             icon = Icons.Rounded.Call, adb = helperAdb(SimMain::class.java, "list", "backupcall ${sim.id} ${if (sim.backupCall == true) 1 else 0}"),
                         )
                         // Changing the lock needs the SIM PIN: Android's own page asks for it.
@@ -175,7 +175,7 @@ internal fun SimScreen(onBack: () -> Unit) {
         item {
             Spacer(Modifier.size(12.dp))
             SettingsGroup {
-                NavigationRow(tr("Add eSIM"), summary = tr("Scan a QR code or download from your carrier"),
+                NavigationRow(tr("Add eSIM"), 
                     icon = Icons.Rounded.Add, trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                     onClick = {
                         scope.launch {
@@ -186,7 +186,7 @@ internal fun SimScreen(onBack: () -> Unit) {
                             if (!ok) openSystem()
                         }
                     })
-                NavigationRow(tr("Android's SIM manager"), summary = tr("eSIMs, adding and removing SIMs"),
+                NavigationRow(tr("Android's SIM manager"), 
                     icon = Icons.Rounded.SimCard, trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { openSystem() })
             }
         }

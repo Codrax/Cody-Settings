@@ -70,7 +70,7 @@ object AppRepository {
 
     fun init(context: Context) {
         appContext = context.applicationContext
-        // Installs and uninstalls (by any app, adb, Play…): keep the list and open App info pages current.
+        // Installs and uninstalls (by any app, adb, Play...): keep the list and open App info pages current.
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED)
             addAction(Intent.ACTION_PACKAGE_REMOVED)

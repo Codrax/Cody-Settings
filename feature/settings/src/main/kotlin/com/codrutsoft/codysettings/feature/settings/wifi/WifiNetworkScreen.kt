@@ -116,7 +116,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
     if (net == null) {
         ScreenScaffold(title = tr("Network"), onBack = onBack, compactTitle = true) { padding ->
             Text(
-                if (snapshot == null) tr("Loading…") else tr("This network isn't around any more."),
+                if (snapshot == null) tr("Loading...") else tr("This network isn't around any more."),
                 modifier = Modifier.padding(padding).padding(32.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -240,7 +240,7 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
             if (net.security.needsPassword) json.put("password", newPassword)
             WifiRepository.add(context, json)
         }
-        toast(if (r.ok) tr("Connecting…") else tr("Couldn't connect: %1\$s", r.message))
+        toast(if (r.ok) tr("Connecting...") else tr("Couldn't connect: %1\$s", r.message))
         WifiRepository.refresh(context)
     }
 
@@ -268,13 +268,12 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
         ) {
             item { Header(net, conn) }
 
-            // Hotels, airports…: the network wants a web sign-in before it gives internet.
+            // Hotels, airports...: the network wants a web sign-in before it gives internet.
             conn?.takeIf { it.captive }?.netId?.let { id ->
                 item {
                     SettingsGroup {
                         NavigationRow(
                             title = tr("Sign in to network"),
-                            summary = tr("This network needs you to sign in on its web page"),
                             icon = Icons.Rounded.Link,
                             onClick = {
                                 scope.launch {
@@ -337,7 +336,6 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                     if (saved != null) {
                         if (saved.hasAutojoin) SwitchRow(
                             title = tr("Auto reconnect"),
-                            summary = tr("Join this network by itself when it's in range"),
                             icon = Icons.Rounded.Sync,
                             checked = autojoin,
                             onCheckedChange = { autojoin = it },
@@ -453,7 +451,6 @@ internal fun WifiNetworkScreen(key: String, onBack: () -> Unit) {
                         if (saved.sendHostname != null) {
                             SwitchRow(
                                 title = tr("Send device name"),
-                                summary = tr("Tell the network this phone's name when connecting"),
                                 icon = Icons.Rounded.Smartphone,
                                 checked = sendName,
                                 onCheckedChange = { sendName = it },
@@ -577,7 +574,6 @@ private fun MeteredRow(value: Int, onChange: (Int) -> Unit) {
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         leadingContent = { TonalIcon(Icons.Rounded.DataUsage) },
         headlineContent = { Text(tr("Metered network")) },
-        supportingContent = { Text(tr("Metered networks limit background data")) },
         trailingContent = {
             Box {
                 TextButton(onClick = { open = true }) {

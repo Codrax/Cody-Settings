@@ -43,7 +43,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * Runs app actions (uninstall, force stop, …) through Shizuku: asks for confirmation
+ * Runs app actions (uninstall, force stop, ...) through Shizuku: asks for confirmation
  * on risky ones, shows progress, and reports what failed. Show [AppActionDialogs] once per screen.
  */
 @Stable
@@ -130,7 +130,7 @@ internal fun AppActionDialogs(runner: AppActionRunner) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator()
                     Spacer(Modifier.width(20.dp))
-                    Text("${action.label}…")
+                    Text("${action.label}...")
                 }
             },
         )
@@ -153,7 +153,7 @@ internal fun AppActionDialogs(runner: AppActionRunner) {
                             )
                         }
                     }
-                    if (failed.size > 10) Text(tr("…and %1\$s more. Details are in Other › Logs.", failed.size - 10))
+                    if (failed.size > 10) Text(tr("...and %1\$s more. Details are in Other > Logs.", failed.size - 10))
                 }
             },
             confirmButton = { TextButton(onClick = runner::dismiss) { Text("OK") } },
@@ -164,7 +164,7 @@ internal fun AppActionDialogs(runner: AppActionRunner) {
         AlertDialog(
             onDismissRequest = runner::dismiss,
             title = { Text(tr("Needs Shizuku")) },
-            text = { Text(tr("This action runs with ADB rights through Shizuku. Start Shizuku and allow Cody Settings, then try again.")) },
+            text = { Text(tr("Needs Shizuku. Start it and allow Cody Settings, then try again.")) },
             confirmButton = {
                 TextButton(onClick = {
                     runner.dismiss()
@@ -199,7 +199,7 @@ private fun ConfirmDialog(action: AppAction, apps: List<AppEntry>, onConfirm: ()
                         apps.take(8).forEach {
                             Text("• ${it.label}", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
-                        if (apps.size > 8) Text("• …and ${apps.size - 8} more")
+                        if (apps.size > 8) Text("...and ${apps.size - 8} more")
                     }
                 }
                 if (explanation.isNotEmpty()) Text(explanation, style = MaterialTheme.typography.bodyMedium)

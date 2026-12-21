@@ -48,12 +48,12 @@ fun ShizukuBanner(modifier: Modifier = Modifier) {
         val (title, body, action) = when (state) {
             ShizukuState.NotInstalled -> Triple(
                 tr("Shizuku isn't installed"),
-                tr("Hidden settings need Shizuku (no root required)."),
+                tr("Needed for hidden settings."),
                 tr("Get Shizuku"),
             )
             ShizukuState.NotRunning -> Triple(
                 tr("Shizuku isn't running"),
-                tr("Start it in the Shizuku app. Without root, this is needed after every reboot."),
+                tr("Start it in the Shizuku app."),
                 tr("Open Shizuku"),
             )
             ShizukuState.Unsupported -> Triple(tr("Shizuku is too old"), tr("Update to version 11 or newer."), tr("Open Shizuku"))

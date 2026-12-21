@@ -187,7 +187,7 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     s.roaming?.let { r ->
                         SwitchRow(
-                            title = tr("Data roaming"), summary = tr("Use mobile data in other countries' networks (charges may apply)"), icon = Icons.Rounded.Public,
+                            title = tr("Data roaming"), summary = tr("Charges may apply"), icon = Icons.Rounded.Public,
                             checked = r, onCheckedChange = { v -> run(tr("Data roaming"), helperCommand(context, WifiMain::class.java) + " roam $subId ${if (v) "on" else "off"}") }, adb = helperAdb(WifiMain::class.java, null, "roam $subId ${if (r) "on" else "off"}"),
                         )
                     }
@@ -210,12 +210,12 @@ internal fun MobileDataScreen(onBack: () -> Unit) {
                         )
                     }
                     SwitchRow(
-                        title = tr("Data saver"), summary = tr("Apps can't use data in the background, on any network"), icon = Icons.Rounded.DataSaverOn,
+                        title = tr("Data saver"), icon = Icons.Rounded.DataSaverOn,
                         checked = s.dataSaver, onCheckedChange = { v -> run(tr("Data saver"), "cmd netpolicy set restrict-background $v") }, adb = shellAdb("cmd netpolicy get restrict-background", "cmd netpolicy set restrict-background ${s.dataSaver}"),
                     )
                     s.alwaysOn?.let { a ->
                         SwitchRow(
-                            title = tr("Mobile data always active"), summary = tr("Keep mobile data ready while on Wi-Fi, for faster switching (uses more battery)"),
+                            title = tr("Mobile data always active"), summary = tr("Uses more battery"),
                             icon = Icons.Rounded.NetworkCell,
                             checked = a, onCheckedChange = { v -> run(tr("Mobile data always active"), "settings put global mobile_data_always_on ${if (v) 1 else 0}") }, adb = settingsAdb("global", "mobile_data_always_on", if (a) "1" else "0"),
                         )

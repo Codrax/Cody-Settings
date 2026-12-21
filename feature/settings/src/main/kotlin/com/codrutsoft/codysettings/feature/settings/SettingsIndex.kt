@@ -4,7 +4,7 @@ import android.os.Build
 import com.codrutsoft.codysettings.core.logging.tr
 
 /**
- * Every setting the app's pages offer, for Home › Search: its own name, where it is, and the page that has it.
+ * Every setting the app's pages offer, for Home > Search: its own name, where it is, and the page that has it.
  * [keywords] are other words people might type.
  */
 data class IndexedSetting(val title: String, val path: String, val route: String, val keywords: String = "")
@@ -27,19 +27,19 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
     // The pages themselves.
     SettingsCategory.entries.forEach { add(IndexedSetting(it.title, tr("Settings"), "settings/${it.name}", it.summary)) }
     addAll(group(tr("Internet"), "settings/Internet/wifi", tr("Wi-Fi") to "wifi wlan network", tr("Saved") to "saved networks forget wifi"))
-    addAll(group(tr("Internet › Wi-Fi › Wi-Fi settings"), "settings/wifi:settings",
+    addAll(group(tr("Internet > Wi-Fi > Wi-Fi settings"), "settings/wifi:settings",
         tr("Restart Wi-Fi") to "wifi reset", tr("Hotspot 2.0") to "passpoint", tr("Allow WEP networks") to "",
         tr("Turn on Wi-Fi automatically") to "", tr("Notify about public networks") to "open", tr("Wi-Fi scanning") to "location",
         tr("Wi-Fi Direct with Wi-Fi off") to "", tr("Mobile data always active") to "", tr("Tethering hardware acceleration") to "offload",
         tr("Wi-Fi verbose logging") to "", tr("Wi-Fi scan throttling") to "", tr("Wi-Fi non-persistent MAC randomization") to "mac",
         tr("Wireless display certification") to "miracast"))
-    addAll(group(tr("Internet › Mobile data"), "settings/Internet/mobile",
+    addAll(group(tr("Internet > Mobile data"), "settings/Internet/mobile",
         tr("Mobile data") to "cellular 4g 5g", tr("Data roaming") to "roaming abroad", tr("Preferred network type") to "5g 4g lte 3g 2g",
         tr("Data saver") to "background data", tr("Mobile data always active") to "", tr("Data used") to "usage"))
-    addAll(group(tr("Internet › Cable"), "settings/Internet/cable",
+    addAll(group(tr("Internet > Cable"), "settings/Internet/cable",
         tr("Ethernet") to "cable lan ip static dhcp", tr("USB tethering") to "share internet usb", tr("Ethernet tethering") to ""))
-    addAll(group(tr("Internet › VPN"), "settings/Internet/vpn", "VPN" to "", tr("Always-on VPN") to "lockdown", tr("Add VPN") to "ikev2 ipsec"))
-    addAll(group(tr("Internet › Private DNS"), "settings/Internet/dns", tr("Private DNS") to "dns over tls adguard cloudflare google"))
+    addAll(group(tr("Internet > VPN"), "settings/Internet/vpn", "VPN" to "", tr("Always-on VPN") to "lockdown", tr("Add VPN") to "ikev2 ipsec"))
+    addAll(group(tr("Internet > Private DNS"), "settings/Internet/dns", tr("Private DNS") to "dns over tls adguard cloudflare google"))
     addAll(group(tr("Bluetooth"), "settings/Bluetooth", tr("Bluetooth") to "pair devices"))
     addAll(group(tr("Bluetooth"), "settings/bt:tether", tr("Bluetooth tethering") to "share internet pan"))
     addAll(group("NFC", "settings/Nfc", "NFC" to "", tr("Contactless payments") to "wallet pay tap default", tr("Other NFC services") to ""))
@@ -51,8 +51,8 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         tr("Sound mode") to "mute vibrate silent", tr("Ringtone") to "ring sim", tr("Notification sound") to "", tr("Alarm sound") to "",
         tr("Volume") to "media ring alarm call", tr("Touch sounds") to "", tr("Dial pad tones") to "dtmf", tr("Screen lock sound") to "", tr("Charging sound") to "",
         tr("Vibration and haptics") to "", tr("Vibrate for calls") to "", tr("Vibrate first, then ring") to "ramping", tr("Vibration intensity") to "strength"))
-    addAll(group(tr("Sounds and vibration › Notification vibration"), "settings/Sounds/notifvib", tr("Notification vibration") to ""))
-    addAll(group(tr("Sounds and vibration › System vibration"), "settings/Sounds/sysvib",
+    addAll(group(tr("Sounds and vibration > Notification vibration"), "settings/Sounds/notifvib", tr("Notification vibration") to ""))
+    addAll(group(tr("Sounds and vibration > System vibration"), "settings/Sounds/sysvib",
         tr("Touch feedback") to "haptic", tr("Keyboard vibration") to "", tr("Charging vibration") to ""))
     addAll(group(tr("Notifications"), "settings/Notifications",
         tr("Pop-up notifications") to "heads up", tr("Snooze") to "", tr("Notification cooldown") to "", tr("Show on lock screen") to "",
@@ -111,10 +111,10 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         tr("Processor") to "soc cpu", tr("Memory") to "ram", tr("Storage") to "", tr("Serial number") to "", tr("Up time") to "uptime"))
 
     // Rows that live deeper in pages (found by checking every row title against this index).
-    addAll(group(tr("Internet › Wi-Fi"), "settings/Internet/wifi", tr("Add network") to "wifi join ssid"))
-    addAll(group(tr("Internet › VPN"), "settings/Internet/vpn", tr("Block connections without VPN") to "lockdown kill switch"))
-    addAll(group(tr("Internet › Private DNS"), "settings/Internet/dns", tr("Provider hostname") to "dns over tls"))
-    addAll(group(tr("Bluetooth › Bluetooth settings"), "settings/bt:settings",
+    addAll(group(tr("Internet > Wi-Fi"), "settings/Internet/wifi", tr("Add network") to "wifi join ssid"))
+    addAll(group(tr("Internet > VPN"), "settings/Internet/vpn", tr("Block connections without VPN") to "lockdown kill switch"))
+    addAll(group(tr("Internet > Private DNS"), "settings/Internet/dns", tr("Provider hostname") to "dns over tls"))
+    addAll(group(tr("Bluetooth > Bluetooth settings"), "settings/bt:settings",
         tr("Phone name") to "device name bluetooth", tr("Turn on automatically") to "bluetooth auto on", tr("Bluetooth control history") to "",
         tr("Bluetooth HCI snoop log") to "btsnoop", tr("Codec") to "bluetooth audio codec aac ldac aptx sbc", tr("Sample rate") to "bluetooth audio khz",
         tr("Bits per sample") to "bluetooth audio", tr("Channel mode") to "bluetooth audio stereo mono",
@@ -124,7 +124,7 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         tr("Bypass LE audio allowlist") to "bluetooth", tr("Dual mode audio") to "bluetooth le audio"))
     addAll(group("NFC", "settings/Nfc", tr("Default wallet app") to "payment pay tap", tr("Default payment app") to "wallet pay tap",
         tr("Pay with the default app") to "payment foreground"))
-    addAll(group(tr("NFC › NFC settings"), "settings/nfc:settings",
+    addAll(group(tr("NFC > NFC settings"), "settings/nfc:settings",
         tr("Require device unlock for NFC") to "secure nfc", tr("Read NFC tags") to "reader", tr("NFC power saving") to "",
         tr("NFC NCI unfiltered log") to "", tr("NFC verbose vendor log") to ""))
     addAll(group(tr("Hotspot"), "settings/Hotspot", tr("Hotspot MAC address") to "randomized"))
@@ -132,7 +132,7 @@ val SETTINGS_INDEX: List<IndexedSetting> = buildList {
         tr("Roaming") to "sim abroad", tr("Backup calling") to "sim cross calling wifi", tr("SIM card lock") to "pin",
         tr("Add eSIM") to "esim qr code", tr("Android's SIM manager") to "sim"))
     addAll(group(tr("Sounds and vibration"), "settings/Sounds", tr("Keyboard sounds") to "", tr("System vibration") to "haptics"))
-    addAll(group(tr("Sounds and vibration › Notification vibration"), "settings/Sounds/notifvib", tr("Vibrate for notifications") to ""))
+    addAll(group(tr("Sounds and vibration > Notification vibration"), "settings/Sounds/notifvib", tr("Vibrate for notifications") to ""))
     addAll(group(tr("Notifications"), "settings/Notifications", tr("App notifications") to "", tr("Only new notifications") to "lock screen unseen",
         tr("Compact") to "lock screen notifications", tr("Open notification history") to ""))
     addAll(group(tr("Do not disturb"), "settings/DoNotDisturb", tr("Media") to "dnd", tr("Reminders") to "dnd", tr("Calendar events") to "dnd",

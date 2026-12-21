@@ -181,7 +181,7 @@ fun FileManagerScreen(
         val session = editing ?: return@LifecycleEventEffect
         editing = null
         if (session.changed()) {
-            work(tr("Saving…")) {
+            work(tr("Saving...")) {
                 val r = FileEditor.saveBack(session)
                 session.discard()
                 if (r.ok) tr("Saved %1\$s", session.originalPath.substringAfterLast('/')) else "Couldn't save: ${r.message}"
@@ -193,20 +193,20 @@ fun FileManagerScreen(
 
     val saveOne = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
         val entry = chosen.singleOrNull()
-        if (uri != null && entry != null) work(tr("Saving…")) {
+        if (uri != null && entry != null) work(tr("Saving...")) {
             if (FileTransfer.saveFile(context, entry, uri)) tr("Saved %1\$s", entry.name) else tr("Couldn't save %1\$s", entry.name)
         }
     }
     val saveMany = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         val items = chosen
-        if (tree != null && items.isNotEmpty()) work(tr("Saving…")) {
+        if (tree != null && items.isNotEmpty()) work(tr("Saving...")) {
             val failed = FileTransfer.saveInto(context, items, tree)
             selected = emptySet()
             if (failed == 0) tr("Saved") else tr("%1\$s files couldn't be saved", failed)
         }
     }
     val upload = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        if (uris.isNotEmpty()) work(tr("Uploading…")) {
+        if (uris.isNotEmpty()) work(tr("Uploading...")) {
             val failed = FileTransfer.upload(context, uris, path, entries.orEmpty().map { it.name }.toSet())
             if (failed == 0) "Uploaded ${uris.size} ${if (uris.size == 1) "file" else "files"}" else tr("%1\$s couldn't be uploaded", failed)
         }
@@ -234,7 +234,7 @@ fun FileManagerScreen(
 
     fun openFile(e: FileEntry) {
         scope.launch {
-            busy = tr("Opening…")
+            busy = tr("Opening...")
             FileEditor.open(context, e.path)
                 .onSuccess { editing = it }
                 .onFailure { toast(it.message ?: tr("Couldn't open %1\$s", e.name)) }
@@ -267,7 +267,7 @@ fun FileManagerScreen(
         listOf(
             BarAction(if (c.cut) tr("Move here (%1\$s)", n) else tr("Paste (%1\$s)", n), Icons.Rounded.ContentPaste) {
                 val target = path
-                work(if (c.cut) tr("Moving…") else tr("Copying…")) {
+                work(if (c.cut) tr("Moving...") else tr("Copying...")) {
                     val (failed, error) = AppFiles.paste(c.paths, target, move = c.cut)
                     clip = null
                     when {
@@ -288,7 +288,7 @@ fun FileManagerScreen(
     ScreenScaffold(
         title = when {
             selecting -> tr("%1\$s selected", selected.size)
-            clip != null -> if (clip!!.cut) tr("Move to…") else tr("Paste to…")
+            clip != null -> if (clip!!.cut) tr("Move to...") else tr("Paste to...")
             path == startPath -> title
             else -> path.substringAfterLast('/')
         },
@@ -379,7 +379,7 @@ fun FileManagerScreen(
     newKind?.let { kind ->
         NameDialog(kind.title, onDismiss = { newKind = null }) { name ->
             newKind = null
-            work(tr("Creating…")) {
+            work(tr("Creating...")) {
                 val r: ShellResult = if (kind == NewKind.Folder) AppFiles.createFolder(path, name) else AppFiles.createFile(path, name)
                 if (r.ok) null else tr("Couldn't create it: %1\$s", r.message)
             }
@@ -395,7 +395,7 @@ fun FileManagerScreen(
                 TextButton(onClick = {
                     confirmDelete = false
                     val paths = selected.toList()
-                    work(tr("Deleting…")) {
+                    work(tr("Deleting...")) {
                         val r = AppFiles.delete(paths)
                         selected = emptySet()
                         if (r.ok) tr("Deleted") else tr("Couldn't delete everything: %1\$s", r.message)
@@ -428,7 +428,7 @@ private fun PathField(path: String, canOpen: (String) -> Boolean, modifier: Modi
     var field by remember(path) { mutableStateOf(TextFieldValue(path, TextRange(path.length))) }
     val text = field.text
     var focused by remember { mutableStateOf(false) }
-    // Opening another folder (tapping one, Home, back…) leaves the field.
+    // Opening another folder (tapping one, Home, back...) leaves the field.
     LaunchedEffect(path) { if (focused) focus.clearFocus() }
     fun go(typed: String = field.text) {
         focus.clearFocus()

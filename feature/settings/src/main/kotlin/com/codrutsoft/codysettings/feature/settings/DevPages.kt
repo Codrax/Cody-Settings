@@ -121,9 +121,9 @@ internal fun DisplayExtras() {
     SectionHeader(tr("Screen on and touches"))
     SettingsGroup {
         SwitchRow(tr("Stay awake while charging"), (s.int(STAY_AWAKE_K) ?: 0) != 0, { v -> write(STAY_AWAKE_K, if (v) "7" else "0") },
-            summary = tr("The screen never turns off while plugged in"), icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE_K))
+            icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE_K))
         SwitchRow(tr("Show taps"), s.on(SHOW_TOUCHES_K, false), { v -> write(SHOW_TOUCHES_K, if (v) "1" else "0") },
-            summary = tr("A dot where you touch the screen"), icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES_K))
+            icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES_K))
     }
 }
 
@@ -152,7 +152,7 @@ internal fun AccessibilityScreen(onBack: () -> Unit) {
             SectionHeader(tr("Animations"))
             SettingsGroup {
                 SwitchRow(tr("Remove animations"), all.all { v(it) == 0f }, { off -> all.forEach { k -> write(k, if (off) "0" else "1") } },
-                    summary = tr("Less motion on screen"), icon = Icons.Rounded.Animation, adb = animAdb(all.all { v(it) == 0f }))
+                    icon = Icons.Rounded.Animation, adb = animAdb(all.all { v(it) == 0f }))
                 ScaleSlider(tr("Window animation scale"), v(WIN_SCALE)) { write(WIN_SCALE, it.toString()) }
                 ScaleSlider(tr("Transition animation scale"), v(TRANS_SCALE)) { write(TRANS_SCALE, it.toString()) }
                 ScaleSlider(tr("Animator duration scale"), v(ANIM_SCALE)) { write(ANIM_SCALE, it.toString()) }
@@ -176,11 +176,11 @@ internal fun LazyListScope.multiWindowItems(s: ShellKeys, write: (SKey, String) 
         SectionHeader(tr("Multi-window"))
         SettingsGroup {
             SwitchRow(tr("Force activities to be resizable"), s.on(FORCE_RESIZABLE, false), flip(FORCE_RESIZABLE),
-                summary = tr("Every app can be resized for split screen and windows"), icon = Icons.Rounded.CropFree, adb = s.adb(FORCE_RESIZABLE))
+                icon = Icons.Rounded.CropFree, adb = s.adb(FORCE_RESIZABLE))
             if (NON_RESIZABLE_MW.exists) SwitchRow(tr("Multi-window for all apps"), s.on(NON_RESIZABLE_MW, false), flip(NON_RESIZABLE_MW),
-                summary = tr("Allow apps that don't support it in split screen"), icon = Icons.AutoMirrored.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
+                icon = Icons.AutoMirrored.Rounded.ViewQuilt, adb = s.adb(NON_RESIZABLE_MW))
             SwitchRow(tr("Freeform windows"), s.on(FREEFORM, false), flip(FREEFORM),
-                summary = tr("Floating, desktop-style windows · restart the phone after changing"), icon = Icons.Rounded.Window, adb = s.adb(FREEFORM))
+                summary = tr("Restart to apply"), icon = Icons.Rounded.Window, adb = s.adb(FREEFORM))
         }
     }
 }
@@ -273,11 +273,11 @@ internal fun LazyListScope.developerMore(
     item {
         SectionHeader(tr("Drawing"))
         SettingsGroup {
-            SwitchRow(tr("Show layout bounds"), prop("debug.layout"), { setProp("debug.layout", it) }, summary = tr("Outlines of every view, margins"), icon = Icons.Rounded.GridOn, adb = propPokeAdb("debug.layout", prop("debug.layout")))
+            SwitchRow(tr("Show layout bounds"), prop("debug.layout"), { setProp("debug.layout", it) }, icon = Icons.Rounded.GridOn, adb = propPokeAdb("debug.layout", prop("debug.layout")))
             SwitchRow(tr("Force right-to-left layout"), s.on(FORCE_RTL, false), { v -> run("settings put global debug.force_rtl ${if (v) 1 else 0}; setprop debug.force_rtl ${if (v) 1 else 0}; $POKE") },
-                summary = tr("Mirror screens as for Arabic or Hebrew · reopen apps"), icon = Icons.AutoMirrored.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
+                summary = tr("Reopen apps to apply"), icon = Icons.AutoMirrored.Rounded.FormatTextdirectionRToL, adb = s.adb(FORCE_RTL))
             SwitchRow(tr("Show surface updates"), false, { v -> run("service call SurfaceFlinger 1002 i32 ${if (v) 1 else 0}") },
-                summary = tr("Flash windows when they redraw · needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1002 i32 1"))
+                summary = tr("Needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1002 i32 1"))
             ChoiceRow(tr("Simulate secondary display"), SECONDARY, s.values?.get(OVERLAY_DISPLAYS) ?: "",
                 { v -> if (v.isEmpty()) run("settings delete global overlay_display_devices") else write(OVERLAY_DISPLAYS, v) }, icon = Icons.Rounded.Tv, adb = s.adb(OVERLAY_DISPLAYS))
             NavigationRow(tr("Smallest width"), summary = st.smallestWidth?.let { "$it dp" } ?: tr("Unknown"), icon = Icons.Rounded.PhonelinkSetup, showChevron = false,
@@ -297,11 +297,11 @@ internal fun LazyListScope.developerMore(
         SectionHeader(tr("Hardware-accelerated rendering"))
         SettingsGroup {
             SwitchRow(tr("Force dark mode"), prop("debug.hwui.force_dark"), { setProp("debug.hwui.force_dark", it) },
-                summary = tr("Dark theme even in apps without one · reopen apps"), icon = Icons.Rounded.DarkMode, adb = propPokeAdb("debug.hwui.force_dark", prop("debug.hwui.force_dark")))
+                summary = tr("Reopen apps to apply"), icon = Icons.Rounded.DarkMode, adb = propPokeAdb("debug.hwui.force_dark", prop("debug.hwui.force_dark")))
             SwitchRow(tr("Force 4x MSAA"), prop("debug.egl.force_msaa"), { setProp("debug.egl.force_msaa", it) },
-                summary = tr("Smoother edges in OpenGL ES 2 apps · reopen apps"), icon = Icons.Rounded.Contrast, adb = propPokeAdb("debug.egl.force_msaa", prop("debug.egl.force_msaa")))
+                summary = tr("Reopen apps to apply"), icon = Icons.Rounded.Contrast, adb = propPokeAdb("debug.egl.force_msaa", prop("debug.egl.force_msaa")))
             SwitchRow(tr("Disable HW overlays"), false, { v -> run("service call SurfaceFlinger 1008 i32 ${if (v) 1 else 0}") },
-                summary = tr("Always use the GPU to compose the screen · needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1008 i32 1"))
+                summary = tr("Needs root"), icon = Icons.Rounded.Layers, enabled = root, adb = shellAdb(null, "service call SurfaceFlinger 1008 i32 1"))
             val cs = if (s.on(DALTONIZER_ON, false)) s.int(DALTONIZER) ?: -1 else -1
             ChoiceRow(tr("Simulate color space"), COLOR_SPACES, cs, { v ->
                 if (v < 0) write(DALTONIZER_ON, "0") else run("settings put secure accessibility_display_daltonizer $v; settings put secure accessibility_display_daltonizer_enabled 1")
@@ -312,12 +312,12 @@ internal fun LazyListScope.developerMore(
         SectionHeader(tr("Apps"))
         SettingsGroup {
             SwitchRow(tr("Strict mode"), prop("persist.sys.strictmode.visual"), { v -> run("$devCmd strictmode ${if (v) 1 else 0}") },
-                summary = tr("Flash the screen when an app does long work on its main thread"), icon = Icons.Rounded.BugReport, adb = AdbCommand("adb shell getprop persist.sys.strictmode.visual", helperAdb(DevMain::class.java, null, "strictmode ${if (prop("persist.sys.strictmode.visual")) 1 else 0}").set))
+                summary = tr("Flash the screen when an app is slow on its main thread"), icon = Icons.Rounded.BugReport, adb = AdbCommand("adb shell getprop persist.sys.strictmode.visual", helperAdb(DevMain::class.java, null, "strictmode ${if (prop("persist.sys.strictmode.visual")) 1 else 0}").set))
             ChoiceRow(tr("Background process limit"), PROC_LIMITS, st.procLimit ?: -1, { run("$devCmd proclimit $it") },
                 summary = tr("Until restart"), icon = Icons.Rounded.Memory, adb = helperAdb(DevMain::class.java, "proclimit", "proclimit ${st.procLimit ?: -1}"))
-            SwitchRow(tr("Always show crash dialog"), s.on(CRASH_DIALOG, false), flip(CRASH_DIALOG), summary = tr("Every time an app stops"), icon = Icons.Rounded.Report, adb = s.adb(CRASH_DIALOG))
+            SwitchRow(tr("Always show crash dialog"), s.on(CRASH_DIALOG, false), flip(CRASH_DIALOG), icon = Icons.Rounded.Report, adb = s.adb(CRASH_DIALOG))
             SwitchRow(tr("Force allow apps on external"), s.on(FORCE_EXTERNAL, false), flip(FORCE_EXTERNAL),
-                summary = tr("Any app can be moved to an SD card"), icon = Icons.Rounded.SdCard, adb = s.adb(FORCE_EXTERNAL))
+                icon = Icons.Rounded.SdCard, adb = s.adb(FORCE_EXTERNAL))
         }
     }
 }
@@ -342,7 +342,7 @@ internal fun MinWidthDialog(st: DevState, onDismiss: () -> Unit, run: (String) -
         text = {
             OutlinedTextField(text, { text = it.filter(Char::isDigit).take(4) }, singleLine = true, isError = text.isNotEmpty() && !ok,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                supportingText = { Text(tr("In dp, 240–1600. Bigger = everything smaller. Changes the screen density.")) })
+                supportingText = { Text(tr("In dp, 240-1600")) })
         },
         confirmButton = {
             TextButton(enabled = ok, onClick = { onDismiss(); st.minPx?.let { px -> run("wm density ${px * 160 / dp!!}") } }) { Text(tr("Set")) }
@@ -383,7 +383,7 @@ internal fun PerformanceScreen(onBack: () -> Unit) {
             val (svc, m) = rest.split("##M", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
             fun kb(name: String) = Regex("$name:\\s+(\\d+)").find(head)?.groupValues?.get(1)?.toLongOrNull()
             swap = kb("SwapTotal")?.let { t -> t to (kb("SwapFree") ?: 0) }
-            // "ServiceRecord{1a2b u0 com.pkg/.Service c:…}"
+            // "ServiceRecord{1a2b u0 com.pkg/.Service c:...}"
             services = Regex("ServiceRecord\\{\\S+ u\\d+ ([^/\\s]+)/(\\S+)").findAll(svc)
                 .map { Svc(it.groupValues[1], it.groupValues[2].removeSuffix("}")) }.distinct().toList()
             // "    312,345K: system (pid 1234)"

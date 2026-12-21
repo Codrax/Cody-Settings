@@ -125,7 +125,7 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                         )
                     }
                     NavigationRow(
-                        title = tr("Change wallpaper"), summary = tr("Home screen and lock screen"), icon = Icons.Rounded.Wallpaper,
+                        title = tr("Change wallpaper"), icon = Icons.Rounded.Wallpaper,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = {
                             runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -162,7 +162,6 @@ internal fun PersonalizationScreen(onBack: () -> Unit, onOpenDisplay: () -> Unit
                             options = STYLES,
                             selected = t.optString(P + "theme_style").ifEmpty { "TONAL_SPOT" },
                             icon = Icons.Rounded.Style,
-                            summary = if (fromWallpaper) tr("Colors from your wallpaper") else tr("Your color"),
                             onSelect = { v -> save { put(P + "theme_style", v) } }, adb = shellAdb("settings get secure $THEME_KEY", "settings put secure $THEME_KEY '$t'"),
                         )
                     }

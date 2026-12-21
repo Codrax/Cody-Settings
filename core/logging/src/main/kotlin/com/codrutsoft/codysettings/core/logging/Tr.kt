@@ -6,7 +6,7 @@ import android.content.res.Resources
 import java.util.Locale
 
 /**
- * The app's texts in the language picked in Android's Settings › Apps › Cody Settings › Language.
+ * The app's texts in the language picked in Android's Settings > Apps > Cody Settings > Language.
  *
  * Code keeps the English text; [tr] looks up its translation in res/values-xx/tr.xml, where each text is
  * stored under "t_" + a hash of the English (tools/translations makes those files). A text with no
@@ -41,12 +41,17 @@ object Tr {
     internal fun lookup(en: String): String {
         val r = res ?: return en
         val id = synchronized(ids) { ids.getOrPut(en) { r.getIdentifier(key(en), "string", pkg) } }
-        return if (id == 0) en else runCatching { r.getString(id) }.getOrDefault(en)
+        if (id == 0) return en
+        val s = runCatching { r.getString(id) }.getOrDefault(en)
+        // Android drops spaces at the ends of resource texts: put back the ones the English has (" · needs root").
+        val lead = en.takeWhile { it == ' ' }
+        val trail = en.takeLastWhile { it == ' ' }.takeIf { it.length < en.length }.orEmpty()
+        return lead + s.trim(' ') + trail
     }
 }
 
 /** [en] in the app's language. */
 fun tr(en: String): String = Tr.lookup(en)
 
-/** [en] in the app's language, with %1$s… filled in from [args]. */
+/** [en] in the app's language, with %1$s... filled in from [args]. */
 fun tr(en: String, vararg args: Any?): String = runCatching { String.format(Tr.lookup(en), *args) }.getOrElse { String.format(en, *args) }

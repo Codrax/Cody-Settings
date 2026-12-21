@@ -91,7 +91,6 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                     snap?.passpoint?.let { on ->
                         SwitchRow(
                             title = tr("Hotspot 2.0"),
-                            summary = tr("Connect to Passpoint networks (airports, cafés, carriers) without signing in"),
                             icon = Icons.Rounded.WifiTethering,
                             checked = on,
                             onCheckedChange = { change(tr("Hotspot 2.0")) { c -> WifiRepository.setPasspoint(c, it) } }, adb = helperAdb(WifiMain::class.java, null, "passpoint ${if (on) "on" else "off"}"),
@@ -100,7 +99,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                     snap?.wepAllowed?.let { on ->
                         SwitchRow(
                             title = tr("Allow WEP networks"),
-                            summary = tr("WEP is old and easy to break; only turn on for devices that need it"),
+                            summary = tr("Less secure"),
                             icon = Icons.Rounded.Lock,
                             checked = on,
                             onCheckedChange = { change("WEP") { c -> WifiRepository.setWepAllowed(c, it) } }, adb = helperAdb(WifiMain::class.java, null, "wep ${if (on) "on" else "off"}"),
@@ -111,8 +110,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
             item(key = "restart") {
                 SettingsGroup {
                     NavigationRow(
-                        title = if (restarting) tr("Restarting Wi-Fi…") else tr("Restart Wi-Fi"),
-                        summary = tr("Restarts the Wi-Fi chip and its software; you're reconnected after"),
+                        title = if (restarting) tr("Restarting Wi-Fi...") else tr("Restart Wi-Fi"),
                         icon = Icons.Rounded.RestartAlt,
                         showChevron = false,
                         enabled = !restarting,
@@ -148,7 +146,7 @@ internal fun WifiSettingsScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            relatedLinks(RelatedLink(tr("Wireless debugging"), tr("Developer"), "settings/Developer"))
+            relatedLinks(RelatedLink(tr("Wireless debugging"), "settings/Developer"))
         }
     }
 }

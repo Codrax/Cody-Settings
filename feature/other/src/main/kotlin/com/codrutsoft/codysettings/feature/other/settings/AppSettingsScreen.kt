@@ -93,7 +93,7 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     )
                     SwitchRow(
                         title = tr("Pure black"),
-                        summary = if (dark) tr("Black background in dark theme, saves power on AMOLED")
+                        summary = if (dark) tr("Black background in dark theme")
                         else tr("Only applies in dark theme"),
                         icon = Icons.Rounded.Contrast,
                         iconTone = IconTone.Secondary,
@@ -105,7 +105,6 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     )
                     SwitchRow(
                         title = tr("Background shapes"),
-                        summary = tr("Accent-colored shapes behind each page"),
                         icon = Icons.Rounded.Interests,
                         iconTone = IconTone.Tertiary,
                         checked = settings.backgroundShapes,
@@ -130,11 +129,11 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     SwitchRow(
                         title = tr("Use root"),
                         summary = when (rootStatus) {
-                            RootStatus.Off -> tr("For rooted phones: works without Shizuku")
-                            RootStatus.Checking -> tr("Asking for root…")
+                            RootStatus.Off -> tr("Use su instead of Shizuku")
+                            RootStatus.Checking -> tr("Asking for root...")
                             RootStatus.Works -> if (shizuku is ShizukuState.Granted && !(shizuku as ShizukuState.Granted).viaSu)
                                 tr("Root works · Shizuku is used while it's connected") else tr("Root works")
-                            RootStatus.Failed -> tr("Root not available or not allowed · tap to retry")
+                            RootStatus.Failed -> tr("Not available · tap to retry")
                         },
                         icon = Icons.Rounded.Tag,
                         iconTone = IconTone.Tertiary,
@@ -155,7 +154,7 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     var confirmRemoval by remember { mutableStateOf(false) }
                     SwitchRow(
                         title = tr("Allow removing system apps"),
-                        summary = tr("Uninstall removes preinstalled apps for your user. They stay on the phone and can be reinstalled from Apps › Uninstalled"),
+                        summary = tr("Reinstall them from Apps > Uninstalled"),
                         icon = Icons.Rounded.DeleteForever,
                         iconTone = IconTone.Tertiary,
                         checked = settings.allowSystemRemoval,
@@ -168,7 +167,7 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         title = { Text(tr("Remove system apps?")) },
                         text = {
                             Text(
-                                tr("Removing the wrong system app can break calls, the launcher, updates or the phone's start-up. Each app can be reinstalled later from Apps › Uninstalled, but its data is gone.\n\nIf the phone stops starting, a factory reset brings every app back."),
+                                tr("Removing the wrong system app can break calls, the launcher or start-up. You can reinstall it from Apps > Uninstalled, but its data is gone.\n\nIf the phone stops starting, a factory reset brings every app back."),
                             )
                         },
                         confirmButton = {
@@ -185,7 +184,6 @@ fun AppSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Run setup again"),
-                        summary = tr("Shizuku and the permissions Cody Settings uses"),
                         icon = Icons.Rounded.RestartAlt,
                         onClick = { AppPreferences.get(context).setSetupDone(false) },
                     )

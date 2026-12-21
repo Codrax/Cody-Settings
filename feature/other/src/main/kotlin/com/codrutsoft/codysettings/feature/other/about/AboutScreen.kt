@@ -55,7 +55,7 @@ import com.codrutsoft.codysettings.core.ui.ScreenScaffold
 import com.codrutsoft.codysettings.core.ui.SectionHeader
 import com.codrutsoft.codysettings.core.ui.SettingsGroup
 
-private const val COPYRIGHT = "© 2026 Cody Settings"
+private const val COPYRIGHT = "© 2026 Codrut Software"
 private const val UAD_URL = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"
 private const val SHIZUKU_URL = "https://github.com/RikkaApps/Shizuku"
 
@@ -117,7 +117,7 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Version"),
-                        summary = "${version.name} (${version.code})" + if (version.debug) tr(" · debug") else "",
+                        summary = version.name + if (version.debug) tr(" · debug") else "",
                         icon = Icons.Rounded.NewReleases,
                     )
                     NavigationRow(
@@ -155,7 +155,7 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Universal Android Debloater"),
-                        summary = tr("App removal ratings and descriptions · GPL-3.0"),
+                        summary = tr("GPL-3.0"),
                         icon = Icons.Rounded.Shield,
                         iconTone = IconTone.Secondary,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
@@ -165,7 +165,7 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     )
                     NavigationRow(
                         title = tr("Shizuku"),
-                        summary = tr("ADB-level access without root · Apache-2.0"),
+                        summary = tr("Apache-2.0"),
                         icon = Icons.Rounded.Bolt,
                         iconTone = IconTone.Tertiary,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },

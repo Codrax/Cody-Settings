@@ -103,7 +103,7 @@ internal fun ShortcutDialog(a: ActivityEntry, onDismiss: () -> Unit) {
         ),
         idPrefix = "act:${a.flatName}",
         onDismiss = onDismiss,
-        note = if (private) tr("This activity opens through Shizuku, so Shizuku must be running when you tap the shortcut.") else null,
+        note = if (private) tr("Shizuku must be running when you use this shortcut.") else null,
     )
 }
 

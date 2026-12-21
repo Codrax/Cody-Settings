@@ -7,7 +7,6 @@
     <string name="t_4198fe01ff76beb7" formatted="false"> · Debug</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · deaktiviert</string>
     <string name="t_367d412c35471436" formatted="false"> · wenig Speicher</string>
-    <string name="t_9824d983b2acf326" formatted="false"> · benötigt Shizuku</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · benötigt Root</string>
     <string name="t_900b8129a8b75017" formatted="false"> · Roaming</string>
     <string name="t_5f3cff3cd15ff981" formatted="false"> · automatische Uhrzeit ausschalten, um sie zu ändern</string>
@@ -21,38 +20,33 @@
     <string name="t_4397c3995ce7d2fd" formatted="false">%1$s Dateien konnten nicht gespeichert werden</string>
     <string name="t_7c842b2fd7d3be23" formatted="false">%1$s davon stuft UAD als Expert oder Unsafe ein: Das Entfernen kann dein Telefon beschädigen.</string>
     <string name="t_e13baf09aeaa0e1f" formatted="false">%1$s ausgewählt</string>
-    <string name="t_90dfeb74000041db" formatted="false">%1$s-Einstellungen bewirken hier höchstwahrscheinlich nichts oder öffnen Seiten, die es nicht gibt.</string>
+    <string name="t_24f4294ae420a7f4" formatted="false">%1$s-Einstellungen funktionieren hier eventuell nicht.</string>
     <string name="t_f078e37760d1e8ab" formatted="false">%1$s: konnte nicht geändert werden</string>
     <string name="t_cba8d75278ccf600" formatted="false">%1$s: benötigt Shizuku (oder Root)</string>
     <string name="t_6fd0ff24cffc208" formatted="false">. Startet ADB neu: Starte Shizuku erneut, falls es stoppt.</string>
-    <string name="t_5711752a75252f08" formatted="false">1024–65535; leer schaltet es aus. ADB startet neu.</string>
+    <string name="t_77a1b1cf0863aafc" formatted="false">...und %1$s weitere. Details unter Sonstiges &gt; Protokolle.</string>
+    <string name="t_645f1d0e43c1e8bc" formatted="false">1024-65535; leer schaltet es aus. ADB startet neu.</string>
     <string name="t_5cae96aa41d6f54a" formatted="false">12 Stunden (1:00 PM)</string>
     <string name="t_d761da734911a0c4" formatted="false">Nur 2G</string>
     <string name="t_9f224cbc6d8a5ce6" formatted="false">\@codrutx · zum Kopieren tippen</string>
     <string name="t_1fdbc0346129e01d" formatted="false">Eine aufgeräumtere, leistungsfähigere Einstellungen-App</string>
-    <string name="t_60026cc31b42f470" formatted="false">Ein Punkt, wo du tippst</string>
-    <string name="t_faa05b063ff89e25" formatted="false">Ein Punkt, wo du den Bildschirm berührst</string>
-    <string name="t_f495a7288b2aa005" formatted="false">Eine Meldung, wenn eine App liest, was du kopiert hast</string>
-    <string name="t_624081d35cbb6466" formatted="false">Eine neue zufällige MAC bei jeder Verbindung, für jedes Netzwerk</string>
+    <string name="t_4bed83a5153e03a8" formatted="false">Bei jeder Verbindung eine neue zufällige MAC</string>
     <string name="t_211bd0f7ca09049" formatted="false">ADB lauscht auf Port %1$s</string>
     <string name="t_6a2757b3fc7912f2" formatted="false">ADB über WLAN (Kopplungscode)</string>
-    <string name="t_310da3315145f624" formatted="false">ADB über ein USB-Kabel</string>
     <string name="t_570c4e36398c6165" formatted="false">ADB-Port</string>
-    <string name="t_2341cdea9caa3f8d" formatted="false">Zugriff auf ADB-Ebene ohne Root · Apache-2.0</string>
     <string name="t_b46a4899c5ee8dd3" formatted="false">Nur ADB</string>
     <string name="t_39f55f2831450063" formatted="false">Nur ADB · %1$s von %2$s gewährt</string>
     <string name="t_750a82f797a3af2" formatted="false">APK gespeichert</string>
     <string name="t_fb0cf92c3b551623" formatted="false">APNs, Mobilfunkanbieter, Datenlimits</string>
     <string name="t_d26440e26487d95f" formatted="false">AVRCP-Version</string>
     <string name="t_487f33d9ddaabde" formatted="false">Info</string>
-    <string name="t_7f6c0aca432140b2" formatted="false">Farbige Formen hinter jeder Seite</string>
     <string name="t_13c123f97668a70b" formatted="false">Zugriff</string>
     <string name="t_11fdceabe7befeff" formatted="false">Bedienungshilfen</string>
     <string name="t_813fb148b62c935" formatted="false">Schutz vor versehentlicher Berührung</string>
     <string name="t_846b3790b6e25c1c" formatted="false">Konto</string>
     <string name="t_e48bd9e6c2a3109d" formatted="false">Konten</string>
     <string name="t_c5c710ee67a107e" formatted="false">Konten und Sicherung</string>
-    <string name="t_ce3051e316a33c4f" formatted="false">Konten • Sicherung • Wiederherstellung</string>
+    <string name="t_76e50989c8356887" formatted="false">Konten, Sicherung, Wiederherstellung</string>
     <string name="t_a442044b586ec8bf" formatted="false">Aktion</string>
     <string name="t_f8e156354e5bacb8" formatted="false">Aktivitäten</string>
     <string name="t_6c76b294d740446c" formatted="false">Aktivität</string>
@@ -71,10 +65,10 @@
     <string name="t_41338b1c299dbefb" formatted="false">Wert hinzufügen oder festlegen</string>
     <string name="t_e871c20e39ace2a5" formatted="false">Hinzugefügt</string>
     <string name="t_37994d4488233fda" formatted="false">Hinzugefügt von</string>
-    <string name="t_bf326418d4c87a32" formatted="false">VPNs zu Androids eigener Liste hinzuzufügen erfordert Root: Android erlaubt nur seinem Netzwerksystem, sie zu ändern. Nutze unten Androids VPN-Einstellungen.</string>
+    <string name="t_4f8a242e4da5170a" formatted="false">VPNs hinzufügen braucht Root. Nutze unten die VPN-Einstellungen von Android.</string>
     <string name="t_fcdd8e672c75b713" formatted="false">Adresse</string>
     <string name="t_21b06c38fc4164db" formatted="false">Erweitert</string>
-    <string name="t_9df23838347ddbfb" formatted="false">Erweiterte Funktionen › Seitentaste</string>
+    <string name="t_e0354bb9760bbb89" formatted="false">Erweiterte Funktionen &gt; Seitentaste</string>
     <string name="t_7e59102b6e06e58a" formatted="false">Die erweiterte Suche liest Androids Einstellungstabellen und benötigt Shizuku.</string>
     <string name="t_a30761271ff66157" formatted="false">Nur für erfahrene Nutzer</string>
     <string name="t_6ace92a7982cbb21" formatted="false">Erweitert · system, secure, global</string>
@@ -83,7 +77,6 @@
     <string name="t_b56ce9bd90de856b" formatted="false">Wecker</string>
     <string name="t_2a4fcd124b3f7ef2" formatted="false">Wecker und Erinnerungen</string>
     <string name="t_f993bb199fefbe04" formatted="false">Alle</string>
-    <string name="t_d1ca1d55b0c6f2a6" formatted="false">Alle DNS-Anfragen gehen verschlüsselt an diesen Anbieter. Ist er nicht erreichbar, gibt es kein Internet.</string>
     <string name="t_95ad7a65cbfb547e" formatted="false">Alle Apps; kann einige Minuten dauern</string>
     <string name="t_a3e85b55e1c829c8" formatted="false">Alle Unterhaltungen</string>
     <string name="t_548d4e9b73a335ff" formatted="false">Zugriff auf alle Dateien</string>
@@ -91,10 +84,6 @@
     <string name="t_c5e0f5be64e3a071" formatted="false">Erlaube Cody Settings in den autorisierten Apps der Shizuku-App.</string>
     <string name="t_64a1bb7a81b82bcd" formatted="false">Shizuku-Zugriff erlauben</string>
     <string name="t_a1e62607ba42ae29" formatted="false">WEP-Netzwerke zulassen</string>
-    <string name="t_cc654435e2906179" formatted="false">Wi-Fi Direct (Teilen, Streamen) bei ausgeschaltetem WLAN erlauben</string>
-    <string name="t_86f6fd89bdfb5ac6" formatted="false">Apps ohne Unterstützung im geteilten Bildschirm erlauben</string>
-    <string name="t_bd0c679bd494f842" formatted="false">Erlauben, zu sehen, wie viele Daten diese App genutzt hat</string>
-    <string name="t_3f890255738f6179" formatted="false">Erlauben, zu sehen, wie viel Speicher diese App belegt</string>
     <string name="t_a11601dae6c45fca" formatted="false">Benachrichtigungen erlauben</string>
     <string name="t_82b9009d070f61de" formatted="false">Entfernen von System-Apps erlauben</string>
     <string name="t_1ca5809168a4aaa3" formatted="false">Erlaube Nutzungszugriff, um zu sehen, wann jede App zuletzt verwendet wurde.</string>
@@ -103,62 +92,49 @@
     <string name="t_314a4f7685c8e824" formatted="false">Immer</string>
     <string name="t_dae6cb7e285c42a2" formatted="false">Always On Display und Aufwecken</string>
     <string name="t_e15500f433f653f6" formatted="false">Absturzdialog immer anzeigen</string>
-    <string name="t_d5e2a208200c1ee" formatted="false">Immer die GPU zur Bildschirmzusammensetzung nutzen · benötigt Root</string>
     <string name="t_326d67d2371a7626" formatted="false">Immer an</string>
     <string name="t_31b0deda0cac048e" formatted="false">Durchgehend aktives VPN</string>
     <string name="t_ad264802a8959b3f" formatted="false">Durchgehend aktives VPN: konnte nicht geändert werden</string>
-    <string name="t_d6c33a0eb802745d" formatted="false">Android gleicht Hintergrundnutzung und Akku aus. Empfohlen.</string>
     <string name="t_1b4891e09558d572" formatted="false">Android verwaltet diesen Anschluss nicht, daher können seine IP-Einstellungen nicht geändert werden</string>
     <string name="t_9a54419a1db27353" formatted="false">Android hält diese App uneingeschränkt; das lässt sich nicht ändern.</string>
-    <string name="t_a8ea895b50471ad9" formatted="false">Nur Androids eigene Einstellungen können dieses Konto entfernen. Wird geöffnet…</string>
+    <string name="t_c3458557689b869b" formatted="false">Nur Androids eigene Einstellungen können dieses Konto entfernen. Wird geöffnet...</string>
     <string name="t_536afabf7cf50356" formatted="false">Android erlaubt das nur Root (oder seiner Einstellungen-App)</string>
-    <string name="t_b38d02bfd5316042" formatted="false">Android hat den üblichen Weg abgelehnt. Aktiviere Sonstiges › Einstellungen › Entfernen von System-Apps erlauben, um sie für deinen Nutzer zu entfernen (sie kann später unter Apps › Deinstalliert wieder installiert werden), oder deaktiviere sie stattdessen.</string>
     <string name="t_7b4d688eb64ac2b1" formatted="false">Android hat das Öffnen verweigert.\n\n%1$s</string>
+    <string name="t_9d670bb3ed962fae" formatted="false">Android hat abgelehnt. Aktiviere Sonstiges &gt; Einstellungen &gt; Entfernen von System-Apps erlauben oder deaktiviere sie stattdessen.</string>
+    <string name="t_92946eabca86ca44" formatted="false">Android-Einstellungsspeicher</string>
     <string name="t_85940cc9eef26b98" formatted="false">Android-Version</string>
     <string name="t_efb20732440503e1" formatted="false">Androids Bluetooth-Einstellungen</string>
-    <string name="t_a0b141623f7fd034" formatted="false">Androids Seite „Standard-Apps“</string>
     <string name="t_b89fe84e6f780220" formatted="false">Androids NFC-Einstellungen</string>
     <string name="t_ae0dbabd1bd2047a" formatted="false">Androids SIM-Manager</string>
     <string name="t_9f8c71f099623295" formatted="false">Androids WLAN-Einstellungen</string>
-    <string name="t_80531b14db3dbe1" formatted="false">Androids Sicherung von Apps und Einstellungen</string>
-    <string name="t_662f82b417d1c1cb" formatted="false">Androids Entwicklermenü in den Einstellungen</string>
     <string name="t_d38ac29cc01577c2" formatted="false">Androids Entwickleroptionen</string>
     <string name="t_eb3d946636b027b5" formatted="false">Androids Display-Einstellungen</string>
     <string name="t_7b90de7d39e0f574" formatted="false">Androids Flugmodus-Einstellungen</string>
     <string name="t_4b4da7363ad49dda" formatted="false">Androids Hotspot-Einstellungen</string>
     <string name="t_49523171841d573" formatted="false">Androids Mobilfunk-Einstellungen</string>
     <string name="t_3c185e68585ad20e" formatted="false">Androids Benachrichtigungseinstellungen</string>
-    <string name="t_3860db4888375c62" formatted="false">Androids eigene Seite für diese Einstellungen</string>
-    <string name="t_7feb73088e3b624c" formatted="false">Androids eigene Zahlungsseite</string>
     <string name="t_648162f6c7e064c" formatted="false">Androids Druckeinstellungen</string>
     <string name="t_d20230703b528766" formatted="false">Androids Toneinstellungen</string>
     <string name="t_7f3c77dbb1261e17" formatted="false">Androids Tethering-Einstellungen</string>
-    <string name="t_bead13ecf47f94bf" formatted="false">Androids Schriftgröße, Fettdruck und Schriftart</string>
     <string name="t_ef0785f07de355c0" formatted="false">Androids Hintergrund und Stil</string>
     <string name="t_4481f5525a7a394a" formatted="false">Animationen</string>
-    <string name="t_2cb5efa6501ffeb5" formatted="false">Animationen • TalkBack • Sehen • Hören</string>
-    <string name="t_4b29511c5e1ff20d" formatted="false">Animationen, unter Bedienungshilfen</string>
+    <string name="t_7a5a4bcaf2f94065" formatted="false">Animationen, TalkBack, Sehen, Hören</string>
     <string name="t_a22ae4346ddbe716" formatted="false">Animationsdauer</string>
-    <string name="t_36633e1c02334749" formatted="false">Jede App kann auf eine SD-Karte verschoben werden</string>
     <string name="t_3852679b53bdc1a7" formatted="false">Alle</string>
     <string name="t_6749c7221ad96c25" formatted="false">App-Symbol</string>
     <string name="t_92be932233812d58" formatted="false">App-Info</string>
     <string name="t_b776b7ecf2648856" formatted="false">App-Info hier</string>
     <string name="t_acb9db81d42d6ccf" formatted="false">App-Start</string>
     <string name="t_78593336f99415b8" formatted="false">App-Benachrichtigungen</string>
-    <string name="t_49b04d0284270e32" formatted="false">Bewertungen und Beschreibungen zum Entfernen von Apps · GPL-3.0</string>
-    <string name="t_fff53cfd9d5dae5a" formatted="false">Apps, die Samsung im Hintergrund stoppt. Akku › Hintergrundnutzungslimits</string>
-    <string name="t_c94f97dc63ee29c7" formatted="false">Apps und Standort können auch bei ausgeschaltetem WLAN nach Netzwerken suchen</string>
-    <string name="t_d38987a00834f1c4" formatted="false">Apps können im Hintergrund keine Daten nutzen, in keinem Netzwerk</string>
+    <string name="t_ddf88c9c7c1a2cdb" formatted="false">Apps können auch bei ausgeschaltetem WLAN suchen</string>
     <string name="t_10b417ab7d36427b" formatted="false">Apps, die unterbrechen dürfen</string>
     <string name="t_1504e2c98da023c4" formatted="false">Apps, die sich über NFC-Tags öffnen</string>
-    <string name="t_c1e21188f51181e2" formatted="false">Apps aktualisieren ihre Daten im Hintergrund</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">Archivieren</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">Archiviert</string>
-    <string name="t_7a5b2f33eb21f2a3" formatted="false">Pfeil = öffnet die eigene Seite von %1$s; die Zusammenfassung sagt, wo du tippen musst.</string>
+    <string name="t_5b3a79d4b86acc74" formatted="false">Pfeile öffnen die eigenen Seiten von %1$s.</string>
     <string name="t_94c650bef124bd01" formatted="false">Aufsteigend</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">Jedes Mal fragen</string>
-    <string name="t_18359bc938407d01" formatted="false">Root wird angefragt…</string>
+    <string name="t_bb29d7ccfae3acb3" formatted="false">Root wird angefragt...</string>
     <string name="t_8e337d18c39babc7" formatted="false">Assistent</string>
     <string name="t_861edf0ee5159089" formatted="false">Höchstens 1 Prozess</string>
     <string name="t_2d511c1ed4ab2338" formatted="false">Höchstens 2 Prozesse</string>
@@ -180,54 +156,50 @@
     <string name="t_ffa012f05dc32770" formatted="false">Autofill und Passwörter</string>
     <string name="t_d200028b9f6015e4" formatted="false">Automatisch</string>
     <string name="t_71091b861934aae7" formatted="false">Automatische Systemupdates</string>
-    <string name="t_317cf7ae664b3066" formatted="false">Automationen nach Zeit, Ort oder App</string>
     <string name="t_c16e00a7a8b2fde2" formatted="false">Zurück</string>
     <string name="t_848d09cac25757b3" formatted="false">Jetzt sichern</string>
-    <string name="t_caa1587759df3340" formatted="false">Hintergrundaktivität ist blockiert. Benachrichtigungen können verspätet sein.</string>
     <string name="t_fdc3dd6764e2b303" formatted="false">Hintergrund-Apps</string>
     <string name="t_1eff984afc73032f" formatted="false">Hintergrunddaten</string>
     <string name="t_e8ae7ee1cbbfd97f" formatted="false">Hintergrundprozesslimit</string>
     <string name="t_17e255fe7b890439" formatted="false">Hintergrundformen</string>
     <string name="t_381441235b8d9848" formatted="false">Start im Hintergrund</string>
     <string name="t_fda855614ab7d446" formatted="false">Hintergrundnutzung</string>
-    <string name="t_25c4c3108be73fa1" formatted="false">Wird gesichert…</string>
+    <string name="t_c62cff144c60ea13" formatted="false">Wird gesichert...</string>
     <string name="t_d05190d6b6b60a1f" formatted="false">Sicherung</string>
     <string name="t_18213520a41af1af" formatted="false">Ersatz-Anrufe</string>
     <string name="t_567e3795c9dc50c" formatted="false">Sicherungsdienst</string>
-    <string name="t_98c4451a6b3a2875" formatted="false">Basis + %1$s Split-APKs, zusammen als eine .apks-Datei gespeichert</string>
     <string name="t_2eda024d0ca3dbae" formatted="false">Akku</string>
+    <string name="t_c975ada68eea2ea6" formatted="false">Akku &gt; App-Start</string>
+    <string name="t_58973d910235f8f5" formatted="false">Akku &gt; Einschränkungen der Hintergrundnutzung</string>
+    <string name="t_50d683750cf75f99" formatted="false">Akku &gt; Drahtlose Energieübertragung</string>
     <string name="t_d5b2b0bbc8c38a2a" formatted="false">Akku in Prozent</string>
     <string name="t_31ebc1f064f90729" formatted="false">Akkuschutz</string>
     <string name="t_b6b85efc87e80db0" formatted="false">Energiesparen für Apps</string>
     <string name="t_e37f80b3b535075" formatted="false">Akkuverbrauch</string>
-    <string name="t_77d1ac3813a3799c" formatted="false">Akku › App-Start</string>
     <string name="t_fe398a0346fce85f" formatted="false">Akku: %1$s</string>
-    <string name="t_3ada2ed2c96c8c49" formatted="false">Schlafenszeit, Autofahren, eigene Zeitpläne</string>
-    <string name="t_d8ca5b33ab8f3e9c" formatted="false">Biometrie • Verschlüsselung • App-Berechtigungen</string>
+    <string name="t_8fce8fb38d8ff7be" formatted="false">Biometrie, Verschlüsselung, App-Berechtigungen</string>
     <string name="t_a25a488430d0e02c" formatted="false">Bits pro Sample</string>
-    <string name="t_7892321491a332cc" formatted="false">Schwarzer Hintergrund im dunklen Design, spart Strom bei AMOLED</string>
+    <string name="t_1c8cc664cb927650" formatted="false">Schwarzer Hintergrund im dunklen Design</string>
     <string name="t_8b631b85eb1ff24f" formatted="false">Verbindungen ohne VPN blockieren</string>
     <string name="t_b0c0a62949e1f780" formatted="false">Kopplungsanfragen blockieren</string>
+    <string name="t_4e1e96f1132c1b76" formatted="false">Bluetooth &gt; Bluetooth-Einstellungen</string>
+    <string name="t_2eb1719c97cb53c7" formatted="false">Bluetooth &gt; Menu &gt; Erweiterte Einstellungen</string>
     <string name="t_23466c18533569a" formatted="false">Bluetooth-HCI-Snoop-Protokoll</string>
     <string name="t_7d63d512121ad260" formatted="false">Bluetooth-Steuerungsverlauf</string>
+    <string name="t_ebfad7afd0c31044" formatted="false">Bluetooth hat einen eigenen Namen.</string>
     <string name="t_a921e0d70ef8aef" formatted="false">Bluetooth neu gestartet</string>
     <string name="t_d43c9397069c17da" formatted="false">Bluetooth-Einstellungen</string>
     <string name="t_cc61a75d0128e339" formatted="false">Protokollstufe des Bluetooth-Stacks</string>
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth-Tethering</string>
     <string name="t_8906ad17f4b7e8f8" formatted="false">Bluetooth-Tethering: konnte nicht geändert werden</string>
-    <string name="t_b6c13789a500d141" formatted="false">Bluetooth schaltet sich am nächsten Tag wieder ein, nachdem du es ausgeschaltet hast</string>
     <string name="t_f57193adefe06ddf" formatted="false">Bluetooth-Typ</string>
-    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Bluetooth-Einstellungen</string>
-    <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › Erweiterte Einstellungen</string>
     <string name="t_143467decad1166" formatted="false">Körpersensoren</string>
     <string name="t_1bd530282d9c639d" formatted="false">Verstärkt</string>
     <string name="t_f7ef7bd814fbaa8a" formatted="false">Helligkeit</string>
-    <string name="t_8d147d848f4c719c" formatted="false">Helligkeit • Dunkelmodus • Bildwiederholrate</string>
+    <string name="t_7855ee4bb53ed802" formatted="false">Helligkeit, Dunkelmodus, Bildwiederholrate</string>
     <string name="t_bf122d85d1d19577" formatted="false">Broadcast-Audio-Suche</string>
-    <string name="t_99935f8967481e6f" formatted="false">Das ganze Telefon durchsuchen</string>
-    <string name="t_97374eb2c4590805" formatted="false">Das ganze Telefon über Shizuku durchsuchen</string>
     <string name="t_550178ac2f8c9942" formatted="false">Browser (keine App)</string>
-    <string name="t_bac79d33e5a0ebd7" formatted="false">Browser • Telefon • SMS • Links öffnen</string>
+    <string name="t_9b79d8728e528fd7" formatted="false">Browser, Telefon, SMS, Links öffnen</string>
     <string name="t_3f9541f998786b64" formatted="false">Build-Nummer</string>
     <string name="t_c8396b832e5686ea" formatted="false">Integrierte VPNs</string>
     <string name="t_658574cf28defb7f" formatted="false">Nach App</string>
@@ -241,8 +213,8 @@
     <string name="t_8552c474e05fa97e" formatted="false">Anrufer-ID und Spam</string>
     <string name="t_7eccd0221b518f3" formatted="false">Anrufer-ID und Spam</string>
     <string name="t_b09705a10f6e70ce" formatted="false">Anrufe</string>
-    <string name="t_23639dc0754d3706" formatted="false">Anrufe und Nachrichten über die mobilen Daten der anderen SIM, wenn diese keinen Empfang hat</string>
-    <string name="t_642b6fd1ca2a922e" formatted="false">Anrufe und mobile Daten werden immer ausgeschaltet. Änderungen gelten beim nächsten Einschalten des Flugmodus.</string>
+    <string name="t_9e19e5fd30adc21a" formatted="false">Anrufe und mobile Daten werden immer ausgeschaltet. Gilt beim nächsten Mal.</string>
+    <string name="t_e5703473c94039c" formatted="false">Ruft zweimal innerhalb von 15 Minuten an</string>
     <string name="t_b2a08eb82d028080" formatted="false">Anrufe nutzen %1$s</string>
     <string name="t_54d1b2a64667e32e" formatted="false">Kamera</string>
     <string name="t_6b4d1a3258f72892" formatted="false">Kann im Flugmodus wieder eingeschaltet werden</string>
@@ -258,47 +230,42 @@
     <string name="t_a34f70395301ccf3" formatted="false">Helligkeit ändern benötigt Shizuku</string>
     <string name="t_468b583b93cfc8f" formatted="false">Kanalmodus</string>
     <string name="t_b16d063c9d651bb8" formatted="false">Kanalbreite</string>
-    <string name="t_6d705b8c97340497" formatted="false">Ohrhörer oder eine Uhr auf der Rückseite des Telefons laden. Akku › Drahtlose PowerShare</string>
-    <string name="t_191c8b2379804907" formatted="false">Schneller laden mit einem Schnellladegerät</string>
+    <string name="t_b000285f4545707b" formatted="false">Es können Kosten anfallen</string>
     <string name="t_8fffddd12f8b3f50" formatted="false">Nur Laden</string>
     <string name="t_4d17f73cce6224d5" formatted="false">Ladeton</string>
-    <string name="t_df387bf2ee476000" formatted="false">Ladegeschwindigkeit und Restzeit auf dem Sperrbildschirm und dem Always On Display</string>
     <string name="t_97ac9d10fbcee760" formatted="false">Ladevibration</string>
-    <string name="t_95ecd85ca3b0f3b5" formatted="false">Über ADB installierte Apps auf schädliches Verhalten prüfen</string>
-    <string name="t_41f8a00b6567939" formatted="false">Hacken für Taschenlampe, Drehen für Kamera…</string>
     <string name="t_c560159f3ec0eb6e" formatted="false">Stadt, Region oder GMT+2</string>
     <string name="t_98aa8b9481114f33" formatted="false">Klassisch</string>
     <string name="t_f483927cc7a2f6c" formatted="false">Klassisch + Low Energy</string>
-    <string name="t_2566c3bfb0d0d5b4" formatted="false">Bereinigung, Akku, App-Start</string>
-    <string name="t_3b82598c20d0121a" formatted="false">Bereinigung, Akku, App-Verwaltung</string>
     <string name="t_74fe0d494cb6c912" formatted="false">Bereinigung, Akku, Datenschutz</string>
-    <string name="t_271fb77846164e8d" formatted="false">Bereinigung, Berechtigungen, Beschleunigung</string>
     <string name="t_b4f1dffbb6be6302" formatted="false">Löschen</string>
     <string name="t_361ad997158ed51d" formatted="false">Daten oder Cache löschen</string>
     <string name="t_e7d105d46728daed" formatted="false">Protokolle löschen</string>
     <string name="t_cde5df3616862ef5" formatted="false">Berechtigungsfilter entfernen</string>
     <string name="t_948755c2be3e19a4" formatted="false">Hinweise bei Zwischenablage-Zugriff</string>
     <string name="t_5e8250fb85d64c23" formatted="false">Schließen</string>
-    <string name="t_76454a064dd5f246" formatted="false">Jeden Bildschirm schließen, sobald du ihn verlässt</string>
+    <string name="t_c992c46e83beb176" formatted="false">Schließt App-Bildschirme, sobald du sie verlässt</string>
+    <string name="t_4b5160257512acb9" formatted="false">Cody Settings ist veraltet. Installiere es neu und versuche es dann erneut.</string>
+    <string name="t_9cad3db242576f38" formatted="false">Cody Settings braucht Shizuku oder Root. Du kannst die Einrichtung unter Sonstiges &gt; Einstellungen erneut starten.</string>
     <string name="t_ac055798e8be3bca" formatted="false">Cody Settings-Einstellungen</string>
     <string name="t_4993444bfd3f3e5e" formatted="false">Einklappen</string>
     <string name="t_877bd0b915fdb35d" formatted="false">Farbstil</string>
     <string name="t_48e37274c9019142" formatted="false">Farbtemperatur</string>
     <string name="t_7e860296d38b6351" formatted="false">Farben</string>
     <string name="t_49bf5147f59ae88" formatted="false">Farben aus deinem Hintergrund</string>
+    <string name="t_e6a4fd2828c2f91e" formatted="false">Befehle laufen über su. Dein Root-Manager fragt einmal.</string>
     <string name="t_66245f907dea17f4" formatted="false">Allgemein</string>
     <string name="t_7c87dc5c593f3de6" formatted="false">Kompakt</string>
     <string name="t_a6d4361f17423080" formatted="false">Komponente</string>
     <string name="t_bcc8e9d485792ce9" formatted="false">Komponenten</string>
     <string name="t_7a4f059aaa029719" formatted="false">Verbinden</string>
     <string name="t_d8ffcc7bdde1383c" formatted="false">Schließe zuerst ein USB-Kabel an einen Computer an</string>
-    <string name="t_1d9cc77c77014243" formatted="false">Ohne Anmeldung mit Passpoint-Netzwerken verbinden (Flughäfen, Cafés, Anbieter)</string>
     <string name="t_82a4e28ab5b56670" formatted="false">Verbunden</string>
     <string name="t_538f794e9f489a1a" formatted="false">Verbunden über</string>
     <string name="t_37adfa041a1d0de6" formatted="false">Mit einem VPN verbunden</string>
     <string name="t_5cbdcad009b7330e" formatted="false">Mit einem Computer oder Ladegerät verbunden</string>
     <string name="t_a40aeabb99a16e46" formatted="false">Verbunden · %1$s</string>
-    <string name="t_b055b780a919f111" formatted="false">Wird verbunden…</string>
+    <string name="t_fc003381f593d943" formatted="false">Wird verbunden...</string>
     <string name="t_4b0905b287dbc439" formatted="false">Verbindung</string>
     <string name="t_f2e1d84a1c189ef7" formatted="false">Verbindungsbewertung</string>
     <string name="t_5c18f85cda6e89be" formatted="false">Verbindungen</string>
@@ -307,7 +274,6 @@
     <string name="t_9447dd3b20aa983" formatted="false">Kontakte und Anrufliste</string>
     <string name="t_12ae2efccc49d4af" formatted="false">Unterhaltungen</string>
     <string name="t_62d44feafb2823df" formatted="false">Unterhaltungen und Vorschläge</string>
-    <string name="t_89ef14c270bbbd96" formatted="false">Unterhaltungen können als Bubbles schweben</string>
     <string name="t_36bf887eb86526ab" formatted="false">Kühler</string>
     <string name="t_d9c995cbbc6b27fd" formatted="false">Koordiniertes Set</string>
     <string name="t_f4de3bfbfaca12e5" formatted="false">Kopiert</string>
@@ -321,7 +287,7 @@
     <string name="t_b0eedf6481b687e7" formatted="false">Paketnamen kopieren</string>
     <string name="t_5c6d2bc86928607c" formatted="false">Paketnamen kopieren</string>
     <string name="t_544d26bccb164fab" formatted="false">Pfad kopieren</string>
-    <string name="t_9867a04d2df709c0" formatted="false">Wird kopiert…</string>
+    <string name="t_3a7c0c49925b640a" formatted="false">Wird kopiert...</string>
     <string name="t_cffc5af58dceda9e" formatted="false">Urheberrecht</string>
     <string name="t_e7a0c4b65446e29d" formatted="false">Konnte nicht hinzugefügt werden</string>
     <string name="t_dfb17251fad67278" formatted="false">Konnte hier nicht hinzugefügt werden; nutze das Bearbeitungsfeld der Schnelleinstellungen</string>
@@ -355,17 +321,15 @@
     <string name="t_b129d9aaf7943d95" formatted="false">Speichern fehlgeschlagen: %1$s</string>
     <string name="t_382a2aa3984474dd" formatted="false">Erstellen</string>
     <string name="t_f5384f773c8b2735" formatted="false">Verknüpfung erstellen</string>
-    <string name="t_4a58e62083970a56" formatted="false">Wird erstellt…</string>
+    <string name="t_99775221d3003db4" formatted="false">Wird erstellt...</string>
     <string name="t_7a391ae3182a86b5" formatted="false">Danksagungen</string>
     <string name="t_9f1702800486c182" formatted="false">Aktueller ADB-Port</string>
     <string name="t_2c7a32851908e650" formatted="false">Aktueller Hintergrund</string>
     <string name="t_3822d5ae162bcf48" formatted="false">Eigene Zeiten</string>
     <string name="t_d12f594a3184c056" formatted="false">Anpassung</string>
     <string name="t_bc31719aa7a8f43" formatted="false">Ausschneiden</string>
-    <string name="t_75f7a758e57c57cc" formatted="false">DNS-Anfragen sind nicht verschlüsselt.</string>
     <string name="t_ac895c732f350ac5" formatted="false">Dunkel</string>
     <string name="t_3ac6d6bc5baddf30" formatted="false">Dunkles Design</string>
-    <string name="t_c89a9c29714f4903" formatted="false">Dunkles Design auch in Apps ohne eines · Apps neu öffnen</string>
     <string name="t_e2227b20a500d7dd" formatted="false">Zeitplan für dunkles Design</string>
     <string name="t_ac8256732f2ee1e5" formatted="false">Daten</string>
     <string name="t_b241c065cad8c228" formatted="false">Datensparmodus</string>
@@ -373,7 +337,7 @@
     <string name="t_972f17d61fd23c0e" formatted="false">Daten-Roaming</string>
     <string name="t_f5e7d8ff5ba698c8" formatted="false">Datensparmodus</string>
     <string name="t_43da03c7d4b71a19" formatted="false">Datenwechsel</string>
-    <string name="t_eb8bc2f886535712" formatted="false">Datennutzung • Roaming • Netzmodus</string>
+    <string name="t_f8e9b0598e6cb884" formatted="false">Datennutzung, Roaming, Netzmodus</string>
     <string name="t_961401b6e8ce232e" formatted="false">Datennutzung benötigt Nutzungszugriff</string>
     <string name="t_fac6c47782e36896" formatted="false">Genutzte Daten</string>
     <string name="t_ac8252732f2edb19" formatted="false">Datum</string>
@@ -392,14 +356,13 @@
     <string name="t_48022f6d5501d677" formatted="false">Standards</string>
     <string name="t_dc673e73b5c13aea" formatted="false">Löschen</string>
     <string name="t_44a9ac9dd7567f4a" formatted="false">Gelöscht</string>
-    <string name="t_f520d1f154f4acf3" formatted="false">Wird gelöscht…</string>
+    <string name="t_64e8cdefe1dc8061" formatted="false">Wird gelöscht...</string>
     <string name="t_15bdec250a4a55fb" formatted="false">Absteigend</string>
     <string name="t_639f30f9c1fd5cba" formatted="false">Auswahl aufheben</string>
     <string name="t_5a25815747fe9505" formatted="false">Deuteranomalie (Rot-Grün)</string>
     <string name="t_f706eaac61c7e1ad" formatted="false">Entwickler</string>
     <string name="t_1593d687571f6063" formatted="false">Entwickleroptionen</string>
-    <string name="t_c7789a3129cd7d18" formatted="false">Entwickleroptionen • Animationen • USB-Debugging</string>
-    <string name="t_d8918315d952f5be" formatted="false">Entwickleroptionen › MIUI-Optimierung aktivieren</string>
+    <string name="t_cd28ce41df73fe76" formatted="false">Entwickleroptionen, Animationen, USB-Debugging</string>
     <string name="t_b0a02a4470de153" formatted="false">Gerät</string>
     <string name="t_58ec064775e7852c" formatted="false">Geräte-ID</string>
     <string name="t_24e2ce6d6d70971c" formatted="false">Geräte-MAC</string>
@@ -408,8 +371,7 @@
     <string name="t_f0b4f72292899a5a" formatted="false">Gerätestandard</string>
     <string name="t_e1b0e9522367a709" formatted="false">Geräteinformationen</string>
     <string name="t_81f57ffc163f9f82" formatted="false">Gerätename</string>
-    <string name="t_cb5e19b0a73f49ce" formatted="false">Gerät • Software • Status</string>
-    <string name="t_8a85811612d5eabe" formatted="false">Geräte müssen den Namen eingeben, um sich zu verbinden</string>
+    <string name="t_123958f971ba31f4" formatted="false">Gerät, Software, Status</string>
     <string name="t_e6fd898740b476a3" formatted="false">Wähltastentöne</string>
     <string name="t_bebecb4ddae6b4b3" formatted="false">Digitaler Assistent</string>
     <string name="t_10c8e4cae4e11503" formatted="false">Deaktivieren</string>
@@ -421,20 +383,15 @@
     <string name="t_66722bc2ea775e05" formatted="false">Deaktiviert</string>
     <string name="t_2b179a865cf3e943" formatted="false">Deaktivierte Apps laufen nicht mehr und verschwinden aus dem Launcher, bis du sie aktivierst.</string>
     <string name="t_d2208cd1a767644b" formatted="false">Trennen</string>
+    <string name="t_36b59f0ae79720c1" formatted="false">Anzeige &gt; Schutz vor versehentlicher Berührung</string>
+    <string name="t_8027a372e978f8c2" formatted="false">Anzeige &gt; Einfacher Modus</string>
+    <string name="t_8cebc98dec33347a" formatted="false">Anzeige &gt; Navigationsleiste</string>
+    <string name="t_ed1ba3b8a725f800" formatted="false">Anzeige &gt; Bildschirmmodus</string>
     <string name="t_26ac37475fab8079" formatted="false">Über anderen Apps anzeigen</string>
-    <string name="t_3d0cad6759515a6d" formatted="false">Display › Schutz vor versehentlicher Berührung: Berührungen in Tasche oder Beutel ignorieren</string>
-    <string name="t_b4b5d282f02a57a" formatted="false">Display › Einfacher Modus: größere Symbole und Texte, einfacheres Layout</string>
-    <string name="t_b7855df1b85a7eff" formatted="false">Display › Berührungsempfindlichkeit erhöhen: für Displayschutzfolien</string>
-    <string name="t_5f4c022391f6abf5" formatted="false">Display › Navigationsleiste: Tastenreihenfolge, Gestenhinweise, Wischgesten</string>
-    <string name="t_d7a048acc7499f6a" formatted="false">Display › Versehentliche Berührungen verhindern</string>
-    <string name="t_de2bf2e18af84aa1" formatted="false">Display › Bildschirmmodus (Lebhaft / Natürlich)</string>
     <string name="t_f13c59c84a44a11a" formatted="false">Bitte nicht stören</string>
-    <string name="t_7f8edc0f06d2b5c1" formatted="false">Bitte nicht stören, räumlicher Klang und mehr</string>
     <string name="t_333a509ba87cf926" formatted="false">Öffnet keine Links · %1$s unterstützt</string>
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos und Equalizer</string>
-    <string name="t_f4917b9dc5844610" formatted="false">Computer nach 7 Tagen ohne Verbindung nicht vergessen</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">Aktivitäten nicht speichern</string>
-    <string name="t_9863f9ac0e88f2df" formatted="false">Ton nicht automatisch an USB-Kopfhörer und DACs senden</string>
     <string name="t_379fc73608ab971" formatted="false">Fertig</string>
     <string name="t_9f6eca147b6a5" formatted="false">Doppeltippen, um auf das Telefon zu sehen</string>
     <string name="t_97a92e0e206c2a45" formatted="false">Ziehen zum Verschieben</string>
@@ -452,63 +409,52 @@
     <string name="t_9078ee819c18df6e" formatted="false">Aktivieren</string>
     <string name="t_965c503c3e42fdfe" formatted="false">Aktiviert</string>
     <string name="t_5b42d7a3fd2593ed" formatted="false">Aktiviert, gefiltert</string>
-    <string name="t_3f030accd421ab3c" formatted="false">LE-Audio auf der CPU statt auf dem Bluetooth-Chip codieren</string>
-    <string name="t_826843a90f6b022b" formatted="false">Audio auf der CPU statt auf dem Bluetooth-Chip codieren</string>
     <string name="t_718066bde034b8b3" formatted="false">Verschlüsselt</string>
+    <string name="t_69b08a6050c0cc41" formatted="false">Verschlüsselt, wenn das Netzwerk es unterstützt.</string>
+    <string name="t_febd4f7c9faff305" formatted="false">Verschlüsselt, nur über diesen Anbieter.</string>
     <string name="t_367a13a40ed8a93c" formatted="false">Verschlüsselung</string>
-    <string name="t_154ff54aeda1b0ac" formatted="false">Verschlüsselt DNS, wenn der DNS-Server deines Netzwerks es unterstützt.</string>
-    <string name="t_9f1109fa59adb0d4" formatted="false">Erweiterte Benachrichtigungen: intelligente Antworten, Aktionen und Sortierung</string>
     <string name="t_b47a4f3214c0bef9" formatted="false">Erweitertes Open</string>
     <string name="t_5f343a43e7ea9f91" formatted="false">Fehler</string>
     <string name="t_e8ca2e02e62a625e" formatted="false">Ethernet-Tethering</string>
-    <string name="t_35137cb83f7d2e3c" formatted="false">Ethernet • USB-Tethering</string>
-    <string name="t_65f899d1827e780f" formatted="false">Jede App kann für geteilten Bildschirm und Fenster in der Größe angepasst werden</string>
-    <string name="t_7ee03f325a34c5da" formatted="false">Jedes Mal, wenn eine App stoppt</string>
-    <string name="t_3138bf278bfaef8d" formatted="false">Alles oben, was an ist</string>
+    <string name="t_eced490437a58df4" formatted="false">Ethernet, USB-Tethering</string>
+    <string name="t_4951867b6bb71825" formatted="false">Auch nach 7 Tagen ohne Nutzung</string>
+    <string name="t_bee646b9ad420c89" formatted="false">Alle Einstellungen des Telefons, roh. Ein falscher Wert kann Funktionen kaputtmachen oder den Start verhindern.\n\nÄnderungen gelten sofort. Rückgängig macht die Änderungen rückgängig, die bei geöffneter Seite gemacht wurden.</string>
     <string name="t_21a7e1e4c091abf1" formatted="false">Alles andere</string>
-    <string name="t_2a50a26015705b39" formatted="false">Alles andere für dieses Konto</string>
-    <string name="t_4a38030f2f2c54df" formatted="false">Alles andere für die Benachrichtigungen dieser App</string>
     <string name="t_43b124b5dcec3779" formatted="false">Ausgezeichnet</string>
     <string name="t_83b2a3249e9a6835" formatted="false">Nur ausgezeichnet</string>
+    <string name="t_a7c97ef08e7c6993" formatted="false">Ausnahmen, Zeitpläne</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">Ausklappen</string>
     <string name="t_79f09ec1e893daa9" formatted="false">APK exportieren</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">APKs exportieren</string>
     <string name="t_7db4102f62721412" formatted="false">Exportiert</string>
     <string name="t_6a62419988088e2b" formatted="false">Ausdrucksstark</string>
-    <string name="t_4c7dd6c9b3308391" formatted="false">Zusätzliche Optionen für die Wi-Fi-Display-Zertifizierung (Miracast)</string>
-    <string name="t_4994e29af197e26b" formatted="false">Zusätzliche Herstellerprotokolle in Fehlerberichten · Neustart zum Anwenden</string>
     <string name="t_c9a13564af391303" formatted="false">Augenkomfortschutz</string>
     <string name="t_bf9c5c5a8e5efad4" formatted="false">Fehlgeschlagen</string>
     <string name="t_198f498517ea3a13" formatted="false">Mittel</string>
     <string name="t_bb354c2c179f0332" formatted="false">Mittel oder besser</string>
     <string name="t_99e3672d0ff5968a" formatted="false">Schnellladen</string>
     <string name="t_bf439c929e8119cc" formatted="false">Schnelles kabelloses Laden</string>
-    <string name="t_df1bea5cc6eb82f3" formatted="false">Schneller mit einem unterstützten kabellosen Ladegerät; kann lauter und wärmer sein</string>
     <string name="t_51ba5321a04109cd" formatted="false">Favorit</string>
     <string name="t_20a500234e838dda" formatted="false">Favoriten</string>
     <string name="t_c55142c9d4481068" formatted="false">Dateiübertragung (MTP)</string>
     <string name="t_803ce7e1a2294d50" formatted="false">Dateien</string>
     <string name="t_e5126744de97d567" formatted="false">Fingerabdruck und Gesicht</string>
     <string name="t_1a0e931aec6ffa2e" formatted="false">Finger auf einem verbundenen Touchpad</string>
-    <string name="t_b30418ddb27dcee" formatted="false">Laden kurz vor dem Abstecken abschließen</string>
     <string name="t_a2dccadd8d729353" formatted="false">Zuerst installiert</string>
-    <string name="t_31a6388e6dd2b1bc" formatted="false">Bildschirm blinkt, wenn eine App lange Arbeit im Hauptthread erledigt</string>
-    <string name="t_8454f841145b8953" formatted="false">Fenster blinken beim Neuzeichnen · benötigt Root</string>
+    <string name="t_b65ff399b1cc721d" formatted="false">Bildschirm blinkt, wenn eine App im Hauptthread langsam ist</string>
     <string name="t_6a8a82c4b9eca876" formatted="false">Flugmodus</string>
     <string name="t_adf6223e1cc7206f" formatted="false">Flugmodus schaltet aus</string>
-    <string name="t_48b7c599b6c17c18" formatted="false">Schwebende Fenster wie am Desktop · Telefon nach der Änderung neu starten</string>
     <string name="t_689b2a9b45c7ecc3" formatted="false">Ordner · %1$s</string>
     <string name="t_d4d3a1e6f32602ca" formatted="false">Ordner</string>
     <string name="t_87294b23a66e0f13" formatted="false">Ordner werden mit allem Inhalt gelöscht. Das kann nicht rückgängig gemacht werden.</string>
     <string name="t_f3e2cc913ceeb4b1" formatted="false">Wie System</string>
     <string name="t_79cf7850d9327f0" formatted="false">Schriftart</string>
     <string name="t_2fa75e03e50dbb21" formatted="false">Schriftgröße und -stil</string>
-    <string name="t_243840a9d519d0eb" formatted="false">Schriftgröße, Bildschirm-Timeout und mehr</string>
     <string name="t_1df4de03bf2cfd4b" formatted="false">Für %1$s</string>
-    <string name="t_5621e93adad1f57c" formatted="false">Für Tastaturen, die der Systemeinstellung folgen</string>
-    <string name="t_7d28f5d22dad15ce" formatted="false">Für gerootete Telefone. Cody Settings führt seine Befehle über su aus, daher muss nach einem Neustart nichts gestartet werden. Dein Root-Manager (Magisk, KernelSU…) fragt einmal.</string>
-    <string name="t_ede683be0678ce75" formatted="false">Für gerootete Telefone: funktioniert ohne Shizuku</string>
-    <string name="t_7663e812f744509f" formatted="false">Für das ganze Telefon: Hintergrunddaten für Apps stoppen, die nicht uneingeschränkt sind</string>
+    <string name="t_e27b5318279c8020" formatted="false">Zum Testen von Miracast</string>
+    <string name="t_24a5928e20e0dc43" formatted="false">Für App-Nutzung, Speicher und Datenverbrauch.</string>
+    <string name="t_7f7ed70072549373" formatted="false">Für Displayschutzfolien</string>
+    <string name="t_3b434cd736fb3224" formatted="false">Für das ganze Telefon</string>
     <string name="t_4a498dc6bfc63b52" formatted="false">4x MSAA erzwingen</string>
     <string name="t_dfe769196881e7be" formatted="false">Aktivitäten als in der Größe veränderbar erzwingen</string>
     <string name="t_8e39ee7c04b56fab" formatted="false">Apps auf externem Speicher erzwingen</string>
@@ -522,10 +468,9 @@
     <string name="t_6bbdd7bf928eed86" formatted="false">1 Netzwerk entfernen?</string>
     <string name="t_92aa72f1fd27bcd" formatted="false">Entfernt</string>
     <string name="t_887f0ad2a1f07540" formatted="false">Freiform-Fenster</string>
+    <string name="t_f76279e65d1fd559" formatted="false">Aus UAD-ng</string>
     <string name="t_8138e8742e12f2ca" formatted="false">Aus der vorherigen Sitzung</string>
-    <string name="t_aa14db4d32d06313" formatted="false">Aus der Liste des Universal Android Debloater (UAD-ng)</string>
     <string name="t_7c0555a30db54a3c" formatted="false">Vom Netzwerk</string>
-    <string name="t_1fd42211eea94f23" formatted="false">Von diesem Telefon; das Konto selbst wird nicht gelöscht</string>
     <string name="t_a85bc942e6a3cf70" formatted="false">Obstsalat</string>
     <string name="t_1fd15b6a0d8e4c41" formatted="false">Gamecontroller</string>
     <string name="t_c3ac225273c8316b" formatted="false">Allgemein</string>
@@ -556,33 +501,24 @@
     <string name="t_2f656942b55b9d9b" formatted="false">Gesundheitsgerät</string>
     <string name="t_1b8e8d6f7826c0af" formatted="false">Hörzugriff</string>
     <string name="t_d1c88b00c67eb8bd" formatted="false">Hörgerät</string>
-    <string name="t_84508829e83d5846" formatted="false">Hilft Android bei der Wahl der Toneinstellungen (z. B. räumlicher Klang)</string>
     <string name="t_e596d1dfb9b6a1c3" formatted="false">Verborgenes Netzwerk</string>
-    <string name="t_222cc2abc664ce4c" formatted="false">Versteckte Einstellungen benötigen Shizuku (kein Root nötig).</string>
-    <string name="t_d525ec90c6227ef5" formatted="false">Versteckte Einstellungen • Nur-ADB-Optimierungen</string>
+    <string name="t_27af147a7432539d" formatted="false">Versteckte Einstellungen, Nur-ADB-Optimierungen</string>
     <string name="t_9df212d89cab196d" formatted="false">Ausblenden</string>
     <string name="t_2b448992241584f6" formatted="false">%1$s-Einstellungen ausblenden?</string>
     <string name="t_f0e7736d07249d89" formatted="false">Inhalte im gesperrten Zustand verbergen</string>
     <string name="t_a76336edeac056d9" formatted="false">Hotspot-Namen verbergen</string>
-    <string name="t_f1a93420ea6760ce" formatted="false">Bereits gesehene ausblenden</string>
     <string name="t_452f791e0ff6a13e" formatted="false">Passwort verbergen</string>
     <string name="t_30f48557c2b8c874" formatted="false">Pop-ups ausblenden, in der Liste behalten</string>
     <string name="t_d4858e32875f5c43" formatted="false">Vollständig ausblenden</string>
     <string name="t_9deeefd89ca8a81d" formatted="false">Hoch</string>
-    <string name="t_d48ebadc0b93c5b3" formatted="false">Höhere Empfindlichkeit, für Displayschutzfolien</string>
     <string name="t_58c754018ec47b5f" formatted="false">Verlauf</string>
     <string name="t_6abb1cd87fe0114e" formatted="false">Start</string>
     <string name="t_3daf6f144957bb99" formatted="false">Startbildschirm (Launcher)</string>
     <string name="t_1976959104430e92" formatted="false">Startordner</string>
     <string name="t_9749d19ab07279f6" formatted="false">Startbildschirm</string>
-    <string name="t_2dae19e32835225e" formatted="false">Start- und Sperrbildschirm</string>
     <string name="t_c65237850f0b7063" formatted="false">Hotspot-MAC-Adresse</string>
-    <string name="t_972f467c4fd24668" formatted="false">Seite für Hotspot und Tethering</string>
     <string name="t_5d3dc6a7d60d082f" formatted="false">Hotspot-Name</string>
-    <string name="t_c25efa741fe5e391" formatted="false">Wie viele Audiogeräte gleichzeitig verbunden sein können</string>
-    <string name="t_b209469602c31807" formatted="false">Wie viel der Bluetooth-Stack ins Protokoll schreibt</string>
     <string name="t_577f7196b56fc2fe" formatted="false">Verstanden</string>
-    <string name="t_8c4664381b7378b4" formatted="false">IKEv2/IPSec, wie in Androids VPN-Einstellungen</string>
     <string name="t_cfcbb82592346894" formatted="false">IP-Adresse</string>
     <string name="t_980523df36aacd9" formatted="false">IP-Einstellungen</string>
     <string name="t_50288d3a7afef4b8" formatted="false">IPSec-ID</string>
@@ -591,15 +527,9 @@
     <string name="t_68d4dd16d9106d0" formatted="false">Symbol</string>
     <string name="t_2de0c4be00fb733c" formatted="false">Erkennt Anrufer, blockiert Spam</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">Wurde Shizuku über ADB gestartet, stoppt es ebenfalls, und diese App verliert den Zugriff, bis du es wieder startest.</string>
-    <string name="t_40dfeabdb1d00e3e" formatted="false">Wenn du sie im Flugmodus wieder einschaltest, bleiben sie beim nächsten Mal an</string>
-    <string name="t_ae56d901a6e6890a" formatted="false">Datensparmodus für diese App ignorieren</string>
-    <string name="t_be82e32b3854169a" formatted="false">Bild…</string>
+    <string name="t_1c1cf72ed3aa8ba8" formatted="false">Bild...</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">Sofort</string>
-    <string name="t_8f584a2a5e63af2d" formatted="false">In Androids App-Info › Speicher</string>
-    <string name="t_f2c5456b8021af7f" formatted="false">In Androids „Bitte nicht stören“-Einstellungen</string>
     <string name="t_391ca4715a3e7cc0" formatted="false">Im Display</string>
-    <string name="t_d3e88d0992ddda69" formatted="false">In One UIs SIM-Manager: Anrufe auf einer SIM annehmen, während die andere besetzt ist</string>
-    <string name="t_d49605b3e60d782c" formatted="false">In dp, 240–1600. Größer = alles kleiner. Ändert die Bildschirmdichte.</string>
     <string name="t_9d878d120888243d" formatted="false">In Verwendung</string>
     <string name="t_d94de2fa1e74e961" formatted="false">Berührungsempfindlichkeit erhöhen</string>
     <string name="t_5fadf4ddcf8b6105" formatted="false">Info-Pillen</string>
@@ -613,21 +543,17 @@
     <string name="t_ce7320fb9a507327" formatted="false">Updates beim Neustart des Telefons installieren</string>
     <string name="t_10e80d4c01c3cc21" formatted="false">Installiert</string>
     <string name="t_7fe298628b703eee" formatted="false">Installiert von</string>
+    <string name="t_934a9b011d449887" formatted="false">Internet &gt; Kabel</string>
+    <string name="t_815b215f3f46c5ac" formatted="false">Internet &gt; Mobile Daten</string>
+    <string name="t_3d0e165c6415a03e" formatted="false">Internet &gt; Privates DNS</string>
+    <string name="t_9ca6e62de70336e0" formatted="false">Internet &gt; WLAN</string>
+    <string name="t_41db39279bea4611" formatted="false">Internet &gt; WLAN &gt; WLAN-Einstellungen</string>
     <string name="t_d86edde0025fb8" formatted="false">Internetfreigabe</string>
-    <string name="t_514cb15ba56b53cd" formatted="false">Internet › Kabel</string>
-    <string name="t_4888076dbc34d512" formatted="false">Internet › Mobile Daten</string>
-    <string name="t_86b926bc4c9714ec" formatted="false">Internet › Privates DNS</string>
-    <string name="t_25cb714c725a0b76" formatted="false">Internet › WLAN</string>
-    <string name="t_8d0a6d704677903d" formatted="false">Internet › WLAN › WLAN-Einstellungen</string>
     <string name="t_1fa8f60b5865e873" formatted="false">Ungültiger Name</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">Die Kopplung ist aufgehoben; es muss erneut gekoppelt werden, um sich zu verbinden.</string>
-    <string name="t_6f3ddb21b44f6488" formatted="false">Seine Nachrichten, Kontakte und anderen Daten werden von diesem Telefon entfernt. Das Konto selbst bleibt, und du kannst es wieder hinzufügen.</string>
+    <string name="t_8d7ea22b59a64018" formatted="false">Seine Daten werden von diesem Telefon entfernt. Das Konto selbst bleibt.</string>
     <string name="t_bd774850534bffa4" formatted="false">Passwort und Einstellungen werden von diesem Telefon entfernt.</string>
-    <string name="t_6891b9620344e858" formatted="false">Diesem Netzwerk automatisch beitreten, wenn es in Reichweite ist</string>
     <string name="t_19f69fb76ba7bc19" formatted="false">ADB-Autorisierungen behalten</string>
-    <string name="t_4e4361d4b19a4db2" formatted="false">Mobile Daten im WLAN eingeschaltet lassen, für schnelleren Wechsel (mehr Akkuverbrauch)</string>
-    <string name="t_af063832c5fcc5d4" formatted="false">Mobile Daten im WLAN bereithalten, für schnelleren Wechsel (mehr Akkuverbrauch)</string>
-    <string name="t_6bcf7136946d816" formatted="false">Benachrichtigungen der letzten 24 Stunden behalten</string>
     <string name="t_506b6a19d12f414c" formatted="false">Schlüssel</string>
     <string name="t_c1b9bbbdff766e98" formatted="false">Schlüssel oder Wert</string>
     <string name="t_868a566fb9603774" formatted="false">Tastatur</string>
@@ -636,7 +562,7 @@
     <string name="t_eb41ce5494e9fad0" formatted="false">Tastaturtöne</string>
     <string name="t_bfaaef00898e0d4e" formatted="false">Tastaturvibration</string>
     <string name="t_efcf950b3cc4fc3b" formatted="false">Sprache</string>
-    <string name="t_7316c2d9db394089" formatted="false">Sprache • Datum und Uhrzeit • Tastatur • Zurücksetzen</string>
+    <string name="t_6ac8dc5c18e1f4a9" formatted="false">Sprache, Datum und Uhrzeit, Tastatur, Zurücksetzen</string>
     <string name="t_42b68a1842b8ae58" formatted="false">Sprachen</string>
     <string name="t_c8736ef79380e634" formatted="false">Groß</string>
     <string name="t_1d0bd4afa40748f2" formatted="false">Größer</string>
@@ -648,39 +574,28 @@
     <string name="t_b91d1be10eb2c7da" formatted="false">Zuletzt aktualisiert</string>
     <string name="t_6d3f81dc4bcacbda" formatted="false">Zuletzt verwendet</string>
     <string name="t_b4596c1dff3fe97c" formatted="false">Zuletzt verwendet: benötigt Nutzungszugriff</string>
-    <string name="t_ad4bc1528e56e511" formatted="false">Weniger Bewegung auf dem Bildschirm</string>
-    <string name="t_c6b5291a80e7937e" formatted="false">Apps im Hintergrund starten und laufen lassen</string>
-    <string name="t_4ae5ccdfd23f696f" formatted="false">App mobile Daten nutzen lassen, während du sie nicht nutzt</string>
-    <string name="t_13bb85314e3d0a80" formatted="false">Gerät Nachrichten lesen und senden lassen</string>
-    <string name="t_4b3c326f792309e3" formatted="false">Gerät sie lesen lassen (z. B. ein Autoset)</string>
-    <string name="t_f2d9c07a88dcbfb7" formatted="false">Gerät die SIM dieses Telefons nutzen lassen</string>
-    <string name="t_1f4a11c0f597f004" formatted="false">Modem den Hotspot-Verkehr übernehmen lassen; ausschalten, wenn Tethering Probleme macht</string>
-    <string name="t_f64fc4e940e04671" formatted="false">Telefon Tags und Karten lesen lassen, nicht nur bezahlen</string>
+    <string name="t_12344075a2f85801" formatted="false">Weniger sicher</string>
     <string name="t_3b0ab4b52326316f" formatted="false">Hell</string>
-    <string name="t_cfde2f84317758ff" formatted="false">Bildschirm einschalten, wenn eine Benachrichtigung eingeht</string>
-    <string name="t_f0c7dd4694b89047" formatted="false">Begrenzen, wie oft Apps suchen dürfen; aus lässt sie so oft suchen, wie sie wollen</string>
     <string name="t_d1e30dae7512a61" formatted="false">Link-Auswahl</string>
     <string name="t_2d6d3350475191b6" formatted="false">Verbindungsgeschwindigkeit</string>
     <string name="t_3d249bb480032121" formatted="false">Liste</string>
-    <string name="t_206c69b39179c07" formatted="false">Geräte in der Nähe anzeigen, die nur eine Adresse haben</string>
-    <string name="t_5360d33e7f91fb81" formatted="false">Wird geladen…</string>
+    <string name="t_49730f3d5751a433" formatted="false">Wird geladen...</string>
     <string name="t_d48fd3ffe411051e" formatted="false">Lokales Netzwerk</string>
     <string name="t_ee2fcaedf9743ec6" formatted="false">Standort</string>
     <string name="t_2f74875ee0868d8f" formatted="false">Orte</string>
     <string name="t_7855626bbc38b871" formatted="false">Nach Ausschalten des Bildschirms sperren</string>
     <string name="t_4d9bef7b8632d74a" formatted="false">Sperrbildschirm</string>
+    <string name="t_b0f386072cbb1964" formatted="false">Sperrbildschirm &gt; Benachrichtigungen</string>
     <string name="t_790b7cde0105b1b0" formatted="false">Benachrichtigungsstil auf dem Sperrbildschirm</string>
-    <string name="t_d29f16d7873bcc63" formatted="false">Sperrbildschirm › Benachrichtigungen: nur Symbole oder Details</string>
     <string name="t_8c2d4d3ef2bb635e" formatted="false">Sperren</string>
-    <string name="t_4fd3851ce275e9b2" formatted="false">Vollständige NFC-Pakete protokollieren (kann private Daten enthalten) · Neustart zum Anwenden</string>
     <string name="t_2c124ae5a4d44476" formatted="false">Logger-Puffergröße</string>
     <string name="t_4f1ad6b48a5df506" formatted="false">Protokolle</string>
     <string name="t_4efbcab48a433013" formatted="false">Lang</string>
     <string name="t_80bf2f4bc9f50a0f" formatted="false">Halte eine Einstellung gedrückt und wähle Favorit, um sie hier anzuheften</string>
     <string name="t_7cba76b200e22d90" formatted="false">Start- oder Ein/Aus-Taste lange drücken</string>
     <string name="t_4efeeeb48a45a316" formatted="false">Aussehen</string>
-    <string name="t_b44d6dc1f672ce82" formatted="false">Suche nach Geräten…</string>
-    <string name="t_469a5a731eaf4a08" formatted="false">Suche nach Netzwerken…</string>
+    <string name="t_9bf181be82509960" formatted="false">Suche nach Geräten...</string>
+    <string name="t_5d73266f3407c082" formatted="false">Suche nach Netzwerken...</string>
     <string name="t_24f3a319b88552c1" formatted="false">Niedrig</string>
     <string name="t_c66cacb995ba26c8" formatted="false">MAC-Adresse</string>
     <string name="t_cac3d99be1632c3d" formatted="false">MAP-Version</string>
@@ -697,28 +612,27 @@
     <string name="t_345119f53ff64977" formatted="false">Maximal verbundene Audiogeräte</string>
     <string name="t_884a5647fa0de505" formatted="false">Maximal verbundene Geräte</string>
     <string name="t_5fe07367c7f87af0" formatted="false">Maximale Verbindungsgeschwindigkeit</string>
+    <string name="t_f2964321cdd5cce6" formatted="false">Kann private Daten enthalten · zum Anwenden neu starten</string>
     <string name="t_218eb1e8460b2bf5" formatted="false">Kann sich öffnen, wenn ein Tag gelesen wird</string>
     <string name="t_72f2a02e2a5a4ee3" formatted="false">Medien</string>
     <string name="t_a8cec94f691e132d" formatted="false">Medien-Audio</string>
     <string name="t_ac6bdc71f750ac96" formatted="false">Mittel</string>
     <string name="t_16e1bead7b9c95ce" formatted="false">Arbeitsspeicher</string>
     <string name="t_fcf1a696879baa3a" formatted="false">Arbeitsspeicher und Akku</string>
-    <string name="t_38deda8e09adcec7" formatted="false">Arbeitsspeicher • Aktive Dienste</string>
+    <string name="t_c021a1a5da99a4cf" formatted="false">Arbeitsspeicher, Aktive Dienste</string>
     <string name="t_436926ded8d0cb66" formatted="false">Nachrichtenzugriff</string>
     <string name="t_b676be4bcb285e3a" formatted="false">Version des Nachrichtenzugriffsprotokolls</string>
     <string name="t_bdeedc1c60306b35" formatted="false">Nachrichten</string>
     <string name="t_94bc2188912d9fb3" formatted="false">Getaktet</string>
     <string name="t_e108c98af8cf88a9" formatted="false">Getaktetes Netzwerk</string>
-    <string name="t_e7148f93ebbe1b65" formatted="false">Getaktete Netzwerke begrenzen Hintergrunddaten</string>
     <string name="t_232f88877550dfa9" formatted="false">Mikrofon</string>
-    <string name="t_c6ff9391c795c632" formatted="false">Bildschirme spiegeln wie für Arabisch oder Hebräisch · Apps neu öffnen</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">Sonstiges</string>
     <string name="t_f2c36116e2e60835" formatted="false">Mobile Daten</string>
     <string name="t_f184e895c820fa6" formatted="false">Mobile Daten im Ausland</string>
     <string name="t_7de5ad5d335afec" formatted="false">Mobile Daten immer aktiv</string>
     <string name="t_74be5d99dd9013ba" formatted="false">Mobile Daten nutzen %1$s</string>
     <string name="t_897003a37f2f58fb" formatted="false">Mobile Daten · %1$s</string>
-    <string name="t_d10a96279bac2090" formatted="false">Mobiler Hotspot • Tethering</string>
+    <string name="t_675f83e8e7017a74" formatted="false">Mobiler Hotspot, Tethering</string>
     <string name="t_5da52af9b083c29a" formatted="false">Modell</string>
     <string name="t_f3b0ae12a710300" formatted="false">Mäßig</string>
     <string name="t_cdc866929361f637" formatted="false">Modi und Routinen</string>
@@ -727,17 +641,16 @@
     <string name="t_4eb8bdcb91fba65c" formatted="false">Monochromasie</string>
     <string name="t_6e04f937a9b38cd0" formatted="false">Monochrom</string>
     <string name="t_37a9e8aec5713460" formatted="false">Mehr</string>
-    <string name="t_d45db27c4e5b7129" formatted="false">Mehr Details in den WLAN-Protokollen und Signalinfos pro Netzwerk</string>
     <string name="t_341ed33ac0211954" formatted="false">Die meisten Eigenschaften lassen sich nur mit Root ändern; persist.*-Eigenschaften überstehen einen Neustart.</string>
     <string name="t_767e4dc037fad14c" formatted="false">Moto-Gesten</string>
     <string name="t_c9c056f95c9058c4" formatted="false">Maus</string>
     <string name="t_ed8eeb5d0ced7ccf" formatted="false">Maus und Touchpad</string>
     <string name="t_b233557012dcb328" formatted="false">Nach unten</string>
     <string name="t_5adef106c51a9698" formatted="false">Hierher verschieben (%1$s)</string>
-    <string name="t_30a3a0941c9d2b" formatted="false">Verschieben nach…</string>
+    <string name="t_a6091f9cfbb31d29" formatted="false">Verschieben nach...</string>
     <string name="t_4ea0f21fc2a338a1" formatted="false">Nach oben</string>
     <string name="t_e386e0f96b1aefd0" formatted="false">Verschoben</string>
-    <string name="t_35e818ae6dea79b1" formatted="false">Wird verschoben…</string>
+    <string name="t_841f14afbc8ec0a3" formatted="false">Wird verschoben...</string>
     <string name="t_f6040a1a17a56955" formatted="false">Mehrere Fenster</string>
     <string name="t_2ab5647dd3d1dee3" formatted="false">Mehrere Fenster für alle Apps</string>
     <string name="t_8af42fed56163464" formatted="false">Musik und Audio</string>
@@ -745,38 +658,41 @@
     <string name="t_d5a172c4edfd637a" formatted="false">Muss eine ganze Zahl sein</string>
     <string name="t_e0f67eae944f8f94" formatted="false">Stummschalten</string>
     <string name="t_926932a6033194d0" formatted="false">Stumm</string>
+    <string name="t_1c0eca8573594bda" formatted="false">NFC &gt; NFC-Einstellungen</string>
     <string name="t_22ea90ec695b9726" formatted="false">Ungefiltertes NFC-NCI-Protokoll</string>
     <string name="t_53a184ca34c864b3" formatted="false">NFC-Energiesparen</string>
     <string name="t_df0274984fec0e53" formatted="false">NFC-Einstellungen</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">Ausführliches NFC-Herstellerprotokoll</string>
-    <string name="t_9732e1a76996f16e" formatted="false">NFC • Kontaktlose Zahlungen</string>
-    <string name="t_6038a95f63c122e4" formatted="false">NFC › NFC-Einstellungen</string>
+    <string name="t_e601470ace6f7256" formatted="false">NFC, Kontaktlose Zahlungen</string>
     <string name="t_23b871f8dd020720" formatted="false">Gemeldeter Name</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">Native Bibliotheken</string>
     <string name="t_6be9a291653c4f76" formatted="false">Natürlich</string>
     <string name="t_49c582a066f92a2c" formatted="false">Optionen der Navigationsleiste</string>
+    <string name="t_6e72e54c3f597cb3" formatted="false">In der Nähe gespeicherter Netzwerke, z. B. zu Hause</string>
     <string name="t_e701371577ce22ea" formatted="false">In der Nähe</string>
     <string name="t_69f778a9e7ead729" formatted="false">Geräte in der Nähe</string>
     <string name="t_afdd1a969c5127b9" formatted="false">Benötigt von</string>
+    <string name="t_c402f049b5bfa48c" formatted="false">Für versteckte Einstellungen nötig.</string>
     <string name="t_ca8625b52cd6471c" formatted="false">Benötigt Android 12 oder neuer</string>
     <string name="t_407b9e3fa839326d" formatted="false">Benötigt Shizuku</string>
+    <string name="t_7db7354230c21cdc" formatted="false">Braucht Shizuku. Starte es, erlaube Cody Settings und versuche es erneut.</string>
+    <string name="t_a6ff542b3e078e1a" formatted="false">Braucht Root</string>
     <string name="t_9feb1a1345ccc3e5" formatted="false">Netzwerk</string>
     <string name="t_9e901c7a0629522e" formatted="false">Netzwerkzugriff (PANU)</string>
     <string name="t_2a7072fa3eb47a0f" formatted="false">Netzwerk-Zugangspunkt</string>
     <string name="t_4377c20b0a5396fc" formatted="false">Netzwerkname</string>
     <string name="t_ea2105d66a4ee587" formatted="false">Netzwerktyp</string>
-    <string name="t_475b0291da01f9fc" formatted="false">Netzwerke • Gespeicherte Netzwerke</string>
+    <string name="t_c32711f64d9c8bd4" formatted="false">Netzwerke, Gespeicherte Netzwerke</string>
     <string name="t_8b97ea84af17c029" formatted="false">Nie</string>
     <string name="t_14cee951b8294bd" formatted="false">Neue Datei</string>
     <string name="t_71973c77591ace07" formatted="false">Neuer Ordner</string>
-    <string name="t_366a087f4b9d7cc6" formatted="false">Neueste oder größte zuerst</string>
-    <string name="t_aef74dcecadbebdc" formatted="false">Neben dem Akkusymbol</string>
     <string name="t_311f1d9555183c0b" formatted="false">Kein Ethernet-Adapter verbunden. Schließe einen USB-C-Ethernet-Adapter an, um ein kabelgebundenes Netzwerk zu nutzen.</string>
     <string name="t_d418426b4fa7536c" formatted="false">Keine VPN-Apps installiert</string>
     <string name="t_1af270d489c53795" formatted="false">Kein VPN verbunden</string>
     <string name="t_b34bca9a3dac4366" formatted="false">Keine Konten</string>
     <string name="t_beff97e57ece3658" formatted="false">Keine App kann %1$s öffnen</string>
     <string name="t_b78a50a8452e3bb3" formatted="false">Keine App kann XML-Dateien öffnen</string>
+    <string name="t_fd7c7916367856cf" formatted="false">Keine Hintergrundaktivität</string>
     <string name="t_16a616ce34ed4be7" formatted="false">Keine Hintergrundprozesse</string>
     <string name="t_c804cd8774cc9840" formatted="false">Kein Browser zum Öffnen von %1$s</string>
     <string name="t_7f0f97201fd86bd3" formatted="false">Kein Kabel</string>
@@ -788,8 +704,8 @@
     <string name="t_863b1e35dc70d3b3" formatted="false">Keine Favoriten</string>
     <string name="t_3a3cfba95a3f6878" formatted="false">Noch kein Verlauf</string>
     <string name="t_8a5b5cf0c527b2ff" formatted="false">Kein Internet</string>
-    <string name="t_3b7775732f0f93a0" formatted="false">Kein Internet, außer das durchgehend aktive VPN ist verbunden</string>
     <string name="t_fd0dcab6acf65c1d" formatted="false">Kein Limit</string>
+    <string name="t_f600139152f92132" formatted="false">Keine Einschränkungen im Hintergrund</string>
     <string name="t_23746efdb2320d43" formatted="false">Noch keine Protokolle</string>
     <string name="t_28d7266643f5992f" formatted="false">Keine Treffer</string>
     <string name="t_4ceeb283d9a9c07" formatted="false">Noch keine Netzwerke gefunden</string>
@@ -800,8 +716,7 @@
     <string name="t_d392b9c83a742d96" formatted="false">Keine Berechtigungen</string>
     <string name="t_5c629acac3bb59a3" formatted="false">Keine passenden Berechtigungen</string>
     <string name="t_e0daafdf9f32c11" formatted="false">Keine Druckdienste installiert</string>
-    <string name="t_2543bde8f5b75558" formatted="false">Keine Einschränkungen / Energiesparen pro App</string>
-    <string name="t_635b4b7555ebd573" formatted="false">Kein Root nötig. Wird benötigt, um versteckte Einstellungen zu ändern, System-Apps zu deinstallieren, Berechtigungen umzuschalten und mehr. Shizuku muss nach jedem Neustart erneut gestartet werden.</string>
+    <string name="t_d336e33ea48b37b4" formatted="false">Kein Root nötig. Muss nach jedem Neustart neu gestartet werden.</string>
     <string name="t_73dfff7dfb281b44" formatted="false">Keine gespeicherten Netzwerke</string>
     <string name="t_34c12c9c1cba8f74" formatted="false">Kein Hersteller gewählt</string>
     <string name="t_5951987fa4147337" formatted="false">Noch keine Herstellereinstellungen</string>
@@ -811,9 +726,11 @@
     <string name="t_3db23f129a37e967" formatted="false">Keine erlaubt</string>
     <string name="t_536669c5594e928b" formatted="false">Keine Standard-App</string>
     <string name="t_7e9563a06ea70662" formatted="false">Nicht zugelassen</string>
+    <string name="t_e6c7d72ddc0dfa44" formatted="false">Nicht verfügbar · zum Wiederholen tippen</string>
     <string name="t_801ca3f7c573aebd" formatted="false">Nicht verbunden</string>
     <string name="t_60e9ea57e595dcd0" formatted="false">Verbindet nicht, weil</string>
     <string name="t_c59ddd86a2394bd6" formatted="false">Nicht verschlüsselt</string>
+    <string name="t_48b63c5a75c1668" formatted="false">Nicht verschlüsselt.</string>
     <string name="t_123432026eb60c9e" formatted="false">Nicht gefunden oder nicht erlaubt</string>
     <string name="t_7187d603258979dd" formatted="false">Nicht gewährt</string>
     <string name="t_e79b80af8c517928" formatted="false">Nicht in Reichweite</string>
@@ -842,19 +759,17 @@
     <string name="t_5fd69b63bc9cbdc8" formatted="false">Benachrichtigungston · SIM 1</string>
     <string name="t_1f2403a2b59b5294" formatted="false">Benachrichtigungsvibration</string>
     <string name="t_5be3c6d61cd9182f" formatted="false">Benachrichtigungen</string>
+    <string name="t_c2d0b9aaab0f6702" formatted="false">Benachrichtigungen &gt; Erweiterte Einstellungen</string>
+    <string name="t_10990e0bd60ce436" formatted="false">Benachrichtigungen &gt; Pop-up-Stil für Benachrichtigungen</string>
     <string name="t_3183f371dc47859" formatted="false">Benachrichtigungen auf dem Sperrbildschirm</string>
-    <string name="t_78041c16e5bd8008" formatted="false">Benachrichtigungen › Erweiterte Einstellungen › App-Symbole anzeigen</string>
-    <string name="t_373d72fa54c8e789" formatted="false">Benachrichtigungen › Erweiterte Einstellungen › Nach Zeit oder Priorität sortieren</string>
-    <string name="t_5106f3b76385d0ad" formatted="false">Benachrichtigungen › Pop-up-Stil: Kurz oder Detailliert</string>
     <string name="t_1f546a95983af1e9" formatted="false">Über öffentliche Netzwerke benachrichtigen</string>
     <string name="t_3763f519c347a9f7" formatted="false">Jetzt</string>
     <string name="t_aeaa8aa12ef78439" formatted="false">Jetzt %1$s pro Protokoll · bis zum Neustart</string>
     <string name="t_3141e8c20f8d2d26" formatted="false">Objekt-Push</string>
     <string name="t_302cbb19bf9a174a" formatted="false">Aus</string>
-    <string name="t_8cea5117e76a697d" formatted="false">Aus • Automatisch • Eigener Anbieter</string>
+    <string name="t_844f9416bf61d15f" formatted="false">Aus, Automatisch, Eigener Anbieter</string>
     <string name="t_91d5807b5b33550" formatted="false">An</string>
-    <string name="t_fb90292b7043d9b7" formatted="false">Auf App-Symbolen mit Benachrichtigungen</string>
-    <string name="t_cad96641a9d7f900" formatted="false">Kopple auf dem anderen Gerät mit diesem Telefon und wähle es für den Internetzugang (zum Beispiel „Join PAN“ oder „Verbinden über → Zugangspunkt“).</string>
+    <string name="t_cf0eae0568d4a2e" formatted="false">Kopple das andere Gerät mit diesem Telefon und wähle es für den Internetzugang.</string>
     <string name="t_9afae4d7b21e1e38" formatted="false">In dieser Android-Version lassen sich Name und Passwort nur in den Hotspot-Einstellungen von Android ändern.</string>
     <string name="t_e749b28c35f5df97" formatted="false">Auf diesem Telefon (Test)</string>
     <string name="t_a5f49f6085a8d5a8" formatted="false">An · PIN wird beim Start des Telefons abgefragt</string>
@@ -866,6 +781,7 @@
     <string name="t_a3974e857766b502" formatted="false">Einer pro Zeile. true/false und Zahlen behalten ihren Typ.</string>
     <string name="t_431323785810a067" formatted="false">Gilt nur im dunklen Design</string>
     <string name="t_d80341b164939151" formatted="false">Hier können nur Ordner in %1$s geöffnet werden</string>
+    <string name="t_9e56ae7125425ed7" formatted="false">Nur von diesem Telefon</string>
     <string name="t_920dc14aca71d2cd" formatted="false">Nur neue Benachrichtigungen</string>
     <string name="t_d42248dae309157f" formatted="false">Nur auf diesem Telefon; das Gerät behält seinen eigenen Namen.</string>
     <string name="t_9bdeefb69d59a0fe" formatted="false">Nur entfernen, wenn du weißt, was es tut</string>
@@ -881,12 +797,11 @@
     <string name="t_b59aa970080f03c7" formatted="false">Kamera mit der Ein/Aus-Taste öffnen</string>
     <string name="t_2b9653d007e9fb30" formatted="false">In den Android-Einstellungen öffnen</string>
     <string name="t_dcacd9366b02d9a0" formatted="false">In einer anderen App öffnen</string>
-    <string name="t_595f8308435acbb1" formatted="false">Links zu den Websites unten in dieser App öffnen</string>
     <string name="t_7b3937ab3e2aaee6" formatted="false">Manifest öffnen mit</string>
     <string name="t_2ae52699c706efac" formatted="false">Benachrichtigungsverlauf öffnen</string>
     <string name="t_9f22f21395e0c13e" formatted="false">Unterstützte Links öffnen</string>
     <string name="t_c0f76f21912d10fe" formatted="false">Links öffnen</string>
-    <string name="t_ea536ecac29bb481" formatted="false">Wird geöffnet…</string>
+    <string name="t_e065aac99a5b5d33" formatted="false">Wird geöffnet...</string>
     <string name="t_388e48e61cb4d40e" formatted="false">Öffnet</string>
     <string name="t_995858e1cb7632e1" formatted="false">Öffnet %1$s von %2$s Links</string>
     <string name="t_4ffa9de93878bf58" formatted="false">Öffnet in %1$s</string>
@@ -899,7 +814,6 @@
     <string name="t_c3135b99e4ad95c4" formatted="false">Andere NFC-Dienste</string>
     <string name="t_a7af90f8e9d0ff01" formatted="false">Andere Geräte sehen diesen Namen, wenn sie nach Bluetooth-Geräten suchen.</string>
     <string name="t_29bb31183a9cff7b" formatted="false">Sonstiges · %1$s</string>
-    <string name="t_edad561294da1bcc" formatted="false">Umrisse jeder Ansicht, Ränder</string>
     <string name="t_b971debc37bf0b54" formatted="false">Inhaber</string>
     <string name="t_4a79809f5996ab42" formatted="false">PAC-URL</string>
     <string name="t_b67983cba97774a6" formatted="false">PIN für diese SIM</string>
@@ -908,16 +822,15 @@
     <string name="t_2df72619ecf90e11" formatted="false">Koppeln</string>
     <string name="t_36b08539e89cc8e8" formatted="false">Gekoppelt</string>
     <string name="t_eb1658163c12a135" formatted="false">Gekoppelt von</string>
-    <string name="t_784ed09568569b31" formatted="false">Gekoppelte Geräte • Sichtbarkeit</string>
-    <string name="t_cf4c7c35993131a9" formatted="false">Wird gekoppelt…</string>
+    <string name="t_c3fe8662fa98613" formatted="false">Gekoppelte Geräte, Sichtbarkeit</string>
+    <string name="t_e479b8390aa0082b" formatted="false">Wird gekoppelt...</string>
     <string name="t_f6e1665c7022a1f8" formatted="false">Passwort</string>
     <string name="t_e718983ae077dd3c" formatted="false">Passwort kopiert</string>
     <string name="t_495cef2ea7399a86" formatted="false">Einfügen (%1$s)</string>
-    <string name="t_3567c2fa395d77b7" formatted="false">Einfügen in…</string>
+    <string name="t_1f6106f6c735d6f5" formatted="false">Einfügen in...</string>
     <string name="t_2e532e19ed477a56" formatted="false">Pfad</string>
     <string name="t_c0b4fd86772e0b1e" formatted="false">Pfad kopiert</string>
     <string name="t_861970714eaa9e7a" formatted="false">Mit der Standard-App bezahlen</string>
-    <string name="t_f728e9a39404fad0" formatted="false">Zahlungen und ÖPNV funktionieren nur bei entsperrtem Telefon</string>
     <string name="t_4854cd48f30ff8ee" formatted="false">Personen</string>
     <string name="t_a12e2373150a5c65" formatted="false">Leistung</string>
     <string name="t_c5fb00b25c7f5a02" formatted="false">Berechtigung</string>
@@ -929,7 +842,6 @@
     <string name="t_56a561b67193c5f3" formatted="false">Personalisierung</string>
     <string name="t_f1bc83d2509bafcf" formatted="false">Telefon</string>
     <string name="t_862dcd84c7898ff4" formatted="false">Telefon-Manager</string>
-    <string name="t_51f08704c4c91b84" formatted="false">Telefon und Gerät behalten getrennte Lautstärken; hilft bei zu lauten/leisen Geräten</string>
     <string name="t_6ff6d7a9bc01205e" formatted="false">Telefonname</string>
     <string name="t_98859ecbb0a8e178" formatted="false">Telefonbuchzugriff</string>
     <string name="t_5cdf4ff11ae69be1" formatted="false">Fotoübertragung (PTP)</string>
@@ -944,19 +856,16 @@
     <string name="t_b349f019a716a4fd" formatted="false">Schwach</string>
     <string name="t_fe4be62a7565edea" formatted="false">Pop-up-Benachrichtigungen</string>
     <string name="t_d9bc841b6dabb1b5" formatted="false">Pop-ups und Hinweise</string>
-    <string name="t_faf255defee2886a" formatted="false">Pop-ups • Sperrbildschirm • Verlauf</string>
+    <string name="t_806e8f29883e4cd0" formatted="false">Pop-ups, Sperrbildschirm, Verlauf</string>
     <string name="t_7573b1adee34fa08" formatted="false">Energiesparen</string>
     <string name="t_539fb5df8921371" formatted="false">Bevorzugte SIM</string>
     <string name="t_a43742dadeb39700" formatted="false">Bevorzugter Netzwerktyp</string>
     <string name="t_86462edb264b51e3" formatted="false">Präfixlänge</string>
-    <string name="t_df0cd95d6200e916" formatted="false">Ein/Aus-Taste zweimal drücken</string>
     <string name="t_faae2df6cbdc081c" formatted="false">Versehentliche Berührungen verhindern</string>
     <string name="t_4e81a9c552296568" formatted="false">Druckdienste</string>
-    <string name="t_ee28dba4e5754925" formatted="false">Druckdienste • Drucker</string>
+    <string name="t_2a0bd790c2cdd799" formatted="false">Druckdienste, Drucker</string>
     <string name="t_2c2866e2029a1793" formatted="false">Drucker oder Kamera</string>
-    <string name="t_7c1251dcb4fa173" formatted="false">Drucker, Dienst hinzufügen</string>
     <string name="t_b914414117f4de80" formatted="false">Drucken</string>
-    <string name="t_802d4e1af72bf266" formatted="false">Priorisierte und andere Unterhaltungen</string>
     <string name="t_bc79a012187d2605" formatted="false">Priorisierte Unterhaltungen</string>
     <string name="t_e78c02e9a98a0f47" formatted="false">Datenschutz</string>
     <string name="t_db1fa481d4461022" formatted="false">Datenschutz und Daten</string>
@@ -974,23 +883,22 @@
     <string name="t_82a3c431226671c8" formatted="false">Reines Schwarz</string>
     <string name="t_95eeb1b9349aa539" formatted="false">QR-Code-Scanner</string>
     <string name="t_b4830a22c4bdf114" formatted="false">Kacheln der Schnelleinstellungen</string>
-    <string name="t_49c2ca8cc76746d3" formatted="false">Leiser, wenn viele Benachrichtigungen gleichzeitig kommen</string>
     <string name="t_e5f3011f81f8dc89" formatted="false">Regenbogen</string>
     <string name="t_69b1dabb1ff2268c" formatted="false">Zufällig (bleibt gleich)</string>
     <string name="t_a61d4d496bab14b" formatted="false">Zufällige MAC</string>
     <string name="t_753e1cc20a08b81a" formatted="false">Jedes Mal zufällig</string>
     <string name="t_cab9a5266e7e79a5" formatted="false">NFC-Tags lesen</string>
     <string name="t_3be2bd5439206787" formatted="false">Jede Datei im Speicher lesen und ändern</string>
-    <string name="t_116b0aecc1deb48" formatted="false">Einstellungen werden gelesen…</string>
+    <string name="t_6cacfcad5575b742" formatted="false">Einstellungen werden gelesen...</string>
     <string name="t_752f979ba5e52e70" formatted="false">Empfänger</string>
     <string name="t_50ca07ae46d2f19" formatted="false">Empfänger</string>
     <string name="t_d3bd0fbd0fa2da7e" formatted="false">Zuletzt verwendet</string>
     <string name="t_12f6b3b9aa6fe76c" formatted="false">Empfohlen</string>
     <string name="t_8527a9223ebb83c3" formatted="false">Bildschirm ohne Nachfrage aufnehmen</string>
-    <string name="t_38d61f763bd07330" formatted="false">Zeichnet Bluetooth-Verkehr in Fehlerberichten auf; Bluetooth zum Anwenden neu starten</string>
     <string name="t_e8f8075b5379028f" formatted="false">Rot · Überprüfung fehlgeschlagen</string>
     <string name="t_7b7163270e57e8b4" formatted="false">Aktualisieren</string>
     <string name="t_e417446e59bc804e" formatted="false">Bildwiederholrate</string>
+    <string name="t_cf06700b9acb4cb2" formatted="false">Wieder installieren unter Apps &gt; Deinstalliert</string>
     <string name="t_b6cbd4f92ebaf5d8" formatted="false">Ähnlich</string>
     <string name="t_763aa38f2c8c971" formatted="false">Zugehörige Pakete</string>
     <string name="t_d5b6130b4937488c" formatted="false">Neu laden</string>
@@ -1005,15 +913,15 @@
     <string name="t_dbea9e1690a6b662" formatted="false">Konto entfernen</string>
     <string name="t_66537ba6d808ac74" formatted="false">Animationen entfernen</string>
     <string name="t_dd74ab09380074a3" formatted="false">Link-Auswahl entfernen</string>
-    <string name="t_a0cfb2e338dab02b" formatted="false">Berechtigungen entfernen, temporäre Dateien löschen und Benachrichtigungen stoppen, wenn die App einige Monate nicht genutzt wird</string>
     <string name="t_880577cf4c4817db" formatted="false">System-Apps entfernen?</string>
     <string name="t_7b0e8adeac67e93e" formatted="false">%1$s entfernt</string>
     <string name="t_f1aefc030e5239fe" formatted="false">Updates entfernt von</string>
     <string name="t_2761d068b4cc257b" formatted="false">Das Entfernen kann das System beschädigen oder eine Boot-Schleife auslösen</string>
     <string name="t_f16f7d127effa1e2" formatted="false">Das Entfernen kann einige Funktionen beeinträchtigen</string>
-    <string name="t_b343c51cf3383019" formatted="false">Das Entfernen der falschen System-App kann Anrufe, den Launcher, Updates oder den Start des Telefons beeinträchtigen. Jede App kann später unter Apps › Deinstalliert wieder installiert werden, aber ihre Daten sind weg.\n\nStartet das Telefon nicht mehr, bringt ein Zurücksetzen auf Werkseinstellungen alle Apps zurück.</string>
+    <string name="t_4c74d3044e630f2e" formatted="false">Das Entfernen der falschen System-App kann Anrufe, den Launcher oder den Start kaputtmachen. Du kannst sie unter Apps &gt; Deinstalliert wieder installieren, aber ihre Daten sind weg.\n\nStartet das Telefon nicht mehr, bringt ein Zurücksetzen auf Werkseinstellungen alle Apps zurück.</string>
     <string name="t_60320a18282b2b33" formatted="false">Umbenennen</string>
     <string name="t_a0327e0c415aa4d5" formatted="false">Umbenannt</string>
+    <string name="t_8c8514aa28a4321d" formatted="false">Apps zum Anwenden neu öffnen</string>
     <string name="t_c8dc8aef4a4c1f88" formatted="false">Neu anordnen</string>
     <string name="t_12da51796b782d5" formatted="false">Favoriten neu anordnen</string>
     <string name="t_1d01cb14b30a38b2" formatted="false">Wiederholte Anrufer</string>
@@ -1025,17 +933,16 @@
     <string name="t_9c67bac0f51563cb" formatted="false">Bluetooth zum Anwenden neu starten</string>
     <string name="t_308e482031cad93e" formatted="false">WLAN neu starten</string>
     <string name="t_598f4e8a0f4daf58" formatted="false">Telefon zum Anwenden neu starten</string>
-    <string name="t_da37924d53460876" formatted="false">Bluetooth wird neu gestartet…</string>
-    <string name="t_b0880c64ea677b4e" formatted="false">WLAN wird neu gestartet…</string>
-    <string name="t_9cf5d7bbfb4e1cca" formatted="false">Startet den WLAN-Chip und seine Software neu; danach wirst du wieder verbunden</string>
+    <string name="t_f4e212b9816a41f9" formatted="false">Zum Anwenden neu starten</string>
+    <string name="t_2514fe4e9f10bc14" formatted="false">Bluetooth wird neu gestartet...</string>
+    <string name="t_c863d861009c9a9c" formatted="false">WLAN wird neu gestartet...</string>
     <string name="t_53ac60eeb17354ec" formatted="false">Eingeschränkt</string>
     <string name="t_f780939f5027ada7" formatted="false">Klingelton</string>
     <string name="t_cdf46b4bda543a0a" formatted="false">Klingelton für jede SIM</string>
     <string name="t_7f242381684766e4" formatted="false">Klingelton · SIM %1$s</string>
     <string name="t_58406a34703488ce" formatted="false">Klingelton · SIM 1</string>
-    <string name="t_f2b1aa99826e8d1" formatted="false">Klingelton • Lautstärke • Vibration</string>
+    <string name="t_a8a39e48edbdc9c5" formatted="false">Klingelton, Lautstärke, Vibration</string>
     <string name="t_9abc07385fb4c346" formatted="false">Root gewährt</string>
-    <string name="t_49acf9c848608ffc" formatted="false">Root nicht verfügbar oder nicht erlaubt · zum Wiederholen tippen</string>
     <string name="t_2cecb9de8d196ed7" formatted="false">Root nicht gewährt</string>
     <string name="t_5924fc61c046299b" formatted="false">Root funktioniert</string>
     <string name="t_c0dc24772044770f" formatted="false">Root funktioniert · Shizuku wird verwendet, solange es verbunden ist</string>
@@ -1045,12 +952,12 @@
     <string name="t_5929286304c239ce" formatted="false">Mit Parametern ausführen</string>
     <string name="t_9971ef627aa241ac" formatted="false">Aktive Dienste</string>
     <string name="t_d7b6fe43a6821d1d" formatted="false">Läuft, Berechtigung nicht gewährt</string>
-    <string name="t_b291a0d3664751aa" formatted="false">Läuft frei im Hintergrund. Kann mehr Akku verbrauchen.</string>
     <string name="t_9acdd54854c741cb" formatted="false">Laufzeit</string>
     <string name="t_5b8eec17b527f72c" formatted="false">Laufzeit · %1$s von %2$s erlaubt</string>
     <string name="t_acfb5965804ed676" formatted="false">SIM-Zugriff</string>
     <string name="t_36059b190ff5fd41" formatted="false">SIM-Kartensperre</string>
-    <string name="t_182babfdfcd37be6" formatted="false">SIM-Karten • Bevorzugte SIM • Roaming</string>
+    <string name="t_e3a88561aa3df1e" formatted="false">SIM-Karten, Bevorzugte SIM, Roaming</string>
+    <string name="t_fdea9b02f34ee063" formatted="false">SIM-Manager</string>
     <string name="t_2b6fc35bd5b62277" formatted="false">SIM-Name</string>
     <string name="t_f69149882e551301" formatted="false">SIM aus</string>
     <string name="t_e22e7894482d2859" formatted="false">SMS nutzen %1$s</string>
@@ -1058,27 +965,22 @@
     <string name="t_315bb35eb3bdc99e" formatted="false">Für die meisten bedenkenlos entfernbar</string>
     <string name="t_6509d05eec91b487" formatted="false">Abtastrate</string>
     <string name="t_ddfb343403262114" formatted="false">Samsung Konto</string>
-    <string name="t_b9615ccb8b46131d" formatted="false">Samsungs Blaulichtfilter. Adaptiv und Zeitplan: Display › Augenkomfortschutz</string>
-    <string name="t_521510494f5d2e9" formatted="false">Samsungs Anpassungsmodule</string>
-    <string name="t_4865726763ff67de" formatted="false">Samsung, unter Hersteller</string>
     <string name="t_41c8fb8808a875a0" formatted="false">Gesättigt</string>
     <string name="t_33f85f24c0f5f008" formatted="false">Speichern</string>
-    <string name="t_b256d0c06e0ee51" formatted="false">Eine Kopie der APK der App speichern</string>
     <string name="t_44fa1773e1e78784" formatted="false">Gespeichert</string>
     <string name="t_37004cd47dfb4b7" formatted="false">%1$s gespeichert</string>
-    <string name="t_329e062dd1fdf61d" formatted="false">Wird gespeichert…</string>
+    <string name="t_b9001ce72f288bd5" formatted="false">Als eine .apks-Datei gespeichert</string>
+    <string name="t_717d4a2cd3f7d66f" formatted="false">Wird gespeichert...</string>
     <string name="t_21ea0624b6865748" formatted="false">Suchen</string>
-    <string name="t_fe1c4df1ec13936f" formatted="false">QR-Code scannen oder vom Anbieter herunterladen</string>
     <string name="t_9b8dccb514a0e34c" formatted="false">Zeitplan</string>
     <string name="t_d878bd79405a3cc0" formatted="false">Zeitpläne und Modi</string>
     <string name="t_744d993d03f29851" formatted="false">Bildschirm</string>
     <string name="t_4e35f60c0d7b867b" formatted="false">Ton bei Bildschirmsperre</string>
     <string name="t_ad9433d5dff4768c" formatted="false">Art der Bildschirmsperre</string>
-    <string name="t_d369a47773606bc0" formatted="false">Art der Bildschirmsperre • Always On Display</string>
+    <string name="t_f029d0345465144" formatted="false">Art der Bildschirmsperre, Always On Display</string>
     <string name="t_4d92938b499bbacc" formatted="false">Bildschirmmodus</string>
     <string name="t_e8c17bd1a4f71980" formatted="false">Bildschirm an und Berührungen</string>
     <string name="t_2f15424c48f22484" formatted="false">Bildschirmschoner</string>
-    <string name="t_fef6a4462823a3bc" formatted="false">Bildschirm bleibt beim Laden an</string>
     <string name="t_22a536d01dc7b0e" formatted="false">Bildschirm-Timeout</string>
     <string name="t_9d9cbbeaa435b94c" formatted="false">Bildschirmzoom</string>
     <string name="t_5d929ff1619ac0c9" formatted="false">Suchen</string>
@@ -1087,13 +989,13 @@
     <string name="t_799f9a27b2d4dfe0" formatted="false">Sicherheitsupdate</string>
     <string name="t_7afdbb3d6f840d81" formatted="false">Letzte Benachrichtigungen ansehen und erneut öffnen</string>
     <string name="t_4110d2093865295c" formatted="false">Sehen, welche Apps du wie oft nutzt</string>
-    <string name="t_dc926cbd3b3a61b3" formatted="false">Für andere Geräte sichtbar, z. B. bei Wi-Fi Direct oder Hotspot. Bluetooth hat seinen eigenen Namen.</string>
     <string name="t_fc63e31ac7c956ed" formatted="false">Auswählen</string>
     <string name="t_d0b6082239185272" formatted="false">Alle auswählen</string>
     <string name="t_7488ce75bcb3b9ef" formatted="false">Alle angezeigten auswählen</string>
     <string name="t_a84204340a1db4" formatted="false">Ausgewählt</string>
     <string name="t_1119206c19e4d95a" formatted="false">Gerätenamen senden</string>
     <string name="t_b85bbad5decb23ec" formatted="false">Sendet und empfängt SMS</string>
+    <string name="t_3e1392f4e7e95789" formatted="false">Getrennte Lautstärke für Telefon und Gerät</string>
     <string name="t_974564539ea1cafa" formatted="false">Seriennummer</string>
     <string name="t_b8b071cfce39f444" formatted="false">Serieller Anschluss</string>
     <string name="t_5a681faa9f5649be" formatted="false">Serveradresse</string>
@@ -1105,43 +1007,35 @@
     <string name="t_f6cc9920f2276e69" formatted="false">Uhrzeit automatisch einstellen</string>
     <string name="t_8307a6d4dd78c547" formatted="false">Zeitzone automatisch einstellen</string>
     <string name="t_9d8b8aa2b404c2c8" formatted="false">Einstellungen</string>
+    <string name="t_4903fdedfae62cdf" formatted="false">Einstellungen &gt; Glyph Interface</string>
     <string name="t_48c283a39517d7d7" formatted="false">Einstellungen, die du öffnest, erscheinen hier</string>
-    <string name="t_11d31ffc4c85dde1" formatted="false">Einstellungen › Glyph Interface</string>
     <string name="t_aeff3596e1ac31b6" formatted="false">Einrichtung</string>
     <string name="t_2df075aface0dab8" formatted="false">Teilen</string>
     <string name="t_26fef268f35a8d2b" formatted="false">Protokolle teilen</string>
     <string name="t_d635a6d85897bd5d" formatted="false">Manifest teilen</string>
     <string name="t_bc898dc91c679036" formatted="false">Über das USB-Kabel teilen</string>
     <string name="t_3eb0658317eb6557" formatted="false">Internet dieses Telefons teilen</string>
-    <string name="t_74b75f1f4531fc35" formatted="false">Internet dieses Telefons über Bluetooth teilen</string>
-    <string name="t_1bd56642c3b0dc2b" formatted="false">Internet dieses Telefons mit gekoppelten Geräten über Bluetooth teilen</string>
-    <string name="t_72e4e251169dff88" formatted="false">Über einen USB-Ethernet-Adapter teilen</string>
     <string name="t_e68119dac86709c9" formatted="false">Shell-Zugriff</string>
     <string name="t_6ceb73bf8d68e519" formatted="false">Shizuku-Zugriff verweigert</string>
-    <string name="t_ef0711c123ba96c" formatted="false">Shizuku und die Berechtigungen, die Cody Settings nutzt</string>
     <string name="t_f4a96e68bb08dc76" formatted="false">Shizuku läuft. Erlaube Cody Settings, es zu nutzen.</string>
     <string name="t_3b53ce5260ef5ad7" formatted="false">Shizuku ist zu alt</string>
     <string name="t_c6bf2cb812cf9f2f" formatted="false">Shizuku ist nicht installiert</string>
     <string name="t_d7cf46e355b9a086" formatted="false">Shizuku läuft nicht</string>
     <string name="t_985ebd80bbb72d90" formatted="false">Shizuku läuft nicht. Starte es und versuche die Verknüpfung erneut.</string>
+    <string name="t_a4192421031fea0d" formatted="false">Shizuku muss laufen, wenn du diese Verknüpfung nutzt.</string>
     <string name="t_b6513caf69971fb5" formatted="false">Kurz</string>
     <string name="t_33adf3cc8c3b4713" formatted="false">Verknüpfung</string>
     <string name="t_dc063ec39d0ccd53" formatted="false">Verknüpfungen auf dem Sperrbildschirm</string>
     <string name="t_10c5d170b9415d5d" formatted="false">%1$s-Einstellungen anzeigen?</string>
-    <string name="t_d680e8052cb4db9e" formatted="false">Schlummern-Taste in Benachrichtigungen anzeigen</string>
     <string name="t_864c948d4629240f" formatted="false">Alle anzeigen</string>
-    <string name="t_bc9cf213b2337211" formatted="false">Symbol anzeigen, wenn das Telefon auf Vibration steht</string>
     <string name="t_cd84d613ff494645" formatted="false">Trotzdem anzeigen</string>
     <string name="t_1d64abd857f079" formatted="false">App-Symbole anzeigen</string>
     <string name="t_bee84bdb0c81601" formatted="false">Ladeinformationen anzeigen</string>
     <string name="t_3b621df367cfd563" formatted="false">Geräte ohne Namen anzeigen</string>
-    <string name="t_5998dcf0e1e50e94" formatted="false">Jedes Zeichen beim Tippen kurz anzeigen</string>
     <string name="t_aff0550bf8d06fc" formatted="false">Tastendrücke anzeigen</string>
     <string name="t_3896bfdb64a5318f" formatted="false">Layoutgrenzen anzeigen</string>
     <string name="t_c8e263cf45d8bbd6" formatted="false">Mehr anzeigen (noch %1$s)</string>
-    <string name="t_61b7c5dbf812dd29" formatted="false">Neue Benachrichtigungen oben auf dem Bildschirm anzeigen</string>
     <string name="t_c340cb6f7022f074" formatted="false">Auf dem Sperrbildschirm anzeigen</string>
-    <string name="t_48e0e65e8eebea40" formatted="false">Nur App-Symbole statt der ganzen Liste anzeigen</string>
     <string name="t_2f7f35f6a5b733f5" formatted="false">Passwort anzeigen</string>
     <string name="t_6c5c381b964c8cb2" formatted="false">Passwörter anzeigen</string>
     <string name="t_168872838f2390e1" formatted="false">Lautlose Benachrichtigungen anzeigen</string>
@@ -1151,7 +1045,6 @@
     <string name="t_126729bd8c37de68" formatted="false">Touchpad-Eingabe anzeigen</string>
     <string name="t_bf33821e1aab870" formatted="false">Unter jeder App anzeigen</string>
     <string name="t_a89b78ba032f9232" formatted="false">Die ersten %1$s werden angezeigt. Tippe mehr, um einzugrenzen.</string>
-    <string name="t_6e07fda1496a349a" formatted="false">Zeigt, wann jede App zuletzt verwendet wurde, ihren Speicher und ihre Datennutzung.</string>
     <string name="t_1bfd3e9f7b3349e2" formatted="false">Seitentaste</string>
     <string name="t_5e27738a2e8eb763" formatted="false">Anmelden</string>
     <string name="t_41ca8547140e3984" formatted="false">Anmeldung erforderlich</string>
@@ -1168,31 +1061,29 @@
     <string name="t_b2161d52a1620606" formatted="false">Größen benötigen Nutzungszugriff</string>
     <string name="t_6a99b7ac7d6493a1" formatted="false">Vorerst überspringen</string>
     <string name="t_30b8a9d8beecc85b" formatted="false">Übersprungen: Das geht nicht mit Cody Settings selbst</string>
-    <string name="t_4d8e13032e240ffa" formatted="false">Überspringt die Frage „Aufnahme oder Streaming starten?“, z. B. für Phone Link. Nur ADB.</string>
+    <string name="t_751556cd6b71f91f" formatted="false">Überspringt die Aufnahme-Abfrage · nur ADB</string>
     <string name="t_2092bedfbfccd7e8" formatted="false">Inaktive Apps</string>
     <string name="t_3d2cc8d952adebec" formatted="false">Klein</string>
     <string name="t_e1d1b63ba685ec48" formatted="false">Kleinste Breite</string>
     <string name="t_504e6a2973abb8ed" formatted="false">Smart-Home-Steuerung</string>
-    <string name="t_584b5e63ec4b777a" formatted="false">Glattere Kanten in OpenGL-ES-2-Apps · Apps neu öffnen</string>
     <string name="t_9c666009a7be1bff" formatted="false">Schlummern</string>
-    <string name="t_fd2d27cd227eb758" formatted="false">Jemand, der innerhalb von 15 Minuten zweimal anruft</string>
+    <string name="t_23a673b9045515af" formatted="false">Manche Telefone nutzen stattdessen eigene Sperrbildschirm-Einstellungen.</string>
     <string name="t_8a7bee24f1eeaff1" formatted="false">Sortieren</string>
     <string name="t_46a9b7e2e2b47382" formatted="false">Sortierung und Anzeige</string>
     <string name="t_3606b9d856cdbafe" formatted="false">Sortieren nach</string>
     <string name="t_2593d0c70a1c5074" formatted="false">Ton</string>
-    <string name="t_96d5c5daad727ba" formatted="false">Töne und Vibration › Now Playing</string>
+    <string name="t_89ca0182786c25a8" formatted="false">Töne und Vibration &gt; Now Playing</string>
     <string name="t_ed1fde15ff078630" formatted="false">Ton und Pop-up</string>
     <string name="t_2a039f964c02c45f" formatted="false">Tonmodus</string>
     <string name="t_3431d3975000e8aa" formatted="false">Tonmodus: %1$s</string>
     <string name="t_f67bc9362e1bfbe5" formatted="false">Töne</string>
     <string name="t_fdc9ad14ba400db2" formatted="false">Töne und Vibration</string>
-    <string name="t_aacb8f39ccf220a2" formatted="false">Töne und Vibration › Vibrationsmuster für Anrufe / Benachrichtigungen</string>
-    <string name="t_44f90f24313e0f3b" formatted="false">Töne und Vibration › Benachrichtigungsvibration</string>
-    <string name="t_bac4c49ce2f8ed04" formatted="false">Töne und Vibration › Klingelton</string>
-    <string name="t_777f00989c31034b" formatted="false">Töne und Vibration › Tonqualität und Effekte</string>
-    <string name="t_8d53b47ab7439590" formatted="false">Töne und Vibration › Steuerung für Systemtöne/-vibration</string>
-    <string name="t_b8555342700cdfa1" formatted="false">Töne und Vibration › Systemvibration</string>
-    <string name="t_e3f6c405652bd580" formatted="false">Töne und Vibration › Lautstärke</string>
+    <string name="t_47b52c8555c060d9" formatted="false">Töne und Vibration &gt; Benachrichtigungsvibration</string>
+    <string name="t_eb3fe75497e9bcda" formatted="false">Töne und Vibration &gt; Klingelton</string>
+    <string name="t_f03d518096f4d46" formatted="false">Töne und Vibration &gt; Tonqualität</string>
+    <string name="t_e4ed1b3ede7fac7a" formatted="false">Töne und Vibration &gt; Systemton</string>
+    <string name="t_f81e5fc1dc7de8cf" formatted="false">Töne und Vibration &gt; Systemvibration</string>
+    <string name="t_657c985adc3ffdca" formatted="false">Töne und Vibration &gt; Lautstärke</string>
     <string name="t_4543270e6254e283" formatted="false">Töne, die unterbrechen dürfen</string>
     <string name="t_ab0752a788606876" formatted="false">Belegter Speicher</string>
     <string name="t_2176770969da5882" formatted="false">Lautsprecher</string>
@@ -1203,67 +1094,49 @@
     <string name="t_8f804d35892ff570" formatted="false">Spritz (sanft)</string>
     <string name="t_8f795a00f46a44ab" formatted="false">Standardlimit</string>
     <string name="t_bf89467aaf1f8e6d" formatted="false">Markierte Kontakte</string>
-    <string name="t_90cb398f4dac9ea7" formatted="false">Starte es in der Shizuku-App. Ohne Root ist das nach jedem Neustart nötig.</string>
+    <string name="t_1406cd7ca8e21ba" formatted="false">Starte es in der Shizuku-App.</string>
     <string name="t_ad9d5481474d4f5b" formatted="false">Statisch</string>
     <string name="t_dd0e10a20db30239" formatted="false">Statischer ADB-Port</string>
     <string name="t_3ca012e9d0252043" formatted="false">Statischer Port aus</string>
     <string name="t_a3b4c8382c078682" formatted="false">Statusleiste</string>
     <string name="t_ee7460bf5009e683" formatted="false">Aktiv lassen</string>
     <string name="t_f903a7013f8f2771" formatted="false">Beim Laden aktiv lassen</string>
-    <string name="t_4257bcdc419104fc" formatted="false">Immer mit diesem VPN verbunden bleiben</string>
-    <string name="t_2c119be2d887898d" formatted="false">Laden vor voll stoppen, um den Akku zu schonen</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">Gestoppt</string>
-    <string name="t_5312327b83e62c92" formatted="false">Sucht nicht mehr nach Tags, um Akku zu sparen</string>
     <string name="t_f49525241bba3b06" formatted="false">Speicher</string>
-    <string name="t_5dbb7bd82bb4b0" formatted="false">HCI-Snoop-Protokoll über einen Socket streamen (für Live-Mitschnitt-Tools)</string>
     <string name="t_442c8e1547a3c3f" formatted="false">Strikter Modus</string>
     <string name="t_d83995024903f50e" formatted="false">Vorgeschlagene Aktionen und Antworten</string>
     <string name="t_c29b8dc44c495c57" formatted="false">Sonnenuntergang bis -aufgang</string>
     <string name="t_ddc98bb3154f679" formatted="false">Super-Schnellladen</string>
     <string name="t_17229730ea2831d2" formatted="false">Unterstützte Links · %1$s</string>
-    <string name="t_af184aaf6a35ff6c" formatted="false">Auslagerungsdatei für mehr Arbeitsspeicher. Nach der Änderung das Telefon neu starten</string>
     <string name="t_f6e5bf54fb6b6de5" formatted="false">Swap: %1$s von %2$s belegt</string>
     <string name="t_a3bd087b6093b709" formatted="false">Zu %1$s wechseln</string>
     <string name="t_5073d2537b45d1a" formatted="false">Synchronisierung</string>
     <string name="t_d8a1db659180c62b" formatted="false">Synchronisierung in den Android-Einstellungen</string>
     <string name="t_173f25775d78c33e" formatted="false">Jetzt synchronisieren</string>
-    <string name="t_476b48a2b24452e6" formatted="false">Wird synchronisiert…</string>
+    <string name="t_eb4634a675ab28c4" formatted="false">Wird synchronisiert...</string>
+    <string name="t_7e668447ecf74f62" formatted="false">System &gt; Gesten &gt; Quick Tap</string>
     <string name="t_7d7c73df189e887e" formatted="false">System-Apps werden nur für deinen Nutzer entfernt; hol sie mit Installieren zurück.</string>
     <string name="t_310fd45ac5080681" formatted="false">Systemschriftart</string>
     <string name="t_7e3fde3ddea514c1" formatted="false">System-Image</string>
     <string name="t_5c2ae2b8e7ccb3e8" formatted="false">Systeminfo</string>
     <string name="t_fcc42b956fc7668" formatted="false">Systemtöne</string>
     <string name="t_db2ebc98ab1bbf16" formatted="false">Systemvibration</string>
-    <string name="t_9a2439c5fe11a8e6" formatted="false">System › Gesten › Quick Tap</string>
     <string name="t_a94e43497371f61e" formatted="false">Tippe auf eine Zeile, um sie zu kopieren.</string>
+    <string name="t_d7318cf0fa7b0e86" formatted="false">Zum Erlauben tippen</string>
     <string name="t_f871e37d9ffb2733" formatted="false">Tippen, um auf das Telefon zu sehen</string>
     <string name="t_34d1a74105adbaff" formatted="false">Zum Umbenennen tippen</string>
     <string name="t_d287a0d9b30d9b7" formatted="false">Ziel-API %1$s · min. API %2$s</string>
-    <string name="t_510f63ad1960a699" formatted="false">Benachrichtigen, wenn ein gutes offenes Netzwerk in der Nähe ist</string>
-    <string name="t_22c1a6ed0a4d12d0" formatted="false">Dem Netzwerk beim Verbinden den Namen dieses Telefons mitteilen</string>
     <string name="t_51a16f18949818b7" formatted="false">Hardwarebeschleunigung für Tethering</string>
     <string name="t_76946cf1d75d60f6" formatted="false">SMS</string>
     <string name="t_58ae28085e1b12c4" formatted="false">SMS-Zugriff</string>
     <string name="t_556f6c10e15c3887" formatted="false">Die App</string>
     <string name="t_c024b14e3a302dd0" formatted="false">Die App wird entfernt, aber Daten und Symbol bleiben. Eine Neuinstallation stellt alles wieder her.</string>
-    <string name="t_66c10b5b091b5e6b" formatted="false">Die Leiste unten bei Gestensteuerung</string>
-    <string name="t_da74746498d5de6e" formatted="false">Die installierte Kopie von Cody Settings ist veraltet (Android Studios Apply Changes aktualisiert sie nicht). Installiere die App vollständig neu und versuche es erneut.</string>
-    <string name="t_39c405b9b361e97f" formatted="false">Die eigene Bluetooth-Seite des Telefons</string>
-    <string name="t_afff6e429962a926" formatted="false">Die eigene NFC-Seite des Telefons</string>
-    <string name="t_86e48a671849a48b" formatted="false">Die eigene WLAN-Seite des Telefons</string>
-    <string name="t_1121ef10fcec3e1" formatted="false">Die eigene Seite des Telefons</string>
-    <string name="t_3aac4f46f5265925" formatted="false">Der Klingelton wird allmählich lauter</string>
-    <string name="t_76bd70eb882178b1" formatted="false">Der Bildschirm geht nie aus, solange das Gerät eingesteckt ist</string>
     <string name="t_97961f1975bcad53" formatted="false">Ihre Passwörter und Einstellungen werden von diesem Telefon entfernt.</string>
     <string name="t_aab875d8cfcfe712" formatted="false">Design</string>
-    <string name="t_4cdcf6bc1705fa61" formatted="false">Design, Farben, Shizuku</string>
     <string name="t_39cb0d1b5371c0ab" formatted="false">Designsymbole, Uhr, App-Raster</string>
-    <string name="t_9ea211bee831fdde" formatted="false">Das sind %1$s-Einstellungen. Auf diesem Telefon bewirken sie höchstwahrscheinlich nichts.</string>
-    <string name="t_5943e671dbda2abe" formatted="false">Dies sind Androids eigene Sperrbildschirm-Einstellungen; manche Telefone verwenden stattdessen eigene.</string>
+    <string name="t_87a503f3c6e72994" formatted="false">Diese %1$s-Einstellungen funktionieren auf diesem Telefon eventuell nicht.</string>
     <string name="t_e3a9769e156043e6" formatted="false">Die Kopplung ist aufgehoben; sie müssen erneut gekoppelt werden, um sich zu verbinden.</string>
     <string name="t_af9f525d4a13b5a4" formatted="false">Diese Android-Version bietet diese Einstellungen nicht.</string>
-    <string name="t_5c824a0da340b2a2" formatted="false">Diese Aktion läuft mit ADB-Rechten über Shizuku. Starte Shizuku und erlaube Cody Settings, dann versuche es erneut.</string>
-    <string name="t_a72fd8ee1e6c719a" formatted="false">Diese Aktivität öffnet sich über Shizuku, daher muss Shizuku laufen, wenn du auf die Verknüpfung tippst.</string>
     <string name="t_56916c6a21eb1e8b" formatted="false">Diese App gibt nicht an, Websites zu öffnen</string>
     <string name="t_8e70122ea422de50" formatted="false">Diese App hat keine Benachrichtigungsberechtigung zum Umschalten</string>
     <string name="t_b8e2f87352d67611" formatted="false">Diese App hat noch keine Benachrichtigungskategorien angelegt</string>
@@ -1271,21 +1144,17 @@
     <string name="t_54f79369fab62643" formatted="false">Diese Verbindung</string>
     <string name="t_46eac32bfeaeeab1" formatted="false">Das ist ein %1$s-Telefon.</string>
     <string name="t_268c6f35a256a848" formatted="false">Das ist ein %1$s-Telefon; mit „Keine“ werden seine eigenen Einstellungen nicht angezeigt.</string>
-    <string name="t_aef3d9302638a0e3" formatted="false">Dieser Schlüssel existiert auf diesem Telefon noch nicht. Android ignoriert ihn vielleicht, oder eine Funktion liest ihn auf unerwartete Weise. Rückgängig löscht ihn wieder.</string>
+    <string name="t_397dae73b3cd2b4d" formatted="false">Dieser Schlüssel existiert noch nicht. Android ignoriert ihn eventuell. Rückgängig löscht ihn wieder.</string>
     <string name="t_9c71bc2c01dd69d7" formatted="false">Diesen Monat</string>
     <string name="t_fb6a0ec81d68f65b" formatted="false">Dieses Netzwerk hat schon einmal eine Anmeldung verlangt</string>
     <string name="t_9e3c5f974011703c" formatted="false">Dieses Netzwerk ist nicht mehr in der Nähe.</string>
-    <string name="t_f8fc9bf59261c0d2" formatted="false">Für dieses Netzwerk musst du dich auf seiner Webseite anmelden</string>
     <string name="t_17b6250ef4354d88" formatted="false">Dieses Netzwerk sieht eine erfundene MAC-Adresse</string>
     <string name="t_23cd5c0b80ddffdf" formatted="false">Dieses Netzwerk sieht die echte MAC-Adresse des Telefons</string>
-    <string name="t_8002a298fc8f226f" formatted="false">Diese Seite zeigt jede Einstellung des Telefons im Rohformat und lässt dich jede davon ändern.\n\nEin falscher Wert kann Funktionen beschädigen, das Telefon instabil machen oder den Start verhindern. Hier wird nichts außer dem Typ des Werts geprüft.\n\nÄnderungen gelten sofort. Rückgängig oben macht die Änderungen rückgängig, die gemacht wurden, während diese Seite geöffnet ist.</string>
     <string name="t_68ac3c6b60baa19" formatted="false">Dieses Telefon teilt gespeicherte Passwörter nicht; sieh es in den Android-Einstellungen nach</string>
     <string name="t_aba9bbf5722441a6" formatted="false">Dieses Telefon hat keine solche Seite</string>
     <string name="t_d6528da466e97240" formatted="false">Dieses Telefon hat keine Hintergrundauswahl</string>
     <string name="t_e6bec23cbe7be8b8" formatted="false">Dieses Telefon ist kein %1$s.</string>
-    <string name="t_b59cf8f523896a3" formatted="false">Kacheln für das Benachrichtigungsfeld</string>
     <string name="t_48e186fb300e5464" formatted="false">Uhrzeit</string>
-    <string name="t_baada207be3297a2" formatted="false">Uhrzeit und Benachrichtigungen bei ausgeschaltetem Bildschirm</string>
     <string name="t_a819c37febf072bf" formatted="false">Uhrzeitformat</string>
     <string name="t_c9757b387904aaba" formatted="false">Zeitzone</string>
     <string name="t_e15594f7a506e572" formatted="false">Anzahl Verbindungen</string>
@@ -1295,7 +1164,6 @@
     <string name="t_ed8ec5e3c64fa25d" formatted="false">Gesamt</string>
     <string name="t_f7dde4e3cc9e0ed8" formatted="false">Berührung</string>
     <string name="t_efd7debc01f087c9" formatted="false">Reaktionszeit für langes Drücken</string>
-    <string name="t_5a1253989025b0a8" formatted="false">Berührungskoordinaten oben</string>
     <string name="t_a8ce4a4ed5c1318f" formatted="false">Haptisches Feedback</string>
     <string name="t_c4d2dc6049834f7b" formatted="false">Berührungsempfindlichkeit</string>
     <string name="t_419f77fa41773f1c" formatted="false">Berührungstöne</string>
@@ -1304,12 +1172,12 @@
     <string name="t_dc9f0264bb263760" formatted="false">Transparente Navigationsleiste</string>
     <string name="t_7e58bb68330bb18d" formatted="false">Tritanomalie (Blau-Gelb)</string>
     <string name="t_cd1dd6ff53d0d01a" formatted="false">Erneut versuchen</string>
-    <string name="t_2f812ac838a72b24" formatted="false">Schalte eine Kachel ein und tippe auf Hinzufügen, oder füge sie selbst über das Bearbeitungsfeld (Stift) der Schnelleinstellungen hinzu.</string>
-    <string name="t_36deec4852b585bc" formatted="false">Benachrichtigungen für jede App ein- oder ausschalten</string>
+    <string name="t_97c6040bad80f959" formatted="false">Schalte eine Kachel ein und tippe auf Hinzufügen, oder füge sie im Bearbeitungsbereich der Schnelleinstellungen hinzu.</string>
     <string name="t_de736af382a428ab" formatted="false">Ausschalten</string>
     <string name="t_635a2b37a52423fe" formatted="false">USB-Debugging ausschalten?</string>
     <string name="t_e2dd6af3fe26fa5e" formatted="false">Automatisch ausschalten</string>
     <string name="t_6e3dca370e2c9155" formatted="false">Anrufe, Nachrichten und Daten ausschalten</string>
+    <string name="t_36117d9e520fdaa3" formatted="false">Ausschalten, wenn Tethering Probleme macht</string>
     <string name="t_3ebd4c58c77d9bd1" formatted="false">Schalte Bluetooth ein, um Geräte in der Nähe zu sehen</string>
     <string name="t_5713a6bc77eb7211" formatted="false">Schalte Bluetooth ein, um gekoppelte Geräte zu sehen</string>
     <string name="t_f6397d13bd468f8c" formatted="false">WLAN automatisch einschalten</string>
@@ -1317,23 +1185,20 @@
     <string name="t_e56c6d275f12e32" formatted="false">Automatisch einschalten</string>
     <string name="t_df079de361571536" formatted="false">Ausgeschaltet</string>
     <string name="t_ec75526fc01390fc" formatted="false">Eingeschaltet</string>
-    <string name="t_2161d2c31b08d4a" formatted="false">Schaltet es aus und wieder ein; Geräte verbinden sich danach neu</string>
+    <string name="t_6c5c36e0a7199157" formatted="false">Schaltet sich am nächsten Tag wieder ein</string>
     <string name="t_ca83f55107cedc77" formatted="false">Schaltet sich aus um</string>
-    <string name="t_89b56a7e94cd4828" formatted="false">Schaltet sich selbst ein und aus</string>
     <string name="t_8a82d425b3a566c1" formatted="false">Schaltet sich ein um</string>
-    <string name="t_8bfc1a52bddcf60" formatted="false">Schaltet Anrufe, Nachrichten und Daten der SIM ein oder aus</string>
     <string name="t_d2223afb7d6b100d" formatted="false">Typ</string>
-    <string name="t_644291121f567753" formatted="false">Tippe zum Suchen. Wähle mit den Pillen, was durchsucht wird.</string>
+    <string name="t_aff887d10cee458" formatted="false">Tippe, um zu suchen.</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD stuft diese App als %1$s ein: Das Entfernen kann dein Telefon beschädigen.</string>
     <string name="t_393b87b817528a31" formatted="false">USB-Debugging</string>
-    <string name="t_d2496a6f0ef6381d" formatted="false">USB-Modus • Standard-USB-Konfiguration</string>
+    <string name="t_d7b984ab13d64ae9" formatted="false">USB-Modus, Standard-USB-Konfiguration</string>
     <string name="t_3c573223d15e210d" formatted="false">USB-Tethering</string>
     <string name="t_557c1506407173c3" formatted="false">USB-, Bluetooth- und Ethernet-Tethering</string>
     <string name="t_78798a61ce1036c5" formatted="false">Ultrabreitband (UWB)</string>
     <string name="t_8f4be9f086eb530f" formatted="false">Rückgängig</string>
     <string name="t_1a4ad5f48bf9f376" formatted="false">Aus Favoriten entfernen</string>
     <string name="t_bc5bb5bb74d141b9" formatted="false">Deinstallieren</string>
-    <string name="t_49f557112d448fdf" formatted="false">Deinstallieren entfernt vorinstallierte Apps für deinen Nutzer. Sie bleiben auf dem Telefon und können unter Apps › Deinstalliert neu installiert werden</string>
     <string name="t_3b5fb0955dec3e2b" formatted="false">Updates deinstallieren</string>
     <string name="t_e1dc13dc6a16310" formatted="false">Deinstalliert</string>
     <string name="t_c592307ea80f16b9" formatted="false">Unbekannt</string>
@@ -1350,33 +1215,29 @@
     <string name="t_82d01def0ff5705f" formatted="false">Aktualisiere auf Version 11 oder neuer.</string>
     <string name="t_10d2dbc4613397f0" formatted="false">Aktualisiert</string>
     <string name="t_96668830629e0dfc" formatted="false">Hochladen</string>
-    <string name="t_ce18d5647cfc5e38" formatted="false">Wird hochgeladen…</string>
+    <string name="t_e7692167f1edeef2" formatted="false">Wird hochgeladen...</string>
     <string name="t_fff76cdad85d580a" formatted="false">Nutzungszugriff</string>
-    <string name="t_2e8251b7aaafb5c4" formatted="false">Nutzung seit dem letzten vollständigen Laden, in Androids App-Info</string>
     <string name="t_c30942dc70e432a8" formatted="false">Nutze für diese Art Netzwerk Androids WLAN-Einstellungen</string>
-    <string name="t_68dd3f9b16facecb" formatted="false">LE-Audio auch mit Geräten nutzen, die nicht auf Googles Liste stehen</string>
     <string name="t_344f59bf9f3e99a9" formatted="false">USB verwenden für</string>
     <string name="t_e243314f3226fcae" formatted="false">USB-Tethering verwenden</string>
     <string name="t_b2aae2e81004b085" formatted="false">Lautstärketasten für Medien verwenden</string>
-    <string name="t_d452159f9a0928e3" formatted="false">Klassisches und LE-Audio zusammen nutzen bei Geräten, die beides unterstützen</string>
     <string name="t_e1987ce3dfd6535c" formatted="false">Gerätesteuerung ohne Entsperren nutzen</string>
     <string name="t_beaa33417713c393" formatted="false">Verwenden für</string>
     <string name="t_7c75da7a46bd127f" formatted="false">Sprachstandard verwenden</string>
-    <string name="t_f5f67dc4e7b7c3c2" formatted="false">Mobile Daten in Netzen anderer Länder nutzen (Kosten möglich)</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">Root verwenden</string>
-    <string name="t_c6e801607e9b5d11" formatted="false">Mobile Daten der anderen SIM nutzen, wenn sie besser sind</string>
+    <string name="t_8dc69dc151632364" formatted="false">su statt Shizuku verwenden</string>
     <string name="t_153515f5adb3c26f" formatted="false">Diese SIM verwenden</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">Genutzt</string>
-    <string name="t_6ad8beb283a3662b" formatted="false">Wird verwendet, wenn du USB bei entsperrtem Telefon anschließt</string>
     <string name="t_a48f81f001b893d2" formatted="false">Nutzer</string>
     <string name="t_908983cbbb9ea02e" formatted="false">Nutzer-Apps werden mit ihren Daten entfernt.</string>
     <string name="t_a482f756bdcb79d6" formatted="false">Nutzerdaten</string>
     <string name="t_3f42eea72154959" formatted="false">Nutzername</string>
+    <string name="t_f1367ae3e36b8ae7" formatted="false">Verbraucht mehr Akku</string>
     <string name="t_2590abf60e748108" formatted="false">Root (su) statt Shizuku wird verwendet</string>
     <string name="t_817bb0d80f4e68ca" formatted="false">Mit dem meisten Speicherverbrauch</string>
     <string name="t_c9983557b358c5c0" formatted="false">Nutzt das Internet dieses Telefons</string>
     <string name="t_48a95ba0487e7985" formatted="false">VPN-Apps</string>
-    <string name="t_fd72a89170ecc4b6" formatted="false">VPN-Profile • Durchgehend aktives VPN</string>
+    <string name="t_add6bab52b55c08" formatted="false">VPN-Profile, Durchgehend aktives VPN</string>
     <string name="t_41f7dca46d3f1b4a" formatted="false">Wert</string>
     <string name="t_d21a971eea208533" formatted="false">Hersteller</string>
     <string name="t_2f0f42bb91e9c051" formatted="false">Herstellermodus %1$s</string>
@@ -1388,49 +1249,33 @@
     <string name="t_ae6c4467b13ece4e" formatted="false">Bestätigte Websites bleiben</string>
     <string name="t_4c98a28c01be5479" formatted="false">Bestätigt · folgt „Unterstützte Links öffnen“</string>
     <string name="t_17cc06fdcec03fd8" formatted="false">Apps über USB überprüfen</string>
-    <string name="t_227237d1297008ef" formatted="false">Version %1$s, Links</string>
     <string name="t_55c8fc75b3ca2a44" formatted="false">Version zu alt</string>
-    <string name="t_ec446f9532f3336c" formatted="false">Version, Links</string>
     <string name="t_fc9ea230eb3d1d8d" formatted="false">Lebendig</string>
     <string name="t_fcc08d30eb59e044" formatted="false">Vibrieren</string>
     <string name="t_ff0bfa82c2324e55" formatted="false">Erst vibrieren, dann klingeln</string>
     <string name="t_acf5adf6f37dafea" formatted="false">Bei Anrufen vibrieren</string>
     <string name="t_290a96e05878fc53" formatted="false">Bei Benachrichtigungen vibrieren</string>
     <string name="t_ba988ab6b95af49d" formatted="false">Vibrationssymbol</string>
-    <string name="t_dd86b8f1c3661025" formatted="false">Beim Tippen auf Tasten und langem Drücken vibrieren</string>
-    <string name="t_11cb69555a4f7a3d" formatted="false">Vibrieren, während das Telefon klingelt</string>
     <string name="t_99d2e5ad8d46f2b4" formatted="false">Vibration und haptisches Feedback</string>
     <string name="t_487c1334e71dd48" formatted="false">Vibrationsintensität</string>
     <string name="t_433541317603e520" formatted="false">Vibrationsmuster</string>
-    <string name="t_289f48b2840ae9d6" formatted="false">Videos, Spiele und Musik</string>
     <string name="t_51d04d23733c02dd" formatted="false">Manifest anzeigen</string>
     <string name="t_6597ea4ba7dce1d3" formatted="false">Seite anzeigen</string>
     <string name="t_5b528a7f6c0c40af" formatted="false">Lautstärke</string>
     <string name="t_8c6c14b0091ddec6" formatted="false">Lautstärkeregelung</string>
-    <string name="t_c0b1e0e40942e5fc" formatted="false">WEP ist alt und leicht zu knacken; nur für Geräte einschalten, die es brauchen</string>
     <string name="t_24caee0efcece0fa" formatted="false">Bei Benachrichtigungen aufwecken</string>
     <string name="t_ab331b7e33210549" formatted="false">Hintergrund</string>
-    <string name="t_efd8b895ced72861" formatted="false">Hintergrund • Farben • Designs • Symbole</string>
+    <string name="t_bcefec1ccc3af037" formatted="false">Hintergrund, Farben, Designs, Symbole</string>
     <string name="t_18393c45d59c2d8f" formatted="false">Wärmer</string>
-    <string name="t_cc8be10acb632092" formatted="false">Wärmere Farben, nachts angenehmer für die Augen (Nachtlicht)</string>
     <string name="t_88c7a2022d5aa211" formatted="false">Warnung</string>
     <string name="t_9375cab2f4e8da28" formatted="false">Uhr</string>
     <string name="t_680119021b521f09" formatted="false">Schwach</string>
     <string name="t_d8908605c8811670" formatted="false">Schwächere Netzwerke ausgeblendet: %1$s (Sortiermenü)</string>
     <string name="t_3bdebc83990b1536" formatted="false">WebView-Implementierung</string>
     <string name="t_cdb1bac161852c73" formatted="false">Willkommen</string>
-    <string name="t_bbb9625081deb81a" formatted="false">Was unterbrechen darf • Dauer</string>
-    <string name="t_64ff8e64241ec4f5" formatted="false">Welche Benachrichtigungen im gesperrten Zustand erscheinen</string>
-    <string name="t_9acc12365296b66" formatted="false">Was die App getan hat</string>
-    <string name="t_76bb23e74f3ac12b" formatted="false">Was die App getan hat, zur Fehlersuche</string>
-    <string name="t_4964663dca2ae0e7" formatted="false">Wenn ein Ladegerät angeschlossen ist</string>
-    <string name="t_81f3a8601ff7a909" formatted="false">Beim Sperren und Entsperren</string>
-    <string name="t_ba731f6f4b3b9a7f" formatted="false">Wenn eine Weile kein Gerät verbunden ist</string>
+    <string name="t_d88a83fc2501f1d0" formatted="false">Wenn ein gutes offenes Netzwerk in der Nähe ist</string>
+    <string name="t_7dd11a72fe3c4f01" formatted="false">Wenn diese SIM kein Signal hat</string>
     <string name="t_8156386f7df2c82d" formatted="false">Beim Anschließen</string>
-    <string name="t_34545f1d922a4297" formatted="false">Welche App welchen Link öffnet</string>
-    <string name="t_818aa689dcd2a21b" formatted="false">Welche Apps im Hintergrund starten dürfen</string>
-    <string name="t_ad5d0725215a98e8" formatted="false">Welche Apps von selbst starten dürfen</string>
-    <string name="t_daf340d230c8c69d" formatted="false">Welche Apps Bluetooth ein- oder ausgeschaltet haben</string>
     <string name="t_dfabfc3cbb901bf4" formatted="false">Beim Laden oder im Dock</string>
     <string name="t_cdec9ef5c73b26a1" formatted="false">WLAN</string>
     <string name="t_597dfa7190b6c999" formatted="false">Wi-Fi Direct bei ausgeschaltetem WLAN</string>
@@ -1441,26 +1286,21 @@
     <string name="t_ff726cb3567fa764" formatted="false">WLAN-Suche</string>
     <string name="t_7c876ab46924ee3e" formatted="false">WLAN-Einstellungen</string>
     <string name="t_69f6da1c69c459e2" formatted="false">WLAN-Standard</string>
-    <string name="t_3fb4e098397184a5" formatted="false">WLAN schaltet sich in der Nähe gespeicherter Netzwerke wieder ein, etwa zu Hause</string>
     <string name="t_7998074285743592" formatted="false">Ausführliche WLAN-Protokollierung</string>
     <string name="t_2b312ba59f4820bf" formatted="false">WLAN · %1$s</string>
-    <string name="t_5a95661e26ba4e3e" formatted="false">WLAN • Mobile Daten • Kabel • VPN</string>
-    <string name="t_46d97396478fa2de" formatted="false">WLAN, Bluetooth, NFC, Hotspot… im Benachrichtigungsfeld</string>
+    <string name="t_a805422c27c563ca" formatted="false">WLAN, Mobile Daten, Kabel, VPN</string>
     <string name="t_8aa605aac69c8b89" formatted="false">Fensteranimationen</string>
     <string name="t_3475db98fe1a7261" formatted="false">Kabelloses Debugging</string>
     <string name="t_dbeb1f74e9fc7fe9" formatted="false">Zertifizierung für kabellose Übertragung</string>
     <string name="t_40b107e5b9c02fe0" formatted="false">Drahtlose PowerShare</string>
-    <string name="t_d13f7b1ed3f1f511" formatted="false">Mit einem Super-Fast-Charging-Ladegerät (PD)</string>
-    <string name="t_540f3bb4804ee4c9" formatted="false">Ohne Root legst du sie in Androids VPN-Einstellungen fest: Tippe auf das Zahnrad neben dem VPN.</string>
+    <string name="t_7a13fc6c826bde7f" formatted="false">Ohne Root stellst du das in den VPN-Einstellungen von Android ein.</string>
     <string name="t_2e0c68be1fa79ae8" formatted="false">Funktioniert</string>
     <string name="t_6ffc3e76d56ca5bb" formatted="false">Gelb · eigener Signaturschlüssel</string>
     <string name="t_cb489a1a173ac3f0" formatted="false">Ja</string>
-    <string name="t_a21792bc56322da1" formatted="false">Deine Farbe</string>
     <string name="t_261ef875d846fdab" formatted="false">Dein Launcher unterstützt das Hinzufügen von Verknüpfungen nicht</string>
     <string name="t_4ba1dc94d9b446a5" formatted="false">Z bis A</string>
-    <string name="t_6f25b277a5a8a8f9" formatted="false">eSIMs, SIMs hinzufügen und entfernen</string>
+    <string name="t_3bc981fe87be4bcd" formatted="false">braucht Shizuku</string>
     <string name="t_6caad81928f00600" formatted="false">auf der SIM oder dem Sicherheitschip</string>
     <string name="t_4606b0f76c852195" formatted="false">Empfang %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">Senden %1$s Mbps</string>
-    <string name="t_5f15ad7e7d7f932c" formatted="false">…und %1$s weitere. Details unter Sonstiges › Protokolle.</string>
 </resources>

@@ -122,7 +122,7 @@ internal fun UsbScreen(onBack: () -> Unit) {
                     // adb: Wireless debugging then comes back on a new port and Shizuku stops. USB tethering asks first.
                     ChoiceRow(tr("Default USB configuration"), USB_MODES, s.default,
                         { if (it == "rndis") confirmTethering = it else run("svc usb setScreenUnlockedFunctions $it", null) },
-                        summary = tr("Used when you connect USB with the phone unlocked"), icon = Icons.Rounded.Usb, adb = shellAdb("dumpsys usb | grep -m1 screen_unlocked_functions", "svc usb setScreenUnlockedFunctions ${s.default}"))
+                        icon = Icons.Rounded.Usb, adb = shellAdb("dumpsys usb | grep -m1 screen_unlocked_functions", "svc usb setScreenUnlockedFunctions ${s.default}"))
                 }
             }
             item {
@@ -130,11 +130,11 @@ internal fun UsbScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     SwitchRow(tr("Disable USB audio routing"), s.audioRoutingOff,
                         { on -> run("settings put secure usb_audio_automatic_routing_disabled ${if (on) 1 else 0}", null) },
-                        summary = tr("Don't send sound to USB headphones and DACs automatically"), icon = Icons.Rounded.Headphones,
+                        icon = Icons.Rounded.Headphones,
                         adb = settingsAdb("secure", "usb_audio_automatic_routing_disabled", if (s.audioRoutingOff) "1" else "0"))
                 }
             }
-            relatedLinks(RelatedLink(tr("USB debugging"), tr("Developer"), "settings/Developer"))
+            relatedLinks(RelatedLink(tr("USB debugging"), "settings/Developer"))
         }
     }
     if (confirmTethering != null) UsbTetheringWarning(

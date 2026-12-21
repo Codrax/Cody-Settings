@@ -238,7 +238,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                 when {
                     !wifiOn -> item(key = "off") { Hint(tr("Turn on Wi-Fi to see networks nearby")) }
                     loading || (snap != null && nearby.isEmpty() && hidden == 0 && scanning) ->
-                        item(key = "nearbyLoading") { ListLoading(if (loading) tr("Loading…") else tr("Looking for networks…")) }
+                        item(key = "nearbyLoading") { ListLoading(if (loading) tr("Loading...") else tr("Looking for networks...")) }
                     snap != null && nearby.isEmpty() ->
                         item(key = "none") { Hint(if (hidden > 0) tr("No networks with a %1\$s signal", filter.label.lowercase()) else tr("No networks found yet")) }
                 }
@@ -272,7 +272,6 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Android's Wi-Fi settings"),
-                        summary = tr("The phone's own Wi-Fi page"),
                         icon = Icons.Rounded.Wifi,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_WIFI_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS), "Wi-Fi") },
@@ -311,7 +310,7 @@ internal fun WifiScreen(onBack: () -> Unit, onOpenNetwork: (String) -> Unit, onO
             scope.launch {
                 val r = WifiRepository.add(context, json.put("connect", connect))
                 Toast.makeText(
-                    context, if (r.ok) (if (connect) tr("Connecting…") else tr("Saved")) else tr("Couldn't add it"),
+                    context, if (r.ok) (if (connect) tr("Connecting...") else tr("Saved")) else tr("Couldn't add it"),
                     Toast.LENGTH_SHORT,
                 ).show()
                 WifiRepository.refresh(context)

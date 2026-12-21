@@ -74,7 +74,7 @@ object NfcMain {
                     "Android didn't accept it"
                 }.also { println("ok") }
                 else -> {
-                    System.err.println("usage: dump <user> | enable | disable | secure|powersave|reader on|off | other|tagapp … | payment …")
+                    System.err.println("usage: dump <user> | enable | disable | secure|powersave|reader on|off | other|tagapp ... | payment ...")
                     exitProcess(2)
                 }
             }

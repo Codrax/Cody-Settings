@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.update
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** A profile's switch for one device (calls, media audio…); [policy] -1 = the device doesn't use it. */
+/** A profile's switch for one device (calls, media audio...); [policy] -1 = the device doesn't use it. */
 data class BtProfile(val id: Int, val name: String, val policy: Int, val state: Int) {
     val allowed get() = policy > 0
     val connected get() = state == 2 // BluetoothProfile.STATE_CONNECTED
@@ -341,19 +341,19 @@ object BluetoothRepository {
 enum class BtProperty(
     val key: String,
     val title: String,
-    val summary: String,
+    val summary: String?,
     /** (value, label) choices; null = an on/off switch stored as "true"/"false". */
     val choices: List<Pair<String, String>>? = null,
     /** Only shown when this read-only property is "true" (hardware support). */
     val onlyIf: String? = null,
 ) {
     StackLog(
-        "persist.log.tag.bluetooth", tr("Bluetooth stack log level"), tr("How much the Bluetooth stack writes to the log"),
+        "persist.log.tag.bluetooth", tr("Bluetooth stack log level"), null,
         listOf("" to tr("Default"), "verbose" to tr("Verbose"), "debug" to tr("Debug"), "info" to tr("Info"), "warn" to tr("Warn"), "error" to tr("Error")),
     ),
-    SnoopSocket("persist.bluetooth.btsnoopsocket.enabled", tr("HCI snoop log socket"), tr("Stream the HCI snoop log over a socket (for live capture tools)")),
-    ShowNoName("persist.bluetooth.showdeviceswithoutnames", tr("Show devices without names"), tr("List nearby devices that only have an address")),
-    DisableAbsVol("persist.bluetooth.disableabsvol", tr("Disable absolute volume"), tr("Phone and device keep separate volumes; helps with too loud/quiet devices")),
+    SnoopSocket("persist.bluetooth.btsnoopsocket.enabled", tr("HCI snoop log socket"), null),
+    ShowNoName("persist.bluetooth.showdeviceswithoutnames", tr("Show devices without names"), null),
+    DisableAbsVol("persist.bluetooth.disableabsvol", tr("Disable absolute volume"), tr("Separate volumes for phone and device")),
     Avrcp(
         "persist.bluetooth.avrcpversion", tr("AVRCP version"), tr("Remote control protocol version"),
         listOf("" to tr("Default (1.5)"), "avrcp13" to tr("AVRCP 1.3"), "avrcp14" to tr("AVRCP 1.4"), "avrcp15" to tr("AVRCP 1.5"), "avrcp16" to tr("AVRCP 1.6")),
@@ -363,19 +363,19 @@ enum class BtProperty(
         listOf("" to tr("Default (1.4)"), "map12" to tr("MAP 1.2"), "map13" to tr("MAP 1.3"), "map14" to tr("MAP 1.4")),
     ),
     MaxAudio(
-        "persist.bluetooth.maxconnectedaudiodevices", tr("Maximum connected audio devices"), tr("How many audio devices can be connected at once"),
+        "persist.bluetooth.maxconnectedaudiodevices", tr("Maximum connected audio devices"), null,
         listOf("" to tr("Default")) + (1..5).map { "$it" to "$it" },
     ),
     A2dpOffload(
-        "persist.bluetooth.a2dp_offload.disabled", tr("Disable A2DP hardware offload"), tr("Encode audio on the CPU instead of the Bluetooth chip"),
+        "persist.bluetooth.a2dp_offload.disabled", tr("Disable A2DP hardware offload"), null,
         onlyIf = "bluetooth.a2dp_offload.supported",
     ),
     LeAudioOffload(
-        "persist.bluetooth.leaudio_offload.disabled", tr("Disable LE audio hardware offload"), tr("Encode LE audio on the CPU instead of the Bluetooth chip"),
+        "persist.bluetooth.leaudio_offload.disabled", tr("Disable LE audio hardware offload"), null,
         onlyIf = "bluetooth.leaudio_offload.supported",
     ),
-    LeAudioAllowList("persist.bluetooth.leaudio.bypass_allow_list", tr("Bypass LE audio allowlist"), tr("Use LE audio even with devices not on Google's list")),
-    DualMode("persist.bluetooth.enable_dual_mode_audio", tr("Dual mode audio"), tr("Use classic and LE audio together on devices that support both")),
+    LeAudioAllowList("persist.bluetooth.leaudio.bypass_allow_list", tr("Bypass LE audio allowlist"), null),
+    DualMode("persist.bluetooth.enable_dual_mode_audio", tr("Dual mode audio"), null),
     ;
 
     companion object {

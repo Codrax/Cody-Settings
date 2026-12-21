@@ -71,7 +71,7 @@ private fun levelIcon(importance: Int) = when (importance) {
 }
 
 /**
- * The app's notification categories (channels), each with how it alerts: sound and pop-up, sound, silent… or off.
+ * The app's notification categories (channels), each with how it alerts: sound and pop-up, sound, silent... or off.
  * Read and changed through the shell, as Android's own page does.
  */
 @Composable

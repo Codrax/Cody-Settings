@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Every setting the phone keeps, shown the way `adb shell` reads and writes them:
- * `settings … system|secure|global`, `setprop`, and `device_config` (per namespace).
+ * `settings ... system|secure|global`, `setprop`, and `device_config` (per namespace).
  */
 internal enum class Source(val label: String) {
     System("settings system"), Secure("settings secure"), Global("settings global"), Prop("setprop"), DeviceConfig("device_config");
@@ -204,7 +204,7 @@ internal fun AdvancedScreen(onBack: () -> Unit) {
             title = { Text(tr("Advanced users only")) },
             text = {
                 Text(
-                    tr("This page shows every setting on the phone, raw, and lets you change any of them.\n\nA wrong value can break features, make the phone unstable, or keep it from starting. Nothing here is checked beyond the value's type.\n\nChanges are made at once. Undo at the top reverses the ones made while this page is open."),
+                    tr("Every setting on the phone, raw. A wrong value can break features or keep the phone from starting.\n\nChanges apply at once. Undo reverses the ones made while this page is open."),
                 )
             },
             confirmButton = {
@@ -360,7 +360,7 @@ private fun AddDialog(all: List<Entry>, onDismiss: () -> Unit, onAdd: (Entry, St
                 if (valid) {
                     CommandPreview(putCommand(entry, value))
                     if (existing == null) Text(
-                        tr("This key doesn't exist on this phone yet. Android may ignore it, or a feature may read it in a way you don't expect. Undo deletes it again."),
+                        tr("This key doesn't exist yet. Android may ignore it. Undo deletes it again."),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
                     )
                 }

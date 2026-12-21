@@ -80,7 +80,7 @@ internal fun SetupScreen(onFinish: () -> Unit) {
             LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 112.dp)) {
                 item {
                     Text(
-                        tr("Cody Settings reaches hidden settings through Shizuku (no root needed) or root. Set up what you want now; you can run this again from Other › Settings."),
+                        tr("Cody Settings needs Shizuku or root. You can run this setup again from Other > Settings."),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 24.dp),
@@ -91,7 +91,7 @@ internal fun SetupScreen(onFinish: () -> Unit) {
                     SetupStep(
                         icon = Icons.Rounded.QueryStats,
                         title = tr("Usage access"),
-                        body = tr("Shows when each app was last used, its storage and its data usage."),
+                        body = tr("For app usage, storage and data use."),
                         status = if (usage) tr("Allowed") else tr("Not allowed"),
                         done = usage,
                         actionLabel = if (usage) null else tr("Allow"),
@@ -184,7 +184,7 @@ private fun AccessStep(shizuku: ShizukuState) {
                     Text(tr("Shell access"), style = MaterialTheme.typography.titleMedium)
                     Text(
                         if (root) when (rootStatus) {
-                            RootStatus.Off, RootStatus.Checking -> tr("Asking for root…")
+                            RootStatus.Off, RootStatus.Checking -> tr("Asking for root...")
                             RootStatus.Works -> tr("Root granted")
                             RootStatus.Failed -> tr("Root not granted")
                         } else shizuku.summary(),
@@ -207,8 +207,8 @@ private fun AccessStep(shizuku: ShizukuState) {
                 ) { Text(tr("Root")) }
             }
             Text(
-                if (root) tr("For rooted phones. Cody Settings runs its commands through su, so nothing has to be started after a reboot. Your root manager (Magisk, KernelSU…) asks once.")
-                else tr("No root needed. Needed to change hidden settings, uninstall system apps, toggle permissions and more. Shizuku has to be started again after every reboot."),
+                if (root) tr("Commands run through su. Your root manager asks once.")
+                else tr("No root needed. Has to be started again after every reboot."),
                 style = MaterialTheme.typography.bodyMedium,
             )
             val action: Pair<String, () -> Unit>? = if (root) {

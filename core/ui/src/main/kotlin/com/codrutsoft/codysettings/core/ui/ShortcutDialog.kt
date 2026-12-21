@@ -109,7 +109,7 @@ fun ShortcutDialog(
                     FilterChip(
                         selected = iconIndex == customIndex,
                         onClick = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        label = { Text(tr("Image…")) },
+                        label = { Text(tr("Image...")) },
                     )
                 }
                 note?.let {

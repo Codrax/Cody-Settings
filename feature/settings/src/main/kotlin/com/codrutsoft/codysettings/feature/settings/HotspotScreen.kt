@@ -118,11 +118,11 @@ internal fun HotspotScreen(onBack: () -> Unit) {
                     SectionHeader(tr("Advanced"))
                     SettingsGroup {
                         SwitchRow(
-                            title = tr("Hide hotspot name"), summary = tr("Devices must type the name to connect"), icon = Icons.Rounded.VisibilityOff,
+                            title = tr("Hide hotspot name"), icon = Icons.Rounded.VisibilityOff,
                             checked = c.optBoolean("hidden"), onCheckedChange = { v -> save(JSONObject().put("hidden", v)) }, adb = apAdb(JSONObject().put("hidden", c.optBoolean("hidden"))),
                         )
                         SwitchRow(
-                            title = tr("Turn off automatically"), summary = tr("When no devices are connected for a while"), icon = Icons.Rounded.TimerOff,
+                            title = tr("Turn off automatically"), icon = Icons.Rounded.TimerOff,
                             checked = c.optBoolean("autoShutdown"), onCheckedChange = { v -> save(JSONObject().put("autoShutdown", v)) }, adb = apAdb(JSONObject().put("autoShutdown", c.optBoolean("autoShutdown"))),
                         )
                         ChoiceRow(

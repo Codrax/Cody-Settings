@@ -182,7 +182,7 @@ internal fun DefaultAppsScreen(onBack: () -> Unit, onOpenLinks: () -> Unit) {
         item {
             SectionHeader(tr("Links"))
             SettingsGroup {
-                if (Build.VERSION.SDK_INT >= 31) NavigationRow(tr("Opening links"), summary = tr("Which app opens which link"), icon = Icons.Rounded.Link, onClick = onOpenLinks)
+                if (Build.VERSION.SDK_INT >= 31) NavigationRow(tr("Opening links"), icon = Icons.Rounded.Link, onClick = onOpenLinks)
                 SystemLink("Android's default apps", "Everything else", Icons.Rounded.Home, Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
             }
         }

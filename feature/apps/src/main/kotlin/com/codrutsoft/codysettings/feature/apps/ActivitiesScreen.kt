@@ -72,7 +72,7 @@ import kotlinx.coroutines.launch
 
 private const val PAGE = 300
 
-/** Dialog state and actions shared by the Activities list and App info › Activities. */
+/** Dialog state and actions shared by the Activities list and App info > Activities. */
 @Stable
 internal class ActivityUi(private val context: Context, private val scope: CoroutineScope) {
     var problem by mutableStateOf<String?>(null)

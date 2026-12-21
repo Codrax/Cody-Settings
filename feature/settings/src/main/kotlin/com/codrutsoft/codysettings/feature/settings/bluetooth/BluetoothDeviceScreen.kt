@@ -85,7 +85,7 @@ private val CATEGORY_LABELS = listOf(
 )
 
 /**
- * One device: what it is, its details, a switch per profile (calls, media audio…), contacts and
+ * One device: what it is, its details, a switch per profile (calls, media audio...), contacts and
  * messages access, the audio device type; Connect / Disconnect, Rename, Forget, or Pair.
  */
 @Composable
@@ -148,7 +148,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                     BarAction(tr("Rename"), Icons.Rounded.Edit) { renaming = true },
                     BarAction(tr("Forget"), Icons.Rounded.Delete) { confirmForget = true },
                 ) else listOf(
-                    BarAction(if (device?.bond == 11) tr("Pairing…") else tr("Pair"), Icons.Rounded.Link, enabled = !busy && device?.bond != 11) {
+                    BarAction(if (device?.bond == 11) tr("Pairing...") else tr("Pair"), Icons.Rounded.Link, enabled = !busy && device?.bond != 11) {
                         act(tr("Pair")) { BluetoothRepository.pair(it, address) }
                     },
                 ),
@@ -171,7 +171,7 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                         when {
                             connected -> tr("Connected")
                             paired -> tr("Paired")
-                            device?.bond == 11 -> tr("Pairing…")
+                            device?.bond == 11 -> tr("Pairing...")
                             else -> tr("Not paired")
                         },
                         color = if (connected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -200,15 +200,15 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                         }
                         // 0 = the device never asked for it, so there's nothing to switch.
                         if (device.pbap != 0) SwitchRow(
-                            title = tr("Contacts and call history"), summary = tr("Let the device read them (e.g. a car kit)"), icon = Icons.Rounded.Contacts,
+                            title = tr("Contacts and call history"), icon = Icons.Rounded.Contacts,
                             checked = device.pbap == 1, onCheckedChange = { on -> act(tr("Contacts")) { BluetoothRepository.setAccess(it, address, "pbap", on) } }, adb = helperAdb(BluetoothMain::class.java, null, "access $address pbap ${if (device.pbap == 1) "on" else "off"}"),
                         )
                         if (device.map != 0) SwitchRow(
-                            title = tr("Text messages access"), summary = tr("Let the device read and send messages"), icon = Icons.AutoMirrored.Rounded.Message,
+                            title = tr("Text messages access"), icon = Icons.AutoMirrored.Rounded.Message,
                             checked = device.map == 1, onCheckedChange = { on -> act(tr("Messages")) { BluetoothRepository.setAccess(it, address, "map", on) } }, adb = helperAdb(BluetoothMain::class.java, null, "access $address map ${if (device.map == 1) "on" else "off"}"),
                         )
                         if (device.sim != 0) SwitchRow(
-                            title = tr("SIM access"), summary = tr("Let the device use this phone's SIM"), icon = Icons.Rounded.SimCard,
+                            title = tr("SIM access"), icon = Icons.Rounded.SimCard,
                             checked = device.sim == 1, onCheckedChange = { on -> act(tr("SIM access")) { BluetoothRepository.setAccess(it, address, "sim", on) } }, adb = helperAdb(BluetoothMain::class.java, null, "access $address sim ${if (device.sim == 1) "on" else "off"}"),
                         )
                     }
@@ -224,7 +224,6 @@ internal fun BluetoothDeviceScreen(address: String, onBack: () -> Unit) {
                             CATEGORY_LABELS.mapNotNull { (name, text) -> categories[name]?.let { it to text } }
                         ChoiceRow(
                             title = tr("Audio device type"),
-                            summary = tr("Helps Android pick sound settings (e.g. spatial audio)"),
                             icon = Icons.Rounded.Speaker,
                             options = options.filter { it.first != null }.map { it.first!! to it.second },
                             selected = device.category,

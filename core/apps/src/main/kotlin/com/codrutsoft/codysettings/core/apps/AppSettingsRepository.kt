@@ -7,12 +7,12 @@ import com.codrutsoft.codysettings.core.shizuku.ShizukuShell
 
 /** Android's three battery modes for an app. */
 enum class BatteryMode(val label: String, val summary: String) {
-    Unrestricted(tr("Unrestricted"), tr("Runs freely in the background. May use more battery.")),
-    Optimized(tr("Optimized"), tr("Android balances background use and battery. Recommended.")),
-    Restricted(tr("Restricted"), tr("Background activity is blocked. Notifications may be late.")),
+    Unrestricted(tr("Unrestricted"), tr("No limits in the background")),
+    Optimized(tr("Optimized"), tr("Recommended")),
+    Restricted(tr("Restricted"), tr("No background activity")),
 }
 
-/** A "special access" switch backed by an app op, like Settings › Special app access. */
+/** A "special access" switch backed by an app op, like Settings > Special app access. */
 data class SpecialAccess(
     val op: String,
     val title: String,
@@ -26,7 +26,7 @@ data class SpecialAccess(
 val SPECIAL_ACCESS = listOf(
     SpecialAccess(
         "PROJECT_MEDIA", tr("Record screen without asking"),
-        tr("Skips the \"Start recording or casting?\" prompt, e.g. for Phone Link. ADB only."), null, offMode = "default",
+        tr("Skips the recording prompt · ADB only"), null, offMode = "default",
     ),
     SpecialAccess("WRITE_SETTINGS", tr("Modify system settings"), tr("Change brightness, ringtone and other system settings"), "android.permission.WRITE_SETTINGS"),
     SpecialAccess("SYSTEM_ALERT_WINDOW", tr("Display over other apps"), tr("Draw on top of other apps"), "android.permission.SYSTEM_ALERT_WINDOW"),
@@ -66,7 +66,7 @@ data class PerAppSettings(
     val domains: List<LinkDomain>,
     /** Readable names of the default-app roles this app holds. */
     val roles: List<String>,
-    /** App op name → mode ("allow", "default", "deny", "ignore", …). */
+    /** App op name → mode ("allow", "default", "deny", "ignore", ...). */
     val opModes: Map<String, String>,
 )
 
@@ -200,7 +200,7 @@ object AppSettingsRepository {
         return map
     }
 
-    /** `cmd appops get` prints "OP: mode; …" when set, otherwise "Default mode: mode". */
+    /** `cmd appops get` prints "OP: mode; ..." when set, otherwise "Default mode: mode". */
     private fun parseOps(lines: List<String>): Map<String, String> {
         val result = HashMap<String, String>()
         var op: String? = null

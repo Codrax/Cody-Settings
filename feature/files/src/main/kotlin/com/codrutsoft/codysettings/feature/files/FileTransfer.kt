@@ -60,7 +60,7 @@ internal object FileTransfer {
         failed
     }
 
-    /** Copies picked documents into [folder]; names that exist get " (1)", " (2)"… Returns how many failed. */
+    /** Copies picked documents into [folder]; names that exist get " (1)", " (2)"... Returns how many failed. */
     suspend fun upload(context: Context, uris: List<Uri>, folder: String, existing: Set<String>): Int = withContext(Dispatchers.IO) {
         val taken = existing.toMutableSet()
         var failed = 0

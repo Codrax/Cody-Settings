@@ -76,9 +76,9 @@ data class Connection(
     val rxMbps: Int? = null,
     val maxTxMbps: Int? = null,
     val maxRxMbps: Int? = null,
-    /** Android's own 0–100 rating of the connection. */
+    /** Android's own 0-100 rating of the connection. */
     val score: Int? = null,
-    /** The network wants you to sign in on a web page first (hotels, airports…). */
+    /** The network wants you to sign in on a web page first (hotels, airports...). */
     val captive: Boolean = false,
     /** Android checked that it reaches the internet. */
     val validated: Boolean? = null,
@@ -377,7 +377,7 @@ object WifiRepository {
     private fun JSONArray?.strings() = if (this == null) emptyList() else (0 until length()).map { getString(it) }
 }
 
-/** 0–4 bars, like the status bar. */
+/** 0-4 bars, like the status bar. */
 fun signalLevel(rssi: Int): Int = when {
     rssi >= -55 -> 4
     rssi >= -66 -> 3
@@ -403,25 +403,25 @@ data class AdvancedValue(val on: Boolean, val present: Boolean)
 enum class WifiAdvanced(
     val id: String,
     val title: String,
-    val summary: String,
+    val summary: String?,
     val globalKey: String? = null,
     /** The key stores the opposite (e.g. "offload disabled"). */
     val inverted: Boolean = false,
 ) {
-    Wakeup("wakeup", tr("Turn on Wi-Fi automatically"), tr("Wi-Fi turns back on near saved networks, like home")),
-    OpenNotifier("openNotifier", tr("Notify about public networks"), tr("Tell me when a good open network is nearby")),
-    ScanAlways("scanAlways", tr("Wi-Fi scanning"), tr("Apps and location can scan for networks even when Wi-Fi is off")),
-    D2d("d2d", tr("Wi-Fi Direct with Wi-Fi off"), tr("Allow Wi-Fi Direct (sharing, casting) while Wi-Fi is off")),
+    Wakeup("wakeup", tr("Turn on Wi-Fi automatically"), tr("Near saved networks, like home")),
+    OpenNotifier("openNotifier", tr("Notify about public networks"), tr("When a good open network is nearby")),
+    ScanAlways("scanAlways", tr("Wi-Fi scanning"), tr("Apps can scan even when Wi-Fi is off")),
+    D2d("d2d", tr("Wi-Fi Direct with Wi-Fi off"), null),
     MobileDataAlwaysOn("mobile_data_always_on", tr("Mobile data always active"),
-        tr("Keep mobile data on while on Wi-Fi, for faster switching (uses more battery)"), globalKey = "mobile_data_always_on"),
+        tr("Uses more battery"), globalKey = "mobile_data_always_on"),
     TetherOffload("tether_offload", tr("Tethering hardware acceleration"),
-        tr("Let the modem handle hotspot traffic; turn off if tethering misbehaves"), globalKey = "tether_offload_disabled", inverted = true),
-    Verbose("verbose", tr("Wi-Fi verbose logging"), tr("More detail in the Wi-Fi logs and per-network signal info")),
-    Throttle("throttle", tr("Wi-Fi scan throttling"), tr("Limit how often apps can scan; off lets them scan as often as they ask")),
+        tr("Turn off if tethering misbehaves"), globalKey = "tether_offload_disabled", inverted = true),
+    Verbose("verbose", tr("Wi-Fi verbose logging"), null),
+    Throttle("throttle", tr("Wi-Fi scan throttling"), null),
     NonPersistentMac("non_persistent_mac", tr("Wi-Fi non-persistent MAC randomization"),
-        tr("A new random MAC on every connection, for every network"), globalKey = "wifi_non_persistent_mac_randomization_force_enabled"),
+        tr("A new random MAC on every connection"), globalKey = "wifi_non_persistent_mac_randomization_force_enabled"),
     DisplayCertification("display_cert", tr("Wireless display certification"),
-        tr("Extra options for Wi-Fi Display (Miracast) certification"), globalKey = "wifi_display_certification_on"),
+        tr("For Miracast testing"), globalKey = "wifi_display_certification_on"),
     ;
 
     companion object { val all = entries }

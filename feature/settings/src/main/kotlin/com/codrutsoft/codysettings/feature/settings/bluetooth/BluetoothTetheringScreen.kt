@@ -71,7 +71,6 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
                     SettingsGroup {
                         SwitchRow(
                             title = tr("Bluetooth tethering"),
-                            summary = tr("Share this phone's internet with paired devices over Bluetooth"),
                             icon = Icons.Rounded.Share,
                             checked = s.on,
                             onCheckedChange = { on ->
@@ -84,7 +83,7 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
                             }, adb = helperAdb(TetherMain::class.java, null, if (s.on) "start 2" else "stop 2"),
                         )
                     }
-                    Hint(tr("On the other device, pair with this phone and choose it for internet access (for example, \"Join PAN\" or \"Connect using → Access point\")."))
+                    Hint(tr("On the other device, pair with this phone and choose it for internet access."))
                 }
                 if (s.devices.isNotEmpty()) item {
                     SectionHeader(tr("Using this phone's internet"))
@@ -100,7 +99,6 @@ internal fun BluetoothTetheringScreen(onBack: () -> Unit) {
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Android's tethering settings"),
-                        summary = tr("Hotspot and tethering page"),
                         icon = Icons.Rounded.Devices,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf("android.settings.TETHER_SETTINGS"), "Tethering") },

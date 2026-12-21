@@ -1,0 +1,5 @@
+- Shorter, cleaner descriptions across the app
+- Removed descriptions that weren't needed
+- Plain text: no more special arrows and symbols
+- Fixed notes like "needs root" sticking to the text before them
+- Copyright is now Codrut Software

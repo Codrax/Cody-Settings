@@ -197,7 +197,7 @@ internal fun LockScreenScreen(onBack: () -> Unit, onOpenNotifications: () -> Uni
             SettingsGroup {
                 SystemLink("Screen lock type", if (secure) "PIN, pattern or password is set" else "None or swipe", Icons.Rounded.Lock,
                     "android.app.action.SET_NEW_PASSWORD", Settings.ACTION_SECURITY_SETTINGS)
-                NavigationRow(tr("Notifications on lock screen"), summary = tr("What notifications show while locked"), icon = Icons.Rounded.Notifications, onClick = onOpenNotifications)
+                NavigationRow(tr("Notifications on lock screen"), icon = Icons.Rounded.Notifications, onClick = onOpenNotifications)
             }
         }
         needsShell(s)
@@ -214,12 +214,12 @@ internal fun LockScreenScreen(onBack: () -> Unit, onOpenNotifications: () -> Uni
             item {
                 SectionHeader(tr("Always On Display and wake"))
                 SettingsGroup {
-                    SwitchRow(tr("Always On Display"), s.on(AOD, false), flip(AOD), summary = tr("Time and notifications while the screen is off"), icon = Icons.Rounded.SmartDisplay, adb = s.adb(AOD))
-                    SwitchRow(tr("Wake for notifications"), s.on(WAKE_NOTIF, true), flip(WAKE_NOTIF), summary = tr("Light up the screen when a notification arrives"), icon = Icons.Rounded.Notifications, adb = s.adb(WAKE_NOTIF))
+                    SwitchRow(tr("Always On Display"), s.on(AOD, false), flip(AOD), icon = Icons.Rounded.SmartDisplay, adb = s.adb(AOD))
+                    SwitchRow(tr("Wake for notifications"), s.on(WAKE_NOTIF, true), flip(WAKE_NOTIF), icon = Icons.Rounded.Notifications, adb = s.adb(WAKE_NOTIF))
                     if (TAP_CHECK.exists) SwitchRow(tr("Tap to check phone"), s.on(TAP_CHECK, false), flip(TAP_CHECK), icon = Icons.Rounded.TouchApp, adb = s.adb(TAP_CHECK))
                     SwitchRow(tr("Double-tap to check phone"), s.on(DOUBLE_TAP_CHECK, false), flip(DOUBLE_TAP_CHECK), icon = Icons.Rounded.Gesture, adb = s.adb(DOUBLE_TAP_CHECK))
                     SwitchRow(tr("Open camera with power button"), !s.on(CAMERA_POWER_OFF, false), { v -> write(CAMERA_POWER_OFF, if (v) "0" else "1") },
-                        summary = tr("Press the power button twice"), icon = Icons.Rounded.CameraAlt, adb = s.adb(CAMERA_POWER_OFF))
+                        icon = Icons.Rounded.CameraAlt, adb = s.adb(CAMERA_POWER_OFF))
                 }
             }
             if (LS_WALLET.exists) item {
@@ -230,7 +230,7 @@ internal fun LockScreenScreen(onBack: () -> Unit, onOpenNotifications: () -> Uni
                     if (LS_TRIVIAL.exists) SwitchRow(tr("Use device controls without unlocking"), s.on(LS_TRIVIAL, false), flip(LS_TRIVIAL), icon = Icons.Rounded.DevicesOther, enabled = s.on(LS_CONTROLS, false), adb = s.adb(LS_TRIVIAL))
                     if (LS_QR.exists) SwitchRow(tr("QR code scanner"), s.on(LS_QR, false), flip(LS_QR), icon = Icons.Rounded.QrCodeScanner, adb = s.adb(LS_QR))
                 }
-                Hint(tr("These are Android's own lock screen settings; some phones use their own instead."))
+                Hint(tr("Some phones use their own lock screen settings instead."))
             }
             item {
                 SectionHeader(tr("Screen saver"))
@@ -280,17 +280,17 @@ internal fun SecurityScreen(onBack: () -> Unit) {
         if (s.values != null) item {
             SectionHeader(tr("Privacy"))
             SettingsGroup {
-                SwitchRow(tr("Show passwords"), s.on(SHOW_PASSWORD, true), flip(SHOW_PASSWORD), summary = tr("Show each character briefly as you type"), icon = Icons.Rounded.Password, adb = s.adb(SHOW_PASSWORD))
-                if (CLIPBOARD_ALERTS.exists) SwitchRow(tr("Clipboard access alerts"), s.on(CLIPBOARD_ALERTS, true), flip(CLIPBOARD_ALERTS), summary = tr("A message when an app reads what you copied"), icon = Icons.Rounded.ContentPaste, adb = s.adb(CLIPBOARD_ALERTS))
+                SwitchRow(tr("Show passwords"), s.on(SHOW_PASSWORD, true), flip(SHOW_PASSWORD), icon = Icons.Rounded.Password, adb = s.adb(SHOW_PASSWORD))
+                if (CLIPBOARD_ALERTS.exists) SwitchRow(tr("Clipboard access alerts"), s.on(CLIPBOARD_ALERTS, true), flip(CLIPBOARD_ALERTS), icon = Icons.Rounded.ContentPaste, adb = s.adb(CLIPBOARD_ALERTS))
             }
         }
         item {
             SectionHeader(tr("Apps"))
             SettingsGroup {
-                SystemLink("Permission manager", "Which apps can use the camera, location…", Icons.Rounded.AdminPanelSettings, "android.intent.action.MANAGE_PERMISSIONS", Settings.ACTION_PRIVACY_SETTINGS)
+                SystemLink("Permission manager", "Which apps can use the camera, location...", Icons.Rounded.AdminPanelSettings, "android.intent.action.MANAGE_PERMISSIONS", Settings.ACTION_PRIVACY_SETTINGS)
                 SystemLink("Privacy dashboard", "Which apps used permissions recently", Icons.Rounded.Policy, "android.intent.action.REVIEW_PERMISSION_USAGE", Settings.ACTION_PRIVACY_SETTINGS)
                 SystemLink("Install unknown apps", "Which apps may install other apps", Icons.Rounded.AppRegistration, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)
-                SystemLink("More security settings", "Device admin apps, credentials, SIM lock…", Icons.Rounded.Security, Settings.ACTION_SECURITY_SETTINGS)
+                SystemLink("More security settings", "Device admin apps, credentials, SIM lock...", Icons.Rounded.Security, Settings.ACTION_SECURITY_SETTINGS)
             }
         }
     }
@@ -310,7 +310,7 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
         accountsRead = true
         if (!r.ok && r.output.isBlank()) return
         val (acc, bm) = r.output.split("##", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-        // "Account {name=…, type=com.google}" — the same account can show once per user section.
+        // "Account {name=..., type=com.google}" — the same account can show once per user section.
         accounts = Regex("Account \\{name=(.*?), type=(.*?)\\}").findAll(acc).map { it.groupValues[1] to it.groupValues[2] }.distinct().toList()
         backup = ("enabled" in bm && "disabled" !in bm) to bm.lines().filter { it.trim().isNotEmpty() && '/' in it }
             .map { it.trim().removePrefix("*").trim() to it.trim().startsWith("*") }
@@ -326,11 +326,11 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
                     NavigationRow(name, summary = accountTypeLabel(type), icon = Icons.Rounded.AccountCircle, appIcon = accountApp(context, type), onClick = { onOpenAccount("$type:$name") })
                 }
                 if (accounts?.isEmpty() == true) NavigationRow(tr("No accounts"), icon = Icons.Rounded.AccountCircle)
-                SystemLink("Add account", "Google, email, work…", Icons.Rounded.PersonAdd, Settings.ACTION_ADD_ACCOUNT)
+                SystemLink("Add account", "Google, email, work...", Icons.Rounded.PersonAdd, Settings.ACTION_ADD_ACCOUNT)
                 SwitchRow(tr("Auto sync data"), autoSync, { v ->
                     runCatching { ContentResolver.setMasterSyncAutomatically(v); autoSync = v }
                         .onFailure { Toast.makeText(context, tr("Couldn't change this setting"), Toast.LENGTH_LONG).show() }
-                }, summary = tr("Apps update their data in the background"), icon = Icons.Rounded.Sync)
+                }, icon = Icons.Rounded.Sync)
             }
             if (!accountsRead) ListLoading()
             else if (accounts == null) LoadFailed()
@@ -339,13 +339,13 @@ internal fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit)
             item {
                 SectionHeader(tr("Backup"))
                 SettingsGroup {
-                    SwitchRow(tr("Backup"), enabled, { v -> run("bmgr enable $v") }, summary = tr("Android's app and settings backup"), icon = Icons.Rounded.Backup, adb = shellAdb("bmgr enabled", "bmgr enable $enabled"))
+                    SwitchRow(tr("Backup"), enabled, { v -> run("bmgr enable $v") }, icon = Icons.Rounded.Backup, adb = shellAdb("bmgr enabled", "bmgr enable $enabled"))
                     if (transports.size > 1) ChoiceRow(
                         tr("Backup service"), transports.map { it.first to transportLabel(it.first) }, transports.firstOrNull { it.second }?.first ?: "",
                         { run("bmgr transport $it") }, icon = Icons.Rounded.CloudUpload, enabled = enabled, adb = shellAdb("bmgr list transports", "bmgr transport " + (transports.firstOrNull { it.second }?.first ?: "<transport>")),
                     )
                     NavigationRow(tr("Back up now"), summary = tr("All apps; can take a few minutes"), icon = Icons.Rounded.CloudUpload, enabled = enabled, showChevron = false, onClick = {
-                        Toast.makeText(context, tr("Backing up…"), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, tr("Backing up..."), Toast.LENGTH_SHORT).show()
                         run("bmgr backupnow --all >/dev/null 2>&1 &")
                     })
                     SystemLink("Backup settings", "What's backed up, and restore", Icons.Rounded.Backup,
@@ -391,7 +391,7 @@ internal fun AdvancedSettingsScreen(onBack: () -> Unit) {
                 }
             }
         }
-        relatedLinks(RelatedLink(tr("Remove animations"), tr("Animations, in Accessibility"), "settings/Accessibility"))
+        relatedLinks(RelatedLink(tr("Remove animations"), "settings/Accessibility"))
     }
 }
 
@@ -574,7 +574,7 @@ internal fun AboutPhoneScreen(onBack: () -> Unit) {
             text = {
                 Column {
                     OutlinedTextField(text, { text = it.take(60) }, singleLine = true)
-                    Text(tr("Seen by other devices, e.g. on Wi-Fi Direct or hotspot. Bluetooth has its own name."), style = MaterialTheme.typography.bodySmall,
+                    Text(tr("Bluetooth has its own name."), style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 8.dp))
                 }
             },
@@ -593,17 +593,17 @@ internal fun LazyListScope.developerExtras(s: ShellKeys, write: (SKey, String) -
     item {
         SectionHeader(tr("Developer options"))
         SettingsGroup {
-            SwitchRow(tr("Developer options"), s.on(DEV_ON, false), flip(DEV_ON), summary = tr("Android's developer menu in Settings"), icon = Icons.Rounded.Code, adb = s.adb(DEV_ON))
+            SwitchRow(tr("Developer options"), s.on(DEV_ON, false), flip(DEV_ON), icon = Icons.Rounded.Code, adb = s.adb(DEV_ON))
             // 7 = AC + USB + wireless, as Android's own switch sets it.
-            SwitchRow(tr("Stay awake"), (s.int(STAY_AWAKE) ?: 0) != 0, { v -> write(STAY_AWAKE, if (v) "7" else "0") }, summary = tr("Screen stays on while charging"), icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE))
+            SwitchRow(tr("Stay awake"), (s.int(STAY_AWAKE) ?: 0) != 0, { v -> write(STAY_AWAKE, if (v) "7" else "0") }, icon = Icons.Rounded.BatteryChargingFull, adb = s.adb(STAY_AWAKE))
         }
     }
     item {
         SectionHeader(tr("Debugging"))
         SettingsGroup {
-            SwitchRow(tr("Show taps"), s.on(SHOW_TOUCHES, false), flip(SHOW_TOUCHES), summary = tr("A dot where you touch"), icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES))
-            SwitchRow(tr("Pointer location"), s.on(POINTER_LOCATION, false), flip(POINTER_LOCATION), summary = tr("Touch coordinates at the top"), icon = Icons.Rounded.Gesture, adb = s.adb(POINTER_LOCATION))
-            SwitchRow(tr("Don't keep activities"), s.on(NO_KEEP_ACTIVITIES, false), flip(NO_KEEP_ACTIVITIES), summary = tr("Close every screen as soon as you leave it"), icon = Icons.Rounded.DeleteSweep, adb = s.adb(NO_KEEP_ACTIVITIES))
+            SwitchRow(tr("Show taps"), s.on(SHOW_TOUCHES, false), flip(SHOW_TOUCHES), icon = Icons.Rounded.TouchApp, adb = s.adb(SHOW_TOUCHES))
+            SwitchRow(tr("Pointer location"), s.on(POINTER_LOCATION, false), flip(POINTER_LOCATION), icon = Icons.Rounded.Gesture, adb = s.adb(POINTER_LOCATION))
+            SwitchRow(tr("Don't keep activities"), s.on(NO_KEEP_ACTIVITIES, false), flip(NO_KEEP_ACTIVITIES), summary = tr("Close apps' screens as soon as you leave them"), icon = Icons.Rounded.DeleteSweep, adb = s.adb(NO_KEEP_ACTIVITIES))
         }
     }
 }

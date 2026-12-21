@@ -188,7 +188,6 @@ internal fun NfcScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
                     SettingsGroup {
                         NavigationRow(
                             title = tr("Android's NFC settings"),
-                            summary = tr("The phone's own NFC page"),
                             icon = Icons.Rounded.Nfc,
                             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                             onClick = { openSystemPage(context, listOf(Settings.ACTION_NFC_SETTINGS), "NFC") },
@@ -240,7 +239,6 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     snap?.secure?.let { v ->
                         SwitchRow(
                             title = tr("Require device unlock for NFC"),
-                            summary = tr("Payments and transit only work while the phone is unlocked"),
                             icon = Icons.Rounded.Lock,
                             checked = v,
                             onCheckedChange = { on -> change(tr("Require unlock")) { NfcRepository.setSecure(it, on) } }, adb = helperAdb(NfcMain::class.java, null, "secure ${if (v) "on" else "off"}"),
@@ -249,7 +247,6 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     snap?.reader?.let { v ->
                         SwitchRow(
                             title = tr("Read NFC tags"),
-                            summary = tr("Let the phone read tags and cards, not only pay"),
                             icon = Icons.Rounded.Contactless,
                             checked = v,
                             onCheckedChange = { on -> change(tr("Read NFC tags")) { NfcRepository.setReader(it, on) } }, adb = helperAdb(NfcMain::class.java, null, "reader ${if (v) "on" else "off"}"),
@@ -258,7 +255,6 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     snap?.powerSave?.let { v ->
                         SwitchRow(
                             title = tr("NFC power saving"),
-                            summary = tr("Stops looking for tags to save battery"),
                             icon = Icons.Rounded.BatterySaver,
                             checked = v,
                             onCheckedChange = { on -> change(tr("Power saving")) { NfcRepository.setPowerSave(it, on) } }, adb = helperAdb(NfcMain::class.java, null, "powersave ${if (v) "on" else "off"}"),
@@ -266,7 +262,6 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     }
                     NavigationRow(
                         title = tr("Contactless payments"),
-                        summary = tr("Android's own payments page"),
                         icon = Icons.Rounded.Payments,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_NFC_PAYMENT_SETTINGS, Settings.ACTION_NFC_SETTINGS), "Contactless payments") },
@@ -297,7 +292,6 @@ internal fun NfcSettingsScreen(onBack: () -> Unit) {
                     }
                     NavigationRow(
                         title = tr("Developer options"),
-                        summary = tr("Android's own page for these settings"),
                         icon = Icons.Rounded.DeveloperMode,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), "Developer options") },

@@ -226,7 +226,7 @@ internal fun AppInfoScreen(
 
     AppActionDialogs(runner)
 
-    // Activities tab: same list as Apps › Activities, only this app's.
+    // Activities tab: same list as Apps > Activities, only this app's.
     val activityUi = rememberActivityUi()
     ActivityDialogs(activityUi)
     var actQuery by rememberSaveable { mutableStateOf("") }
@@ -240,7 +240,7 @@ internal fun AppInfoScreen(
     }
     val ownActivities = remember(allActivities, packageName) { allActivities?.filter { it.packageName == packageName } }
     LaunchedEffect(runner.running) { if (runner.running == null) reload++ }
-    // Back from another app (stock App info, Play Store…): show what changed there.
+    // Back from another app (stock App info, Play Store...): show what changed there.
     val resumed = resumeCount()
     LaunchedEffect(resumed) { if (resumed > 0) reload++ }
     // Installed, uninstalled or updated while this page is open.

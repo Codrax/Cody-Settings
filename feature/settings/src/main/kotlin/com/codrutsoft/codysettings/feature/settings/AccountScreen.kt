@@ -77,8 +77,8 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
                         appIcon = runCatching { context.packageManager.resolveContentProvider(authority, 0)?.packageName }.getOrNull())
                 }
                 if (items?.isEmpty() == true) NavigationRow(tr("Nothing to sync"), icon = Icons.Rounded.Sync)
-                if (items != null) NavigationRow(tr("Sync now"), summary = tr("Everything above that's on"), icon = Icons.Rounded.Sync, showChevron = false,
-                    onClick = { run("$helper syncnow $user $who", tr("Syncing…")) })
+                if (items != null) NavigationRow(tr("Sync now"), icon = Icons.Rounded.Sync, showChevron = false,
+                    onClick = { run("$helper syncnow $user $who", tr("Syncing...")) })
                 // Couldn't read sync here: offer Android's page for this account instead.
                 if (items == null) NavigationRow(
                     tr("Sync in Android settings"), summary = tr("Couldn't read this account's sync"), icon = Icons.Rounded.Sync,
@@ -89,9 +89,9 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
         item {
             SectionHeader(tr("Account"))
             SettingsGroup {
-                NavigationRow(tr("Remove account"), summary = tr("From this phone; the account itself isn't deleted"), icon = Icons.Rounded.DeleteForever,
+                NavigationRow(tr("Remove account"), summary = tr("Only from this phone"), icon = Icons.Rounded.DeleteForever,
                     showChevron = false, onClick = { confirmRemove = true })
-                NavigationRow(tr("Open in Android settings"), summary = tr("Everything else for this account"), icon = Icons.Rounded.AccountCircle,
+                NavigationRow(tr("Open in Android settings"), icon = Icons.Rounded.AccountCircle,
                     trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) }, onClick = { openSystem() })
             }
         }
@@ -100,7 +100,7 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
     if (confirmRemove) AlertDialog(
         onDismissRequest = { confirmRemove = false },
         title = { Text(tr("Remove %1\$s?", name)) },
-        text = { Text(tr("Its messages, contacts and other data are removed from this phone. The account itself stays, and you can add it again.")) },
+        text = { Text(tr("Its data is removed from this phone. The account itself stays.")) },
         confirmButton = {
             TextButton(onClick = {
                 confirmRemove = false
@@ -109,7 +109,7 @@ internal fun AccountScreen(key: String, onBack: () -> Unit) {
                     if (r.ok) { Toast.makeText(context, tr("Removed %1\$s", name), Toast.LENGTH_SHORT).show(); onBack() }
                     else {
                         // Android lets only the system and the account's own app remove it: finish there.
-                        Toast.makeText(context, tr("Android only lets its own Settings remove this account. Opening it…"), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, tr("Android only lets its own Settings remove this account. Opening it..."), Toast.LENGTH_LONG).show()
                         openSystem()
                     }
                 }

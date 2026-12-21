@@ -83,7 +83,7 @@ private val HISTORY = SKey("secure", "notification_history_enabled", since = 30)
 private val ZEN_DURATION = SKey("global", "zen_duration")
 
 @Composable
-private fun LinkRow(title: String, summary: String, icon: ImageVector, actions: List<String>) {
+private fun LinkRow(title: String, summary: String?, icon: ImageVector, actions: List<String>) {
     val context = LocalContext.current
     NavigationRow(
         title = title, summary = summary, icon = icon,
@@ -110,7 +110,7 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
         PageColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)) {
             item {
                 SettingsGroup {
-                    LinkRow(tr("App notifications"), tr("Turn notifications on or off for each app"), Icons.Rounded.Apps, listOf("android.settings.ALL_APPS_NOTIFICATION_SETTINGS", Settings.ACTION_SETTINGS))
+                    LinkRow(tr("App notifications"), null, Icons.Rounded.Apps, listOf("android.settings.ALL_APPS_NOTIFICATION_SETTINGS", Settings.ACTION_SETTINGS))
                 }
             }
             if (!s.loaded) loadingSkeleton(4, 3)
@@ -119,9 +119,9 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
                 item {
                     SectionHeader(tr("Pop-ups and alerts"))
                     SettingsGroup {
-                        SwitchRow(tr("Pop-up notifications"), s.on(HEADS_UP, true), flip(HEADS_UP), summary = tr("Show new notifications at the top of the screen"), icon = Icons.Rounded.NotificationsActive, adb = s.adb(HEADS_UP))
-                        if (SNOOZE.exists) SwitchRow(tr("Snooze"), s.on(SNOOZE, false), flip(SNOOZE), summary = tr("Show a snooze button on notifications"), icon = Icons.Rounded.NotificationsPaused, adb = s.adb(SNOOZE))
-                        if (COOLDOWN.exists) SwitchRow(tr("Notification cooldown"), s.on(COOLDOWN, false), flip(COOLDOWN), summary = tr("Quieter when many notifications come at once"), icon = Icons.Rounded.Vibration, adb = s.adb(COOLDOWN))
+                        SwitchRow(tr("Pop-up notifications"), s.on(HEADS_UP, true), flip(HEADS_UP), icon = Icons.Rounded.NotificationsActive, adb = s.adb(HEADS_UP))
+                        if (SNOOZE.exists) SwitchRow(tr("Snooze"), s.on(SNOOZE, false), flip(SNOOZE), icon = Icons.Rounded.NotificationsPaused, adb = s.adb(SNOOZE))
+                        if (COOLDOWN.exists) SwitchRow(tr("Notification cooldown"), s.on(COOLDOWN, false), flip(COOLDOWN), icon = Icons.Rounded.Vibration, adb = s.adb(COOLDOWN))
                     }
                 }
                 item {
@@ -132,35 +132,35 @@ internal fun NotificationsScreen(onBack: () -> Unit) {
                         SwitchRow(tr("Hide content while locked"), !s.on(LS_PRIVATE, true), { v -> write(LS_PRIVATE, if (v) "0" else "1") },
                             summary = tr("Only say which app sent it"), icon = Icons.Rounded.VisibilityOff, enabled = show, adb = s.adb(LS_PRIVATE))
                         if (LS_SILENT.exists) SwitchRow(tr("Show silent notifications"), s.on(LS_SILENT, true), flip(LS_SILENT), icon = Icons.Rounded.Visibility, enabled = show, adb = s.adb(LS_SILENT))
-                        if (LS_UNSEEN.exists) SwitchRow(tr("Only new notifications"), s.on(LS_UNSEEN, false), flip(LS_UNSEEN), summary = tr("Hide ones you've already seen"), icon = Icons.Rounded.Circle, enabled = show, adb = s.adb(LS_UNSEEN))
-                        if (LS_COMPACT.exists) SwitchRow(tr("Compact"), s.on(LS_COMPACT, false), flip(LS_COMPACT), summary = tr("Show only app icons, not the whole list"), icon = Icons.Rounded.ViewAgenda, enabled = show, adb = s.adb(LS_COMPACT))
+                        if (LS_UNSEEN.exists) SwitchRow(tr("Only new notifications"), s.on(LS_UNSEEN, false), flip(LS_UNSEEN), icon = Icons.Rounded.Circle, enabled = show, adb = s.adb(LS_UNSEEN))
+                        if (LS_COMPACT.exists) SwitchRow(tr("Compact"), s.on(LS_COMPACT, false), flip(LS_COMPACT), icon = Icons.Rounded.ViewAgenda, enabled = show, adb = s.adb(LS_COMPACT))
                     }
                 }
                 item {
                     SectionHeader(tr("Status bar"))
                     SettingsGroup {
-                        SwitchRow(tr("Battery percentage"), s.on(BATTERY_PERCENT, false), flip(BATTERY_PERCENT), summary = tr("Next to the battery icon"), icon = Icons.Rounded.BatteryStd, adb = s.adb(BATTERY_PERCENT))
-                        if (VIBRATE_ICON.exists) SwitchRow(tr("Vibrate icon"), s.on(VIBRATE_ICON, false), flip(VIBRATE_ICON), summary = tr("Show an icon when the phone is on vibrate"), icon = Icons.Rounded.Vibration, adb = s.adb(VIBRATE_ICON))
+                        SwitchRow(tr("Battery percentage"), s.on(BATTERY_PERCENT, false), flip(BATTERY_PERCENT), icon = Icons.Rounded.BatteryStd, adb = s.adb(BATTERY_PERCENT))
+                        if (VIBRATE_ICON.exists) SwitchRow(tr("Vibrate icon"), s.on(VIBRATE_ICON, false), flip(VIBRATE_ICON), icon = Icons.Rounded.Vibration, adb = s.adb(VIBRATE_ICON))
                     }
                 }
                 item {
                     SectionHeader(tr("Conversations and suggestions"))
                     SettingsGroup {
-                        if (Build.VERSION.SDK_INT >= 30) LinkRow(tr("Conversations"), tr("Priority and other conversations"), Icons.AutoMirrored.Rounded.Chat, listOf("android.settings.CONVERSATION_SETTINGS", Settings.ACTION_SETTINGS))
-                        if (BUBBLES.exists) SwitchRow(tr("Bubbles"), s.on(BUBBLES, true), flip(BUBBLES), summary = tr("Conversations can float as bubbles"), icon = Icons.Rounded.BubbleChart, adb = s.adb(BUBBLES))
+                        if (Build.VERSION.SDK_INT >= 30) LinkRow(tr("Conversations"), null, Icons.AutoMirrored.Rounded.Chat, listOf("android.settings.CONVERSATION_SETTINGS", Settings.ACTION_SETTINGS))
+                        if (BUBBLES.exists) SwitchRow(tr("Bubbles"), s.on(BUBBLES, true), flip(BUBBLES), icon = Icons.Rounded.BubbleChart, adb = s.adb(BUBBLES))
                         assistant?.let { (on, available) ->
                             if (available) SwitchRow(
                                 tr("Suggested actions and replies"), on, { v -> scope.launch { readAssistant(if (v) "on" else "off") } },
-                                summary = tr("Enhanced notifications: smart replies, actions and sorting"), icon = Icons.Rounded.AutoAwesome, adb = helperAdb(NotifMain::class.java, "assistant", "assistant ${if (on) "on" else "off"}"),
+                                icon = Icons.Rounded.AutoAwesome, adb = helperAdb(NotifMain::class.java, "assistant", "assistant ${if (on) "on" else "off"}"),
                             )
                         }
-                        SwitchRow(tr("Notification dots"), s.on(DOTS, true), flip(DOTS), summary = tr("On app icons with notifications"), icon = Icons.Rounded.Circle, adb = s.adb(DOTS))
+                        SwitchRow(tr("Notification dots"), s.on(DOTS, true), flip(DOTS), icon = Icons.Rounded.Circle, adb = s.adb(DOTS))
                     }
                 }
                 if (HISTORY.exists) item {
                     SectionHeader(tr("History"))
                     SettingsGroup {
-                        if (HISTORY.exists) SwitchRow(tr("Notification history"), s.on(HISTORY, false), flip(HISTORY), summary = tr("Keep notifications from the last 24 hours"), icon = Icons.Rounded.History, adb = s.adb(HISTORY))
+                        if (HISTORY.exists) SwitchRow(tr("Notification history"), s.on(HISTORY, false), flip(HISTORY), icon = Icons.Rounded.History, adb = s.adb(HISTORY))
                         LinkRow(tr("Open notification history"), tr("See and reopen recent notifications"), Icons.Rounded.History, listOf("android.settings.NOTIFICATION_HISTORY", Settings.ACTION_SETTINGS))
                     }
                 }
@@ -273,14 +273,14 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
                             if (has(C_CONV)) p.conversations else 3, { v ->
                                 apply(if (v == 3) with(C_CONV, false).copy(conversations = 3) else with(C_CONV, true).copy(conversations = v))
                             }, icon = Icons.AutoMirrored.Rounded.Chat, adb = dndAdb(p))
-                        SwitchRow(tr("Repeat callers"), has(C_REPEAT), { apply(with(C_REPEAT, it)) }, summary = tr("Someone who calls twice within 15 minutes"), icon = Icons.Rounded.Repeat, adb = dndAdb(p))
+                        SwitchRow(tr("Repeat callers"), has(C_REPEAT), { apply(with(C_REPEAT, it)) }, summary = tr("Calls twice within 15 minutes"), icon = Icons.Rounded.Repeat, adb = dndAdb(p))
                     }
                 }
                 item {
                     SectionHeader(tr("Sounds that can interrupt"))
                     SettingsGroup {
                         SwitchRow(tr("Alarms"), has(C_ALARMS), { apply(with(C_ALARMS, it)) }, icon = Icons.Rounded.Alarm, adb = dndAdb(p))
-                        SwitchRow(tr("Media"), has(C_MEDIA), { apply(with(C_MEDIA, it)) }, summary = tr("Videos, games and music"), icon = Icons.Rounded.MusicNote, adb = dndAdb(p))
+                        SwitchRow(tr("Media"), has(C_MEDIA), { apply(with(C_MEDIA, it)) }, icon = Icons.Rounded.MusicNote, adb = dndAdb(p))
                         SwitchRow(tr("Touch sounds"), has(C_SYSTEM), { apply(with(C_SYSTEM, it)) }, icon = Icons.Rounded.TouchApp, adb = dndAdb(p))
                         SwitchRow(tr("Reminders"), has(C_REMINDERS), { apply(with(C_REMINDERS, it)) }, icon = Icons.Rounded.Schedule, adb = dndAdb(p))
                         SwitchRow(tr("Calendar events"), has(C_EVENTS), { apply(with(C_EVENTS, it)) }, icon = Icons.Rounded.Event, adb = dndAdb(p))
@@ -301,8 +301,8 @@ internal fun DoNotDisturbScreen(onBack: () -> Unit) {
             item {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
-                    LinkRow(tr("Schedules and modes"), tr("Bedtime, driving, custom schedules"), Icons.Rounded.Bedtime, listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS))
-                    LinkRow(tr("Apps that can interrupt"), tr("In Android's Do not disturb settings"), Icons.Rounded.Apps, listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS))
+                    LinkRow(tr("Schedules and modes"), null, Icons.Rounded.Bedtime, listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS))
+                    LinkRow(tr("Apps that can interrupt"), null, Icons.Rounded.Apps, listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS))
                 }
             }
         }

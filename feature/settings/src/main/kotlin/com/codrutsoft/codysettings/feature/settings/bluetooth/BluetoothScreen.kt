@@ -227,7 +227,7 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
             item(key = "nearbyHeader") { GroupHeader(tr("Nearby"), nearbyRows.size, nearbyOpen) { nearbyOpen = !nearbyOpen } }
             if (nearbyOpen) {
                 if (!on) item(key = "off") { Hint(tr("Turn on Bluetooth to see devices nearby")) }
-                else if (loading || (nearbyRows.isEmpty() && discovering)) item(key = "nearbyLoading") { ListLoading(if (loading) tr("Loading…") else tr("Looking for devices…")) }
+                else if (loading || (nearbyRows.isEmpty() && discovering)) item(key = "nearbyLoading") { ListLoading(if (loading) tr("Loading...") else tr("Looking for devices...")) }
                 else if (nearbyRows.isEmpty()) item(key = "none") { Hint(tr("No devices found yet")) }
                 itemsIndexed(nearbyRows, key = { _, r -> "n:" + r.address }) { i, row ->
                     GroupedItem(i, nearbyRows.size) { DeviceRow(row, onClick = { onOpenDevice(row.address) }) }
@@ -257,7 +257,6 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Bluetooth tethering"),
-                        summary = tr("Share this phone's internet over Bluetooth"),
                         icon = Icons.Rounded.Share,
                         onClick = onOpenTethering,
                     )
@@ -266,7 +265,6 @@ internal fun BluetoothScreen(onBack: () -> Unit, onOpenDevice: (String) -> Unit,
                 SettingsGroup {
                     NavigationRow(
                         title = tr("Android's Bluetooth settings"),
-                        summary = tr("The phone's own Bluetooth page"),
                         icon = Icons.Rounded.Bluetooth,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_BLUETOOTH_SETTINGS), "Bluetooth") },

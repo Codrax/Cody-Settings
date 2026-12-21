@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** A card-emulation service: a payment app's card, or an "other" service (transit, keys, loyalty…). */
+/** A card-emulation service: a payment app's card, or an "other" service (transit, keys, loyalty...). */
 data class NfcService(
     val component: ComponentName,
     val description: String,
@@ -133,8 +133,8 @@ object NfcRepository {
 
 /** Developer options for NFC; names as Android's Settings app uses them. Need root (persist.*) and a restart. */
 enum class NfcProperty(val key: String, val title: String, val summary: String, val on: String, val off: String) {
-    SnoopLog("persist.nfc.snoop_log_mode", tr("NFC NCI unfiltered log"), tr("Log full NFC packets (may include private data) · restart to apply"), "full", "filtered"),
-    VendorLog("persist.nfc.vendor_debug_enabled", tr("NFC verbose vendor log"), tr("Extra vendor logs in bug reports · restart to apply"), "true", "false"),
+    SnoopLog("persist.nfc.snoop_log_mode", tr("NFC NCI unfiltered log"), tr("May include private data · restart to apply"), "full", "filtered"),
+    VendorLog("persist.nfc.vendor_debug_enabled", tr("NFC verbose vendor log"), tr("Restart to apply"), "true", "false"),
     ;
 
     companion object {

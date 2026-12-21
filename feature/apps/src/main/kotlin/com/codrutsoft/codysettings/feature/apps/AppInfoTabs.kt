@@ -212,7 +212,7 @@ private fun DebloatSection(info: DebloatInfo, onCopy: (String, String) -> Unit) 
             )
         }
         Text(
-            text = tr("From the Universal Android Debloater (UAD-ng) list"),
+            text = tr("From UAD-ng"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 10.dp),
@@ -246,7 +246,6 @@ internal fun LazyListScope.permissionsTab(
         SettingsGroup {
             SwitchRow(
                 title = tr("Manage app if unused"),
-                summary = tr("Remove permissions, delete temporary files and stop notifications if the app isn't used for a few months"),
                 icon = Icons.Rounded.AutoDelete,
                 checked = settings?.manageIfUnused ?: false,
                 enabled = settings != null,
@@ -367,7 +366,7 @@ internal fun LazyListScope.notificationsTab(
     item {
         Spacer(Modifier.padding(top = 12.dp))
         SettingsGroup {
-            StockRow(tr("Android's notification settings"), tr("Everything else for this app's notifications"), Icons.Rounded.Tune, onOpenStock)
+            StockRow(tr("Android's notification settings"), null, Icons.Rounded.Tune, onOpenStock)
         }
     }
 }
@@ -418,7 +417,7 @@ internal fun LazyListScope.batteryTab(
     }
     item {
         SettingsGroup {
-            StockRow(tr("Battery usage"), tr("Usage since last full charge, in Android's App info"), Icons.Rounded.BatteryChargingFull, onOpenStock)
+            StockRow(tr("Battery usage"), null, Icons.Rounded.BatteryChargingFull, onOpenStock)
         }
     }
 }
@@ -442,13 +441,13 @@ internal fun LazyListScope.dataTab(
             when {
                 !hasUsageAccess -> NavigationRow(
                     title = tr("Data use needs usage access"),
-                    summary = tr("Allow it to see how much data this app used"),
+                    summary = tr("Tap to allow"),
                     icon = Icons.Rounded.QueryStats,
                     iconTone = IconTone.Tertiary,
                     showChevron = false,
                     trailing = { FilledTonalButton(onClick = onGrantUsage) { Text(tr("Allow")) } },
                 )
-                usage == null -> NavigationRow(tr("Loading…"), icon = Icons.Rounded.DataUsage)
+                usage == null -> NavigationRow(tr("Loading..."), icon = Icons.Rounded.DataUsage)
                 else -> {
                     NavigationRow(
                         title = tr("Mobile data · %1\$s", size(usage.mobileTotal)),
@@ -470,7 +469,6 @@ internal fun LazyListScope.dataTab(
         SettingsGroup {
             SwitchRow(
                 title = tr("Background data"),
-                summary = tr("Let the app use mobile data while you're not using it"),
                 icon = Icons.Rounded.SyncAlt,
                 checked = settings?.backgroundData ?: true,
                 enabled = settings != null,
@@ -478,7 +476,6 @@ internal fun LazyListScope.dataTab(
             )
             SwitchRow(
                 title = tr("Unrestricted data"),
-                summary = tr("Ignore Data Saver for this app"),
                 icon = Icons.Rounded.AllInclusive,
                 iconTone = IconTone.Secondary,
                 checked = settings?.unrestrictedData ?: false,
@@ -487,7 +484,7 @@ internal fun LazyListScope.dataTab(
             )
             SwitchRow(
                 title = tr("Data Saver"),
-                summary = tr("For the whole phone: stop background data for apps that aren't unrestricted"),
+                summary = tr("For the whole phone"),
                 icon = Icons.Rounded.DataSaverOn,
                 iconTone = IconTone.Tertiary,
                 checked = settings?.dataSaverOn ?: false,
@@ -520,7 +517,6 @@ internal fun LazyListScope.defaultsTab(
             } else {
                 SwitchRow(
                     title = tr("Open supported links"),
-                    summary = tr("Open links to the sites below in this app"),
                     icon = Icons.Rounded.Link,
                     checked = openLinks,
                     onCheckedChange = actions.setOpenLinks,
@@ -567,7 +563,7 @@ internal fun LazyListScope.defaultsTab(
                 summary = roles.joinToString(", ").ifEmpty { null },
                 icon = Icons.Rounded.Star,
             )
-            StockRow(tr("Change default apps"), tr("Android's Default apps page"), Icons.Rounded.Apps, onOpenDefaultApps)
+            StockRow(tr("Change default apps"), null, Icons.Rounded.Apps, onOpenDefaultApps)
         }
     }
 }
@@ -596,7 +592,7 @@ internal fun LazyListScope.storageTab(
             if (!hasUsageAccess) {
                 NavigationRow(
                     title = tr("Sizes need usage access"),
-                    summary = tr("Allow it to see how much space this app uses"),
+                    summary = tr("Tap to allow"),
                     icon = Icons.Rounded.QueryStats,
                     iconTone = IconTone.Tertiary,
                     showChevron = false,
@@ -610,7 +606,7 @@ internal fun LazyListScope.storageTab(
                 NavigationRow(tr("Cache"), summary = size(storage.cacheBytes), icon = Icons.Rounded.Cached, iconTone = IconTone.Tertiary)
                 NavigationRow(tr("Total"), summary = size(total), icon = Icons.Rounded.PieChart)
             }
-            StockRow(tr("Clear data or cache"), tr("In Android's App info › Storage"), Icons.Rounded.CleaningServices, onManage)
+            StockRow(tr("Clear data or cache"), null, Icons.Rounded.CleaningServices, onManage)
         }
     }
 
@@ -619,8 +615,8 @@ internal fun LazyListScope.storageTab(
         SettingsGroup {
             NavigationRow(
                 title = if (storage.splitApks.isEmpty()) tr("Export APK") else tr("Export APKs"),
-                summary = if (storage.splitApks.isEmpty()) tr("Save a copy of the app's APK")
-                else tr("Base + %1\$s split APKs, saved together as one .apks file", storage.splitApks.size),
+                summary = if (storage.splitApks.isEmpty()) null
+                else tr("Saved as one .apks file", storage.splitApks.size),
                 icon = Icons.Rounded.Download,
                 onClick = onExport,
             )
@@ -665,7 +661,7 @@ internal fun LazyListScope.storageTab(
 
 /** A row that opens one of Android's own pages (marked with the ↗ arrow). */
 @Composable
-private fun StockRow(title: String, summary: String, icon: ImageVector, onClick: () -> Unit) {
+private fun StockRow(title: String, summary: String?, icon: ImageVector, onClick: () -> Unit) {
     NavigationRow(
         title = title,
         summary = summary,

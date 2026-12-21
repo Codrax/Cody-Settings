@@ -7,7 +7,6 @@
     <string name="t_4198fe01ff76beb7" formatted="false"> · デバッグ</string>
     <string name="t_b3b13ae5b97f55f8" formatted="false"> · 無効</string>
     <string name="t_367d412c35471436" formatted="false"> · メモリ不足</string>
-    <string name="t_9824d983b2acf326" formatted="false"> · Shizuku が必要</string>
     <string name="t_27a7f09bae4dfd63" formatted="false"> · root が必要</string>
     <string name="t_900b8129a8b75017" formatted="false"> · ローミング</string>
     <string name="t_5f3cff3cd15ff981" formatted="false"> · 変更するには日時の自動設定をオフにしてください</string>
@@ -21,38 +20,33 @@
     <string name="t_4397c3995ce7d2fd" formatted="false">%1$s 個のファイルを保存できませんでした</string>
     <string name="t_7c842b2fd7d3be23" formatted="false">このうち %1$s 個は UAD で Expert または Unsafe と評価されています。削除するとスマートフォンが壊れる可能性があります。</string>
     <string name="t_e13baf09aeaa0e1f" formatted="false">%1$s 件選択</string>
-    <string name="t_90dfeb74000041db" formatted="false">%1$s の設定はここではほぼ機能しないか、存在しないページが開きます。</string>
+    <string name="t_24f4294ae420a7f4" formatted="false">%1$s の設定はここでは動作しない可能性があります。</string>
     <string name="t_f078e37760d1e8ab" formatted="false">%1$s: 変更できませんでした</string>
     <string name="t_cba8d75278ccf600" formatted="false">%1$s: Shizuku（または root）が必要</string>
     <string name="t_6fd0ff24cffc208" formatted="false">。ADB を再起動します。Shizuku が停止したら再度起動してください。</string>
-    <string name="t_5711752a75252f08" formatted="false">1024～65535。空欄でオフ。ADB が再起動します。</string>
+    <string name="t_77a1b1cf0863aafc" formatted="false">...ほか %1$s 件。詳細は その他 &gt; ログ にあります。</string>
+    <string name="t_645f1d0e43c1e8bc" formatted="false">1024～65535。空欄でオフ。ADB が再起動します。</string>
     <string name="t_5cae96aa41d6f54a" formatted="false">12 時間（1:00 PM）</string>
     <string name="t_d761da734911a0c4" formatted="false">2G のみ</string>
     <string name="t_9f224cbc6d8a5ce6" formatted="false">\@codrutx · タップしてコピー</string>
     <string name="t_1fdbc0346129e01d" formatted="false">よりすっきりとした、高機能な設定アプリ</string>
-    <string name="t_60026cc31b42f470" formatted="false">タップした場所に点を表示</string>
-    <string name="t_faa05b063ff89e25" formatted="false">画面に触れた場所に点を表示</string>
-    <string name="t_f495a7288b2aa005" formatted="false">アプリがコピーした内容を読み取ったときにメッセージを表示</string>
-    <string name="t_624081d35cbb6466" formatted="false">接続ごと、ネットワークごとに新しいランダム MAC を使用</string>
+    <string name="t_4bed83a5153e03a8" formatted="false">接続のたびに新しいランダム MAC</string>
     <string name="t_211bd0f7ca09049" formatted="false">ADB はポート %1$s で待ち受け中</string>
     <string name="t_6a2757b3fc7912f2" formatted="false">Wi-Fi 経由の ADB（ペア設定コード）</string>
-    <string name="t_310da3315145f624" formatted="false">USB ケーブル経由の ADB</string>
     <string name="t_570c4e36398c6165" formatted="false">ADB ポート</string>
-    <string name="t_2341cdea9caa3f8d" formatted="false">root なしで ADB レベルのアクセス · Apache-2.0</string>
     <string name="t_b46a4899c5ee8dd3" formatted="false">ADB 専用</string>
     <string name="t_39f55f2831450063" formatted="false">ADB 専用 · %2$s 件中 %1$s 件を許可済み</string>
     <string name="t_750a82f797a3af2" formatted="false">APK を保存しました</string>
     <string name="t_fb0cf92c3b551623" formatted="false">APN、携帯通信会社、データ上限</string>
     <string name="t_d26440e26487d95f" formatted="false">AVRCP バージョン</string>
     <string name="t_487f33d9ddaabde" formatted="false">アプリについて</string>
-    <string name="t_7f6c0aca432140b2" formatted="false">各ページの背景にあるアクセントカラーの図形</string>
     <string name="t_13c123f97668a70b" formatted="false">アクセス</string>
     <string name="t_11fdceabe7befeff" formatted="false">ユーザー補助</string>
     <string name="t_813fb148b62c935" formatted="false">誤タッチ防止</string>
     <string name="t_846b3790b6e25c1c" formatted="false">アカウント</string>
     <string name="t_e48bd9e6c2a3109d" formatted="false">アカウント</string>
     <string name="t_c5c710ee67a107e" formatted="false">アカウントとバックアップ</string>
-    <string name="t_ce3051e316a33c4f" formatted="false">アカウント • バックアップ • 復元</string>
+    <string name="t_76e50989c8356887" formatted="false">アカウント、バックアップ、復元</string>
     <string name="t_a442044b586ec8bf" formatted="false">操作</string>
     <string name="t_f8e156354e5bacb8" formatted="false">アクティビティ</string>
     <string name="t_6c76b294d740446c" formatted="false">アクティビティ</string>
@@ -71,10 +65,10 @@
     <string name="t_41338b1c299dbefb" formatted="false">値を追加または設定</string>
     <string name="t_e871c20e39ace2a5" formatted="false">追加しました</string>
     <string name="t_37994d4488233fda" formatted="false">追加元</string>
-    <string name="t_bf326418d4c87a32" formatted="false">Android 標準のリストに VPN を追加するには root が必要です。Android はネットワーク システムにしか変更を許可していません。下の Android の VPN 設定を使用してください。</string>
+    <string name="t_4f8a242e4da5170a" formatted="false">VPN の追加には root が必要です。下の Android の VPN 設定を使ってください。</string>
     <string name="t_fcdd8e672c75b713" formatted="false">アドレス</string>
     <string name="t_21b06c38fc4164db" formatted="false">詳細設定</string>
-    <string name="t_9df23838347ddbfb" formatted="false">便利な機能 › サイドキー</string>
+    <string name="t_e0354bb9760bbb89" formatted="false">便利な機能 &gt; サイドキー</string>
     <string name="t_7e59102b6e06e58a" formatted="false">詳細検索は Android の設定テーブルを読み取るため、Shizuku が必要です。</string>
     <string name="t_a30761271ff66157" formatted="false">上級ユーザー向け</string>
     <string name="t_6ace92a7982cbb21" formatted="false">詳細設定 · system、secure、global</string>
@@ -83,7 +77,6 @@
     <string name="t_b56ce9bd90de856b" formatted="false">アラーム</string>
     <string name="t_2a4fcd124b3f7ef2" formatted="false">アラームとリマインダー</string>
     <string name="t_f993bb199fefbe04" formatted="false">すべて</string>
-    <string name="t_d1ca1d55b0c6f2a6" formatted="false">すべての DNS クエリが暗号化されてこのプロバイダに送られます。接続できない場合はインターネットが使えません。</string>
     <string name="t_95ad7a65cbfb547e" formatted="false">すべてのアプリ（数分かかることがあります）</string>
     <string name="t_a3e85b55e1c829c8" formatted="false">すべての会話</string>
     <string name="t_548d4e9b73a335ff" formatted="false">すべてのファイルへのアクセス</string>
@@ -91,10 +84,6 @@
     <string name="t_c5e0f5be64e3a071" formatted="false">Shizuku アプリの承認済みアプリで Cody Settings を許可してください。</string>
     <string name="t_64a1bb7a81b82bcd" formatted="false">Shizuku へのアクセスを許可</string>
     <string name="t_a1e62607ba42ae29" formatted="false">WEP ネットワークを許可</string>
-    <string name="t_cc654435e2906179" formatted="false">Wi-Fi がオフでも Wi-Fi Direct（共有、キャスト）を許可</string>
-    <string name="t_86f6fd89bdfb5ac6" formatted="false">分割画面に対応していないアプリも分割画面で使えるようにする</string>
-    <string name="t_bd0c679bd494f842" formatted="false">このアプリのデータ使用量を確認できるようにする</string>
-    <string name="t_3f890255738f6179" formatted="false">このアプリのストレージ使用量を確認できるようにする</string>
     <string name="t_a11601dae6c45fca" formatted="false">通知を許可</string>
     <string name="t_82b9009d070f61de" formatted="false">システムアプリの削除を許可</string>
     <string name="t_1ca5809168a4aaa3" formatted="false">各アプリの最終使用日時を確認するには使用状況へのアクセスを許可してください。</string>
@@ -103,43 +92,34 @@
     <string name="t_314a4f7685c8e824" formatted="false">常時</string>
     <string name="t_dae6cb7e285c42a2" formatted="false">Always On Display とスリープ解除</string>
     <string name="t_e15500f433f653f6" formatted="false">クラッシュ ダイアログを常に表示</string>
-    <string name="t_d5e2a208200c1ee" formatted="false">画面の合成に常に GPU を使用 · root が必要</string>
     <string name="t_326d67d2371a7626" formatted="false">常時オン</string>
     <string name="t_31b0deda0cac048e" formatted="false">常時接続 VPN</string>
     <string name="t_ad264802a8959b3f" formatted="false">常時接続 VPN: 変更できませんでした</string>
-    <string name="t_d6c33a0eb802745d" formatted="false">Android がバックグラウンドでの使用とバッテリーのバランスを調整します。推奨。</string>
     <string name="t_1b4891e09558d572" formatted="false">このポートは Android が管理していないため、IP 設定を変更できません</string>
     <string name="t_9a54419a1db27353" formatted="false">Android はこのアプリを制限なしに保ちます。変更できません。</string>
-    <string name="t_a8ea895b50471ad9" formatted="false">このアカウントは Android の設定からしか削除できません。開いています…</string>
+    <string name="t_c3458557689b869b" formatted="false">このアカウントは Android の設定からしか削除できません。開いています...</string>
     <string name="t_536afabf7cf50356" formatted="false">Android では root（または設定アプリ）しかこれを変更できません</string>
-    <string name="t_b38d02bfd5316042" formatted="false">Android が通常の方法を拒否しました。その他 › 設定 › システムアプリの削除を許可 をオンにしてユーザーから削除するか（後で アプリ › アンインストール済み から再インストールできます）、代わりに無効にしてください。</string>
     <string name="t_7b4d688eb64ac2b1" formatted="false">Android が開くのを拒否しました。\n\n%1$s</string>
+    <string name="t_9d670bb3ed962fae" formatted="false">Android が拒否しました。その他 &gt; 設定 &gt; システムアプリの削除を許可 をオンにするか、代わりに無効にしてください。</string>
+    <string name="t_92946eabca86ca44" formatted="false">Android の設定ストア</string>
     <string name="t_85940cc9eef26b98" formatted="false">Android バージョン</string>
     <string name="t_efb20732440503e1" formatted="false">Android の Bluetooth 設定</string>
-    <string name="t_a0b141623f7fd034" formatted="false">Android のデフォルトのアプリ ページ</string>
     <string name="t_b89fe84e6f780220" formatted="false">Android の NFC 設定</string>
     <string name="t_ae0dbabd1bd2047a" formatted="false">Android の SIM マネージャー</string>
     <string name="t_9f8c71f099623295" formatted="false">Android の Wi-Fi 設定</string>
-    <string name="t_80531b14db3dbe1" formatted="false">Android のアプリと設定のバックアップ</string>
-    <string name="t_662f82b417d1c1cb" formatted="false">設定にある Android の開発者メニュー</string>
     <string name="t_d38ac29cc01577c2" formatted="false">Android の開発者向けオプション</string>
     <string name="t_eb3d946636b027b5" formatted="false">Android のディスプレイ設定</string>
     <string name="t_7b90de7d39e0f574" formatted="false">Android の機内モード設定</string>
     <string name="t_4b4da7363ad49dda" formatted="false">Android のアクセス ポイント設定</string>
     <string name="t_49523171841d573" formatted="false">Android のモバイル ネットワーク設定</string>
     <string name="t_3c185e68585ad20e" formatted="false">Android の通知設定</string>
-    <string name="t_3860db4888375c62" formatted="false">これらの設定の Android 標準ページ</string>
-    <string name="t_7feb73088e3b624c" formatted="false">Android 標準の支払いページ</string>
     <string name="t_648162f6c7e064c" formatted="false">Android の印刷設定</string>
     <string name="t_d20230703b528766" formatted="false">Android の音設定</string>
     <string name="t_7f3c77dbb1261e17" formatted="false">Android のテザリング設定</string>
-    <string name="t_bead13ecf47f94bf" formatted="false">Android の文字サイズ、太字、フォント</string>
     <string name="t_ef0785f07de355c0" formatted="false">Android の壁紙とスタイル</string>
     <string name="t_4481f5525a7a394a" formatted="false">アニメーション</string>
-    <string name="t_2cb5efa6501ffeb5" formatted="false">アニメーション • TalkBack • 視覚 • 聴覚</string>
-    <string name="t_4b29511c5e1ff20d" formatted="false">アニメーション（ユーザー補助）</string>
+    <string name="t_7a5a4bcaf2f94065" formatted="false">アニメーション、TalkBack、視覚、聴覚</string>
     <string name="t_a22ae4346ddbe716" formatted="false">アニメーター再生時間スケール</string>
-    <string name="t_36633e1c02334749" formatted="false">どのアプリも SD カードに移動可能にする</string>
     <string name="t_3852679b53bdc1a7" formatted="false">全員</string>
     <string name="t_f9f2c719a04066ec" formatted="false">アプリ</string>
     <string name="t_6749c7221ad96c25" formatted="false">アプリのアイコン</string>
@@ -147,20 +127,16 @@
     <string name="t_b776b7ecf2648856" formatted="false">ここでアプリ情報を表示</string>
     <string name="t_acb9db81d42d6ccf" formatted="false">アプリの起動</string>
     <string name="t_78593336f99415b8" formatted="false">アプリの通知</string>
-    <string name="t_49b04d0284270e32" formatted="false">アプリ削除の評価と説明 · GPL-3.0</string>
     <string name="t_f7eeef8b4d6e602d" formatted="false">アプリ</string>
-    <string name="t_fff53cfd9d5dae5a" formatted="false">Samsung がバックグラウンドで停止するアプリ。バッテリー › バックグラウンドでの使用制限</string>
-    <string name="t_c94f97dc63ee29c7" formatted="false">Wi-Fi がオフでも、アプリと位置情報がネットワークをスキャンできます</string>
-    <string name="t_d38987a00834f1c4" formatted="false">どのネットワークでも、アプリはバックグラウンドでデータを使えません</string>
+    <string name="t_ddf88c9c7c1a2cdb" formatted="false">Wi-Fi がオフでもアプリがスキャンできます</string>
     <string name="t_10b417ab7d36427b" formatted="false">割り込みを許可するアプリ</string>
     <string name="t_1504e2c98da023c4" formatted="false">NFC タグから開くアプリ</string>
-    <string name="t_c1e21188f51181e2" formatted="false">アプリがバックグラウンドでデータを更新します</string>
     <string name="t_a0ca791d0f13f0e5" formatted="false">アーカイブ</string>
     <string name="t_4bfc4d609ee1ab33" formatted="false">アーカイブ済み</string>
-    <string name="t_7a5b2f33eb21f2a3" formatted="false">矢印 = %1$s 独自のページを開きます。説明にタップする場所が書かれています。</string>
+    <string name="t_5b3a79d4b86acc74" formatted="false">矢印は %1$s 独自のページを開きます。</string>
     <string name="t_94c650bef124bd01" formatted="false">昇順</string>
     <string name="t_a7bea0fc4d07cdae" formatted="false">毎回確認する</string>
-    <string name="t_18359bc938407d01" formatted="false">root を要求しています…</string>
+    <string name="t_bb29d7ccfae3acb3" formatted="false">root を要求しています...</string>
     <string name="t_8e337d18c39babc7" formatted="false">アシスタント</string>
     <string name="t_861edf0ee5159089" formatted="false">プロセスの上限 1</string>
     <string name="t_2d511c1ed4ab2338" formatted="false">プロセスの上限 2</string>
@@ -183,59 +159,55 @@
     <string name="t_ffa012f05dc32770" formatted="false">自動入力とパスワード</string>
     <string name="t_d200028b9f6015e4" formatted="false">自動</string>
     <string name="t_71091b861934aae7" formatted="false">システムの自動更新</string>
-    <string name="t_317cf7ae664b3066" formatted="false">時間、場所、アプリによる自動化</string>
     <string name="t_fbda6644d42e57b6" formatted="false">自動起動</string>
     <string name="t_c16e00a7a8b2fde2" formatted="false">戻る</string>
     <string name="t_848d09cac25757b3" formatted="false">今すぐバックアップ</string>
-    <string name="t_caa1587759df3340" formatted="false">バックグラウンドでの動作はブロックされます。通知が遅れることがあります。</string>
     <string name="t_fdc3dd6764e2b303" formatted="false">バックグラウンド アプリ</string>
     <string name="t_1eff984afc73032f" formatted="false">バックグラウンド データ</string>
     <string name="t_e8ae7ee1cbbfd97f" formatted="false">バックグラウンド プロセスの上限</string>
     <string name="t_17e255fe7b890439" formatted="false">背景の図形</string>
     <string name="t_381441235b8d9848" formatted="false">バックグラウンドでの起動</string>
     <string name="t_fda855614ab7d446" formatted="false">バックグラウンドでの使用</string>
-    <string name="t_25c4c3108be73fa1" formatted="false">バックアップ中…</string>
+    <string name="t_c62cff144c60ea13" formatted="false">バックアップ中...</string>
     <string name="t_d05190d6b6b60a1f" formatted="false">バックアップ</string>
     <string name="t_18213520a41af1af" formatted="false">バックアップ通話</string>
     <string name="t_567e3795c9dc50c" formatted="false">バックアップ サービス</string>
     <string name="t_c141d5a7a88d79e6" formatted="false">帯域</string>
-    <string name="t_98c4451a6b3a2875" formatted="false">ベース + %1$s 個の分割 APK を 1 つの .apks ファイルにまとめて保存</string>
     <string name="t_663c4d0cbfa14817" formatted="false">ベースバンド</string>
     <string name="t_2eda024d0ca3dbae" formatted="false">バッテリー</string>
+    <string name="t_c975ada68eea2ea6" formatted="false">バッテリー &gt; アプリの起動</string>
+    <string name="t_58973d910235f8f5" formatted="false">バッテリー &gt; バックグラウンドでの使用の制限</string>
+    <string name="t_50d683750cf75f99" formatted="false">バッテリー &gt; ワイヤレスバッテリー共有</string>
     <string name="t_d5b2b0bbc8c38a2a" formatted="false">バッテリー残量（%）</string>
     <string name="t_31ebc1f064f90729" formatted="false">バッテリー保護</string>
     <string name="t_b6b85efc87e80db0" formatted="false">アプリの省電力</string>
     <string name="t_e37f80b3b535075" formatted="false">バッテリー使用量</string>
-    <string name="t_77d1ac3813a3799c" formatted="false">バッテリー › アプリの起動</string>
     <string name="t_fe398a0346fce85f" formatted="false">バッテリー: %1$s</string>
-    <string name="t_3ada2ed2c96c8c49" formatted="false">おやすみ時間、運転中、カスタム スケジュール</string>
-    <string name="t_d8ca5b33ab8f3e9c" formatted="false">生体認証 • 暗号化 • アプリの権限</string>
+    <string name="t_8fce8fb38d8ff7be" formatted="false">生体認証、暗号化、アプリの権限</string>
     <string name="t_a25a488430d0e02c" formatted="false">サンプルあたりのビット数</string>
-    <string name="t_7892321491a332cc" formatted="false">ダークテーマで黒の背景を使用し、AMOLED で省電力</string>
+    <string name="t_1c8cc664cb927650" formatted="false">ダークテーマで黒い背景</string>
     <string name="t_8b631b85eb1ff24f" formatted="false">VPN 未接続時の接続をブロック</string>
     <string name="t_b0c0a62949e1f780" formatted="false">ペア設定リクエストをブロック</string>
+    <string name="t_4e1e96f1132c1b76" formatted="false">Bluetooth &gt; Bluetooth 設定</string>
+    <string name="t_2eb1719c97cb53c7" formatted="false">Bluetooth &gt; Menu &gt; 詳細設定</string>
     <string name="t_23466c18533569a" formatted="false">Bluetooth HCI スヌープログ</string>
     <string name="t_7d63d512121ad260" formatted="false">Bluetooth の操作履歴</string>
+    <string name="t_ebfad7afd0c31044" formatted="false">Bluetooth には別の名前があります。</string>
     <string name="t_a921e0d70ef8aef" formatted="false">Bluetooth を再起動しました</string>
     <string name="t_d43c9397069c17da" formatted="false">Bluetooth の設定</string>
     <string name="t_cc61a75d0128e339" formatted="false">Bluetooth スタックのログレベル</string>
     <string name="t_a4674c75387bd1d9" formatted="false">Bluetooth テザリング</string>
     <string name="t_8906ad17f4b7e8f8" formatted="false">Bluetooth テザリング: 変更できませんでした</string>
-    <string name="t_b6c13789a500d141" formatted="false">オフにした翌日に Bluetooth が再びオンになります</string>
     <string name="t_f57193adefe06ddf" formatted="false">Bluetooth の種類</string>
-    <string name="t_a7be51133c8e5e20" formatted="false">Bluetooth › Bluetooth 設定</string>
-    <string name="t_774e8dd575f9b9f5" formatted="false">Bluetooth › ⋮ › 詳細設定</string>
     <string name="t_143467decad1166" formatted="false">ボディセンサー</string>
     <string name="t_1bd530282d9c639d" formatted="false">ブースト</string>
     <string name="t_60f1269fcfc64812" formatted="false">ブートローダー</string>
     <string name="t_f7ef7bd814fbaa8a" formatted="false">明るさ</string>
-    <string name="t_8d147d848f4c719c" formatted="false">明るさ • ダークモード • リフレッシュ レート</string>
+    <string name="t_7855ee4bb53ed802" formatted="false">明るさ、ダークモード、リフレッシュ レート</string>
     <string name="t_bf122d85d1d19577" formatted="false">ブロードキャスト オーディオのスキャン</string>
-    <string name="t_99935f8967481e6f" formatted="false">スマートフォン全体を参照</string>
-    <string name="t_97374eb2c4590805" formatted="false">Shizuku でスマートフォン全体を参照</string>
     <string name="t_6607f3c90e5c7daf" formatted="false">ブラウザ</string>
     <string name="t_550178ac2f8c9942" formatted="false">ブラウザ（アプリなし）</string>
-    <string name="t_bac79d33e5a0ebd7" formatted="false">ブラウザ • 電話 • SMS • リンクを開く</string>
+    <string name="t_9b79d8728e528fd7" formatted="false">ブラウザ、電話、SMS、リンクを開く</string>
     <string name="t_2833e1d981dbd194" formatted="false">バブル</string>
     <string name="t_3f9541f998786b64" formatted="false">ビルド番号</string>
     <string name="t_c8396b832e5686ea" formatted="false">組み込み VPN</string>
@@ -251,8 +223,8 @@
     <string name="t_8552c474e05fa97e" formatted="false">発信者番号と迷惑電話</string>
     <string name="t_7eccd0221b518f3" formatted="false">発信者番号と迷惑電話</string>
     <string name="t_b09705a10f6e70ce" formatted="false">通話</string>
-    <string name="t_23639dc0754d3706" formatted="false">この SIM が圏外のとき、もう一方の SIM のモバイルデータで通話とメッセージを行う</string>
-    <string name="t_642b6fd1ca2a922e" formatted="false">通話とモバイルデータは常にオフになります。変更は次に機内モードをオンにしたときに適用されます。</string>
+    <string name="t_9e19e5fd30adc21a" formatted="false">通話とモバイルデータは常にオフになります。次回から適用されます。</string>
+    <string name="t_e5703473c94039c" formatted="false">15 分以内に 2 回かけてきた人</string>
     <string name="t_b2a08eb82d028080" formatted="false">通話に %1$s を使用</string>
     <string name="t_54d1b2a64667e32e" formatted="false">カメラ</string>
     <string name="t_6b4d1a3258f72892" formatted="false">機内モード中に再度オンにできます</string>
@@ -268,34 +240,30 @@
     <string name="t_a34f70395301ccf3" formatted="false">明るさの変更には Shizuku が必要です</string>
     <string name="t_468b583b93cfc8f" formatted="false">チャンネル モード</string>
     <string name="t_b16d063c9d651bb8" formatted="false">チャンネル幅</string>
-    <string name="t_6d705b8c97340497" formatted="false">スマートフォンの背面でイヤホンやウォッチを充電します。バッテリー › ワイヤレスバッテリー共有</string>
-    <string name="t_191c8b2379804907" formatted="false">急速充電器でより速く充電</string>
+    <string name="t_b000285f4545707b" formatted="false">料金がかかる場合があります</string>
     <string name="t_8fffddd12f8b3f50" formatted="false">充電のみ</string>
     <string name="t_4d17f73cce6224d5" formatted="false">充電音</string>
-    <string name="t_df387bf2ee476000" formatted="false">ロック画面と Always On Display に充電速度と残り時間を表示</string>
     <string name="t_97ac9d10fbcee760" formatted="false">充電時のバイブ</string>
-    <string name="t_95ecd85ca3b0f3b5" formatted="false">ADB 経由でインストールしたアプリに有害な動作がないか確認</string>
-    <string name="t_41f8a00b6567939" formatted="false">振ってライト、ひねってカメラ…</string>
     <string name="t_c560159f3ec0eb6e" formatted="false">都市、地域、または GMT+2</string>
     <string name="t_98aa8b9481114f33" formatted="false">クラシック</string>
     <string name="t_f483927cc7a2f6c" formatted="false">クラシック + Low Energy</string>
-    <string name="t_2566c3bfb0d0d5b4" formatted="false">クリーナー、バッテリー、アプリの起動</string>
-    <string name="t_3b82598c20d0121a" formatted="false">クリーナー、バッテリー、アプリ管理</string>
     <string name="t_74fe0d494cb6c912" formatted="false">クリーナー、バッテリー、プライバシー</string>
-    <string name="t_271fb77846164e8d" formatted="false">クリーナー、権限、高速化</string>
     <string name="t_b4f1dffbb6be6302" formatted="false">消去</string>
     <string name="t_361ad997158ed51d" formatted="false">データまたはキャッシュを消去</string>
     <string name="t_e7d105d46728daed" formatted="false">ログを消去</string>
     <string name="t_cde5df3616862ef5" formatted="false">権限フィルタを解除</string>
     <string name="t_948755c2be3e19a4" formatted="false">クリップボードへのアクセスの通知</string>
     <string name="t_5e8250fb85d64c23" formatted="false">閉じる</string>
-    <string name="t_76454a064dd5f246" formatted="false">画面を離れたらすぐに閉じる</string>
+    <string name="t_c992c46e83beb176" formatted="false">離れたらすぐにアプリの画面を閉じる</string>
+    <string name="t_4b5160257512acb9" formatted="false">Cody Settings が古くなっています。再インストールしてからもう一度お試しください。</string>
+    <string name="t_9cad3db242576f38" formatted="false">Cody Settings には Shizuku か root が必要です。このセットアップは その他 &gt; 設定 から再実行できます。</string>
     <string name="t_ac055798e8be3bca" formatted="false">Cody Settings の設定</string>
     <string name="t_4993444bfd3f3e5e" formatted="false">折りたたむ</string>
     <string name="t_877bd0b915fdb35d" formatted="false">カラースタイル</string>
     <string name="t_48e37274c9019142" formatted="false">色温度</string>
     <string name="t_7e860296d38b6351" formatted="false">色</string>
     <string name="t_49bf5147f59ae88" formatted="false">壁紙の色</string>
+    <string name="t_e6a4fd2828c2f91e" formatted="false">コマンドは su で実行されます。root マネージャーが一度だけ確認します。</string>
     <string name="t_66245f907dea17f4" formatted="false">共通</string>
     <string name="t_7c87dc5c593f3de6" formatted="false">コンパクト</string>
     <string name="t_a6d4361f17423080" formatted="false">コンポーネント</string>
@@ -303,13 +271,12 @@
     <string name="t_ba1e8892999bb878" formatted="false">パソコン</string>
     <string name="t_7a4f059aaa029719" formatted="false">接続</string>
     <string name="t_d8ffcc7bdde1383c" formatted="false">まず USB ケーブルでパソコンに接続してください</string>
-    <string name="t_1d9cc77c77014243" formatted="false">ログインせずに Passpoint ネットワーク（空港、カフェ、携帯通信会社）に接続</string>
     <string name="t_82a4e28ab5b56670" formatted="false">接続済み</string>
     <string name="t_538f794e9f489a1a" formatted="false">接続方法</string>
     <string name="t_37adfa041a1d0de6" formatted="false">VPN に接続済み</string>
     <string name="t_5cbdcad009b7330e" formatted="false">パソコンまたは充電器に接続済み</string>
     <string name="t_a40aeabb99a16e46" formatted="false">接続済み · %1$s</string>
-    <string name="t_b055b780a919f111" formatted="false">接続しています…</string>
+    <string name="t_fc003381f593d943" formatted="false">接続しています...</string>
     <string name="t_4b0905b287dbc439" formatted="false">接続</string>
     <string name="t_f2e1d84a1c189ef7" formatted="false">接続スコア</string>
     <string name="t_5c18f85cda6e89be" formatted="false">接続</string>
@@ -318,7 +285,6 @@
     <string name="t_9447dd3b20aa983" formatted="false">連絡先と通話履歴</string>
     <string name="t_12ae2efccc49d4af" formatted="false">会話</string>
     <string name="t_62d44feafb2823df" formatted="false">会話と候補</string>
-    <string name="t_89ef14c270bbbd96" formatted="false">会話をバブルで表示できます</string>
     <string name="t_36bf887eb86526ab" formatted="false">寒色</string>
     <string name="t_d9c995cbbc6b27fd" formatted="false">コーディネート セット</string>
     <string name="t_f4de3bfbfaca12e5" formatted="false">コピーしました</string>
@@ -332,7 +298,7 @@
     <string name="t_b0eedf6481b687e7" formatted="false">パッケージ名をコピー</string>
     <string name="t_5c6d2bc86928607c" formatted="false">パッケージ名をコピー</string>
     <string name="t_544d26bccb164fab" formatted="false">パスをコピー</string>
-    <string name="t_9867a04d2df709c0" formatted="false">コピーしています…</string>
+    <string name="t_3a7c0c49925b640a" formatted="false">コピーしています...</string>
     <string name="t_cffc5af58dceda9e" formatted="false">著作権</string>
     <string name="t_e7a0c4b65446e29d" formatted="false">追加できませんでした</string>
     <string name="t_dfb17251fad67278" formatted="false">ここでは追加できませんでした。クイック設定の編集パネルを使用してください</string>
@@ -366,17 +332,15 @@
     <string name="t_b129d9aaf7943d95" formatted="false">保存できませんでした: %1$s</string>
     <string name="t_382a2aa3984474dd" formatted="false">作成</string>
     <string name="t_f5384f773c8b2735" formatted="false">ショートカットを作成</string>
-    <string name="t_4a58e62083970a56" formatted="false">作成しています…</string>
+    <string name="t_99775221d3003db4" formatted="false">作成しています...</string>
     <string name="t_7a391ae3182a86b5" formatted="false">クレジット</string>
     <string name="t_9f1702800486c182" formatted="false">現在の ADB ポート</string>
     <string name="t_2c7a32851908e650" formatted="false">現在の壁紙</string>
     <string name="t_3822d5ae162bcf48" formatted="false">時間を指定</string>
     <string name="t_d12f594a3184c056" formatted="false">カスタマイズ</string>
     <string name="t_bc31719aa7a8f43" formatted="false">切り取り</string>
-    <string name="t_75f7a758e57c57cc" formatted="false">DNS クエリは暗号化されていません。</string>
     <string name="t_ac895c732f350ac5" formatted="false">ダーク</string>
     <string name="t_3ac6d6bc5baddf30" formatted="false">ダークテーマ</string>
-    <string name="t_c89a9c29714f4903" formatted="false">ダークテーマ非対応のアプリにもダークテーマを適用 · アプリを開き直してください</string>
     <string name="t_e2227b20a500d7dd" formatted="false">ダークテーマのスケジュール</string>
     <string name="t_ac8256732f2ee1e5" formatted="false">データ</string>
     <string name="t_b241c065cad8c228" formatted="false">データセーバー</string>
@@ -384,7 +348,7 @@
     <string name="t_972f17d61fd23c0e" formatted="false">データローミング</string>
     <string name="t_f5e7d8ff5ba698c8" formatted="false">データセーバー</string>
     <string name="t_43da03c7d4b71a19" formatted="false">データの切り替え</string>
-    <string name="t_eb8bc2f886535712" formatted="false">データ使用量 • ローミング • ネットワーク モード</string>
+    <string name="t_f8e9b0598e6cb884" formatted="false">データ使用量、ローミング、ネットワーク モード</string>
     <string name="t_961401b6e8ce232e" formatted="false">データ使用量には使用状況へのアクセスが必要です</string>
     <string name="t_fac6c47782e36896" formatted="false">データ使用量</string>
     <string name="t_ac8252732f2edb19" formatted="false">日付</string>
@@ -405,15 +369,14 @@
     <string name="t_48022f6d5501d677" formatted="false">デフォルト</string>
     <string name="t_dc673e73b5c13aea" formatted="false">削除</string>
     <string name="t_44a9ac9dd7567f4a" formatted="false">削除しました</string>
-    <string name="t_f520d1f154f4acf3" formatted="false">削除しています…</string>
+    <string name="t_64e8cdefe1dc8061" formatted="false">削除しています...</string>
     <string name="t_15bdec250a4a55fb" formatted="false">降順</string>
     <string name="t_639f30f9c1fd5cba" formatted="false">選択を解除</string>
     <string name="t_355b21b89ce5d9c5" formatted="false">詳細</string>
     <string name="t_5a25815747fe9505" formatted="false">第二色弱（赤緑）</string>
     <string name="t_f706eaac61c7e1ad" formatted="false">開発者</string>
     <string name="t_1593d687571f6063" formatted="false">開発者向けオプション</string>
-    <string name="t_c7789a3129cd7d18" formatted="false">開発者向けオプション • アニメーション • USB デバッグ</string>
-    <string name="t_d8918315d952f5be" formatted="false">開発者向けオプション › MIUI 最適化をオン</string>
+    <string name="t_cd28ce41df73fe76" formatted="false">開発者向けオプション、アニメーション、USB デバッグ</string>
     <string name="t_b0a02a4470de153" formatted="false">デバイス</string>
     <string name="t_58ec064775e7852c" formatted="false">デバイス ID</string>
     <string name="t_24e2ce6d6d70971c" formatted="false">デバイスの MAC</string>
@@ -422,8 +385,7 @@
     <string name="t_f0b4f72292899a5a" formatted="false">デバイスのデフォルト</string>
     <string name="t_e1b0e9522367a709" formatted="false">デバイス情報</string>
     <string name="t_81f57ffc163f9f82" formatted="false">デバイス名</string>
-    <string name="t_cb5e19b0a73f49ce" formatted="false">デバイス • ソフトウェア • ステータス</string>
-    <string name="t_8a85811612d5eabe" formatted="false">接続するにはデバイスで名前を入力する必要があります</string>
+    <string name="t_123958f971ba31f4" formatted="false">デバイス、ソフトウェア、ステータス</string>
     <string name="t_e6fd898740b476a3" formatted="false">ダイヤルパッドの操作音</string>
     <string name="t_bebecb4ddae6b4b3" formatted="false">デジタル アシスタント</string>
     <string name="t_10c8e4cae4e11503" formatted="false">無効にする</string>
@@ -436,20 +398,15 @@
     <string name="t_2b179a865cf3e943" formatted="false">無効にしたアプリは動作を停止し、有効にするまでランチャーから消えます。</string>
     <string name="t_d2208cd1a767644b" formatted="false">接続を解除</string>
     <string name="t_1125d159f7e64df5" formatted="false">ディスプレイ</string>
+    <string name="t_36b59f0ae79720c1" formatted="false">ディスプレイ &gt; 誤タッチ防止</string>
+    <string name="t_8027a372e978f8c2" formatted="false">ディスプレイ &gt; かんたんモード</string>
+    <string name="t_8cebc98dec33347a" formatted="false">ディスプレイ &gt; ナビゲーションバー</string>
+    <string name="t_ed1ba3b8a725f800" formatted="false">ディスプレイ &gt; 画面モード</string>
     <string name="t_26ac37475fab8079" formatted="false">他のアプリの上に重ねて表示</string>
-    <string name="t_3d0cad6759515a6d" formatted="false">ディスプレイ › 誤タッチ防止: ポケットやバッグの中でのタッチを無視</string>
-    <string name="t_b4b5d282f02a57a" formatted="false">ディスプレイ › かんたんモード: 大きなアイコンと文字、シンプルなレイアウト</string>
-    <string name="t_b7855df1b85a7eff" formatted="false">ディスプレイ › タッチ感度を上げる: 画面保護フィルム用</string>
-    <string name="t_5f4c022391f6abf5" formatted="false">ディスプレイ › ナビゲーションバー: ボタンの順序、ジェスチャーヒント、スワイプ ジェスチャー</string>
-    <string name="t_d7a048acc7499f6a" formatted="false">ディスプレイ › 誤タッチを防止</string>
-    <string name="t_de2bf2e18af84aa1" formatted="false">ディスプレイ › 画面モード（鮮やか / ナチュラル）</string>
     <string name="t_f13c59c84a44a11a" formatted="false">サイレント モード</string>
-    <string name="t_7f8edc0f06d2b5c1" formatted="false">サイレント モード、空間オーディオなど</string>
     <string name="t_333a509ba87cf926" formatted="false">リンクを開かない · %1$s 件に対応</string>
     <string name="t_7152fd49d4e200a6" formatted="false">Dolby Atmos とイコライザー</string>
-    <string name="t_f4917b9dc5844610" formatted="false">7 日間接続がなくてもパソコンを削除しない</string>
     <string name="t_be9fc75b0fb653a7" formatted="false">アクティビティを保持しない</string>
-    <string name="t_9863f9ac0e88f2df" formatted="false">USB ヘッドフォンや DAC に音声を自動で送らない</string>
     <string name="t_379fc73608ab971" formatted="false">完了</string>
     <string name="t_9f6eca147b6a5" formatted="false">ダブルタップで画面を確認</string>
     <string name="t_97a92e0e206c2a45" formatted="false">ドラッグして移動</string>
@@ -467,33 +424,27 @@
     <string name="t_9078ee819c18df6e" formatted="false">有効にする</string>
     <string name="t_965c503c3e42fdfe" formatted="false">有効</string>
     <string name="t_5b42d7a3fd2593ed" formatted="false">有効、フィルタ済み</string>
-    <string name="t_3f030accd421ab3c" formatted="false">LE Audio を Bluetooth チップではなく CPU でエンコード</string>
-    <string name="t_826843a90f6b022b" formatted="false">音声を Bluetooth チップではなく CPU でエンコード</string>
     <string name="t_718066bde034b8b3" formatted="false">暗号化済み</string>
+    <string name="t_69b08a6050c0cc41" formatted="false">ネットワークが対応していれば暗号化されます。</string>
+    <string name="t_febd4f7c9faff305" formatted="false">暗号化され、このプロバイダのみを使います。</string>
     <string name="t_367a13a40ed8a93c" formatted="false">暗号化</string>
-    <string name="t_154ff54aeda1b0ac" formatted="false">ネットワークの DNS サーバーが対応している場合に DNS を暗号化します。</string>
-    <string name="t_9f1109fa59adb0d4" formatted="false">拡張通知: スマート リプライ、操作、並べ替え</string>
     <string name="t_b47a4f3214c0bef9" formatted="false">拡張オープン</string>
     <string name="t_7be2df39f727faa2" formatted="false">エンタープライズ</string>
     <string name="t_5f343a43e7ea9f91" formatted="false">エラー</string>
     <string name="t_cbbde46d3e773c0e" formatted="false">イーサネット</string>
     <string name="t_e8ca2e02e62a625e" formatted="false">イーサネット テザリング</string>
-    <string name="t_35137cb83f7d2e3c" formatted="false">イーサネット • USB テザリング</string>
-    <string name="t_65f899d1827e780f" formatted="false">すべてのアプリを分割画面やウィンドウでサイズ変更可能にする</string>
-    <string name="t_7ee03f325a34c5da" formatted="false">アプリが停止するたびに</string>
-    <string name="t_3138bf278bfaef8d" formatted="false">上でオンになっているものすべて</string>
+    <string name="t_eced490437a58df4" formatted="false">イーサネット、USB テザリング</string>
+    <string name="t_4951867b6bb71825" formatted="false">7 日間使わなくても保持</string>
+    <string name="t_bee646b9ad420c89" formatted="false">スマートフォンのすべての設定をそのまま表示します。誤った値は機能を壊したり、起動できなくしたりすることがあります。\n\n変更はすぐに反映されます。元に戻すと、このページを開いている間の変更を取り消します。</string>
     <string name="t_21a7e1e4c091abf1" formatted="false">その他すべて</string>
-    <string name="t_2a50a26015705b39" formatted="false">このアカウントのその他すべて</string>
-    <string name="t_4a38030f2f2c54df" formatted="false">このアプリの通知に関するその他すべて</string>
     <string name="t_43b124b5dcec3779" formatted="false">非常に良い</string>
     <string name="t_83b2a3249e9a6835" formatted="false">非常に良いのみ</string>
+    <string name="t_a7c97ef08e7c6993" formatted="false">例外、スケジュール</string>
     <string name="t_3b151ca64eb26ec1" formatted="false">展開</string>
     <string name="t_79f09ec1e893daa9" formatted="false">APK をエクスポート</string>
     <string name="t_c7b89d7e333ce06e" formatted="false">APK をエクスポート</string>
     <string name="t_7db4102f62721412" formatted="false">エクスポート済み</string>
     <string name="t_6a62419988088e2b" formatted="false">エクスプレッシブ</string>
-    <string name="t_4c7dd6c9b3308391" formatted="false">Wi-Fi Display（Miracast）認証用の追加オプション</string>
-    <string name="t_4994e29af197e26b" formatted="false">バグレポートにメーカーの追加ログを含める · 適用には再起動が必要</string>
     <string name="t_8d0d76c9d14c5a0e" formatted="false">その他</string>
     <string name="t_c9a13564af391303" formatted="false">目の保護モード</string>
     <string name="t_bf9c5c5a8e5efad4" formatted="false">失敗</string>
@@ -501,32 +452,27 @@
     <string name="t_bb354c2c179f0332" formatted="false">普通以上</string>
     <string name="t_99e3672d0ff5968a" formatted="false">急速充電</string>
     <string name="t_bf439c929e8119cc" formatted="false">急速ワイヤレス充電</string>
-    <string name="t_df1bea5cc6eb82f3" formatted="false">対応ワイヤレス充電器でより速く充電します。音が大きく、熱くなることがあります</string>
     <string name="t_51ba5321a04109cd" formatted="false">お気に入り</string>
     <string name="t_20a500234e838dda" formatted="false">お気に入り</string>
     <string name="t_c55142c9d4481068" formatted="false">ファイル転送（MTP）</string>
     <string name="t_803ce7e1a2294d50" formatted="false">ファイル</string>
     <string name="t_e5126744de97d567" formatted="false">指紋と顔</string>
     <string name="t_1a0e931aec6ffa2e" formatted="false">接続したタッチパッド上の指</string>
-    <string name="t_b30418ddb27dcee" formatted="false">電源から外す直前に充電を完了</string>
     <string name="t_a2dccadd8d729353" formatted="false">初回インストール</string>
-    <string name="t_31a6388e6dd2b1bc" formatted="false">アプリがメインスレッドで長時間処理したときに画面を点滅</string>
-    <string name="t_8454f841145b8953" formatted="false">再描画時にウィンドウを点滅 · root が必要</string>
+    <string name="t_b65ff399b1cc721d" formatted="false">アプリのメインスレッドが遅いと画面が点滅</string>
     <string name="t_6a8a82c4b9eca876" formatted="false">機内モード</string>
     <string name="t_adf6223e1cc7206f" formatted="false">機内モードでオフになるもの</string>
-    <string name="t_48b7c599b6c17c18" formatted="false">デスクトップのようなフローティング ウィンドウ · 変更後にスマートフォンを再起動</string>
     <string name="t_689b2a9b45c7ecc3" formatted="false">フォルダ · %1$s</string>
     <string name="t_d4d3a1e6f32602ca" formatted="false">フォルダ</string>
     <string name="t_87294b23a66e0f13" formatted="false">フォルダは中身ごと削除されます。元に戻せません。</string>
     <string name="t_f3e2cc913ceeb4b1" formatted="false">システムに従う</string>
     <string name="t_79cf7850d9327f0" formatted="false">フォント</string>
     <string name="t_2fa75e03e50dbb21" formatted="false">フォントサイズとスタイル</string>
-    <string name="t_243840a9d519d0eb" formatted="false">フォントサイズ、画面消灯までの時間など</string>
     <string name="t_1df4de03bf2cfd4b" formatted="false">%1$s 用</string>
-    <string name="t_5621e93adad1f57c" formatted="false">システム設定に従うキーボード用</string>
-    <string name="t_7d28f5d22dad15ce" formatted="false">root 化したスマートフォン向け。Cody Settings は su でコマンドを実行するため、再起動後に何も起動する必要がありません。root マネージャー（Magisk、KernelSU…）が一度だけ確認します。</string>
-    <string name="t_ede683be0678ce75" formatted="false">root 化したスマートフォン向け: Shizuku なしで動作</string>
-    <string name="t_7663e812f744509f" formatted="false">スマートフォン全体: 制限なしではないアプリのバックグラウンド データを停止</string>
+    <string name="t_e27b5318279c8020" formatted="false">Miracast のテスト用</string>
+    <string name="t_24a5928e20e0dc43" formatted="false">アプリの使用状況、ストレージ、データ使用量のため。</string>
+    <string name="t_7f7ed70072549373" formatted="false">画面保護フィルム用</string>
+    <string name="t_3b434cd736fb3224" formatted="false">スマートフォン全体</string>
     <string name="t_4a498dc6bfc63b52" formatted="false">4x MSAA を適用</string>
     <string name="t_dfe769196881e7be" formatted="false">アクティビティをサイズ変更可能にする</string>
     <string name="t_8e39ee7c04b56fab" formatted="false">外部ストレージへのアプリの書き込みを許可</string>
@@ -540,10 +486,9 @@
     <string name="t_6bbdd7bf928eed86" formatted="false">1 件のネットワークを削除しますか？</string>
     <string name="t_92aa72f1fd27bcd" formatted="false">削除しました</string>
     <string name="t_887f0ad2a1f07540" formatted="false">フリーフォーム ウィンドウ</string>
+    <string name="t_f76279e65d1fd559" formatted="false">UAD-ng より</string>
     <string name="t_8138e8742e12f2ca" formatted="false">前回のセッションから</string>
-    <string name="t_aa14db4d32d06313" formatted="false">Universal Android Debloater（UAD-ng）リストより</string>
     <string name="t_7c0555a30db54a3c" formatted="false">ネットワークから</string>
-    <string name="t_1fd42211eea94f23" formatted="false">このスマートフォンから削除します。アカウント自体は削除されません</string>
     <string name="t_a85bc942e6a3cf70" formatted="false">フルーツサラダ</string>
     <string name="t_1fd15b6a0d8e4c41" formatted="false">ゲーム コントローラ</string>
     <string name="t_c2abe27bb5be2879" formatted="false">ゲートウェイ</string>
@@ -577,36 +522,27 @@
     <string name="t_2f656942b55b9d9b" formatted="false">ヘルスケア デバイス</string>
     <string name="t_1b8e8d6f7826c0af" formatted="false">ヒアリング アクセス</string>
     <string name="t_d1c88b00c67eb8bd" formatted="false">補聴器</string>
-    <string name="t_84508829e83d5846" formatted="false">Android がサウンド設定（空間オーディオなど）を選ぶのに役立ちます</string>
     <string name="t_e596d1dfb9b6a1c3" formatted="false">非公開ネットワーク</string>
-    <string name="t_222cc2abc664ce4c" formatted="false">非表示の設定には Shizuku が必要です（root は不要）。</string>
-    <string name="t_d525ec90c6227ef5" formatted="false">非表示の設定 • ADB 専用の調整</string>
+    <string name="t_27af147a7432539d" formatted="false">非表示の設定、ADB 専用の調整</string>
     <string name="t_9df212d89cab196d" formatted="false">非表示</string>
     <string name="t_2b448992241584f6" formatted="false">%1$s の設定を非表示にしますか？</string>
     <string name="t_f0e7736d07249d89" formatted="false">ロック中は内容を非表示</string>
     <string name="t_a76336edeac056d9" formatted="false">アクセス ポイント名を非表示</string>
-    <string name="t_f1a93420ea6760ce" formatted="false">確認済みのものを非表示</string>
     <string name="t_452f791e0ff6a13e" formatted="false">パスワードを非表示</string>
     <string name="t_30f48557c2b8c874" formatted="false">ポップアップは非表示にし、リストには残す</string>
     <string name="t_d4858e32875f5c43" formatted="false">完全に非表示</string>
     <string name="t_9deeefd89ca8a81d" formatted="false">高</string>
-    <string name="t_d48ebadc0b93c5b3" formatted="false">感度を上げる（画面保護フィルム用）</string>
     <string name="t_58c754018ec47b5f" formatted="false">履歴</string>
     <string name="t_6abb1cd87fe0114e" formatted="false">ホーム</string>
     <string name="t_3daf6f144957bb99" formatted="false">ホーム（ランチャー）</string>
     <string name="t_1976959104430e92" formatted="false">ホームフォルダ</string>
     <string name="t_9749d19ab07279f6" formatted="false">ホーム画面</string>
-    <string name="t_2dae19e32835225e" formatted="false">ホーム画面とロック画面</string>
     <string name="t_6b05f9d8801fc14f" formatted="false">ホスト</string>
     <string name="t_1e176e35c828318c" formatted="false">ホスト名</string>
     <string name="t_a348c16c7e7e7f9c" formatted="false">アクセス ポイント</string>
     <string name="t_c65237850f0b7063" formatted="false">アクセス ポイントの MAC アドレス</string>
-    <string name="t_972f467c4fd24668" formatted="false">アクセス ポイントとテザリングのページ</string>
     <string name="t_5d3dc6a7d60d082f" formatted="false">アクセス ポイント名</string>
-    <string name="t_c25efa741fe5e391" formatted="false">同時に接続できるオーディオ デバイスの数</string>
-    <string name="t_b209469602c31807" formatted="false">Bluetooth スタックがログに書き込む量</string>
     <string name="t_577f7196b56fc2fe" formatted="false">了解</string>
-    <string name="t_8c4664381b7378b4" formatted="false">IKEv2/IPSec（Android の VPN 設定と同じ）</string>
     <string name="t_cfcbb82592346894" formatted="false">IP アドレス</string>
     <string name="t_980523df36aacd9" formatted="false">IP 設定</string>
     <string name="t_50288d3a7afef4b8" formatted="false">IPSec ID</string>
@@ -615,15 +551,10 @@
     <string name="t_68d4dd16d9106d0" formatted="false">アイコン</string>
     <string name="t_2de0c4be00fb733c" formatted="false">発信者を識別し、迷惑電話をブロック</string>
     <string name="t_79d2280d2cf0b1f3" formatted="false">Shizuku を ADB 経由で起動していた場合は Shizuku も停止し、再び起動するまでこのアプリはアクセスできなくなります。</string>
-    <string name="t_40dfeabdb1d00e3e" formatted="false">機内モード中に再度オンにすると、次回もオンのままになります</string>
-    <string name="t_ae56d901a6e6890a" formatted="false">このアプリはデータセーバーを無視</string>
-    <string name="t_be82e32b3854169a" formatted="false">画像…</string>
+    <string name="t_1c1cf72ed3aa8ba8" formatted="false">画像...</string>
     <string name="t_5b6eb06752cb1b01" formatted="false">すぐに</string>
-    <string name="t_8f584a2a5e63af2d" formatted="false">Android の アプリ情報 › ストレージ で確認</string>
-    <string name="t_f2c5456b8021af7f" formatted="false">Android のサイレント モード設定で確認</string>
     <string name="t_391ca4715a3e7cc0" formatted="false">ディスプレイ内</string>
-    <string name="t_d3e88d0992ddda69" formatted="false">One UI の SIM マネージャーで: 一方の SIM が通話中でも、もう一方の SIM で着信を受ける</string>
-    <string name="t_d49605b3e60d782c" formatted="false">dp 単位、240～1600。大きいほどすべてが小さくなります。画面の密度を変更します。</string>
+    <string name="t_2b8c70197287e518" formatted="false">dp 単位、240-1600</string>
     <string name="t_9d878d120888243d" formatted="false">使用中</string>
     <string name="t_d94de2fa1e74e961" formatted="false">タッチ感度を上げる</string>
     <string name="t_2063a9d17c280fe5" formatted="false">情報</string>
@@ -639,22 +570,18 @@
     <string name="t_10e80d4c01c3cc21" formatted="false">インストール済み</string>
     <string name="t_7fe298628b703eee" formatted="false">インストール元</string>
     <string name="t_e2c966137679ec1c" formatted="false">インターネット</string>
+    <string name="t_934a9b011d449887" formatted="false">インターネット &gt; 有線</string>
+    <string name="t_815b215f3f46c5ac" formatted="false">インターネット &gt; モバイルデータ</string>
+    <string name="t_3d0e165c6415a03e" formatted="false">インターネット &gt; プライベート DNS</string>
+    <string name="t_67be1a25c95e4d76" formatted="false">インターネット &gt; VPN</string>
+    <string name="t_9ca6e62de70336e0" formatted="false">インターネット &gt; Wi-Fi</string>
+    <string name="t_41db39279bea4611" formatted="false">インターネット &gt; Wi-Fi &gt; Wi-Fi 設定</string>
     <string name="t_d86edde0025fb8" formatted="false">インターネット共有</string>
-    <string name="t_514cb15ba56b53cd" formatted="false">インターネット › 有線</string>
-    <string name="t_4888076dbc34d512" formatted="false">インターネット › モバイルデータ</string>
-    <string name="t_86b926bc4c9714ec" formatted="false">インターネット › プライベート DNS</string>
-    <string name="t_ef8a849a9d2fdb8c" formatted="false">インターネット › VPN</string>
-    <string name="t_25cb714c725a0b76" formatted="false">インターネット › Wi-Fi</string>
-    <string name="t_8d0a6d704677903d" formatted="false">インターネット › Wi-Fi › Wi-Fi 設定</string>
     <string name="t_1fa8f60b5865e873" formatted="false">無効な名前</string>
     <string name="t_7a2ed7b846c363bf" formatted="false">ペア設定が解除されたため、接続するには再度ペア設定が必要です。</string>
-    <string name="t_6f3ddb21b44f6488" formatted="false">メッセージ、連絡先などのデータがこのスマートフォンから削除されます。アカウント自体は残り、再度追加できます。</string>
+    <string name="t_8d7ea22b59a64018" formatted="false">データはこのスマートフォンから削除されます。アカウント自体は残ります。</string>
     <string name="t_bd774850534bffa4" formatted="false">パスワードと設定がこのスマートフォンから削除されます。</string>
-    <string name="t_6891b9620344e858" formatted="false">範囲内にあるときはこのネットワークに自動で接続</string>
     <string name="t_19f69fb76ba7bc19" formatted="false">ADB の承認を保持</string>
-    <string name="t_4e4361d4b19a4db2" formatted="false">Wi-Fi 接続中もモバイルデータをオンにして切り替えを高速化（バッテリー消費が増加）</string>
-    <string name="t_af063832c5fcc5d4" formatted="false">Wi-Fi 接続中もモバイルデータを待機させて切り替えを高速化（バッテリー消費が増加）</string>
-    <string name="t_6bcf7136946d816" formatted="false">過去 24 時間の通知を保持</string>
     <string name="t_e8574bce64d9c1f8" formatted="false">カーネル</string>
     <string name="t_506b6a19d12f414c" formatted="false">キー</string>
     <string name="t_c1b9bbbdff766e98" formatted="false">キーまたは値</string>
@@ -664,7 +591,7 @@
     <string name="t_eb41ce5494e9fad0" formatted="false">キーボードの音</string>
     <string name="t_bfaaef00898e0d4e" formatted="false">キーボードのバイブ</string>
     <string name="t_efcf950b3cc4fc3b" formatted="false">言語</string>
-    <string name="t_7316c2d9db394089" formatted="false">言語 • 日付と時刻 • キーボード • リセット</string>
+    <string name="t_6ac8dc5c18e1f4a9" formatted="false">言語、日付と時刻、キーボード、リセット</string>
     <string name="t_42b68a1842b8ae58" formatted="false">言語</string>
     <string name="t_c8736ef79380e634" formatted="false">大</string>
     <string name="t_1d0bd4afa40748f2" formatted="false">より大きく</string>
@@ -677,40 +604,29 @@
     <string name="t_6d3f81dc4bcacbda" formatted="false">最終使用</string>
     <string name="t_b4596c1dff3fe97c" formatted="false">最終使用: 使用状況へのアクセスが必要</string>
     <string name="t_960966d8ec7989b1" formatted="false">ランチャー</string>
-    <string name="t_ad4bc1528e56e511" formatted="false">画面の動きを減らす</string>
-    <string name="t_c6b5291a80e7937e" formatted="false">アプリのバックグラウンドでの起動と実行を許可</string>
-    <string name="t_4ae5ccdfd23f696f" formatted="false">使用していないときもアプリにモバイルデータの使用を許可</string>
-    <string name="t_13bb85314e3d0a80" formatted="false">デバイスにメッセージの読み取りと送信を許可</string>
-    <string name="t_4b3c326f792309e3" formatted="false">デバイスに読み取りを許可（カーキットなど）</string>
-    <string name="t_f2d9c07a88dcbfb7" formatted="false">デバイスにこのスマートフォンの SIM の使用を許可</string>
-    <string name="t_1f4a11c0f597f004" formatted="false">アクセス ポイントの通信をモデムで処理します。テザリングが不安定な場合はオフにしてください</string>
-    <string name="t_f64fc4e940e04671" formatted="false">支払いだけでなく、タグやカードの読み取りも許可</string>
+    <string name="t_12344075a2f85801" formatted="false">安全性が低い</string>
     <string name="t_3b0ab4b52326316f" formatted="false">ライト</string>
-    <string name="t_cfde2f84317758ff" formatted="false">通知が届いたら画面を点灯</string>
-    <string name="t_f0c7dd4694b89047" formatted="false">アプリのスキャン頻度を制限します。オフにすると要求どおりにスキャンできます</string>
     <string name="t_d1e30dae7512a61" formatted="false">リンクの選択</string>
     <string name="t_2d6d3350475191b6" formatted="false">リンク速度</string>
     <string name="t_7859e0b546108aae" formatted="false">リンク</string>
     <string name="t_3d249bb480032121" formatted="false">リスト</string>
-    <string name="t_206c69b39179c07" formatted="false">アドレスしかない付近のデバイスも表示</string>
-    <string name="t_5360d33e7f91fb81" formatted="false">読み込んでいます…</string>
+    <string name="t_49730f3d5751a433" formatted="false">読み込んでいます...</string>
     <string name="t_d48fd3ffe411051e" formatted="false">ローカル ネットワーク</string>
     <string name="t_ee2fcaedf9743ec6" formatted="false">位置情報</string>
     <string name="t_2f74875ee0868d8f" formatted="false">場所</string>
     <string name="t_7855626bbc38b871" formatted="false">画面消灯後にロック</string>
     <string name="t_4d9bef7b8632d74a" formatted="false">ロック画面</string>
+    <string name="t_b0f386072cbb1964" formatted="false">ロック画面 &gt; 通知</string>
     <string name="t_790b7cde0105b1b0" formatted="false">ロック画面の通知スタイル</string>
-    <string name="t_d29f16d7873bcc63" formatted="false">ロック画面 › 通知: アイコンのみまたは詳細</string>
     <string name="t_8c2d4d3ef2bb635e" formatted="false">ロック</string>
-    <string name="t_4fd3851ce275e9b2" formatted="false">NFC パケット全体を記録（個人データを含む場合あり） · 適用には再起動が必要</string>
     <string name="t_2c124ae5a4d44476" formatted="false">ログバッファのサイズ</string>
     <string name="t_4f1ad6b48a5df506" formatted="false">ログ</string>
     <string name="t_4efbcab48a433013" formatted="false">長</string>
     <string name="t_80bf2f4bc9f50a0f" formatted="false">設定を長押しして「お気に入り」を選ぶと、ここに固定できます</string>
     <string name="t_7cba76b200e22d90" formatted="false">ホームボタンまたは電源ボタンを長押し</string>
     <string name="t_4efeeeb48a45a316" formatted="false">外観</string>
-    <string name="t_b44d6dc1f672ce82" formatted="false">デバイスを探しています…</string>
-    <string name="t_469a5a731eaf4a08" formatted="false">ネットワークを探しています…</string>
+    <string name="t_9bf181be82509960" formatted="false">デバイスを探しています...</string>
+    <string name="t_5d73266f3407c082" formatted="false">ネットワークを探しています...</string>
     <string name="t_24f3a319b88552c1" formatted="false">低</string>
     <string name="t_c66cacb995ba26c8" formatted="false">MAC アドレス</string>
     <string name="t_cac3d99be1632c3d" formatted="false">MAP バージョン</string>
@@ -728,28 +644,27 @@
     <string name="t_345119f53ff64977" formatted="false">オーディオ デバイスの最大接続数</string>
     <string name="t_884a5647fa0de505" formatted="false">デバイスの最大接続数</string>
     <string name="t_5fe07367c7f87af0" formatted="false">最大リンク速度</string>
+    <string name="t_f2964321cdd5cce6" formatted="false">個人データを含む場合があります · 再起動で適用</string>
     <string name="t_218eb1e8460b2bf5" formatted="false">タグを読み取ったときに開くことがあります</string>
     <string name="t_72f2a02e2a5a4ee3" formatted="false">メディア</string>
     <string name="t_a8cec94f691e132d" formatted="false">メディアの音声</string>
     <string name="t_ac6bdc71f750ac96" formatted="false">中</string>
     <string name="t_16e1bead7b9c95ce" formatted="false">メモリ</string>
     <string name="t_fcf1a696879baa3a" formatted="false">メモリとバッテリー</string>
-    <string name="t_38deda8e09adcec7" formatted="false">メモリ • 実行中のサービス</string>
+    <string name="t_c021a1a5da99a4cf" formatted="false">メモリ、実行中のサービス</string>
     <string name="t_436926ded8d0cb66" formatted="false">メッセージへのアクセス</string>
     <string name="t_b676be4bcb285e3a" formatted="false">メッセージ アクセス プロトコルのバージョン</string>
     <string name="t_bdeedc1c60306b35" formatted="false">メッセージ</string>
     <string name="t_94bc2188912d9fb3" formatted="false">従量制</string>
     <string name="t_e108c98af8cf88a9" formatted="false">従量制ネットワーク</string>
-    <string name="t_e7148f93ebbe1b65" formatted="false">従量制ネットワークではバックグラウンド データが制限されます</string>
     <string name="t_232f88877550dfa9" formatted="false">マイク</string>
-    <string name="t_c6ff9391c795c632" formatted="false">アラビア語やヘブライ語のように画面を左右反転 · アプリを開き直してください</string>
     <string name="t_2a75c946ef4dcab7" formatted="false">その他</string>
     <string name="t_f2c36116e2e60835" formatted="false">モバイルデータ</string>
     <string name="t_f184e895c820fa6" formatted="false">海外でのモバイルデータ</string>
     <string name="t_7de5ad5d335afec" formatted="false">モバイルデータを常にオン</string>
     <string name="t_74be5d99dd9013ba" formatted="false">モバイルデータに %1$s を使用</string>
     <string name="t_897003a37f2f58fb" formatted="false">モバイルデータ · %1$s</string>
-    <string name="t_d10a96279bac2090" formatted="false">モバイル アクセス ポイント • テザリング</string>
+    <string name="t_675f83e8e7017a74" formatted="false">モバイル アクセス ポイント、テザリング</string>
     <string name="t_5da52af9b083c29a" formatted="false">モデル</string>
     <string name="t_f3b0ae12a710300" formatted="false">中程度</string>
     <string name="t_cdc866929361f637" formatted="false">モードとルーチン</string>
@@ -758,17 +673,16 @@
     <string name="t_4eb8bdcb91fba65c" formatted="false">1 色覚</string>
     <string name="t_6e04f937a9b38cd0" formatted="false">モノクロ</string>
     <string name="t_37a9e8aec5713460" formatted="false">その他</string>
-    <string name="t_d45db27c4e5b7129" formatted="false">Wi-Fi ログの詳細化とネットワークごとの電波情報</string>
     <string name="t_341ed33ac0211954" formatted="false">ほとんどのプロパティは root がないと変更できません。persist.* のものは再起動後も保持されます。</string>
     <string name="t_767e4dc037fad14c" formatted="false">Moto ジェスチャー</string>
     <string name="t_c9c056f95c9058c4" formatted="false">マウス</string>
     <string name="t_ed8eeb5d0ced7ccf" formatted="false">マウスとタッチパッド</string>
     <string name="t_b233557012dcb328" formatted="false">下に移動</string>
     <string name="t_5adef106c51a9698" formatted="false">ここに移動（%1$s）</string>
-    <string name="t_30a3a0941c9d2b" formatted="false">移動先…</string>
+    <string name="t_a6091f9cfbb31d29" formatted="false">移動先...</string>
     <string name="t_4ea0f21fc2a338a1" formatted="false">上に移動</string>
     <string name="t_e386e0f96b1aefd0" formatted="false">移動しました</string>
-    <string name="t_35e818ae6dea79b1" formatted="false">移動しています…</string>
+    <string name="t_841f14afbc8ec0a3" formatted="false">移動しています...</string>
     <string name="t_f6040a1a17a56955" formatted="false">マルチウィンドウ</string>
     <string name="t_2ab5647dd3d1dee3" formatted="false">すべてのアプリでマルチウィンドウ</string>
     <string name="t_8af42fed56163464" formatted="false">音楽とオーディオ</string>
@@ -776,41 +690,44 @@
     <string name="t_d5a172c4edfd637a" formatted="false">整数を入力してください</string>
     <string name="t_e0f67eae944f8f94" formatted="false">ミュート</string>
     <string name="t_926932a6033194d0" formatted="false">ミュート中</string>
+    <string name="t_1c0eca8573594bda" formatted="false">NFC &gt; NFC 設定</string>
     <string name="t_22ea90ec695b9726" formatted="false">NFC NCI フィルタなしログ</string>
     <string name="t_53a184ca34c864b3" formatted="false">NFC 省電力</string>
     <string name="t_df0274984fec0e53" formatted="false">NFC 設定</string>
     <string name="t_a60dcb6d12d6dff4" formatted="false">NFC 詳細ベンダーログ</string>
-    <string name="t_9732e1a76996f16e" formatted="false">NFC • 非接触型決済</string>
-    <string name="t_6038a95f63c122e4" formatted="false">NFC › NFC 設定</string>
+    <string name="t_e601470ace6f7256" formatted="false">NFC、非接触型決済</string>
     <string name="t_ef49aec68fd1dc66" formatted="false">名前</string>
     <string name="t_23b871f8dd020720" formatted="false">通知される名前</string>
     <string name="t_701793f3cf6f8d4d" formatted="false">ネイティブ ライブラリ</string>
     <string name="t_6be9a291653c4f76" formatted="false">ナチュラル</string>
     <string name="t_7e6118e838b2e23" formatted="false">ナビゲーション</string>
     <string name="t_49c582a066f92a2c" formatted="false">ナビゲーションバーのオプション</string>
+    <string name="t_6e72e54c3f597cb3" formatted="false">自宅など保存済みネットワークの近くで</string>
     <string name="t_e701371577ce22ea" formatted="false">付近</string>
     <string name="t_69f778a9e7ead729" formatted="false">付近のデバイス</string>
     <string name="t_afdd1a969c5127b9" formatted="false">必要としているアプリ</string>
+    <string name="t_c402f049b5bfa48c" formatted="false">隠し設定に必要です。</string>
     <string name="t_ca8625b52cd6471c" formatted="false">Android 12 以降が必要です</string>
     <string name="t_407b9e3fa839326d" formatted="false">Shizuku が必要</string>
+    <string name="t_7db7354230c21cdc" formatted="false">Shizuku が必要です。起動して Cody Settings を許可してから、もう一度お試しください。</string>
+    <string name="t_a6ff542b3e078e1a" formatted="false">root が必要</string>
     <string name="t_9feb1a1345ccc3e5" formatted="false">ネットワーク</string>
     <string name="t_9e901c7a0629522e" formatted="false">ネットワーク アクセス（PANU）</string>
     <string name="t_2a7072fa3eb47a0f" formatted="false">ネットワーク アクセス ポイント</string>
     <string name="t_4377c20b0a5396fc" formatted="false">ネットワーク名</string>
     <string name="t_ea2105d66a4ee587" formatted="false">ネットワークの種類</string>
-    <string name="t_475b0291da01f9fc" formatted="false">ネットワーク • 保存済みネットワーク</string>
+    <string name="t_c32711f64d9c8bd4" formatted="false">ネットワーク、保存済みネットワーク</string>
     <string name="t_c3e93c5b2fd1e0d8" formatted="false">ニュートラル</string>
     <string name="t_8b97ea84af17c029" formatted="false">なし</string>
     <string name="t_14cee951b8294bd" formatted="false">新しいファイル</string>
     <string name="t_71973c77591ace07" formatted="false">新しいフォルダ</string>
-    <string name="t_366a087f4b9d7cc6" formatted="false">新しい順または大きい順</string>
-    <string name="t_aef74dcecadbebdc" formatted="false">バッテリー アイコンの横</string>
     <string name="t_311f1d9555183c0b" formatted="false">イーサネット アダプタが接続されていません。有線ネットワークを使うには USB-C イーサネット アダプタを接続してください。</string>
     <string name="t_d418426b4fa7536c" formatted="false">VPN アプリがインストールされていません</string>
     <string name="t_1af270d489c53795" formatted="false">VPN に接続していません</string>
     <string name="t_b34bca9a3dac4366" formatted="false">アカウントがありません</string>
     <string name="t_beff97e57ece3658" formatted="false">%1$s を開けるアプリがありません</string>
     <string name="t_b78a50a8452e3bb3" formatted="false">XML ファイルを開けるアプリがありません</string>
+    <string name="t_fd7c7916367856cf" formatted="false">バックグラウンド動作なし</string>
     <string name="t_16a616ce34ed4be7" formatted="false">バックグラウンド プロセスなし</string>
     <string name="t_c804cd8774cc9840" formatted="false">%1$s を開くブラウザがありません</string>
     <string name="t_7f0f97201fd86bd3" formatted="false">ケーブル未接続</string>
@@ -822,8 +739,8 @@
     <string name="t_863b1e35dc70d3b3" formatted="false">お気に入りはありません</string>
     <string name="t_3a3cfba95a3f6878" formatted="false">履歴はまだありません</string>
     <string name="t_8a5b5cf0c527b2ff" formatted="false">インターネット接続なし</string>
-    <string name="t_3b7775732f0f93a0" formatted="false">常時接続 VPN に接続していない限りインターネットに接続できません</string>
     <string name="t_fd0dcab6acf65c1d" formatted="false">上限なし</string>
+    <string name="t_f600139152f92132" formatted="false">バックグラウンドで制限なし</string>
     <string name="t_23746efdb2320d43" formatted="false">ログはまだありません</string>
     <string name="t_28d7266643f5992f" formatted="false">一致するものがありません</string>
     <string name="t_4ceeb283d9a9c07" formatted="false">ネットワークがまだ見つかりません</string>
@@ -834,8 +751,7 @@
     <string name="t_d392b9c83a742d96" formatted="false">権限なし</string>
     <string name="t_5c629acac3bb59a3" formatted="false">一致する権限がありません</string>
     <string name="t_e0daafdf9f32c11" formatted="false">印刷サービスがインストールされていません</string>
-    <string name="t_2543bde8f5b75558" formatted="false">制限なし / アプリごとの省電力</string>
-    <string name="t_635b4b7555ebd573" formatted="false">root は不要です。非表示の設定の変更、システムアプリのアンインストール、権限の切り替えなどに必要です。再起動のたびに Shizuku を起動し直す必要があります。</string>
+    <string name="t_d336e33ea48b37b4" formatted="false">root は不要です。再起動のたびに起動し直す必要があります。</string>
     <string name="t_73dfff7dfb281b44" formatted="false">保存済みのネットワークはありません</string>
     <string name="t_34c12c9c1cba8f74" formatted="false">メーカーが選択されていません</string>
     <string name="t_5951987fa4147337" formatted="false">メーカーの設定はまだありません</string>
@@ -845,9 +761,11 @@
     <string name="t_3db23f129a37e967" formatted="false">すべて許可しない</string>
     <string name="t_536669c5594e928b" formatted="false">デフォルトのアプリではありません</string>
     <string name="t_7e9563a06ea70662" formatted="false">許可しない</string>
+    <string name="t_e6c7d72ddc0dfa44" formatted="false">利用不可 · タップして再試行</string>
     <string name="t_801ca3f7c573aebd" formatted="false">未接続</string>
     <string name="t_60e9ea57e595dcd0" formatted="false">接続しない理由</string>
     <string name="t_c59ddd86a2394bd6" formatted="false">暗号化されていません</string>
+    <string name="t_48b63c5a75c1668" formatted="false">暗号化されません。</string>
     <string name="t_123432026eb60c9e" formatted="false">見つからないか、許可されていません</string>
     <string name="t_7187d603258979dd" formatted="false">未許可</string>
     <string name="t_e79b80af8c517928" formatted="false">圏外</string>
@@ -876,20 +794,18 @@
     <string name="t_5fd69b63bc9cbdc8" formatted="false">通知音 · SIM 1</string>
     <string name="t_1f2403a2b59b5294" formatted="false">通知のバイブ</string>
     <string name="t_5be3c6d61cd9182f" formatted="false">通知</string>
+    <string name="t_c2d0b9aaab0f6702" formatted="false">通知 &gt; 詳細設定</string>
+    <string name="t_10990e0bd60ce436" formatted="false">通知 &gt; 通知のポップアップスタイル</string>
     <string name="t_3183f371dc47859" formatted="false">ロック画面上の通知</string>
-    <string name="t_78041c16e5bd8008" formatted="false">通知 › 詳細設定 › アプリアイコンを表示</string>
-    <string name="t_373d72fa54c8e789" formatted="false">通知 › 詳細設定 › 時間順または優先度順で並べ替え</string>
-    <string name="t_5106f3b76385d0ad" formatted="false">通知 › ポップアップ通知のスタイル: 簡易または詳細</string>
     <string name="t_1f546a95983af1e9" formatted="false">公共ネットワークを通知</string>
     <string name="t_3763f519c347a9f7" formatted="false">今すぐ</string>
     <string name="t_aeaa8aa12ef78439" formatted="false">現在のログごとのサイズ %1$s · 再起動まで</string>
     <string name="t_14fd6fce68c00785" formatted="false">この曲なに？</string>
     <string name="t_3141e8c20f8d2d26" formatted="false">オブジェクト プッシュ</string>
     <string name="t_302cbb19bf9a174a" formatted="false">オフ</string>
-    <string name="t_8cea5117e76a697d" formatted="false">オフ • 自動 • カスタム プロバイダ</string>
+    <string name="t_844f9416bf61d15f" formatted="false">オフ、自動、カスタム プロバイダ</string>
     <string name="t_91d5807b5b33550" formatted="false">オン</string>
-    <string name="t_fb90292b7043d9b7" formatted="false">通知のあるアプリアイコンに表示</string>
-    <string name="t_cad96641a9d7f900" formatted="false">もう一方のデバイスでこのスマートフォンとペア設定し、インターネット接続に選択してください（例:「Join PAN」や「接続方法 → アクセス ポイント」）。</string>
+    <string name="t_cf0eae0568d4a2e" formatted="false">もう一方のデバイスでこのスマートフォンとペア設定し、インターネット接続に選んでください。</string>
     <string name="t_9afae4d7b21e1e38" formatted="false">この Android バージョンでは、名前とパスワードは Android のアクセスポイント設定でのみ変更できます。</string>
     <string name="t_e749b28c35f5df97" formatted="false">このスマートフォン上（テスト）</string>
     <string name="t_a5f49f6085a8d5a8" formatted="false">オン · スマートフォンの起動時に PIN を要求</string>
@@ -901,6 +817,7 @@
     <string name="t_a3974e857766b502" formatted="false">1 行に 1 つ。true/false と数値は型が保持されます。</string>
     <string name="t_431323785810a067" formatted="false">ダークテーマでのみ適用</string>
     <string name="t_d80341b164939151" formatted="false">ここでは %1$s 内のフォルダしか開けません</string>
+    <string name="t_9e56ae7125425ed7" formatted="false">このスマートフォンからのみ</string>
     <string name="t_920dc14aca71d2cd" formatted="false">新しい通知のみ</string>
     <string name="t_d42248dae309157f" formatted="false">このスマートフォン上のみ。デバイス側の名前は変わりません。</string>
     <string name="t_9bdeefb69d59a0fe" formatted="false">機能を理解している場合のみ削除してください</string>
@@ -916,12 +833,11 @@
     <string name="t_b59aa970080f03c7" formatted="false">電源ボタンでカメラを起動</string>
     <string name="t_2b9653d007e9fb30" formatted="false">Android の設定で開く</string>
     <string name="t_dcacd9366b02d9a0" formatted="false">別のアプリで開く</string>
-    <string name="t_595f8308435acbb1" formatted="false">下のサイトへのリンクをこのアプリで開く</string>
     <string name="t_7b3937ab3e2aaee6" formatted="false">マニフェストを開くアプリ</string>
     <string name="t_2ae52699c706efac" formatted="false">通知履歴を開く</string>
     <string name="t_9f22f21395e0c13e" formatted="false">サポートされているリンクを開く</string>
     <string name="t_c0f76f21912d10fe" formatted="false">リンクを開く</string>
-    <string name="t_ea536ecac29bb481" formatted="false">開いています…</string>
+    <string name="t_e065aac99a5b5d33" formatted="false">開いています...</string>
     <string name="t_388e48e61cb4d40e" formatted="false">開くリンク</string>
     <string name="t_995858e1cb7632e1" formatted="false">%2$s 件中 %1$s 件のリンクを開く</string>
     <string name="t_4ffa9de93878bf58" formatted="false">%1$s で開く</string>
@@ -934,7 +850,6 @@
     <string name="t_c3135b99e4ad95c4" formatted="false">その他の NFC サービス</string>
     <string name="t_a7af90f8e9d0ff01" formatted="false">他のデバイスが Bluetooth デバイスを検索したときに、この名前が表示されます。</string>
     <string name="t_29bb31183a9cff7b" formatted="false">その他 · %1$s</string>
-    <string name="t_edad561294da1bcc" formatted="false">各ビューの輪郭、マージン</string>
     <string name="t_b971debc37bf0b54" formatted="false">所有者</string>
     <string name="t_b67983cba97774a6" formatted="false">この SIM の PIN</string>
     <string name="t_4bd023cde779605a" formatted="false">パッケージ名</string>
@@ -942,16 +857,15 @@
     <string name="t_2df72619ecf90e11" formatted="false">ペア設定</string>
     <string name="t_36b08539e89cc8e8" formatted="false">ペア設定済み</string>
     <string name="t_eb1658163c12a135" formatted="false">ペア設定元</string>
-    <string name="t_784ed09568569b31" formatted="false">ペア設定されたデバイス • 公開設定</string>
-    <string name="t_cf4c7c35993131a9" formatted="false">ペア設定しています…</string>
+    <string name="t_c3fe8662fa98613" formatted="false">ペア設定されたデバイス、公開設定</string>
+    <string name="t_e479b8390aa0082b" formatted="false">ペア設定しています...</string>
     <string name="t_f6e1665c7022a1f8" formatted="false">パスワード</string>
     <string name="t_e718983ae077dd3c" formatted="false">パスワードをコピーしました</string>
     <string name="t_495cef2ea7399a86" formatted="false">貼り付け（%1$s）</string>
-    <string name="t_3567c2fa395d77b7" formatted="false">貼り付け先…</string>
+    <string name="t_1f6106f6c735d6f5" formatted="false">貼り付け先...</string>
     <string name="t_2e532e19ed477a56" formatted="false">パス</string>
     <string name="t_c0b4fd86772e0b1e" formatted="false">パスをコピーしました</string>
     <string name="t_861970714eaa9e7a" formatted="false">デフォルトのアプリで支払う</string>
-    <string name="t_f728e9a39404fad0" formatted="false">支払いと交通機関はスマートフォンのロック解除中にのみ使用できます</string>
     <string name="t_4854cd48f30ff8ee" formatted="false">ユーザー</string>
     <string name="t_a12e2373150a5c65" formatted="false">パフォーマンス</string>
     <string name="t_c5fb00b25c7f5a02" formatted="false">権限</string>
@@ -963,7 +877,6 @@
     <string name="t_56a561b67193c5f3" formatted="false">カスタマイズ</string>
     <string name="t_f1bc83d2509bafcf" formatted="false">電話</string>
     <string name="t_862dcd84c7898ff4" formatted="false">スマートフォン マネージャー</string>
-    <string name="t_51f08704c4c91b84" formatted="false">スマートフォンとデバイスの音量を別々にします。音が大きすぎる / 小さすぎるデバイスに有効です</string>
     <string name="t_6ff6d7a9bc01205e" formatted="false">スマートフォンの名前</string>
     <string name="t_98859ecbb0a8e178" formatted="false">電話帳へのアクセス</string>
     <string name="t_5cdf4ff11ae69be1" formatted="false">写真の転送（PTP）</string>
@@ -978,21 +891,18 @@
     <string name="t_b349f019a716a4fd" formatted="false">弱い</string>
     <string name="t_fe4be62a7565edea" formatted="false">ポップアップ通知</string>
     <string name="t_d9bc841b6dabb1b5" formatted="false">ポップアップとアラート</string>
-    <string name="t_faf255defee2886a" formatted="false">ポップアップ • ロック画面 • 履歴</string>
+    <string name="t_806e8f29883e4cd0" formatted="false">ポップアップ、ロック画面、履歴</string>
     <string name="t_b354dc19a7208a86" formatted="false">ポート</string>
     <string name="t_b1be324c77e4fbb1" formatted="false">ポート %1$s</string>
     <string name="t_7573b1adee34fa08" formatted="false">省電力</string>
     <string name="t_539fb5df8921371" formatted="false">優先 SIM</string>
     <string name="t_a43742dadeb39700" formatted="false">優先ネットワークの種類</string>
     <string name="t_86462edb264b51e3" formatted="false">プレフィックス長</string>
-    <string name="t_df0cd95d6200e916" formatted="false">電源ボタンを 2 回押す</string>
     <string name="t_faae2df6cbdc081c" formatted="false">誤タッチを防止</string>
     <string name="t_4e81a9c552296568" formatted="false">印刷サービス</string>
-    <string name="t_ee28dba4e5754925" formatted="false">印刷サービス • プリンタ</string>
+    <string name="t_2a0bd790c2cdd799" formatted="false">印刷サービス、プリンタ</string>
     <string name="t_2c2866e2029a1793" formatted="false">プリンタまたはカメラ</string>
-    <string name="t_7c1251dcb4fa173" formatted="false">プリンタ、サービスを追加</string>
     <string name="t_b914414117f4de80" formatted="false">印刷</string>
-    <string name="t_802d4e1af72bf266" formatted="false">優先する会話とその他の会話</string>
     <string name="t_bc79a012187d2605" formatted="false">優先する会話</string>
     <string name="t_e78c02e9a98a0f47" formatted="false">プライバシー</string>
     <string name="t_db1fa481d4461022" formatted="false">プライバシーとデータ</string>
@@ -1011,23 +921,22 @@
     <string name="t_82a3c431226671c8" formatted="false">純黒</string>
     <string name="t_95eeb1b9349aa539" formatted="false">QR コードスキャナ</string>
     <string name="t_b4830a22c4bdf114" formatted="false">クイック設定タイル</string>
-    <string name="t_49c2ca8cc76746d3" formatted="false">多数の通知が同時に届いたときに音を小さくする</string>
     <string name="t_e5f3011f81f8dc89" formatted="false">レインボー</string>
     <string name="t_69b1dabb1ff2268c" formatted="false">ランダム（固定）</string>
     <string name="t_a61d4d496bab14b" formatted="false">ランダム MAC</string>
     <string name="t_753e1cc20a08b81a" formatted="false">毎回ランダム</string>
     <string name="t_cab9a5266e7e79a5" formatted="false">NFC タグを読み取る</string>
     <string name="t_3be2bd5439206787" formatted="false">ストレージ内のすべてのファイルの読み取りと変更</string>
-    <string name="t_116b0aecc1deb48" formatted="false">設定を読み取っています…</string>
+    <string name="t_6cacfcad5575b742" formatted="false">設定を読み取っています...</string>
     <string name="t_752f979ba5e52e70" formatted="false">レシーバー</string>
     <string name="t_50ca07ae46d2f19" formatted="false">レシーバー</string>
     <string name="t_d3bd0fbd0fa2da7e" formatted="false">最近使用</string>
     <string name="t_12f6b3b9aa6fe76c" formatted="false">推奨</string>
     <string name="t_8527a9223ebb83c3" formatted="false">確認なしで画面を録画</string>
-    <string name="t_38d61f763bd07330" formatted="false">Bluetooth の通信をバグレポートに記録します。適用には Bluetooth の再起動が必要です</string>
     <string name="t_e8f8075b5379028f" formatted="false">赤 · 検証に失敗</string>
     <string name="t_7b7163270e57e8b4" formatted="false">更新</string>
     <string name="t_e417446e59bc804e" formatted="false">リフレッシュ レート</string>
+    <string name="t_cf06700b9acb4cb2" formatted="false">アプリ &gt; アンインストール済み から再インストール</string>
     <string name="t_b6cbd4f92ebaf5d8" formatted="false">関連</string>
     <string name="t_763aa38f2c8c971" formatted="false">関連パッケージ</string>
     <string name="t_d5b6130b4937488c" formatted="false">再読み込み</string>
@@ -1042,15 +951,15 @@
     <string name="t_dbea9e1690a6b662" formatted="false">アカウントを削除</string>
     <string name="t_66537ba6d808ac74" formatted="false">アニメーションを削除</string>
     <string name="t_dd74ab09380074a3" formatted="false">リンクの選択を削除</string>
-    <string name="t_a0cfb2e338dab02b" formatted="false">アプリが数か月使用されていない場合、権限を削除し、一時ファイルを削除して通知を停止します</string>
     <string name="t_880577cf4c4817db" formatted="false">システムアプリを削除しますか？</string>
     <string name="t_7b0e8adeac67e93e" formatted="false">%1$s を削除しました</string>
     <string name="t_f1aefc030e5239fe" formatted="false">アップデートを削除しました:</string>
     <string name="t_2761d068b4cc257b" formatted="false">削除するとシステムが壊れたり、起動ループになったりする可能性があります</string>
     <string name="t_f16f7d127effa1e2" formatted="false">削除すると一部の機能が動作しなくなる可能性があります</string>
-    <string name="t_b343c51cf3383019" formatted="false">誤ったシステムアプリを削除すると、通話、ランチャー、アップデート、スマートフォンの起動に問題が起きることがあります。各アプリは後で アプリ › アンインストール済み から再インストールできますが、データは失われます。\n\nスマートフォンが起動しなくなった場合は、出荷時設定にリセットするとすべてのアプリが戻ります。</string>
+    <string name="t_4c74d3044e630f2e" formatted="false">間違ったシステムアプリを削除すると、通話、ランチャー、起動が壊れることがあります。アプリ &gt; アンインストール済み から再インストールできますが、データは消えます。\n\n起動しなくなった場合は、初期化ですべてのアプリが戻ります。</string>
     <string name="t_60320a18282b2b33" formatted="false">名前を変更</string>
     <string name="t_a0327e0c415aa4d5" formatted="false">名前を変更しました</string>
+    <string name="t_8c8514aa28a4321d" formatted="false">適用するにはアプリを開き直してください</string>
     <string name="t_c8dc8aef4a4c1f88" formatted="false">並べ替え</string>
     <string name="t_12da51796b782d5" formatted="false">お気に入りを並べ替え</string>
     <string name="t_1d01cb14b30a38b2" formatted="false">同一番号からの繰り返しの着信</string>
@@ -1062,18 +971,17 @@
     <string name="t_9c67bac0f51563cb" formatted="false">適用するには Bluetooth を再起動してください</string>
     <string name="t_308e482031cad93e" formatted="false">Wi-Fi を再起動</string>
     <string name="t_598f4e8a0f4daf58" formatted="false">適用するにはスマートフォンを再起動してください</string>
-    <string name="t_da37924d53460876" formatted="false">Bluetooth を再起動しています…</string>
-    <string name="t_b0880c64ea677b4e" formatted="false">Wi-Fi を再起動しています…</string>
-    <string name="t_9cf5d7bbfb4e1cca" formatted="false">Wi-Fi チップとそのソフトウェアを再起動します。その後再接続されます</string>
+    <string name="t_f4e212b9816a41f9" formatted="false">再起動で適用</string>
+    <string name="t_2514fe4e9f10bc14" formatted="false">Bluetooth を再起動しています...</string>
+    <string name="t_c863d861009c9a9c" formatted="false">Wi-Fi を再起動しています...</string>
     <string name="t_53ac60eeb17354ec" formatted="false">制限</string>
     <string name="t_f780939f5027ada7" formatted="false">着信音</string>
     <string name="t_cdf46b4bda543a0a" formatted="false">SIM ごとの着信音</string>
     <string name="t_7f242381684766e4" formatted="false">着信音 · SIM %1$s</string>
     <string name="t_58406a34703488ce" formatted="false">着信音 · SIM 1</string>
-    <string name="t_f2b1aa99826e8d1" formatted="false">着信音 • 音量 • バイブ</string>
+    <string name="t_a8a39e48edbdc9c5" formatted="false">着信音、音量、バイブ</string>
     <string name="t_1e8e436ee46b0318" formatted="false">ローミング</string>
     <string name="t_9abc07385fb4c346" formatted="false">root が許可されました</string>
-    <string name="t_49acf9c848608ffc" formatted="false">root が利用できないか、許可されていません · タップして再試行</string>
     <string name="t_2cecb9de8d196ed7" formatted="false">root が許可されていません</string>
     <string name="t_5924fc61c046299b" formatted="false">root は動作しています</string>
     <string name="t_c0dc24772044770f" formatted="false">root は動作しています · 接続中は Shizuku を使用します</string>
@@ -1083,12 +991,12 @@
     <string name="t_5929286304c239ce" formatted="false">パラメータを指定して実行</string>
     <string name="t_9971ef627aa241ac" formatted="false">実行中のサービス</string>
     <string name="t_d7b6fe43a6821d1d" formatted="false">実行中、権限は未許可</string>
-    <string name="t_b291a0d3664751aa" formatted="false">バックグラウンドで自由に動作します。バッテリー消費が増える場合があります。</string>
     <string name="t_9acdd54854c741cb" formatted="false">実行時</string>
     <string name="t_5b8eec17b527f72c" formatted="false">実行時 · %2$s 件中 %1$s 件を許可</string>
     <string name="t_acfb5965804ed676" formatted="false">SIM アクセス</string>
     <string name="t_36059b190ff5fd41" formatted="false">SIM カードロック</string>
-    <string name="t_182babfdfcd37be6" formatted="false">SIM カード • 優先 SIM • ローミング</string>
+    <string name="t_e3a88561aa3df1e" formatted="false">SIM カード、優先 SIM、ローミング</string>
+    <string name="t_fdea9b02f34ee063" formatted="false">SIM マネージャー</string>
     <string name="t_2b6fc35bd5b62277" formatted="false">SIM の名前</string>
     <string name="t_f69149882e551301" formatted="false">SIM オフ</string>
     <string name="t_e22e7894482d2859" formatted="false">SMS に %1$s を使用</string>
@@ -1096,27 +1004,22 @@
     <string name="t_315bb35eb3bdc99e" formatted="false">ほとんどの人にとって安全に削除できます</string>
     <string name="t_6509d05eec91b487" formatted="false">サンプルレート</string>
     <string name="t_ddfb343403262114" formatted="false">Samsung アカウント</string>
-    <string name="t_b9615ccb8b46131d" formatted="false">Samsung のブルーライトフィルタ。アダプティブとスケジュール: ディスプレイ › 目の保護モード</string>
-    <string name="t_521510494f5d2e9" formatted="false">Samsung のカスタマイズ モジュール</string>
-    <string name="t_4865726763ff67de" formatted="false">Samsung（メーカー内）</string>
     <string name="t_41c8fb8808a875a0" formatted="false">サチュレート</string>
     <string name="t_33f85f24c0f5f008" formatted="false">保存</string>
-    <string name="t_b256d0c06e0ee51" formatted="false">アプリの APK のコピーを保存</string>
     <string name="t_44fa1773e1e78784" formatted="false">保存しました</string>
     <string name="t_37004cd47dfb4b7" formatted="false">%1$s を保存しました</string>
-    <string name="t_329e062dd1fdf61d" formatted="false">保存しています…</string>
+    <string name="t_b9001ce72f288bd5" formatted="false">1 つの .apks ファイルとして保存</string>
+    <string name="t_717d4a2cd3f7d66f" formatted="false">保存しています...</string>
     <string name="t_21ea0624b6865748" formatted="false">スキャン</string>
-    <string name="t_fe1c4df1ec13936f" formatted="false">QR コードをスキャンするか、携帯通信会社からダウンロード</string>
     <string name="t_9b8dccb514a0e34c" formatted="false">スケジュール</string>
     <string name="t_d878bd79405a3cc0" formatted="false">スケジュールとモード</string>
     <string name="t_744d993d03f29851" formatted="false">画面</string>
     <string name="t_4e35f60c0d7b867b" formatted="false">画面ロック音</string>
     <string name="t_ad9433d5dff4768c" formatted="false">画面ロックの種類</string>
-    <string name="t_d369a47773606bc0" formatted="false">画面ロックの種類 • Always On Display</string>
+    <string name="t_f029d0345465144" formatted="false">画面ロックの種類、Always On Display</string>
     <string name="t_4d92938b499bbacc" formatted="false">画面モード</string>
     <string name="t_e8c17bd1a4f71980" formatted="false">画面点灯とタッチ</string>
     <string name="t_2f15424c48f22484" formatted="false">スクリーン セーバー</string>
-    <string name="t_fef6a4462823a3bc" formatted="false">充電中は画面をオンのままにする</string>
     <string name="t_22a536d01dc7b0e" formatted="false">画面消灯</string>
     <string name="t_9d9cbbeaa435b94c" formatted="false">画面のズーム</string>
     <string name="t_5d929ff1619ac0c9" formatted="false">検索</string>
@@ -1125,13 +1028,13 @@
     <string name="t_799f9a27b2d4dfe0" formatted="false">セキュリティ アップデート</string>
     <string name="t_7afdbb3d6f840d81" formatted="false">最近の通知を確認して再度開く</string>
     <string name="t_4110d2093865295c" formatted="false">使用しているアプリとその頻度を確認</string>
-    <string name="t_dc926cbd3b3a61b3" formatted="false">Wi-Fi Direct やアクセス ポイントなどで他のデバイスに表示されます。Bluetooth には別の名前があります。</string>
     <string name="t_fc63e31ac7c956ed" formatted="false">選択</string>
     <string name="t_d0b6082239185272" formatted="false">すべて選択</string>
     <string name="t_7488ce75bcb3b9ef" formatted="false">表示中のものをすべて選択</string>
     <string name="t_a84204340a1db4" formatted="false">選択済み</string>
     <string name="t_1119206c19e4d95a" formatted="false">デバイス名を送信</string>
     <string name="t_b85bbad5decb23ec" formatted="false">SMS の送受信</string>
+    <string name="t_3e1392f4e7e95789" formatted="false">スマートフォンとデバイスで別々の音量</string>
     <string name="t_974564539ea1cafa" formatted="false">シリアル番号</string>
     <string name="t_b8b071cfce39f444" formatted="false">シリアルポート</string>
     <string name="t_5a681faa9f5649be" formatted="false">サーバー アドレス</string>
@@ -1143,43 +1046,35 @@
     <string name="t_f6cc9920f2276e69" formatted="false">日時を自動的に設定</string>
     <string name="t_8307a6d4dd78c547" formatted="false">タイムゾーンを自動的に設定</string>
     <string name="t_9d8b8aa2b404c2c8" formatted="false">設定</string>
+    <string name="t_4903fdedfae62cdf" formatted="false">設定 &gt; Glyph Interface</string>
     <string name="t_48c283a39517d7d7" formatted="false">開いた設定がここに表示されます</string>
-    <string name="t_11d31ffc4c85dde1" formatted="false">設定 › Glyph Interface</string>
     <string name="t_aeff3596e1ac31b6" formatted="false">セットアップ</string>
     <string name="t_2df075aface0dab8" formatted="false">共有</string>
     <string name="t_26fef268f35a8d2b" formatted="false">ログを共有</string>
     <string name="t_d635a6d85897bd5d" formatted="false">マニフェストを共有</string>
     <string name="t_bc898dc91c679036" formatted="false">USB ケーブル経由で共有</string>
     <string name="t_3eb0658317eb6557" formatted="false">このスマートフォンのインターネットを共有</string>
-    <string name="t_74b75f1f4531fc35" formatted="false">このスマートフォンのインターネットを Bluetooth で共有</string>
-    <string name="t_1bd56642c3b0dc2b" formatted="false">このスマートフォンのインターネットを、ペア設定したデバイスと Bluetooth で共有</string>
-    <string name="t_72e4e251169dff88" formatted="false">USB イーサネット アダプタ経由で共有</string>
     <string name="t_e68119dac86709c9" formatted="false">シェル アクセス</string>
     <string name="t_6ceb73bf8d68e519" formatted="false">Shizuku へのアクセスが拒否されました</string>
-    <string name="t_ef0711c123ba96c" formatted="false">Shizuku と Cody Settings が使う権限</string>
     <string name="t_f4a96e68bb08dc76" formatted="false">Shizuku が実行中です。Cody Settings に使用を許可してください。</string>
     <string name="t_3b53ce5260ef5ad7" formatted="false">Shizuku が古すぎます</string>
     <string name="t_c6bf2cb812cf9f2f" formatted="false">Shizuku がインストールされていません</string>
     <string name="t_d7cf46e355b9a086" formatted="false">Shizuku が実行されていません</string>
     <string name="t_985ebd80bbb72d90" formatted="false">Shizuku が実行されていません。起動してから、もう一度ショートカットを試してください。</string>
+    <string name="t_a4192421031fea0d" formatted="false">このショートカットを使うときは Shizuku が実行中である必要があります。</string>
     <string name="t_b6513caf69971fb5" formatted="false">短い</string>
     <string name="t_33adf3cc8c3b4713" formatted="false">ショートカット</string>
     <string name="t_dc063ec39d0ccd53" formatted="false">ロック画面のショートカット</string>
     <string name="t_10c5d170b9415d5d" formatted="false">%1$s の設定を表示しますか？</string>
-    <string name="t_d680e8052cb4db9e" formatted="false">通知にスヌーズボタンを表示</string>
     <string name="t_864c948d4629240f" formatted="false">すべて表示</string>
-    <string name="t_bc9cf213b2337211" formatted="false">バイブレーション時にアイコンを表示</string>
     <string name="t_cd84d613ff494645" formatted="false">表示する</string>
     <string name="t_1d64abd857f079" formatted="false">アプリアイコンを表示</string>
     <string name="t_bee84bdb0c81601" formatted="false">充電情報を表示</string>
     <string name="t_3b621df367cfd563" formatted="false">名前のないデバイスを表示</string>
-    <string name="t_5998dcf0e1e50e94" formatted="false">入力時に各文字を一瞬表示</string>
     <string name="t_aff0550bf8d06fc" formatted="false">キー入力を表示</string>
     <string name="t_3896bfdb64a5318f" formatted="false">レイアウト境界を表示</string>
     <string name="t_c8e263cf45d8bbd6" formatted="false">さらに表示（残り %1$s）</string>
-    <string name="t_61b7c5dbf812dd29" formatted="false">新しい通知を画面上部に表示</string>
     <string name="t_c340cb6f7022f074" formatted="false">ロック画面に表示</string>
-    <string name="t_48e0e65e8eebea40" formatted="false">リスト全体ではなくアプリアイコンのみを表示</string>
     <string name="t_2f7f35f6a5b733f5" formatted="false">パスワードを表示</string>
     <string name="t_6c5c381b964c8cb2" formatted="false">パスワードを表示する</string>
     <string name="t_168872838f2390e1" formatted="false">サイレント通知を表示</string>
@@ -1189,7 +1084,6 @@
     <string name="t_126729bd8c37de68" formatted="false">タッチパッド入力を表示</string>
     <string name="t_bf33821e1aab870" formatted="false">各アプリの下に表示</string>
     <string name="t_a89b78ba032f9232" formatted="false">最初の %1$s 件を表示しています。さらに入力して絞り込んでください。</string>
-    <string name="t_6e07fda1496a349a" formatted="false">各アプリの最終使用日時、ストレージ、データ使用量を表示します。</string>
     <string name="t_1bfd3e9f7b3349e2" formatted="false">サイドボタン</string>
     <string name="t_5e27738a2e8eb763" formatted="false">ログイン</string>
     <string name="t_41ca8547140e3984" formatted="false">ログインが必要です</string>
@@ -1207,32 +1101,30 @@
     <string name="t_b2161d52a1620606" formatted="false">サイズの表示には使用状況へのアクセスが必要です</string>
     <string name="t_6a99b7ac7d6493a1" formatted="false">今はスキップ</string>
     <string name="t_30b8a9d8beecc85b" formatted="false">スキップ：Cody Settings 自体には実行できません</string>
-    <string name="t_4d8e13032e240ffa" formatted="false">「録画またはキャストを開始しますか？」の確認をスキップします（例：スマホ同期）。ADB のみ。</string>
+    <string name="t_751556cd6b71f91f" formatted="false">録画の確認をスキップ · ADB のみ</string>
     <string name="t_2092bedfbfccd7e8" formatted="false">スリープ中のアプリ</string>
     <string name="t_3d2cc8d952adebec" formatted="false">小</string>
     <string name="t_e1d1b63ba685ec48" formatted="false">最小幅</string>
     <string name="t_504e6a2973abb8ed" formatted="false">スマートホーム コントロール</string>
-    <string name="t_584b5e63ec4b777a" formatted="false">OpenGL ES 2 アプリのエッジを滑らかに · アプリを開き直してください</string>
     <string name="t_9c666009a7be1bff" formatted="false">スヌーズ</string>
     <string name="t_fec0c302ab140e30" formatted="false">ソフトウェア</string>
-    <string name="t_fd2d27cd227eb758" formatted="false">15 分以内に 2 回電話をかけてきた人</string>
+    <string name="t_23a673b9045515af" formatted="false">一部のスマートフォンは独自のロック画面設定を使います。</string>
     <string name="t_8a7bee24f1eeaff1" formatted="false">並べ替え</string>
     <string name="t_46a9b7e2e2b47382" formatted="false">並べ替えと表示</string>
     <string name="t_3606b9d856cdbafe" formatted="false">並べ替え</string>
     <string name="t_2593d0c70a1c5074" formatted="false">サウンド</string>
-    <string name="t_96d5c5daad727ba" formatted="false">音とバイブレーション › この曲なに？</string>
+    <string name="t_89ca0182786c25a8" formatted="false">音とバイブレーション &gt; この曲なに？</string>
     <string name="t_ed1fde15ff078630" formatted="false">音とポップアップ</string>
     <string name="t_2a039f964c02c45f" formatted="false">サウンドモード</string>
     <string name="t_3431d3975000e8aa" formatted="false">サウンドモード：%1$s</string>
     <string name="t_f67bc9362e1bfbe5" formatted="false">サウンド</string>
     <string name="t_fdc9ad14ba400db2" formatted="false">サウンドとバイブ</string>
-    <string name="t_aacb8f39ccf220a2" formatted="false">サウンドとバイブ › 着信/通知のバイブパターン</string>
-    <string name="t_44f90f24313e0f3b" formatted="false">サウンドとバイブ › 通知のバイブ</string>
-    <string name="t_bac4c49ce2f8ed04" formatted="false">サウンドとバイブ › 着信音</string>
-    <string name="t_777f00989c31034b" formatted="false">サウンドとバイブ › 音質とエフェクト</string>
-    <string name="t_8d53b47ab7439590" formatted="false">サウンドとバイブ › システムサウンド/バイブの制御</string>
-    <string name="t_b8555342700cdfa1" formatted="false">サウンドとバイブ › システムのバイブ</string>
-    <string name="t_e3f6c405652bd580" formatted="false">サウンドとバイブ › 音量</string>
+    <string name="t_47b52c8555c060d9" formatted="false">サウンドとバイブ &gt; 通知のバイブ</string>
+    <string name="t_eb3fe75497e9bcda" formatted="false">サウンドとバイブ &gt; 着信音</string>
+    <string name="t_f03d518096f4d46" formatted="false">サウンドとバイブ &gt; 音質</string>
+    <string name="t_e4ed1b3ede7fac7a" formatted="false">サウンドとバイブ &gt; システムサウンド</string>
+    <string name="t_f81e5fc1dc7de8cf" formatted="false">サウンドとバイブ &gt; システムのバイブ</string>
+    <string name="t_657c985adc3ffdca" formatted="false">サウンドとバイブ &gt; 音量</string>
     <string name="t_4543270e6254e283" formatted="false">割り込み可能な音</string>
     <string name="t_ab0752a788606876" formatted="false">使用容量</string>
     <string name="t_2176770969da5882" formatted="false">スピーカー</string>
@@ -1243,7 +1135,7 @@
     <string name="t_8f804d35892ff570" formatted="false">Spritz（ソフト）</string>
     <string name="t_8f795a00f46a44ab" formatted="false">標準の上限</string>
     <string name="t_bf89467aaf1f8e6d" formatted="false">スター付きの連絡先</string>
-    <string name="t_90cb398f4dac9ea7" formatted="false">Shizuku アプリで起動してください。root がない場合、再起動のたびに必要です。</string>
+    <string name="t_1406cd7ca8e21ba" formatted="false">Shizuku アプリで起動してください。</string>
     <string name="t_ad9d5481474d4f5b" formatted="false">静的</string>
     <string name="t_dd0e10a20db30239" formatted="false">固定 ADB ポート</string>
     <string name="t_3ca012e9d0252043" formatted="false">固定ポート オフ</string>
@@ -1251,63 +1143,45 @@
     <string name="t_a3b4c8382c078682" formatted="false">ステータスバー</string>
     <string name="t_ee7460bf5009e683" formatted="false">スリープモードにしない</string>
     <string name="t_f903a7013f8f2771" formatted="false">充電中はスリープにしない</string>
-    <string name="t_4257bcdc419104fc" formatted="false">この VPN に常に接続する</string>
     <string name="t_5c73b6a46de9972d" formatted="false">ステレオ</string>
-    <string name="t_2c119be2d887898d" formatted="false">満充電前に充電を止めて、バッテリーを長持ちさせる</string>
     <string name="t_c5fcb9351a03ab2e" formatted="false">停止</string>
-    <string name="t_5312327b83e62c92" formatted="false">バッテリー節約のためタグの検出を停止</string>
     <string name="t_f49525241bba3b06" formatted="false">ストレージ</string>
-    <string name="t_5dbb7bd82bb4b0" formatted="false">HCI スヌープログをソケット経由でストリーミング（ライブキャプチャ ツール用）</string>
     <string name="t_442c8e1547a3c3f" formatted="false">厳格モード</string>
     <string name="t_d83995024903f50e" formatted="false">操作と返信の候補</string>
     <string name="t_c29b8dc44c495c57" formatted="false">日没から日の出まで</string>
     <string name="t_ddc98bb3154f679" formatted="false">超急速充電</string>
     <string name="t_17229730ea2831d2" formatted="false">対応リンク · %1$s</string>
-    <string name="t_af184aaf6a35ff6c" formatted="false">メモリを増やすスワップファイル。変更後はスマホを再起動してください</string>
     <string name="t_f6e5bf54fb6b6de5" formatted="false">スワップ：%2$s 中 %1$s 使用</string>
     <string name="t_a3bd087b6093b709" formatted="false">%1$s に切り替え</string>
     <string name="t_5073d2537b45d1a" formatted="false">同期</string>
     <string name="t_d8a1db659180c62b" formatted="false">Android 設定での同期</string>
     <string name="t_173f25775d78c33e" formatted="false">今すぐ同期</string>
-    <string name="t_476b48a2b24452e6" formatted="false">同期中…</string>
+    <string name="t_eb4634a675ab28c4" formatted="false">同期中...</string>
     <string name="t_a81e2cdaf6921adc" formatted="false">システム</string>
+    <string name="t_7e668447ecf74f62" formatted="false">システム &gt; ジェスチャー &gt; クイックタップ</string>
     <string name="t_7d7c73df189e887e" formatted="false">システムアプリはあなたのユーザーからのみ削除されます。「インストール」で元に戻せます。</string>
     <string name="t_310fd45ac5080681" formatted="false">システムフォント</string>
     <string name="t_7e3fde3ddea514c1" formatted="false">システムイメージ</string>
     <string name="t_5c2ae2b8e7ccb3e8" formatted="false">システム情報</string>
     <string name="t_fcc42b956fc7668" formatted="false">システムサウンド</string>
     <string name="t_db2ebc98ab1bbf16" formatted="false">システムのバイブ</string>
-    <string name="t_9a2439c5fe11a8e6" formatted="false">システム › ジェスチャー › クイックタップ</string>
     <string name="t_a94e43497371f61e" formatted="false">行をタップするとコピーします。</string>
+    <string name="t_d7318cf0fa7b0e86" formatted="false">タップして許可</string>
     <string name="t_f871e37d9ffb2733" formatted="false">タップしてスマートフォンをチェック</string>
     <string name="t_34d1a74105adbaff" formatted="false">タップして名前を変更</string>
     <string name="t_d287a0d9b30d9b7" formatted="false">ターゲット API %1$s · 最小 API %2$s</string>
-    <string name="t_510f63ad1960a699" formatted="false">品質の良いオープン ネットワークが近くにあるときに通知</string>
-    <string name="t_22c1a6ed0a4d12d0" formatted="false">接続時にこのスマホの名前をネットワークに伝える</string>
     <string name="t_2474e7fb1aec9f05" formatted="false">テスト</string>
     <string name="t_51a16f18949818b7" formatted="false">テザリング ハードウェア アクセラレーション</string>
     <string name="t_76946cf1d75d60f6" formatted="false">SMS</string>
     <string name="t_58ae28085e1b12c4" formatted="false">SMS へのアクセス</string>
     <string name="t_556f6c10e15c3887" formatted="false">アプリ</string>
     <string name="t_c024b14e3a302dd0" formatted="false">アプリは削除されますが、データとアイコンは残ります。再インストールですべて元に戻ります。</string>
-    <string name="t_66c10b5b091b5e6b" formatted="false">ジェスチャー ナビゲーションの下部のバー</string>
-    <string name="t_da74746498d5de6e" formatted="false">インストールされている Cody Settings が古くなっています（Android Studio の Apply Changes では更新されません）。アプリを完全に再インストールしてから、もう一度お試しください。</string>
-    <string name="t_39c405b9b361e97f" formatted="false">スマホ本体の Bluetooth ページ</string>
-    <string name="t_afff6e429962a926" formatted="false">スマホ本体の NFC ページ</string>
-    <string name="t_86e48a671849a48b" formatted="false">スマホ本体の Wi-Fi ページ</string>
-    <string name="t_1121ef10fcec3e1" formatted="false">スマホ本体のページ</string>
-    <string name="t_3aac4f46f5265925" formatted="false">着信音が徐々に大きくなる</string>
-    <string name="t_76bd70eb882178b1" formatted="false">電源接続中は画面が消えない</string>
     <string name="t_97961f1975bcad53" formatted="false">パスワードと設定はこのスマホから削除されます。</string>
     <string name="t_aab875d8cfcfe712" formatted="false">テーマ</string>
-    <string name="t_4cdcf6bc1705fa61" formatted="false">テーマ、色、Shizuku</string>
     <string name="t_39cb0d1b5371c0ab" formatted="false">テーマアイコン、時計、アプリグリッド</string>
-    <string name="t_9ea211bee831fdde" formatted="false">これらは %1$s の設定です。このスマホではおそらく何も起こりません。</string>
-    <string name="t_5943e671dbda2abe" formatted="false">これらは Android 標準のロック画面設定です。独自の設定を使うスマートフォンもあります。</string>
+    <string name="t_87a503f3c6e72994" formatted="false">これらの %1$s の設定はこのスマートフォンでは動作しない可能性があります。</string>
     <string name="t_e3a9769e156043e6" formatted="false">ペア設定が解除され、接続するには再度ペア設定が必要です。</string>
     <string name="t_af9f525d4a13b5a4" formatted="false">この Android バージョンではこれらの設定は利用できません。</string>
-    <string name="t_5c824a0da340b2a2" formatted="false">この操作は Shizuku 経由で ADB 権限で実行されます。Shizuku を起動して Cody Settings を許可してから、もう一度お試しください。</string>
-    <string name="t_a72fd8ee1e6c719a" formatted="false">このアクティビティは Shizuku 経由で開くため、ショートカットをタップするときは Shizuku が実行中である必要があります。</string>
     <string name="t_56916c6a21eb1e8b" formatted="false">このアプリはウェブサイトを開くことを宣言していません</string>
     <string name="t_8e70122ea422de50" formatted="false">このアプリには切り替えられる通知権限がありません</string>
     <string name="t_b8e2f87352d67611" formatted="false">このアプリはまだ通知カテゴリを作成していません</string>
@@ -1315,21 +1189,17 @@
     <string name="t_54f79369fab62643" formatted="false">この接続</string>
     <string name="t_46eac32bfeaeeab1" formatted="false">これは %1$s のスマホです。</string>
     <string name="t_268c6f35a256a848" formatted="false">これは %1$s のスマホです。「なし」にすると、独自の設定は表示されません。</string>
-    <string name="t_aef3d9302638a0e3" formatted="false">このキーはまだこのスマホに存在しません。Android が無視するか、機能が予期しない方法で読み取る可能性があります。元に戻すと再び削除されます。</string>
+    <string name="t_397dae73b3cd2b4d" formatted="false">このキーはまだ存在しません。Android が無視する可能性があります。元に戻すと再び削除されます。</string>
     <string name="t_9c71bc2c01dd69d7" formatted="false">今月</string>
     <string name="t_fb6a0ec81d68f65b" formatted="false">このネットワークは以前ログインを求めました</string>
     <string name="t_9e3c5f974011703c" formatted="false">このネットワークはもう近くにありません。</string>
-    <string name="t_f8fc9bf59261c0d2" formatted="false">このネットワークではウェブページでのログインが必要です</string>
     <string name="t_17b6250ef4354d88" formatted="false">このネットワークにはランダムな MAC アドレスが見えます</string>
     <string name="t_23cd5c0b80ddffdf" formatted="false">このネットワークにはスマホ本来の MAC アドレスが見えます</string>
-    <string name="t_8002a298fc8f226f" formatted="false">このページではスマホのすべての設定を生のまま表示し、どれでも変更できます。\n\n誤った値は機能を壊したり、スマホを不安定にしたり、起動できなくしたりすることがあります。値の型以外は一切チェックされません。\n\n変更はすぐに反映されます。上部の「元に戻す」で、このページを開いている間の変更を取り消せます。</string>
     <string name="t_68ac3c6b60baa19" formatted="false">このスマホは保存済みパスワードを共有しません。Android の設定で確認してください</string>
     <string name="t_aba9bbf5722441a6" formatted="false">このスマホにはそのページがありません</string>
     <string name="t_d6528da466e97240" formatted="false">このスマホには壁紙の選択画面がありません</string>
     <string name="t_e6bec23cbe7be8b8" formatted="false">このスマホは %1$s ではありません。</string>
-    <string name="t_b59cf8f523896a3" formatted="false">通知パネルのタイル</string>
     <string name="t_48e186fb300e5464" formatted="false">時刻</string>
-    <string name="t_baada207be3297a2" formatted="false">画面オフ時の時刻と通知</string>
     <string name="t_a819c37febf072bf" formatted="false">時刻の形式</string>
     <string name="t_c9757b387904aaba" formatted="false">タイムゾーン</string>
     <string name="t_e15594f7a506e572" formatted="false">接続回数</string>
@@ -1340,7 +1210,6 @@
     <string name="t_ed8ec5e3c64fa25d" formatted="false">合計</string>
     <string name="t_f7dde4e3cc9e0ed8" formatted="false">タッチ</string>
     <string name="t_efd7debc01f087c9" formatted="false">長押しの時間</string>
-    <string name="t_5a1253989025b0a8" formatted="false">上部にタップ座標を表示</string>
     <string name="t_a8ce4a4ed5c1318f" formatted="false">タッチ操作のフィードバック</string>
     <string name="t_c4d2dc6049834f7b" formatted="false">タッチ感度</string>
     <string name="t_419f77fa41773f1c" formatted="false">タッチ操作音</string>
@@ -1349,12 +1218,12 @@
     <string name="t_dc9f0264bb263760" formatted="false">透明なナビゲーションバー</string>
     <string name="t_7e58bb68330bb18d" formatted="false">第三色弱（青黄色）</string>
     <string name="t_cd1dd6ff53d0d01a" formatted="false">再試行</string>
-    <string name="t_2f812ac838a72b24" formatted="false">タイルをオンにして「追加」をタップするか、クイック設定の編集（鉛筆）パネルから自分で追加してください。</string>
-    <string name="t_36deec4852b585bc" formatted="false">アプリごとに通知をオン/オフ</string>
+    <string name="t_97c6040bad80f959" formatted="false">タイルをオンにして「追加」をタップするか、クイック設定の編集パネルから追加してください。</string>
     <string name="t_de736af382a428ab" formatted="false">オフにする</string>
     <string name="t_635a2b37a52423fe" formatted="false">USB デバッグをオフにしますか？</string>
     <string name="t_e2dd6af3fe26fa5e" formatted="false">自動的にオフにする</string>
     <string name="t_6e3dca370e2c9155" formatted="false">通話、メッセージ、データをオフにする</string>
+    <string name="t_36117d9e520fdaa3" formatted="false">テザリングがおかしい場合はオフに</string>
     <string name="t_3ebd4c58c77d9bd1" formatted="false">近くのデバイスを表示するには Bluetooth をオンにしてください</string>
     <string name="t_5713a6bc77eb7211" formatted="false">ペア設定済みのデバイスを表示するには Bluetooth をオンにしてください</string>
     <string name="t_f6397d13bd468f8c" formatted="false">Wi-Fi を自動的にオンにする</string>
@@ -1362,23 +1231,20 @@
     <string name="t_e56c6d275f12e32" formatted="false">自動的にオンにする</string>
     <string name="t_df079de361571536" formatted="false">オフ</string>
     <string name="t_ec75526fc01390fc" formatted="false">オン</string>
-    <string name="t_2161d2c31b08d4a" formatted="false">オフにしてから再度オンにします。その後デバイスが再接続されます</string>
+    <string name="t_6c5c36e0a7199157" formatted="false">翌日に再びオンになります</string>
     <string name="t_ca83f55107cedc77" formatted="false">オフにする時刻</string>
-    <string name="t_89b56a7e94cd4828" formatted="false">自動的にオン/オフ</string>
     <string name="t_8a82d425b3a566c1" formatted="false">オンにする時刻</string>
-    <string name="t_8bfc1a52bddcf60" formatted="false">SIM の通話、メッセージ、データをオン/オフ</string>
     <string name="t_d2223afb7d6b100d" formatted="false">種類</string>
-    <string name="t_644291121f567753" formatted="false">入力して検索。タグで検索対象を選べます。</string>
+    <string name="t_aff887d10cee458" formatted="false">入力して検索します。</string>
     <string name="t_612e883f23ec3f84" formatted="false">UAD はこのアプリを %1$s と評価しています。削除するとスマホが壊れる可能性があります。</string>
     <string name="t_393b87b817528a31" formatted="false">USB デバッグ</string>
-    <string name="t_d2496a6f0ef6381d" formatted="false">USB モード • デフォルトの USB 設定</string>
+    <string name="t_d7b984ab13d64ae9" formatted="false">USB モード、デフォルトの USB 設定</string>
     <string name="t_3c573223d15e210d" formatted="false">USB テザリング</string>
     <string name="t_557c1506407173c3" formatted="false">USB、Bluetooth、イーサネット テザリング</string>
     <string name="t_78798a61ce1036c5" formatted="false">超広帯域無線（UWB）</string>
     <string name="t_8f4be9f086eb530f" formatted="false">元に戻す</string>
     <string name="t_1a4ad5f48bf9f376" formatted="false">お気に入りから削除</string>
     <string name="t_bc5bb5bb74d141b9" formatted="false">アンインストール</string>
-    <string name="t_49f557112d448fdf" formatted="false">アンインストールすると、プリインストールアプリがあなたのユーザーから削除されます。スマホには残り、アプリ › アンインストール済み から再インストールできます</string>
     <string name="t_3b5fb0955dec3e2b" formatted="false">アップデートのアンインストール</string>
     <string name="t_e1dc13dc6a16310" formatted="false">アンインストール済み</string>
     <string name="t_c592307ea80f16b9" formatted="false">不明</string>
@@ -1395,33 +1261,29 @@
     <string name="t_82d01def0ff5705f" formatted="false">バージョン 11 以降に更新してください。</string>
     <string name="t_10d2dbc4613397f0" formatted="false">更新済み</string>
     <string name="t_96668830629e0dfc" formatted="false">アップロード</string>
-    <string name="t_ce18d5647cfc5e38" formatted="false">アップロード中…</string>
+    <string name="t_e7692167f1edeef2" formatted="false">アップロード中...</string>
     <string name="t_fff76cdad85d580a" formatted="false">使用状況へのアクセス</string>
-    <string name="t_2e8251b7aaafb5c4" formatted="false">前回のフル充電以降の使用量（Android のアプリ情報）</string>
     <string name="t_c30942dc70e432a8" formatted="false">この種類のネットワークには Android の Wi-Fi 設定を使用してください</string>
-    <string name="t_68dd3f9b16facecb" formatted="false">Google のリストにないデバイスでも LE Audio を使用</string>
     <string name="t_344f59bf9f3e99a9" formatted="false">USB の使用目的</string>
     <string name="t_e243314f3226fcae" formatted="false">USB テザリングを使用</string>
     <string name="t_b2aae2e81004b085" formatted="false">メディアに音量キーを使用</string>
-    <string name="t_d452159f9a0928e3" formatted="false">両方に対応するデバイスでクラシックと LE Audio を同時に使用</string>
     <string name="t_e1987ce3dfd6535c" formatted="false">ロックを解除せずにデバイス コントロールを使用</string>
     <string name="t_beaa33417713c393" formatted="false">使用目的</string>
     <string name="t_7c75da7a46bd127f" formatted="false">言語のデフォルトを使用</string>
-    <string name="t_f5f67dc4e7b7c3c2" formatted="false">他国のネットワークでモバイルデータを使用（料金が発生する場合があります）</string>
     <string name="t_ab08f8d83a1182cc" formatted="false">root を使用</string>
-    <string name="t_c6e801607e9b5d11" formatted="false">もう一方の SIM のモバイルデータの方が良い場合はそちらを使用</string>
+    <string name="t_8dc69dc151632364" formatted="false">Shizuku の代わりに su を使用</string>
     <string name="t_153515f5adb3c26f" formatted="false">この SIM を使用</string>
     <string name="t_588fb8d2ecc043d0" formatted="false">使用済み</string>
-    <string name="t_6ad8beb283a3662b" formatted="false">スマホのロック解除中に USB を接続したときに使用</string>
     <string name="t_a48f81f001b893d2" formatted="false">ユーザー</string>
     <string name="t_908983cbbb9ea02e" formatted="false">ユーザーアプリはデータごと削除されます。</string>
     <string name="t_a482f756bdcb79d6" formatted="false">ユーザーデータ</string>
     <string name="t_3f42eea72154959" formatted="false">ユーザー名</string>
+    <string name="t_f1367ae3e36b8ae7" formatted="false">バッテリー消費が増えます</string>
     <string name="t_2590abf60e748108" formatted="false">Shizuku の代わりに root（su）を使用中</string>
     <string name="t_817bb0d80f4e68ca" formatted="false">メモリ使用量が多いアプリ</string>
     <string name="t_c9983557b358c5c0" formatted="false">このスマホのインターネットを使用中</string>
     <string name="t_48a95ba0487e7985" formatted="false">VPN アプリ</string>
-    <string name="t_fd72a89170ecc4b6" formatted="false">VPN プロファイル • 常時接続 VPN</string>
+    <string name="t_add6bab52b55c08" formatted="false">VPN プロファイル、常時接続 VPN</string>
     <string name="t_41f7dca46d3f1b4a" formatted="false">値</string>
     <string name="t_d21a971eea208533" formatted="false">メーカー</string>
     <string name="t_2f0f42bb91e9c051" formatted="false">メーカーモード %1$s</string>
@@ -1434,51 +1296,35 @@
     <string name="t_4c98a28c01be5479" formatted="false">確認済み · 「対応リンクを開く」に従う</string>
     <string name="t_17cc06fdcec03fd8" formatted="false">USB 経由のアプリも確認</string>
     <string name="t_f4122b220926be97" formatted="false">バージョン</string>
-    <string name="t_227237d1297008ef" formatted="false">バージョン %1$s、リンク</string>
     <string name="t_55c8fc75b3ca2a44" formatted="false">バージョンが古すぎます</string>
-    <string name="t_ec446f9532f3336c" formatted="false">バージョン、リンク</string>
     <string name="t_fc9ea230eb3d1d8d" formatted="false">ビブラント</string>
     <string name="t_fcc08d30eb59e044" formatted="false">バイブレーション</string>
     <string name="t_ff0bfa82c2324e55" formatted="false">最初にバイブレーション、その後に着信音</string>
     <string name="t_acf5adf6f37dafea" formatted="false">着信時のバイブレーション</string>
     <string name="t_290a96e05878fc53" formatted="false">通知時のバイブレーション</string>
     <string name="t_ba988ab6b95af49d" formatted="false">バイブレーション アイコン</string>
-    <string name="t_dd86b8f1c3661025" formatted="false">ボタンのタップや長押しでバイブレーション</string>
-    <string name="t_11cb69555a4f7a3d" formatted="false">着信中にバイブレーション</string>
     <string name="t_598c7839e7feb2c9" formatted="false">バイブレーション</string>
     <string name="t_99d2e5ad8d46f2b4" formatted="false">バイブレーションとハプティクス</string>
     <string name="t_487c1334e71dd48" formatted="false">バイブレーションの強さ</string>
     <string name="t_433541317603e520" formatted="false">バイブレーション パターン</string>
-    <string name="t_289f48b2840ae9d6" formatted="false">動画、ゲーム、音楽</string>
     <string name="t_51d04d23733c02dd" formatted="false">マニフェストを表示</string>
     <string name="t_6597ea4ba7dce1d3" formatted="false">ページを表示</string>
     <string name="t_5b528a7f6c0c40af" formatted="false">音量</string>
     <string name="t_8c6c14b0091ddec6" formatted="false">音量コントロール</string>
-    <string name="t_c0b1e0e40942e5fc" formatted="false">WEP は古く簡単に破られます。必要なデバイスにのみオンにしてください</string>
     <string name="t_24caee0efcece0fa" formatted="false">通知でスリープ解除</string>
     <string name="t_1b1521dbc2eeda0c" formatted="false">ウォレット</string>
     <string name="t_ab331b7e33210549" formatted="false">壁紙</string>
-    <string name="t_efd8b895ced72861" formatted="false">壁紙 • 色 • テーマ • アイコン</string>
+    <string name="t_bcefec1ccc3af037" formatted="false">壁紙、色、テーマ、アイコン</string>
     <string name="t_18393c45d59c2d8f" formatted="false">暖かい色</string>
-    <string name="t_cc8be10acb632092" formatted="false">夜間に目にやさしい暖色（夜間モード）</string>
     <string name="t_88c7a2022d5aa211" formatted="false">警告</string>
     <string name="t_9375cab2f4e8da28" formatted="false">ウォッチ</string>
     <string name="t_680119021b521f09" formatted="false">弱</string>
     <string name="t_d8908605c8811670" formatted="false">弱いネットワークを非表示: %1$s 件（並べ替えメニュー）</string>
     <string name="t_3bdebc83990b1536" formatted="false">WebView の実装</string>
     <string name="t_cdb1bac161852c73" formatted="false">ようこそ</string>
-    <string name="t_bbb9625081deb81a" formatted="false">割り込み可能なもの • 期間</string>
-    <string name="t_64ff8e64241ec4f5" formatted="false">ロック中に表示する通知</string>
-    <string name="t_9acc12365296b66" formatted="false">アプリが行ったこと</string>
-    <string name="t_76bb23e74f3ac12b" formatted="false">アプリが行ったこと（トラブルシューティング用）</string>
-    <string name="t_4964663dca2ae0e7" formatted="false">充電器が接続されたとき</string>
-    <string name="t_81f3a8601ff7a909" formatted="false">ロックとロック解除時</string>
-    <string name="t_ba731f6f4b3b9a7f" formatted="false">しばらくデバイスが接続されていないとき</string>
+    <string name="t_d88a83fc2501f1d0" formatted="false">近くに良好なオープンネットワークがあるとき</string>
+    <string name="t_7dd11a72fe3c4f01" formatted="false">この SIM が圏外のとき</string>
     <string name="t_8156386f7df2c82d" formatted="false">接続したとき</string>
-    <string name="t_34545f1d922a4297" formatted="false">どのアプリがどのリンクを開くか</string>
-    <string name="t_818aa689dcd2a21b" formatted="false">バックグラウンドで起動できるアプリ</string>
-    <string name="t_ad5d0725215a98e8" formatted="false">自動的に起動できるアプリ</string>
-    <string name="t_daf340d230c8c69d" formatted="false">Bluetooth をオン/オフしたアプリ</string>
     <string name="t_dfabfc3cbb901bf4" formatted="false">充電中またはホルダー装着時</string>
     <string name="t_597dfa7190b6c999" formatted="false">Wi-Fi オフ時の Wi-Fi Direct</string>
     <string name="t_e78c361b7426ccf" formatted="false">Wi-Fi 通話（IWLAN）</string>
@@ -1488,25 +1334,20 @@
     <string name="t_ff726cb3567fa764" formatted="false">Wi-Fi のスキャン</string>
     <string name="t_7c876ab46924ee3e" formatted="false">Wi-Fi 設定</string>
     <string name="t_69f6da1c69c459e2" formatted="false">Wi-Fi 規格</string>
-    <string name="t_3fb4e098397184a5" formatted="false">自宅など保存済みネットワークの近くで Wi-Fi が再びオンになります</string>
     <string name="t_7998074285743592" formatted="false">Wi-Fi 詳細ログの有効化</string>
-    <string name="t_5a95661e26ba4e3e" formatted="false">Wi-Fi • モバイルデータ • 有線 • VPN</string>
-    <string name="t_46d97396478fa2de" formatted="false">通知パネルの Wi-Fi、Bluetooth、NFC、テザリング…</string>
+    <string name="t_a805422c27c563ca" formatted="false">Wi-Fi、モバイルデータ、有線、VPN</string>
     <string name="t_8aa605aac69c8b89" formatted="false">ウィンドウ アニメ スケール</string>
     <string name="t_3475db98fe1a7261" formatted="false">ワイヤレス デバッグ</string>
     <string name="t_dbeb1f74e9fc7fe9" formatted="false">ワイヤレス ディスプレイ認証</string>
     <string name="t_40b107e5b9c02fe0" formatted="false">ワイヤレス給電共有</string>
-    <string name="t_d13f7b1ed3f1f511" formatted="false">超急速充電（PD）対応の充電器使用時</string>
-    <string name="t_540f3bb4804ee4c9" formatted="false">root がない場合は、Android の VPN 設定で設定してください：VPN の横の歯車をタップします。</string>
+    <string name="t_7a13fc6c826bde7f" formatted="false">root がない場合は、Android の VPN 設定で設定してください。</string>
     <string name="t_2e0c68be1fa79ae8" formatted="false">動作中</string>
     <string name="t_6ffc3e76d56ca5bb" formatted="false">黄色 · カスタム署名鍵</string>
     <string name="t_cb489a1a173ac3f0" formatted="false">はい</string>
-    <string name="t_a21792bc56322da1" formatted="false">あなたの色</string>
     <string name="t_261ef875d846fdab" formatted="false">お使いのランチャーはショートカットの追加に対応していません</string>
     <string name="t_4ba1dc94d9b446a5" formatted="false">Z から A</string>
-    <string name="t_6f25b277a5a8a8f9" formatted="false">eSIM、SIM の追加と削除</string>
+    <string name="t_3bc981fe87be4bcd" formatted="false">Shizuku が必要</string>
     <string name="t_6caad81928f00600" formatted="false">SIM またはセキュアチップ上</string>
     <string name="t_4606b0f76c852195" formatted="false">受信 %1$s Mbps</string>
     <string name="t_ef86a7081c5997d0" formatted="false">送信 %1$s Mbps</string>
-    <string name="t_5f15ad7e7d7f932c" formatted="false">…ほか %1$s 件。詳細は その他 › ログ にあります。</string>
 </resources>

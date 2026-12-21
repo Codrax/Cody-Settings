@@ -34,7 +34,7 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     DestinationMenuBox(otherDestination(OtherPage.Advanced)) { openMenu ->
                         NavigationRow(
                             title = tr("Advanced"),
-                            summary = "Every setting, as adb shell sees it",
+                            summary = tr("Android settings store"),
                             icon = Icons.Rounded.Build,
                             iconTone = IconTone.Tertiary,
                                                     onLongClick = openMenu,
@@ -44,7 +44,6 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     DestinationMenuBox(otherDestination(OtherPage.Files)) { openMenu ->
                         NavigationRow(
                             title = tr("Files"),
-                            summary = tr("Browse the whole phone through Shizuku"),
                             icon = Icons.Rounded.Folder,
                                                     onLongClick = openMenu,
                             onClick = { onOpen(OtherPage.Files) },
@@ -58,7 +57,6 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     DestinationMenuBox(otherDestination(OtherPage.Tiles)) { openMenu ->
                         NavigationRow(
                             title = tr("Quick Settings tiles"),
-                            summary = tr("Wi-Fi, Bluetooth, NFC, hotspot… in the notification panel"),
                             icon = Icons.Rounded.Dashboard,
                             onLongClick = openMenu,
                             onClick = { onOpen(OtherPage.Tiles) },
@@ -67,7 +65,6 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     DestinationMenuBox(otherDestination(OtherPage.AppSettings)) { openMenu ->
                         NavigationRow(
                             title = tr("Settings"),
-                            summary = tr("Theme, colors, Shizuku"),
                             icon = Icons.Rounded.Tune,
                                                     onLongClick = openMenu,
                             onClick = { onOpen(OtherPage.AppSettings) },
@@ -76,7 +73,6 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     DestinationMenuBox(otherDestination(OtherPage.Logs)) { openMenu ->
                         NavigationRow(
                             title = tr("Logs"),
-                            summary = tr("What the app did, for troubleshooting"),
                             icon = Icons.AutoMirrored.Rounded.Article,
                             iconTone = IconTone.Secondary,
                                                     onLongClick = openMenu,
@@ -86,7 +82,6 @@ internal fun OtherMenu(onOpen: (OtherPage) -> Unit, modifier: Modifier = Modifie
                     DestinationMenuBox(otherDestination(OtherPage.About)) { openMenu ->
                         NavigationRow(
                             title = tr("About"),
-                            summary = tr("Version %1\$s, links", version.name),
                             icon = Icons.Rounded.Info,
                             iconTone = IconTone.Tertiary,
                                                     onLongClick = openMenu,

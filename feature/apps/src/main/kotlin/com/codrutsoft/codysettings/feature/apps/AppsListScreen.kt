@@ -516,7 +516,7 @@ private fun DisplaySheet(
         }
         SwitchRow(
             title = tr("Descending"),
-            summary = if (sort == AppsSort.Name) tr("Z to A") else tr("Newest or largest first"),
+            summary = if (sort == AppsSort.Name) tr("Z to A") else null,
             checked = descending,
             onCheckedChange = onDescending,
         )

@@ -5,12 +5,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * A page that can be favorited or turned into a home screen shortcut.
- * [route] starts with the tab ("settings/…", "other/…") and is what favorites and shortcuts store.
+ * [route] starts with the tab ("settings/...", "other/...") and is what favorites and shortcuts store.
  */
 data class Destination(
     val route: String,
     val title: String,
-    val summary: String,
+    val summary: String?,
     val icon: ImageVector,
     val color: Color,
 )

@@ -195,7 +195,7 @@ private fun RecentGroup() {
                         }
                     },
                     headlineContent = { Text(d.title) },
-                    supportingContent = { Text(d.summary, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    supportingContent = d.summary?.let { s -> { Text(s, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
                 )
             }
         }

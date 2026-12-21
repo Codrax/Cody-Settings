@@ -99,7 +99,7 @@ internal fun ManifestScreen(packageName: String, label: String, onBack: () -> Un
 }
 
 /**
- * Saves [xml] as `<package>_AndroidManifest.xml` and opens it in the app the user picks (text editors, XML viewers…).
+ * Saves [xml] as `<package>_AndroidManifest.xml` and opens it in the app the user picks (text editors, XML viewers...).
  * Shared through the Files feature's FileProvider (cache/edit/), read-only.
  */
 internal fun openManifestExternally(context: Context, packageName: String, xml: String) {

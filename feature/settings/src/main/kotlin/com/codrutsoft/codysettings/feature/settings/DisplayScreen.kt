@@ -86,7 +86,7 @@ import java.time.format.DateTimeFormatter
 /*
  * Verified on Android 17 (emulator):
  *  - `cmd uimode night yes|no|auto|custom_schedule`, `cmd uimode time start|end HH:MM`; UiModeManager reads them.
- *  - Settings.Secure night_display_activated / _auto_mode (0 none, 1 custom, 2 sunset–sunrise) /
+ *  - Settings.Secure night_display_activated / _auto_mode (0 none, 1 custom, 2 sunset-sunrise) /
  *    _custom_start_time / _custom_end_time (ms after midnight) / _color_temperature (kelvin).
  *  - Settings.System peak_refresh_rate / min_refresh_rate.
  */
@@ -151,7 +151,6 @@ internal fun DisplayScreen(onBack: () -> Unit) {
             .map { Math.round(it.refreshRate) }.distinct().sorted()
     }
     val darkNow = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-    val scheduled = night == UiModeManager.MODE_NIGHT_AUTO || night == UiModeManager.MODE_NIGHT_CUSTOM
     val nightLightAvailable = remember { sysInt("config_nightDisplayAvailable", "bool") != 0 }
     val kMin = remember { sysInt("config_nightDisplayColorTemperatureMin", "integer") ?: 2596 }
     val kMax = remember { sysInt("config_nightDisplayColorTemperatureMax", "integer") ?: 4082 }
@@ -172,7 +171,6 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                         options = listOfNotNull(0 to tr("None"), 1 to tr("Sunset to sunrise"), (2 to tr("Custom times")).takeIf { Build.VERSION.SDK_INT >= 30 }),
                         selected = when (night) { UiModeManager.MODE_NIGHT_AUTO -> 1; UiModeManager.MODE_NIGHT_CUSTOM -> 2; else -> 0 },
                         icon = Icons.Rounded.Schedule,
-                        summary = if (scheduled) tr("Turns on and off by itself") else null,
                         onSelect = { v ->
                             run(tr("Dark theme schedule"), when (v) { 1 -> "cmd uimode night auto"; 2 -> "cmd uimode night custom_schedule"; else -> "cmd uimode night ${if (darkNow) "yes" else "no"}" })
                         }, adb = shellAdb("cmd uimode night", when (night) { UiModeManager.MODE_NIGHT_AUTO -> "cmd uimode night auto"; UiModeManager.MODE_NIGHT_CUSTOM -> "cmd uimode night custom_schedule"; else -> "cmd uimode night ${if (darkNow) "yes" else "no"}" }),
@@ -224,7 +222,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                     SettingsGroup {
                         SwitchRow(
                             tr("Eye comfort shield"), nl.on, { v -> run(tr("Eye comfort shield"), "settings put secure night_display_activated ${if (v) 1 else 0}") },
-                            summary = tr("Warmer colors, easier on the eyes at night (Night Light)"), icon = Icons.Rounded.NightsStay, adb = settingsAdb("secure", "night_display_activated", if (nl.on) "1" else "0"),
+                            icon = Icons.Rounded.NightsStay, adb = settingsAdb("secure", "night_display_activated", if (nl.on) "1" else "0"),
                         )
                         if (nl.on || nl.auto != 0) {
                             ChoiceRow(
@@ -250,7 +248,7 @@ internal fun DisplayScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(12.dp))
                 SettingsGroup {
                     NavigationRow(
-                        title = tr("Android's display settings"), summary = tr("Font size, screen timeout, more"),
+                        title = tr("Android's display settings"), 
                         icon = Icons.Rounded.WbSunny,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
                         onClick = { openSystemPage(context, listOf(Settings.ACTION_DISPLAY_SETTINGS), "Display") },
@@ -413,7 +411,7 @@ private fun MoreScreenSettings(run: (String, String) -> Unit) {
             }
         }
         NavigationRow(
-            title = tr("Font size and style"), summary = tr("Android's text size, bold text and font settings"),
+            title = tr("Font size and style"), 
             icon = Icons.Rounded.TextFields,
             trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
             onClick = { openSystemPage(context, listOf("android.settings.TEXT_READING_SETTINGS", Settings.ACTION_DISPLAY_SETTINGS), "Font size") },

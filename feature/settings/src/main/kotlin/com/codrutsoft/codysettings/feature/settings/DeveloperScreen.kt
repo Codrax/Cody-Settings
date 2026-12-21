@@ -102,7 +102,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                     SectionHeader("ADB")
                     SettingsGroup {
                         SwitchRow(
-                            title = tr("USB debugging"), summary = tr("ADB over a USB cable"), icon = Icons.Rounded.Usb,
+                            title = tr("USB debugging"), icon = Icons.Rounded.Usb,
                             checked = m["usb"] == "1",
                             onCheckedChange = { on -> if (on) run(tr("USB debugging"), "settings put global adb_enabled 1") else confirmUsbOff = true },
                             optimistic = false,
@@ -147,7 +147,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                         )
                         if (Build.VERSION.SDK_INT >= 29) SwitchRow(
                             title = tr("Keep ADB authorizations"),
-                            summary = tr("Don't forget computers after 7 days without connecting"),
+                            summary = tr("Even after 7 days unused"),
                             icon = Icons.Rounded.Timer,
                             checked = m["timeout"] == "0",
                             onCheckedChange = { on ->
@@ -156,7 +156,6 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                         )
                         SwitchRow(
                             title = tr("Verify apps over USB"),
-                            summary = tr("Check apps installed through ADB for harmful behavior"),
                             icon = Icons.Rounded.VerifiedUser,
                             checked = m["verify"] != "0",
                             onCheckedChange = { on -> run(tr("Verify apps over USB"), "settings put global verifier_verify_adb_installs ${if (on) 1 else 0}") },
@@ -201,7 +200,7 @@ internal fun DeveloperScreen(onBack: () -> Unit) {
                 OutlinedTextField(
                     text, { text = it.filter(Char::isDigit).take(5) }, singleLine = true, isError = !valid,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    supportingText = { Text(tr("1024–65535; empty turns it off. ADB restarts.")) },
+                    supportingText = { Text(tr("1024-65535; empty turns it off. ADB restarts.")) },
                 )
             },
             confirmButton = {
