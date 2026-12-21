@@ -1,0 +1,1 @@
+- Updated the Gradle wrapper to match the Gradle version used for builds
