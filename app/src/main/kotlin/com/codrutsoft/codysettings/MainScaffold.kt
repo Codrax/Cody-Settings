@@ -10,11 +10,22 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -31,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import com.codrutsoft.codysettings.core.ui.LocalPageDepth
 import com.codrutsoft.codysettings.core.ui.AppNavigator
 import com.codrutsoft.codysettings.core.ui.NavRequest
@@ -40,7 +52,7 @@ import com.codrutsoft.codysettings.feature.home.HomeScreen
 import com.codrutsoft.codysettings.feature.other.OtherScreen
 import com.codrutsoft.codysettings.feature.settings.SettingsScreen
 
-/** Root layout: the current tab's screen above the bottom navigation bar. */
+/** Root layout: the current tab's screen above the bottom navigation bar, or beside a side rail in landscape and on tablets. */
 @Composable
 fun MainScaffold() {
     var currentTab by rememberSaveable { mutableStateOf(AppTab.Home) }
@@ -48,7 +60,9 @@ fun MainScaffold() {
     val tabStates = rememberSaveableStateHolder()
     // Pages open in each tab; the bottom navigation only shows on a tab's first page.
     val depths = remember { AppTab.entries.associateWith { mutableIntStateOf(1) } }
-    val showNav = depths.getValue(currentTab).intValue <= 1
+    val config = LocalConfiguration.current
+    val wide = config.orientation == Configuration.ORIENTATION_LANDSCAPE || config.screenWidthDp >= 600
+    val showNav = !wide && depths.getValue(currentTab).intValue <= 1
 
     // Search results (and other tabs) can send the user to another tab.
     val navRequest by AppNavigator.request.collectAsState()
@@ -109,16 +123,35 @@ fun MainScaffold() {
             }
         },
     ) { innerPadding ->
+      Row(Modifier.fillMaxSize()) {
+        // Wide screens: the tabs sit in a rail on the left and stay there on every page.
+        if (wide) NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer, windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)) {
+            Spacer(Modifier.weight(1f))
+            AppTab.entries.forEach { tab ->
+                val selected = tab == currentTab
+                NavigationRailItem(
+                    selected = selected,
+                    onClick = { currentTab = tab },
+                    icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
+                    label = { Text(tab.label) },
+                )
+            }
+            Spacer(Modifier.weight(1f))
+        }
         val tabModifier = Modifier
             .fillMaxSize()
             .padding(bottom = innerPadding.calculateBottomPadding())
             // Only the bottom bar's space is used up here; each page's title bar still
             // needs the status bar inset at the top.
             .consumeWindowInsets(PaddingValues(bottom = innerPadding.calculateBottomPadding()))
+            // The rail already keeps clear of the cutout and system bars on the left.
+            .let { if (wide) it.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)) else it }
 
         // Material "fade through" between tabs.
         AnimatedContent(
             targetState = currentTab,
+            // Clipped: the page background shapes and the tab animation would otherwise draw over the rail.
+            modifier = Modifier.weight(1f).clipToBounds(),
             transitionSpec = {
                 (fadeIn(tween(220, delayMillis = 60)) + scaleIn(tween(220, delayMillis = 60), initialScale = 0.96f))
                     .togetherWith(fadeOut(tween(90)))
@@ -137,5 +170,6 @@ fun MainScaffold() {
               }
             }
         }
+      }
     }
 }
