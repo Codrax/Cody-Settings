@@ -5,8 +5,12 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Release signing: signing/keystore.properties (not in git). Without it, release builds are unsigned.
-val signingProps = rootProject.file("signing/keystore.properties").takeIf { it.exists() }
+// Release signing: keystore.properties in the folder named by signing.dir in local.properties (not in git),
+// or signing/ in the project. Without it, release builds are unsigned.
+val signingDir = rootProject.file("local.properties").takeIf { it.exists() }
+    ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
+    ?.getProperty("signing.dir")?.let(::file) ?: rootProject.file("signing")
+val signingProps = signingDir.resolve("keystore.properties").takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 
 android {
@@ -27,7 +31,7 @@ android {
 
     signingConfigs {
         if (signingProps != null) create("release") {
-            storeFile = rootProject.file("signing/" + signingProps.getProperty("storeFile"))
+            storeFile = signingDir.resolve(signingProps.getProperty("storeFile"))
             storePassword = signingProps.getProperty("storePassword")
             keyAlias = signingProps.getProperty("keyAlias")
             keyPassword = signingProps.getProperty("keyPassword")
